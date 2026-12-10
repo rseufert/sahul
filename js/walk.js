@@ -5,7 +5,7 @@
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
-import { GENERAL, beastsAt, plantsAt } from "./sites.js";
+import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
@@ -137,6 +137,10 @@ function read(land, state, site, record) {
     const n = Math.hypot(fx, fy) || 1;
     spot.shape = "river"; spot.toward = [fx / n, fy / n]; spot.wet = !!(land.water[i] & bit);
   }
+  spot.living = livingAt(spot.rain, spot.lat, spot.lon, spot.seed, { wet: spot.wet, sea: spot.sea, big: spot.big,
+    high: land.heights[i] - land.sea, season, raining: spot.weather.kind === "rain" });
+  // At a place with a record of its own, the animals that are gone are only the ones that record names.
+  if (site) spot.living.beasts = spot.living.beasts.filter((kind) => kind !== "wonambi" && kind !== "quinkana");
   return spot;
 }
 
@@ -415,13 +419,14 @@ export function createWalk(canvas, hud, sound) {
 
     // Animals. The nearest water to the camp is where they go to drink.
     const beasts = [];
-    let drink = null;
+    let edge = null;
     if (spot.wet) {
-      for (let d = 30; d < 520 && !drink; d += 12) for (let k = 0; k < 28; k++) {
+      for (let d = 30; d < 520 && !edge; d += 12) for (let k = 0; k < 28; k++) {
         const a = k / 28 * 6.283 + d, x = Math.cos(a) * d, z = Math.sin(a) * d;
-        if (Math.abs(x) < HALF - 40 && Math.abs(z) < HALF - 40 && ground(x, z) < 0.05) { drink = [x, z]; break; }
+        if (Math.abs(x) < HALF - 40 && Math.abs(z) < HALF - 40 && ground(x, z) < 0.05) { edge = [x, z]; break; }
       }
     }
+    const drink = spot.sea ? null : edge;        // nothing drinks the sea
     const herd = (kind, make, count, size, home, opts) => {
       const frames = make();
       const mats = {};
@@ -431,7 +436,7 @@ export function createWalk(canvas, hud, sound) {
         s.center.set(0.5, 0); s.scale.set(size[0], size[1], 1); sc.add(s); shadowOf(s);
         beasts.push(Object.assign({ kind, sprite: s, mats, home, x: home[0] + (rand() - 0.5) * 40, z: home[1] + (rand() - 0.5) * 40,
           drink: drink ? [drink[0] + (rand() - 0.5) * 30, drink[1] + (rand() - 0.5) * 30] : null,
-          heading: rand() * 6.283, speed: 0, t: rand() * 4, f: 0, shy: 28, walk: 1.4, run: 9, wade: 0.3, hop: 0 }, opts));
+          heading: rand() * 6.283, speed: 0, t: rand() * 4, f: 0, shy: 28, walk: 1.4, run: 9, wade: 0.3, hop: 0, roam: 70, sink: 0.4 }, opts));
       }
     };
     const dry = (tries) => {                    // a spot on dry ground, away from camp
@@ -455,6 +460,41 @@ export function createWalk(canvas, hud, sound) {
     for (const kind of spot.beasts) {
       const [make, count, size, opts] = BIG[kind];
       herd(kind, make, count, size, dry(30), opts);
+    }
+    // Snakes, goannas and crocodiles. A crocodile keeps to the water's edge:
+    // on the bank in the cooler half of the year, in the shallows in the hot.
+    const SMALL = {
+      inlandtaipan: [() => Art.snake("#8a6a3a", "#c8a86a", null), 1, [2, 0.42], { shy: 9, walk: 0.3, run: 2.2, roam: 30 }],
+      coastaltaipan: [() => Art.snake("#7a5a34", "#d6c090", null), 1, [2, 0.42], { shy: 10, walk: 0.3, run: 2.6, roam: 30 }],
+      wonambi: [() => Art.snake("#6a5a3c", "#b8a878", "#463a28"), 1, [5.2, 1.08], { shy: 0, walk: 0.25, run: 0.25, roam: 25 }],
+      perentie: [() => Art.goanna("#b09058", "#5a4428"), 1, [2.4, 0.6], { shy: 22, walk: 0.8, run: 6 }],
+      lacemonitor: [() => Art.goanna("#3c3a34", "#c8c0a0"), 1, [1.9, 0.48], { shy: 16, walk: 0.7, run: 5 }],
+      saltie: [() => Art.crocodile("salt"), 2, [4.4, 1.04], { shy: 16, walk: 0.25, run: 2.4, wade: -9, roam: 6, swims: true, sink: 0.72 }],
+      freshie: [() => Art.crocodile("fresh"), 3, [2.4, 0.56], { shy: 20, walk: 0.3, run: 3, wade: -9, roam: 6, swims: true, sink: 0.36 }],
+      quinkana: [() => Art.crocodile("land"), 1, [3, 0.7], { shy: 0, walk: 0.5, run: 0.5, roam: 40 }]
+    };
+    const hot = spot.season === 0 || spot.season === 3;
+    for (const kind of spot.living.beasts) {
+      const [make, count, size, opts] = SMALL[kind];
+      let home = dry(30);
+      if (opts.swims && !edge) continue;
+      if (opts.swims || kind === "quinkana") {
+        home = edge || home;
+        for (let t = 0; t < 400; t++) {             // a place on the bank, or in the shallows
+          const a = rand() * 6.283, d = rand() * 30, x = edge[0] + Math.cos(a) * d, z = edge[1] + Math.sin(a) * d, h = ground(x, z);
+          if (kind === "quinkana" ? h > 0.8 && h < 3 : hot ? h < -0.5 && h > -1.6 : h > 0.08 && h < 0.6) { home = [x, z]; break; }
+        }
+      }
+      const from = beasts.length;
+      herd(kind, make, count, size, home, opts);
+      if (opts.swims) for (const b of beasts.slice(from)) {       // side by side along the edge, not up the bank
+        for (let t = 0; t < 40; t++) {
+          const x = home[0] + (rand() - 0.5) * 16, z = home[1] + (rand() - 0.5) * 16, h = ground(x, z);
+          b.x = x; b.z = z;
+          if (hot ? h < -0.4 && h > -1.7 : h > 0.05 && h < 0.65) break;
+        }
+        b.home = [b.x, b.z]; b.roam = 3; b.drink = null;
+      }
     }
     // An eagle turning high overhead, by day.
     let eagle = null;
@@ -482,6 +522,79 @@ export function createWalk(canvas, hud, sound) {
       }
       flocks.push({ sky: false, birds, at, to: at, up: false, s: 0, dur: 1 });
     }
+    // Crows or ravens near the camp. They go up as the small birds do.
+    const living = spot.living;
+    let crows = null;
+    if (living.crow) {
+      let cf = null;
+      const feathers = [0, 1, 2].map((f) => card("crow" + f, () => (cf || (cf = Art.crow()))[f]));
+      const at = (() => { for (let t = 0; t < 40; t++) { const a = rand() * 6.283, d = 17 + rand() * 9, x = Math.cos(a) * d, z = Math.sin(a) * d; if (ground(x, z) > 0.8) return [x, z]; } return [-18, -12]; })();
+      const birds = [];
+      for (let k = 0; k < (living.crow === "raven" ? 2 : 4); k++) {
+        const s = new THREE.Sprite(feathers[2]); s.center.set(0.5, 0); sc.add(s); shadowOf(s);
+        birds.push(s); s.userData.off = [(rand() - 0.5) * 5, (rand() - 0.5) * 5];
+      }
+      crows = { sky: false, birds, at, to: at, up: false, s: 0, dur: 1, wings: feathers, size: [0.8, 0.53], caws: true, due: 8 + rand() * 20 };
+      flocks.push(crows);
+    }
+    // A golden orb web, hung between two stems a little way from the fire.
+    let web = null;
+    if (living.web) {
+      for (let t = 0; t < 40 && !web; t++) {
+        const a = rand() * 6.283, d = 12 + rand() * 9, x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (ground(x, z) > 0.8 && Math.hypot(x + 7.5, z - 6) > 5) web = [x, z];
+      }
+      if (web) {
+        const s = new THREE.Sprite(card("web", Art.web)); s.center.set(0.5, 0); s.scale.set(1.5, 1.5, 1);
+        s.position.set(web[0], ground(web[0], web[1]) - 0.02, web[1]); sc.add(s);
+      }
+    }
+    // A fin, a little way off a southern beach.
+    let shark = null;
+    if (living.shark && spot.shape === "shore" && spot.sea) {
+      const mats = Art.fin(), s = new THREE.Sprite(card("finright", () => mats.right[0]));
+      s.center.set(0.5, 0); s.scale.set(3, 1, 1); sc.add(s);
+      shark = { sprite: s, right: s.material, left: card("finleft", () => mats.left[0]), x: dx * 122, z: dz * 122, phase: rand() * 6.283 };
+    }
+    // A grass fire away from the camp, with kites over it.
+    let blaze = null;
+    if (living.fire) {
+      let at = null;
+      for (let t = 0; t < 60 && !at; t++) {
+        const a = rand() * 6.283, d = 150 + rand() * 80, x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (ground(x, z) > 1 && Math.abs(x) < HALF - 120 && Math.abs(z) < HALF - 120) at = [x, z];
+      }
+      if (at) {
+        const wa = spot.weather.toward, along = [-Math.sin(wa), Math.cos(wa)], down = [Math.cos(wa), Math.sin(wa)];
+        const fires = [], smokes = [], kites = [];
+        const flame = (x, z, tall) => {
+          const f = new THREE.Sprite(flames[0]); f.center.set(0.5, 0); f.scale.set(tall * 0.8, tall, 1);
+          f.position.set(x, ground(x, z) - 0.05, z); sc.add(f); fires.push(f); return f;
+        };
+        for (let k = 0; k < 11; k++) {
+          const u = (k - 5) * 5.5 + (rand() - 0.5) * 3, v = Math.sin(k * 1.3) * 4;
+          flame(at[0] + along[0] * u + down[0] * v, at[1] + along[1] * u + down[1] * v, 1.6 + rand() * 1.6);
+        }
+        for (let k = 0; k < 5; k++) {                     // where it has already been
+          const u = (k - 2) * 13, v = -14 - (k % 2) * 9;
+          const m = flat("burnt", Art.burnt, at[0] + along[0] * u + down[0] * v, at[1] + along[1] * u + down[1] * v, 26);
+          m.rotation.y = k * 1.1;
+        }
+        for (let p = 0; p < 9; p++) {
+          const m = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.02, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+          m.userData.t = p / 9; m.userData.u = (rand() - 0.5) * 50; sc.add(m); smokes.push(m);
+        }
+        const wing = card("kite", Art.kite);
+        for (let k = 0; k < 6; k++) {
+          const m = new THREE.Sprite(wing); m.scale.set(3.4, 1.55, 1); sc.add(m);
+          kites.push({ sprite: m, r: 14 + rand() * 34, high: 11 + rand() * 26, a: rand() * 6.283, w: (0.22 + rand() * 0.2) * (k % 2 ? 1 : -1) });
+        }
+        const ember = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffa030, fog: false }));
+        ember.scale.set(0.4, 0.4, 1); ember.visible = false; sc.add(ember);
+        blaze = { at, along, down, fires, smokes, kites, ember, flame, spots: 0,
+          carry: { phase: "wait", t: 14 + rand() * 12, kite: null, from: null, to: null, s: 0 } };
+      }
+    }
     flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
     // The band's hands, on a slab of rock by the camp.
     if (spot.hands) {
@@ -498,12 +611,17 @@ export function createWalk(canvas, hud, sound) {
     for (const note of told) {
       const made = Object.assign({ seen: false }, note);
       if (note.at === "hands" && !spot.hands) continue;
-      if (typeof note.text === "function") made.text = note.text(spot);
+      if ((note.at === "crow" && !crows) || (note.at === "web" && !web) || (note.at === "shark" && !shark) || (note.at === "grassfire" && !blaze)) continue;
+      for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
       if (note.at === "fire") made.where = () => [0, 0, 7];
       else if (note.at === "teller") made.where = () => [teller[0], teller[1], 2.6];
       else if (note.at === "shells") made.where = () => [5, 3, 3.5];
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
+      else if (note.at === "crow") made.where = () => [crows.birds[0].position.x, crows.birds[0].position.z, 26];
+      else if (note.at === "web") made.where = () => [web[0], web[1], 6];
+      else if (note.at === "shark") made.where = () => [shark.sprite.visible ? shark.sprite.position.x : 9999, shark.sprite.position.z, 120];
+      else if (note.at === "grassfire") made.where = () => [blaze.at[0], blaze.at[1], 80];
       else if (note.at === "sky") made.near = () => eye.up;
       else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
       else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
@@ -516,7 +634,7 @@ export function createWalk(canvas, hud, sound) {
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
-      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings,
+      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze,
       time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
   }
 
@@ -642,7 +760,11 @@ export function createWalk(canvas, hud, sound) {
           if (Math.hypot(f.to[0] - me.x, f.to[1] - me.z) > 90 && Math.hypot(f.to[0] - f.at[0], f.to[1] - f.at[1]) < 260) break;
         }
         f.dur = Math.max(5, Math.hypot(f.to[0] - f.at[0], f.to[1] - f.at[1]) / 11);
-        if (sound) sound.flutter();
+        if (sound) { if (f.caws) sound.caw(0.9); else sound.flutter(); }
+      }
+      if (f.caws && sound && y > 0 && !f.up) {              // now and then one calls
+        f.due -= dt;
+        if (f.due <= 0) { f.due = 14 + Math.random() * 40; const far = Math.hypot(f.at[0] - me.x, f.at[1] - me.z); if (far < 160) sound.caw(clamp(1 - far / 180, 0.15, 0.8)); }
       }
       if (f.up) { f.s += dt / f.dur; if (f.s >= 1) { f.up = false; f.at = f.to; f.s = 0; } }
       const s = f.up ? smooth(f.s) : 0, arc = f.up ? Math.sin(Math.PI * f.s) : 0;
@@ -651,8 +773,9 @@ export function createWalk(canvas, hud, sound) {
         const x = lerp(f.at[0], f.to[0], s) + off[0] * spread, z = lerp(f.at[1], f.to[1], s) + off[1] * spread;
         const hop = !f.up && Math.sin(w.clock * 3 + k * 2.1) > 0.96 ? 0.12 : 0;
         b.position.set(x, Math.max(w.ground(x, z), 0) + arc * (9 + k * 1.2) + hop, z);
-        b.material = f.up ? w.wings[Math.floor(w.clock * 11 + k) & 1] : w.wings[2];
-        b.scale.set(f.up ? 0.9 : 0.62, f.up ? 0.6 : 0.42, 1);
+        const wings = f.wings || w.wings, size = f.size || [0.62, 0.42];
+        b.material = f.up ? wings[Math.floor(w.clock * (f.caws ? 7 : 11) + k) & 1] : wings[2];
+        b.scale.set(size[0] * (f.up ? 1.45 : 1), size[1] * (f.up ? 1.45 : 1), 1);
         b.visible = y > -0.12;
       }
     }
@@ -667,6 +790,11 @@ export function createWalk(canvas, hud, sound) {
       if (b.shy && away < b.shy) {
         const fresh = b.speed !== b.run;
         b.heading = Math.atan2(b.z - me.z, b.x - me.x) + (Math.sin(b.x) * 0.4); b.speed = b.run; b.t = 2.5;
+        if (b.swims) {                     // a crocodile goes to the water, wherever you stand
+          let low = 1e9;
+          for (let k = 0; k < 12; k++) { const h = w.ground(b.x + Math.cos(k * 0.5236) * 14, b.z + Math.sin(k * 0.5236) * 14); if (h < low) { low = h; b.heading = k * 0.5236; } }
+          if (w.ground(b.x, b.z) < -1.2) b.speed = 0;
+        }
         if (fresh) {                       // one goes, and the rest of its kind go with it
           for (const o of w.beasts) {
             if (o === b || o.kind !== b.kind || !o.shy || o.speed === o.run || Math.hypot(o.x - b.x, o.z - b.z) > 45) continue;
@@ -676,7 +804,7 @@ export function createWalk(canvas, hud, sound) {
         }
       } else if (b.t <= 0) {
         b.t = 2 + Math.random() * 5;
-        const far = Math.hypot(b.x - goal[0], b.z - goal[1]) > (thirsty ? 6 : 70);
+        const far = Math.hypot(b.x - goal[0], b.z - goal[1]) > (thirsty ? 6 : b.roam);
         if (!far && (thirsty || Math.random() < 0.45)) b.speed = 0;
         else if (far || Math.random() >= 0.45) {
           b.speed = b.walk * (far && thirsty ? 2.2 : 1);          // it knows where it is going
@@ -695,8 +823,61 @@ export function createWalk(canvas, hud, sound) {
       const side = Math.cos(b.heading) * right.x + Math.sin(b.heading) * right.z >= 0 ? "right" : "left";
       b.sprite.material = b.mats[side][frame];
       const lift = b.hop && b.speed ? Math.abs(Math.sin(b.f * 1.57)) * b.hop * (b.speed >= b.run ? 1.6 : 0.6) : 0;
-      b.sprite.position.set(b.x, Math.max(w.ground(b.x, b.z), -0.4) + lift, b.z);
+      b.sprite.position.set(b.x, Math.max(w.ground(b.x, b.z), -b.sink) + lift, b.z);
     }
+  }
+
+  // The grass fire: its flames and smoke, the kites over it, and now and
+  // then a kite that takes a burning stick to grass the fire has not reached.
+  function grassfire(w, dt, blow, wdx, wdz) {
+    const z = w.blaze, day = (w.sunY || 0) > 0.02, c = z.carry;
+    z.fires.forEach((f, k) => { f.material = w.flames[(Math.floor(w.clock * 9) + k) % 3]; });
+    for (const p of z.smokes) {
+      p.userData.t = (p.userData.t + dt / 26) % 1;
+      const t = p.userData.t, lean = t * (14 + blow * 70), u = p.userData.u;
+      p.position.set(z.at[0] + z.along[0] * u + wdx * lean, w.ground(z.at[0], z.at[1]) + 3 + t * 60, z.at[1] + z.along[1] * u + wdz * lean);
+      p.scale.setScalar(5 + t * 22); p.material.opacity = 0.42 * (1 - t) * smooth(t * 8);
+    }
+    const floor = w.ground(z.at[0], z.at[1]);
+    for (const k of z.kites) {
+      k.a += k.w * dt;
+      k.sprite.visible = day;
+      if (k === c.kite) continue;
+      k.sprite.position.set(z.at[0] + Math.cos(k.a) * k.r, floor + k.high + Math.sin(k.a * 2.3) * 2, z.at[1] + Math.sin(k.a) * k.r);
+    }
+    if (!day) { z.ember.visible = false; if (c.kite) { c.kite = null; c.phase = "wait"; c.t = 20; } return; }
+    if (c.phase === "wait") {
+      c.t -= dt;
+      if (c.t > 0 || z.spots >= 5) return;
+      c.kite = z.kites[Math.floor(Math.random() * z.kites.length)];
+      const f = z.fires[Math.floor(Math.random() * 11)];
+      c.from = c.kite.sprite.position.clone(); c.to = new THREE.Vector3(f.position.x, f.position.y + 1.2, f.position.z);
+      c.phase = "stoop"; c.s = 0; c.dur = 3;
+      return;
+    }
+    c.s += dt / c.dur;
+    const s = smooth(clamp(c.s, 0, 1)), at = c.kite.sprite.position;
+    if (c.phase !== "fall") at.lerpVectors(c.from, c.to, s);
+    if (c.phase === "carry") { at.y += Math.sin(Math.PI * s) * 9; z.ember.position.set(at.x, at.y - 0.7, at.z); }
+    if (c.phase === "fall") z.ember.position.y -= 9 * dt;
+    if (c.s < 1) return;
+    if (c.phase === "stoop") {                    // it has the stick: now to unburnt grass, ahead of the fire
+      let to = null;
+      for (let t = 0; t < 30 && !to; t++) {
+        const u = (Math.random() - 0.5) * 70, v = 28 + Math.random() * 40, x = z.at[0] + z.along[0] * u + z.down[0] * v, zz = z.at[1] + z.along[1] * u + z.down[1] * v;
+        if (w.ground(x, zz) > 0.8 && Math.abs(x) < HALF - 30 && Math.abs(zz) < HALF - 30) to = [x, zz];
+      }
+      if (!to) { c.phase = "back"; c.from = at.clone(); c.to = new THREE.Vector3(z.at[0] + Math.cos(c.kite.a) * c.kite.r, floor + c.kite.high, z.at[1] + Math.sin(c.kite.a) * c.kite.r); c.s = 0; return; }
+      c.from = at.clone(); c.to = new THREE.Vector3(to[0], w.ground(to[0], to[1]) + 7, to[1]);
+      c.phase = "carry"; c.s = 0; c.dur = 5.5; z.ember.visible = true;
+    } else if (c.phase === "carry") {
+      c.drop = [at.x, at.z]; c.phase = "fall"; c.s = 0; c.dur = 0.85;
+    } else if (c.phase === "fall") {
+      z.ember.visible = false; z.spots++;
+      for (let k = 0; k < 2; k++) z.flame(c.drop[0] + (Math.random() - 0.5) * 2.5, c.drop[1] + (Math.random() - 0.5) * 2.5, 0.9 + Math.random() * 0.8);
+      c.from = at.clone(); c.to = new THREE.Vector3(z.at[0] + Math.cos(c.kite.a) * c.kite.r, floor + c.kite.high, z.at[1] + Math.sin(c.kite.a) * c.kite.r);
+      c.phase = "back"; c.s = 0; c.dur = 4;
+    } else { c.kite = null; c.phase = "wait"; c.t = 22 + Math.random() * 30; }
   }
 
   // What can be heard from where you stand.
@@ -718,7 +899,7 @@ export function createWalk(canvas, hud, sound) {
     sound.frame(dt, {
       wind: w.gust, leaves: clamp(w.spot.rain / 900, 0.15, 1),
       water: Math.pow(clamp(1 - w.wet / 75, 0, 1), 2), rain: raining ? 1 : 0,
-      fire: 0.9 / (1 + Math.pow(far / 7, 2)), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
+      fire: Math.max(0.9 / (1 + Math.pow(far / 7, 2)), w.blaze ? 1.2 / (1 + Math.pow(Math.hypot(w.blaze.at[0] - me.x, w.blaze.at[1] - me.z) / 30, 2)) : 0), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
       birds: clamp(y * 4 + 0.3, 0, 1) * (w.time > 0.22 && w.time < 0.34 ? 1.6 : 1) * (raining ? 0.15 : 1) * clamp(w.spot.rain / 500, 0.35, 1),
       insects: clamp(-y * 6, 0, 1) * [1, 0.7, 0.25, 0.7][w.spot.season] * (raining ? 0.2 : 1) * 0.45
     });
@@ -781,6 +962,16 @@ export function createWalk(canvas, hud, sound) {
       p.scale.setScalar(3.5 + t * 17);
       p.material.opacity = 0.34 * (1 - t) * smooth(t * 10) * (w.rain ? 0.4 : 1);
     }
+    if (w.shark) {                       // along the beach and back, up for a while and then under
+      const k = w.shark, [tx, tz] = w.spot.toward, a = w.clock * 0.028 + k.phase;
+      const px = k.x - tz * 150 * Math.sin(a) + tx * 9 * Math.sin(a * 2.7), pz = k.z + tx * 150 * Math.sin(a) + tz * 9 * Math.sin(a * 2.7);
+      const up = smooth((Math.sin(w.clock * 0.07 + k.phase * 2) - 0.1) * 4), deep = w.ground(px, pz) < -1.2;
+      k.sprite.visible = up > 0.02 && deep;
+      k.sprite.position.set(px, -1 + up + Math.sin(w.clock * 1.1) * 0.04, pz);
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), go = Math.cos(a) >= 0 ? 1 : -1;
+      k.sprite.material = (-tz * right.x + tx * right.z) * go >= 0 ? k.right : k.left;
+    }
+    if (w.blaze) grassfire(w, dt, blow, wdx, wdz);
     if (w.water) {
       w.water.position.y = Math.sin(w.clock * 0.7) * 0.03;
       w.water.material.map.offset.set(wdx * w.clock * 0.02 + Math.sin(w.clock * 0.5) * 0.02, wdz * w.clock * 0.02);

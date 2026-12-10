@@ -451,3 +451,139 @@ export function cloud() {
   g.putImageData(d, 0, 0);
   return c;
 }
+
+// A snake on the ground, in two bends. The colours come from the caller.
+export function snake(back, belly, mark) {
+  const draw = (step) => sheet(48, 10, (g) => {
+    g.lineCap = "round"; g.lineJoin = "round";
+    const wave = (colour, wide, dy) => {
+      g.strokeStyle = colour; g.lineWidth = wide; g.beginPath();
+      for (let x = 3; x <= 41; x++) {
+        const y = 6 + dy + Math.sin(x * 0.4 + (step ? Math.PI : 0)) * 1.8 * Math.min(1, (42 - x) / 6);
+        if (x === 3) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    };
+    wave(belly, 3.4, 0.6); wave(back, 2.6, 0);
+    if (mark) for (let x = 7; x < 38; x += 5) {
+      g.fillStyle = mark; g.fillRect(x, 4.6 + Math.sin(x * 0.4 + (step ? Math.PI : 0)) * 1.8, 2, 2);
+    }
+    blob(g, 43.5, 6, 2.8, 1.7, back);                           // head
+    g.fillStyle = "#1a1410"; g.fillRect(44, 5, 1, 1);
+  });
+  return pair(draw(false), draw(true));
+}
+
+// A goanna: long tail, long neck, low on its legs.
+export function goanna(body, mark) {
+  const draw = (step) => sheet(56, 14, (g) => {
+    line(g, 2, 10.5, 12, 9.6, 1.3, body); line(g, 10, 9.8, 24, 8.4, 2.6, body);     // tail
+    blob(g, 30, 8, 9, 2.9, body);                                                  // body
+    line(g, 37, 7.6, 44, 5.8, 2.6, body);                                          // neck
+    blob(g, 47, 5.2, 3.4, 1.7, body); line(g, 48, 5.4, 53, 5.9, 1.6, body);        // head and snout
+    g.fillStyle = mark;
+    for (let n = 0; n < 16; n++) g.fillRect(8 + n * 2.6, 6.4 + (n % 2) * 1.6 + (n < 5 ? 2.2 : 0), 1, 1);
+    const a = step ? 2 : 0, d = "#3a3024";
+    line(g, 25, 9.5, 23 - a, 13.4, 1.7, d); line(g, 26, 9.5, 28 + a, 13.4, 1.7, d);
+    line(g, 35, 9.5, 34 + a, 13.4, 1.7, d); line(g, 36, 9.5, 38 - a, 13.4, 1.7, d);
+    g.fillStyle = "#1a1410"; g.fillRect(48, 4.4, 1, 1);
+  });
+  return pair(draw(false), draw(true));
+}
+
+// A crocodile. "salt" is broad in the snout, "fresh" is drawn narrower, and
+// "land" stands higher on its legs. The land one's shape is a guess.
+export function crocodile(kind) {
+  const body = kind === "fresh" ? "#6e6a4a" : kind === "land" ? "#6a5a40" : "#4e553e";
+  const dark = kind === "fresh" ? "#4a4832" : kind === "land" ? "#46392a" : "#33382a";
+  const draw = (step) => sheet(68, 16, (g) => {
+    const up = kind === "land" ? -3 : 0;
+    line(g, 2, 10 + up, 14, 9.4 + up, 1.6, body); line(g, 12, 9.5 + up, 28, 8.6 + up, 3.4, body);    // tail
+    blob(g, 36, 8.6 + up, 11, 3.2, body);                                                           // body
+    blob(g, 49, 8 + up, 4.6, 2.4, body);                                                            // head
+    line(g, 51, 8.4 + up, 64, 8.9 + up, kind === "fresh" ? 1.5 : kind === "land" ? 3 : 2.5, body);    // snout
+    g.fillStyle = dark;
+    for (let x = 8; x < 46; x += 3) g.fillRect(x, 5.2 + up + (x < 26 ? (26 - x) * 0.14 : 0), 2, 1.4);   // the ridged back
+    g.fillStyle = "#e8e0c0"; for (let x = 54; x < 64; x += 2) g.fillRect(x, 9.6 + up, 1, 1);          // teeth
+    g.fillStyle = "#1a1410"; g.fillRect(49, 6.2 + up, 1.4, 1);
+    const a = step ? 2 : 0, low = kind === "land" ? 15.5 : 13.5;
+    line(g, 29, 10 + up, 27 - a, low, 2, dark); line(g, 31, 10 + up, 33 + a, low, 2, dark);
+    line(g, 42, 10 + up, 41 + a, low, 2, dark); line(g, 44, 10 + up, 46 - a, low, 2, dark);
+  });
+  return pair(draw(false), draw(true));
+}
+
+// A crow or a raven: wings up, wings down, and standing. Plain black.
+export function crow() {
+  const c = "#14110f";
+  const fly = (up) => sheet(18, 12, (g) => {
+    blob(g, 9, 6.5, 2.8, 1.6, c); line(g, 11, 6.3, 14, 6.6, 1.4, c);
+    line(g, 9, 6.5, 2, up ? 1.5 : 10, 2, c); line(g, 9, 6.5, 16, up ? 1.5 : 10, 2, c);
+    line(g, 6.5, 6.8, 4, 7.4, 1.6, c);
+  });
+  const stand = sheet(18, 12, (g) => {
+    blob(g, 8, 7, 4.2, 2.6, c); line(g, 5, 7.6, 1.5, 9, 2, c);          // body and tail
+    blob(g, 12.2, 4.2, 2, 1.8, c); line(g, 13.5, 4.4, 16.6, 5, 1.5, c); // head and heavy bill
+    line(g, 8, 9, 8, 12, 0.9, c); line(g, 9.6, 9, 9.6, 12, 0.9, c);
+  });
+  return [fly(true), fly(false), stand];
+}
+
+// A kite from below: long wings, held a little bent, and a notched tail.
+export function kite() {
+  const c = "#4a3626";
+  return sheet(26, 12, (g) => {
+    line(g, 2, 2.5, 8, 5.5, 2.2, c); line(g, 8, 5.5, 13, 6, 2.6, c);
+    line(g, 24, 2.5, 18, 5.5, 2.2, c); line(g, 18, 5.5, 13, 6, 2.6, c);
+    blob(g, 13, 6.2, 1.8, 2.6, c);
+    g.fillStyle = c; g.beginPath(); g.moveTo(13, 7); g.lineTo(10.6, 12); g.lineTo(13, 10.6); g.lineTo(15.4, 12); g.closePath(); g.fill();
+  });
+}
+
+// A golden orb web between two stems, with the spider at its middle.
+export function web() {
+  return sheet(64, 64, (g) => {
+    line(g, 1.5, 0, 2.5, 64, 2, "#4a3a2a"); line(g, 62.5, 0, 61.5, 64, 2, "#4a3a2a");     // the two stems it hangs between
+    line(g, 2, 14, 9, 8, 1.4, "#55623a"); line(g, 62, 22, 56, 15, 1.4, "#55623a");
+    const silk = "#d9b84e", n = 14;
+    for (let k = 0; k < n; k++) {
+      const a = k / n * 6.283 + 0.2;
+      line(g, 32, 32, 32 + Math.cos(a) * 30, 32 + Math.sin(a) * 30, 1, silk);
+    }
+    for (let ring = 6; ring <= 30; ring += 4) {
+      g.strokeStyle = silk; g.lineWidth = 1; g.beginPath();
+      for (let k = 0; k <= n; k++) {
+        const a = k / n * 6.283 + 0.2, sag = ring - (k % 2 ? 0.8 : 0);
+        const x = 32 + Math.cos(a) * sag, y = 32 + Math.sin(a) * sag;
+        if (k) g.lineTo(x, y); else g.moveTo(x, y);
+      }
+      g.stroke();
+    }
+    for (const s of [-1, 1]) for (let k = 0; k < 4; k++) {          // legs, banded
+      const a = (k - 1.5) * 0.5;
+      line(g, 32, 32, 32 + s * Math.cos(a) * 5, 32 + Math.sin(a) * 5, 1, "#2a2218");
+      line(g, 32 + s * Math.cos(a) * 5, 32 + Math.sin(a) * 5, 32 + s * Math.cos(a) * 7.5, 32 + Math.sin(a) * 7.5 + 1, 1, "#c8a030");
+    }
+    blob(g, 32, 33.5, 1.8, 3.2, "#9a94a2"); blob(g, 32, 30, 1.4, 1.4, "#55505a");
+  });
+}
+
+// A shark at the surface: the back fin, and the tip of the tail behind it.
+export function fin() {
+  const one = sheet(36, 12, (g) => {
+    g.fillStyle = "#4c555c";
+    g.beginPath(); g.moveTo(17, 12); g.quadraticCurveTo(22, 5, 26.5, 0.5); g.quadraticCurveTo(26, 7, 29, 12); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(3, 12); g.quadraticCurveTo(4, 8, 4.5, 5.5); g.quadraticCurveTo(6.5, 9, 9, 12); g.closePath(); g.fill();
+    g.fillStyle = "#3a4248"; g.fillRect(26, 4, 1, 8);
+  });
+  return pair(one, one);
+}
+
+// Ground a fire has passed over.
+export function burnt() {
+  const r = rng(211);
+  return sheet(48, 48, (g) => {
+    blob(g, 24, 24, 22, 20, "#221d1a");
+    for (let n = 0; n < 40; n++) blob(g, 4 + r() * 40, 5 + r() * 38, 1 + r() * 2, 1 + r() * 2, r() < 0.5 ? "#34302c" : "#15110f");
+  });
+}

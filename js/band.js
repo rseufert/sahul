@@ -156,6 +156,19 @@ export function stays(state) {
   return out;
 }
 
+// The band's tracks: each walk from one camp to the next, once, as a pair of
+// cells. Only the two ends are on record, so a track is a straight line.
+export function tracks(state) {
+  const seen = new Set(), out = [];
+  for (let k = 3; k < state.log.length; k += 3) {
+    const a = state.log[k - 3], b = state.log[k];
+    if (a === b) continue;
+    const key = a < b ? a + ":" + b : b + ":" + a;
+    if (!seen.has(key)) { seen.add(key); out.push([a, b]); }
+  }
+  return out;
+}
+
 // The count of the band over the seasons on record.
 export function census(state) {
   const n = state.log.length / 3, people = [];

@@ -23,6 +23,7 @@ function refresh() {
   map.found = found;
   lived = Band.stays(state);
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0 }));
+  map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
   map.picked = -1;
   map.compose();
   $("when").textContent = Band.when(state);

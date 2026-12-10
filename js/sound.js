@@ -178,8 +178,31 @@ export function createSound() {
     for (let n = 0; n < 3; n++) setTimeout(() => { if (on && !muted) call(0.9); }, 150 + n * 260);
   }
 
+  // A crow or a raven: three or four harsh notes, the last one drawn out and
+  // falling. A rough tone through a narrow band, so it rasps.
+  function caw(loud) {
+    if (!ac || !on || muted) return;
+    const notes = 3 + Math.floor(Math.random() * 2), pitch = 520 + Math.random() * 90;
+    let t = ac.currentTime + 0.03;
+    const pan = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain();
+    if (pan.pan) pan.pan.value = Math.random() * 1.4 - 0.7;
+    pan.connect(bus);
+    for (let n = 0; n < notes; n++) {
+      const last = n === notes - 1, len = last ? 0.62 : 0.24;
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(pitch * 1.06, t); o.frequency.exponentialRampToValueAtTime(pitch * (last ? 0.7 : 0.94), t + len);
+      f.type = "bandpass"; f.frequency.value = 1500; f.Q.value = 2.2;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud * 0.2, t + 0.03);
+      g.gain.setValueAtTime(loud * 0.2, t + len * 0.6); g.gain.exponentialRampToValueAtTime(0.0005, t + len);
+      o.connect(f); f.connect(g); g.connect(pan); o.start(t); o.stop(t + len + 0.02);
+      burst(t, 1900, 1.2, loud * 0.1, len * 0.9, pan);
+      t += len + 0.11;
+    }
+  }
+
   return {
-    start, frame, foot, thump, flutter,
+    start, frame, foot, thump, flutter, caw,
     play() { setOn(true); },
     hush() { setOn(false); },
     get muted() { return muted; },

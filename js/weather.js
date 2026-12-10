@@ -14,9 +14,15 @@ function rng(seed) {
 // How wet a season is at a place, 0 to 1. Seasons run summer, autumn,
 // winter, spring. Rain is the year's, in millimetres.
 export function wetness(rain, lat, season) {
+  return clamp(rain / 1400, 0.03, 1) * share(lat, season);
+}
+
+// How much of a place's rain falls in a season, 0 to 1: the north's comes in
+// summer, the south's in winter.
+export function share(lat, season) {
   const north = clamp((lat + 30) / 12, 0, 1);            // 1 north of 18 south, 0 south of 30 south
   const summer = [1, 0.45, 0.05, 0.4][season], winter = [0.25, 0.6, 1, 0.65][season];
-  return clamp(rain / 1400, 0.03, 1) * lerp(winter, summer, north);
+  return lerp(winter, summer, north);
 }
 
 // The weather for one stay: the same for the same place and season of the

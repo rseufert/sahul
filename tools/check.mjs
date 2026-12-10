@@ -10,7 +10,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt, SITES, GENERAL, genyornisAt, beastsAt, plantsAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt } from "../js/weather.js";
 
@@ -184,6 +184,7 @@ test("the band keeps a record: where it lived, how many it was, and a hand for e
   assert.equal(lived.get(dry).last, 2); assert.equal(lived.get(dry).people, s.people);
   assert.deepEqual(B.whenTurn(s, 0), { season: 0, year: 45000 });
   assert.deepEqual(B.whenTurn(s, 2), { season: 2, year: 45000 });
+  assert.deepEqual(B.tracks(s), [[home, dry]]);
   const c = B.census(s);
   assert.equal(c.seasons, 2); assert.equal(c.born, 1); assert.equal(c.died, 25 - s.people);
   assert.equal(c.good, 1); assert.equal(c.dry, 1); assert.equal(c.most, 25);
@@ -209,6 +210,39 @@ test("the weather follows the rain: wet north in summer, wet south in winter, du
   assert.ok(dry.clear > 1000);
   for (let t = 0; t < 50; t++) assert.ok(moonAt(t) >= 0 && moonAt(t) < 1);
   assert.notEqual(moonAt(3), moonAt(4));
+});
+
+test("the living animals keep to their ranges: crocodiles north, the shark south, fire in the dry north", () => {
+  const has = (r, kind) => r.beasts.includes(kind);
+  const river = { wet: true, sea: false, big: true, high: 20, season: 2 }, creek = { wet: true, sea: false, big: false, high: 90, season: 2 };
+  const beach = { wet: true, sea: true, big: false, high: 2, season: 2 };
+  assert.ok(has(livingAt(1300, -12.5, 131, 4, river), "saltie") && has(livingAt(1300, -12.5, 131, 4, beach), "saltie"));
+  assert.ok(!has(livingAt(600, -34, 151, 4, beach), "saltie"), "no crocodiles in the south");
+  assert.ok(!has(livingAt(1300, -12.5, 131, 4, { wet: false, sea: false }), "saltie"), "nor away from water");
+  assert.ok(!has(livingAt(1300, -17, 145, 4, Object.assign({}, river, { high: 600 })), "saltie"), "nor in the high country");
+  assert.ok(has(livingAt(900, -15, 131, 4, creek), "freshie") && !has(livingAt(900, -15, 131, 4, creek), "saltie"));
+  assert.ok(has(livingAt(700, -22, 146, 5, creek), "quinkana") && !has(livingAt(700, -22, 120, 5, creek), "quinkana"));
+  assert.ok(has(livingAt(200, -26, 140.5, 6, {}), "inlandtaipan") && !has(livingAt(200, -33, 143, 6, {}), "inlandtaipan"));
+  assert.ok(has(livingAt(1200, -17, 145.5, 7, {}), "coastaltaipan") && !has(livingAt(600, -37, 145, 7, {}), "coastaltaipan"));
+  assert.ok(!has(livingAt(1200, -7, 108, 7, {}), "coastaltaipan") && !has(livingAt(1300, -3, 110, 4, beach), "saltie") && !has(livingAt(1300, 1.7, 124.7, 4, beach), "saltie"),
+    "nothing is claimed for the islands to the north-west");
+  assert.ok(!beastsAt(2500, 1, 114, 8, null).includes("thylacine"), "and no thylacine there either");
+  assert.ok(has(livingAt(500, -37, 140.7, 5, {}), "wonambi") && !has(livingAt(500, -15, 131, 5, {}), "wonambi"));
+  assert.ok(has(livingAt(220, -24, 130, 7, {}), "perentie") && !has(livingAt(900, -33, 151, 7, {}), "perentie"));
+  assert.ok(has(livingAt(900, -33, 151, 8, {}), "lacemonitor") && !has(livingAt(900, -33, 117, 8, {}), "lacemonitor"));
+  assert.equal(livingAt(220, -24, 130, 1, {}).crow, "little");
+  assert.equal(livingAt(1200, -13, 132, 1, {}).crow, "torresian");
+  assert.equal(livingAt(277, -33.7, 143.1, 1, {}).crow, "raven");
+  assert.equal(livingAt(2500, -5, 143, 1, {}).crow, null, "no crow is claimed for New Guinea");
+  assert.ok(livingAt(600, -36, 137, 4, beach).shark && !livingAt(1300, -12.5, 131, 4, beach).shark && !livingAt(600, -36, 137, 4, creek).shark);
+  assert.ok(livingAt(600, -33, 147, 1, {}).web && !livingAt(150, -25, 131, 1, {}).web);
+  assert.ok(livingAt(900, -15, 133, 3, { season: 2 }).fire, "a dry-season fire in the northern grass");
+  assert.ok(!livingAt(900, -15, 133, 3, { season: 0 }).fire && !livingAt(900, -15, 133, 3, { season: 2, raining: true }).fire && !livingAt(600, -35, 145, 3, { season: 2 }).fire);
+  const spot = { living: { crow: "little" }, hands: { people: 3, seasons: 2, now: true } };
+  for (const note of GENERAL) for (const part of ["title", "text", "src"]) {
+    const v = typeof note[part] === "function" ? note[part](spot) : note[part];
+    assert.ok(typeof v === "string" && v.length > 3, note.at + " has its " + part);
+  }
 });
 
 let failed = 0;

@@ -361,6 +361,135 @@ papers themselves were not read.
   50,000 years old. The Tasmanian devil is left out for now: the page read
   did not say where it stood on the mainland this early.
 
+## Reptiles, birds, a spider, a shark and a grass fire
+
+Checked 10 December 2026. Most of these are living animals, and nothing read
+here gives most of them a fossil record. For those the game shows today's
+animal in today's range, and each note on foot says so.
+
+- **Saltwater crocodile: northern coasts and drainages from Broome to about
+  Gladstone; rivers, estuaries, creeks, swamps, lagoons and billabongs; fresh
+  water to twice the salt of the sea; not above 250 metres in north-east
+  Queensland; adults 3 to 5 metres, one carcass giving at least 6.15; the big
+  ones bask on open mud banks in June and July and keep out of the sun from
+  October to December.** Australian Museum, "Estuarine Crocodile".
+  <https://australian.museum/learn/animals/reptiles/estuarine-crocodile/>
+- **Bones from northern Queensland put to this species are Pliocene in
+  age.** **Secondary:** "Saltwater crocodile", Wikipedia.
+  <https://en.wikipedia.org/wiki/Saltwater_crocodile>
+- **Freshwater crocodile: rivers, creeks, pools, billabongs and swamps from
+  King Sound to northern Cape York, much more common inland; to 3 metres;
+  shy, flees to water; goannas take most eggs and hatchlings.** Australian
+  Museum, "Freshwater Crocodile".
+  <https://australian.museum/learn/animals/reptiles/freshwater-crocodile/>
+  **Secondary:** Wikipedia's summary box dates the species "Pleistocene to
+  present" and its text names no site.
+  <https://en.wikipedia.org/wiki/Freshwater_crocodile>
+- **Quinkana: about 3 metres by estimate, from broken remains, with no whole
+  skeleton known; most fossils from Queensland, in sediments of woodland
+  beside ponds, streams and billabongs; whether it lived on land is argued;
+  extinct "somewhere between 40,000 and 20,000 years ago", hedged.**
+  **Secondary:** "Quinkana", Wikipedia. The Australian Museum's page did not
+  load. <https://en.wikipedia.org/wiki/Quinkana>
+- **Inland taipan: the Channel Country of south-west Queensland and
+  north-east South Australia; cracking clay floodplains; shelters in soil
+  cracks; active in the early morning; about 2 metres, at most 2.5; often
+  cited as the most venomous snake, and "far from the most dangerous"; shy,
+  placid and rarely met.** Australian Museum, "Inland Taipan".
+  <https://australian.museum/learn/animals/reptiles/inland-taipan/>
+- **Coastal taipan: the warm, wetter coast from Grafton north and across the
+  top to north-west Western Australia, and southern New Guinea; forest and
+  woodland; about 2 metres; active in the morning; nervous and alert; often
+  regarded as Australia's most dangerous snake; prefers to get away.**
+  Australian Museum, "Coastal Taipan".
+  <https://australian.museum/learn/animals/reptiles/coastal-taipan/>
+- **Wonambi naracoortensis: more than 4 to 6 metres; a constrictor without
+  venom; first described from Naracoorte, South Australia; cool, dry
+  country; thought to ambush at waterholes; the last species extinct "in the
+  last 50,000 years".** **Secondary:** "Wonambi", Wikipedia. The same page's
+  summary box gives a different end date, about 12,000 years ago, so the
+  game claims only what the note says. The Australian Museum's page did not
+  load. <https://en.wikipedia.org/wiki/Wonambi>
+- **Perentie: arid Western Australia, South Australia, the Northern
+  Territory and Queensland; rock outcrops and gorges; to 2.5 metres; digs,
+  climbs, stands on hind legs and tail; shy and rarely seen.**
+  **Secondary:** "Perentie", Wikipedia. The habitat sentence there is
+  flagged as needing a citation. <https://en.wikipedia.org/wiki/Perentie>
+- **Lace monitor: eastern Australia from Cape Bedford to south-east South
+  Australia; forests; to 2 metres; climbs when disturbed; middle Pleistocene
+  fossils at Naracoorte Caves.** **Secondary:** "Lace monitor", Wikipedia.
+  <https://en.wikipedia.org/wiki/Lace_monitor>
+- **White shark: recorded in Australia from southern Queensland round to
+  north-western Western Australia; temperate coastal water over the shelf;
+  to at least 6 metres and 3,000 kilograms; adults eat seals, sea lions,
+  dolphins and dead whales; one of the few sharks dangerous to people, and
+  the fear "may not be entirely warranted".** Australian Museum, "White
+  Shark". The page does not say how old the species is or how close inshore
+  it comes.
+  <https://australian.museum/learn/animals/fishes/white-shark-carcharodon-carcharias-linnaeus-1758/>
+- **Australian raven: eastern, southern and central Australia, in all
+  habitats but the more arid parts of Western Australia; mainly carnivorous;
+  usually in pairs; a slow, rather high call.** Australian Museum,
+  "Australian Raven". <https://australian.museum/learn/animals/birds/australian-raven/>
+- **Torresian crow: the north and west, south to about Forster on the east
+  coast; almost any habitat with permanent water; 48 to 53 centimetres;
+  invertebrates, berries, much carrion, stranded fish.** **Secondary:**
+  "Torresian crow", Wikipedia. <https://en.wikipedia.org/wiki/Torresian_crow>
+- **Little crow: western and central Australia, often very dry country; 38
+  to 45 centimetres; feeds mainly on the ground; less of a scavenger; called
+  waagaan and waagiyan by Gamilaraay and Yuwaalaraay people, per a
+  dictionary the page cites.** **Secondary:** "Little crow (bird)",
+  Wikipedia. <https://en.wikipedia.org/wiki/Little_crow_(bird)>
+- **Golden orb weavers: dry open forest and woodland, coastal dune scrub and
+  mangroves; large webs kept for a long time, in gaps where insects fly;
+  silk with a golden sheen; female 2 to 4 centimetres, male about 5
+  millimetres; reluctant to bite, with mild effects.** Australian Museum,
+  "Golden Orb Weaving Spiders". The page speaks mostly of the Sydney region.
+  <https://australian.museum/learn/animals/spiders/golden-orb-weaving-spiders/>
+- **Huntsman spiders: widely distributed in Australia; under loose bark, in
+  crevices and under rocks; leg span up to 15 centimetres.** Australian
+  Museum, "Huntsman Spiders".
+  <https://australian.museum/learn/animals/spiders/huntsman-spiders/>
+- **Kites at fires.** Black kites are drawn to smoke and fire and take
+  escaping prey; whistling kites hover over the edges of grass fires for the
+  same reason. Black kites, whistling kites and brown falcons are reported
+  to pick up burning sticks and drop them on unburnt ground to flush prey,
+  in northern Australia. The paper is Bonta, Gosford, Eussen, Ferguson,
+  Loveless and Witwer 2017, "Intentional Fire-Spreading by 'Firehawk'
+  Raptors in Northern Australia", Journal of Ethnobiology 37(4): 700-718.
+  **Secondary:** the paper itself could not be read (its page returned
+  nothing, and two press releases are gone). Everything here is from
+  Wikipedia's pages on the three birds, one of which quotes Audubon magazine
+  that the evidence is testimony from firefighters and Aboriginal people,
+  fourteen first-hand accounts, and that it has not been filmed.
+  <https://en.wikipedia.org/wiki/Black_kite>
+  <https://en.wikipedia.org/wiki/Whistling_kite>
+  <https://en.wikipedia.org/wiki/Brown_falcon>
+- **What the game does not say about the fire birds.** The knowledge of
+  these birds is held by Aboriginal peoples of the north. No page read here
+  says which peoples, or how they hold it, so the game names no one and
+  tells no story about it. It shows only the reported behaviour. Reading the
+  paper itself is a follow-up.
+- **The game's own.** Where each animal turns up and how often is the game's
+  rule (`livingAt` in `js/sites.js`). The crocodiles and the coastal taipan
+  are also placed on the plain between Australia and New Guinea, which is
+  under the sea today; no source speaks for it. Nothing is claimed for the
+  islands in the map's north-west corner, which were never part of Sahul.
+  Crocodiles are put on the bank in autumn and winter and in the shallows in
+  spring and summer, from the months the museum gives. Every colour is a
+  guess, and so are Quinkana's long legs. The grass fire is in the northern
+  grass country in winter and spring, in about one place in three; no source
+  read gives a season, and the game does not say who or what lit it. The
+  shark is drawn about 50 metres off the beach; the source says only
+  "coastal". The crow's call is the game's own. No animal here can hurt the
+  walker, and the game makes no game of danger.
+- **Left out.** Megalania, again: the Australian Museum gives only
+  "Pleistocene", and Wikipedia puts its youngest possible remains at about
+  50,000 years. Paludirex, the big extinct freshwater crocodile: Wikipedia
+  says it lasted to at least 50,000 years ago and calls its later dates
+  uncertain. Both stop short of the game's season on what was read. No crow
+  is drawn in Tasmania or New Guinea, since no page read covers them.
+
 ## Languages and ancestry
 
 - **83 genomes of Aboriginal Australians, all speakers of Pama-Nyungan

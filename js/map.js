@@ -1,6 +1,7 @@
 // The country from above: draws the map and takes the pointer.
 
-import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe } from "./land.js";
+import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe, latOf } from "./land.js";
+import { share } from "./weather.js";
 import { SEEN, knownWater, pathTo, nextSeason } from "./band.js";
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -34,6 +35,8 @@ export function createMap(canvas, land, state, onPick) {
   // The whole map in full colour, made once.
   const full = new Uint8ClampedArray(N * 4);
   const dull = new Uint8ClampedArray(N);       // the bare shape of the land, for country not yet seen
+  const lit = new Float32Array(N);             // how the hills catch the light
+  const turf = new Uint8Array(N);              // how much the ground's colour follows the season
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, h = land.heights[i];
     let c;
@@ -41,10 +44,14 @@ export function createMap(canvas, land, state, onPick) {
       c = mix([52, 118, 150], [16, 44, 74], clamp((land.sea - h) / 900, 0, 1));
       if (land.sea - h < 25) c = mix(c, [86, 150, 170], 0.5);
     } else {
-      const a = land.heights[Math.max(0, y - 1) * W + Math.max(0, x - 1)];
-      const b = land.heights[Math.min(H - 1, y + 1) * W + Math.min(W - 1, x + 1)];
-      const shade = clamp(1 + (a - b) / 420, 0.72, 1.22);
-      dull[i] = 82 * shade;
+      // The hills, lit from the north-west: the near slopes, and the broad
+      // rise of a range behind them.
+      const at = (px, py) => Math.max(land.sea, land.heights[clamp(py, 0, H - 1) * W + clamp(px, 0, W - 1)]);
+      const near = at(x + 1, y) - at(x - 1, y) + at(x, y + 1) - at(x, y - 1);
+      const wide = at(x + 3, y) - at(x - 3, y) + at(x, y + 3) - at(x, y - 3);
+      const shade = clamp(1 + near / 520 + wide / 2600, 0.6, 1.32);
+      dull[i] = 82 * clamp(shade, 0.72, 1.22);
+      lit[i] = shade;
     }
     if (land.ocean[i]) { /* done above */ }
     else if (land.kind[i] === LAKE) c = [70, 146, 182];
@@ -52,8 +59,9 @@ export function createMap(canvas, land, state, onPick) {
     else {
       c = groundColour(land.rain[i]);
       if (h > 900) c = mix(c, [154, 146, 136], clamp((h - 900) / 1400, 0, 0.8));
-      const shade = dull[i] / 82;
-      c = [c[0] * shade, c[1] * shade, c[2] * shade];
+      const shade = lit[i];
+      c = [c[0] * shade, c[1] * (0.985 + shade * 0.015) * shade, c[2] * (shade < 1 ? shade * (1.06 - 0.06 * shade) : shade)];   // shadow runs a little blue
+      if (land.stream[i] !== 2) turf[i] = Math.round(255 * clamp((land.rain[i] - 150) / 300, 0, 1) * clamp((2000 - land.rain[i]) / 800, 0, 1));
       if (land.stream[i] === 2) c = mix(c, [52, 124, 168], 0.85);
       else if (land.stream[i] === 1) c = mix(c, [90, 140, 160], 0.22);
     }
@@ -72,17 +80,25 @@ export function createMap(canvas, land, state, onPick) {
   let coast = false;                         // draw today's coast
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
+  let tracks = [];                           // its walks from camp to camp, as line ends
   let pulse = 0;
 
   // What is shown: full colour where the band has been, a plain shape where
   // it has not, and bright water where it knows of water next season.
   function compose() {
     const px = shown.data, next = 1 << nextSeason(state);
+    // The country greens in its wet season and yellows in its dry.
+    const fresh = new Float32Array(H);
+    for (let y = 0; y < H; y++) fresh[y] = share(latOf(y), state.season) - 0.5;
     for (let i = 0; i < N; i++) {
       const o = i * 4, seen = state.known[i] & SEEN;
       let r, gg, b;
       if (seen) {
         r = full[o]; gg = full[o + 1]; b = full[o + 2];
+        if (turf[i]) {
+          const t = fresh[(i / W) | 0] * turf[i] / 255 * (land.water[i] & (1 << state.season) ? 1.25 : 1);
+          r *= 1 - 0.3 * t; gg *= 1 + 0.07 * t; b *= 1 - 0.16 * Math.abs(t);
+        }
         if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
           // Bright where the water is a river, a creek or a pan; a faint
           // wash where it is only that the rain is falling.
@@ -177,6 +193,35 @@ export function createMap(canvas, land, state, onPick) {
       g.beginPath();
       g.arc(px, py, Math.max(6 * u, view.scale * 0.9), 0, Math.PI * 2);
       g.stroke();
+    }
+
+    // Light on the water: short bright strokes that come and go.
+    const x0 = Math.max(0, Math.floor(view.x)), x1 = Math.min(W, Math.ceil(view.x + canvas.width / view.scale));
+    const y0 = Math.max(0, Math.floor(view.y)), y1 = Math.min(H, Math.ceil(view.y + canvas.height / view.scale));
+    const skip = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (y1 - y0) / 14000))), next = 1 << nextSeason(state);
+    const long = Math.max(2 * u, view.scale * skip * 0.45), thick = Math.max(u, view.scale * 0.07);
+    g.fillStyle = "#ffffff";
+    for (let y = y0 - (y0 % skip); y < y1; y += skip) for (let x = x0 - (x0 % skip); x < x1; x += skip) {
+      if (x < 0 || y < 0) continue;
+      const i = y * W + x, k = state.known[i];
+      if (!(k & SEEN)) continue;
+      const wet = land.ocean[i] ? land.sea - land.heights[i] < 70
+        : land.kind[i] === LAKE || land.stream[i] === 2 || ((k & next) && (land.water[i] & next) && (land.stream[i] || land.kind[i] === PAN));
+      if (!wet) continue;
+      const h = ((i * 2654435761) >>> 0) / 4294967296, ph = (h * 7 + pulse * (0.3 + h * 0.3)) % 1;
+      if (ph > 0.18) continue;
+      g.globalAlpha = Math.sin(ph / 0.18 * Math.PI) * (land.ocean[i] ? 0.4 : 0.65);
+      g.fillRect(sx(x + ((h * 13) % 1)) - long / 2, sy(y + ((h * 29) % 1)), long, thick);
+    }
+    g.globalAlpha = 1;
+
+    // The band's tracks, camp to camp: faint, in the red of the hands.
+    if (tracks.length) {
+      g.strokeStyle = "rgba(178, 69, 44, 0.55)"; g.lineWidth = 1.5 * u; g.lineCap = "round";
+      g.setLineDash([1.5 * u, 4.5 * u]);
+      g.beginPath();
+      for (const t of tracks) { g.moveTo(sx(t[0] + 0.5), sy(t[1] + 0.5)); g.lineTo(sx(t[2] + 0.5), sy(t[3] + 0.5)); }
+      g.stroke(); g.setLineDash([]);
     }
 
     // Where the band has lived: a hand in red ochre. From far off, a red dot.
@@ -307,6 +352,7 @@ export function createMap(canvas, land, state, onPick) {
     view, draw, compose, whole, toBand, goTo, words, zoom,
     set marks(list) { marks = list; },
     set hands(list) { hands = list; },
+    set tracks(list) { tracks = list; },
     get picked() { return picked; },
     set picked(i) { picked = i; },
     set found(f) {

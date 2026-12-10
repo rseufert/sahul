@@ -84,6 +84,56 @@ GENERAL.push(
     src: "Australian Aboriginal astronomy, Wikipedia" }
 );
 
+const TODAY = " Nothing the game has read gives it a fossil record, so this is today's animal in today's range.";
+const CROWS = {
+  raven: ["Ravens", "Australian ravens. Today this bird lives across the east, the south and the centre, in every kind of country but the driest of the west. It is mainly a meat-eater and is usually seen in pairs. Its call is slow and rather high, and the last note is drawn out.", "Australian Museum, “Australian Raven”"],
+  torresian: ["Crows", "Torresian crows. Today this crow lives across the north and west, in almost any country with lasting water. It is 48 to 53 centimetres long. It eats insects, berries and a great deal of carrion, and takes fish stranded on the shore.", "Torresian crow, Wikipedia"],
+  little: ["Crows", "Little crows, the small crow of the dry west and centre, 38 to 45 centimetres long. It feeds mostly on the ground, on insects and seeds, and scavenges less than the crow of the north. Gamilaraay and Yuwaalaraay people are recorded as calling it waagaan and waagiyan.", "Little crow, Wikipedia"]
+};
+
+GENERAL.push(
+  { at: "crow", title: (spot) => CROWS[spot.living.crow][0],
+    text: (spot) => CROWS[spot.living.crow][1] + " Nothing the game has read says how long these birds have lived here, so they are today's birds in today's range. The call is the game's own.",
+    src: (spot) => CROWS[spot.living.crow][2] },
+  { at: "inlandtaipan", title: "Inland taipan",
+    text: "An inland taipan, about two metres long. Today it lives on the cracking clay floodplains of the Channel Country, shelters in deep cracks in the soil, and comes up to bask and hunt in the early morning. The Australian Museum says it is often named the most venomous snake in the world and is far from the most dangerous: it is shy, placid and rarely met." + TODAY,
+    src: "Australian Museum, “Inland Taipan”" },
+  { at: "coastaltaipan", title: "Coastal taipan",
+    text: "A coastal taipan, about two metres long. Today it lives in the warm, wetter country of the north and east coasts and in southern New Guinea, in forest and woodland. It hunts in the morning and is nervous and alert. The Australian Museum says it is often regarded as the most dangerous snake in Australia, and that it will always choose to vanish if it can." + TODAY,
+    src: "Australian Museum, “Coastal Taipan”" },
+  { at: "wonambi", title: "Wonambi",
+    text: "Wonambi naracoortensis: a snake more than four metres long, perhaps six, with no venom, that killed by squeezing. It was first described from bones found at Naracoorte in South Australia, and is thought to have lain in wait at waterholes in cool, dry country. Wikipedia says the last of its kind died out some time in the last 50,000 years and gives no closer date. Whether one was alive in this season is not known. Its colours are a guess.",
+    src: "Wonambi, Wikipedia" },
+  { at: "perentie", title: "Perentie",
+    text: "A perentie, among the largest lizards alive: up to two and a half metres. Today it lives in the arid country, among rock outcrops and gorges. It digs fast, climbs, and stands up on its hind legs and tail to look around. It keeps away from people and is seldom seen." + TODAY,
+    src: "Perentie, Wikipedia" },
+  { at: "lacemonitor", title: "Lace monitor",
+    text: "A lace monitor, a goanna of the eastern forests, up to two metres long. It hunts on the ground and goes up a tree when disturbed, and a grown one may keep to the same tree for years. Its bones are known from the middle Pleistocene at Naracoorte Caves, so its kind was here long before this season.",
+    src: "Lace monitor, Wikipedia" },
+  { at: "saltie", title: "Saltwater crocodile",
+    text: "Saltwater crocodiles. Today they live in the rivers, estuaries, swamps and billabongs of the north, in water from fresh to saltier than the sea, and not above about 250 metres. Grown ones are three to five metres, and one measured at least 6.15. In the cooler months the big ones bask on open mud banks. In the hot months they keep out of the sun. Bones from northern Queensland put to this crocodile are millions of years old, so it was here long before people.",
+    src: "Australian Museum, “Estuarine Crocodile”; Saltwater crocodile, Wikipedia" },
+  { at: "freshie", title: "Freshwater crocodile",
+    text: "Freshwater crocodiles, up to three metres long. Today they live in the rivers, creeks and billabongs of the north, far more inland than on the coast. They are shy and go to the water when startled. Goannas eat most of their eggs and young. Wikipedia dates the species from the Pleistocene to now and names no place for its oldest bones.",
+    src: "Australian Museum, “Freshwater Crocodile”; Freshwater crocodile, Wikipedia" },
+  { at: "quinkana", title: "Quinkana",
+    text: "Quinkana: a crocodile about three metres long, by estimates from broken bones, since no whole skeleton is known. Most of its bones are from Queensland, in ground that was woodland beside ponds and streams. Whether it lived on land or partly in water is argued. Wikipedia says it died out somewhere between 40,000 and 20,000 years ago and hedges the figure. Its shape and its long legs here are a guess.",
+    src: "Quinkana, Wikipedia" },
+  { at: "web", title: "The web",
+    text: "A golden orb weaver in her web. The silk has a golden sheen, and the web is large and kept for a long time, hung in a gap between trees or shrubs where insects fly. The female is two to four centimetres in the body and the male about five millimetres. She is reluctant to bite. Huntsman spiders, with legs spanning up to 15 centimetres, live under loose bark and make no web. Nothing the game has read says how long either has lived here.",
+    src: "Australian Museum, “Golden Orb Weaving Spiders” and “Huntsman Spiders”" },
+  { at: "shark", title: "White shark",
+    text: "A white shark. Today it is recorded round the south of the land, from southern Queensland to the north-west, in cool coastal water over the shelf. It grows to at least six metres and 3,000 kilograms. Grown ones eat seals, dolphins and dead whales. The Australian Museum calls it one of the few sharks dangerous to people, and says the fear of it may not be wholly earned. Nothing the game has read says how old the species is. The shore it swims off here lies 65 metres below today's.",
+    src: "Australian Museum, “White Shark”" },
+  { at: "grassfire", title: "Kites at the fire",
+    text: "A grass fire, and kites working its edge. Black kites and whistling kites gather at smoke and take what runs from the flames. In the north, Aboriginal people and firefighters also report that kites and brown falcons pick up burning sticks and drop them on unburnt grass to flush more prey. A paper of 2017 gathered these accounts. The evidence is what people have seen and told, and no one has yet filmed it. The game shows it as it is reported. It does not say who or what lit this fire, and nothing dates the habit to this season.",
+    src: "Bonta and others 2017, Journal of Ethnobiology 37: 700, as reported on Wikipedia: Black kite, Whistling kite, Brown falcon" }
+);
+
+// Is this Sahul? The map's north-west corner holds other islands, across
+// deep water, and the game claims no animal for them.
+export const inSahul = (lat, lon) => lat < -10.8 || lon > 131;
+
 // Which of the big animals turn up on a walk, by the country. The ranges are
 // the ones the sources give, drawn loosely; how often is the game's rule.
 export function beastsAt(rain, lat, lon, seed, site) {
@@ -96,9 +146,52 @@ export function beastsAt(rain, lat, lon, seed, site) {
   // Mainly the semi-arid country of New South Wales and South Australia.
   add("procoptodon", lat < -26 && lat > -37 && lon > 129 && lon < 151 && rain > 150 && rain < 520 && seed % 4 === 2);
   // Once across the whole land, New Guinea to Tasmania.
-  add("thylacine", seed % 5 === 3);
+  add("thylacine", inSahul(lat, lon) && seed % 5 === 3);
   add("thylacoleo", mainland && lat < -17 && rain < 900 && seed % 9 === 4);
   return out;
+}
+
+// The smaller and the living animals, and two more that are gone. Every range
+// here is where the animal lives today or where its bones were found, drawn
+// loosely; how often each turns up is the game's rule. "place" says what the
+// camp is beside: { wet, sea, big (a main river), high (metres above the sea),
+// season, raining }.
+export function livingAt(rain, lat, lon, seed, place) {
+  const at = place || {}, beasts = [];
+  const mainland = lat < -11 && lat > -39.3, fresh = at.wet && !at.sea;
+  // Channel Country: south-west Queensland and north-east South Australia.
+  if (lat < -23.5 && lat > -29.5 && lon > 137.5 && lon < 143.5 && rain < 330 && seed % 2 === 0) beasts.push("inlandtaipan");
+  // The warm, wetter north and east coasts, and southern New Guinea.
+  if (rain > 700 && rain < 2600 && seed % 3 === 1 && ((lat > -19 && lat <= -10.8 && lon > 121) || (lat > -10.8 && lat < -6.5 && lon > 136 && lon < 150)
+    || (lon > 144.5 && lat <= -19 && lat > -29.7))) beasts.push("coastaltaipan");
+  // First found at Naracoorte; cool, dry country.
+  if (mainland && lat < -30 && rain > 220 && rain < 800 && seed % 7 === 5) beasts.push("wonambi");
+  // The arid country of the west and centre.
+  if (mainland && rain < 350 && lat < -18 && lat > -31.5 && lon < 143 && seed % 3 === 1) beasts.push("perentie");
+  // The eastern forests, Cape York to the south-east of South Australia.
+  if (rain > 480 && lat < -15 && lat > -39 && (lon > 142 || (lon > 139.5 && lat < -34)) && seed % 3 === 2) beasts.push("lacemonitor");
+  // Crocodiles of the north. Salt water and the main rivers have the big
+  // one, not above 250 metres; smaller inland water has the freshwater one.
+  const north = lat > (lon > 142 ? -24.5 : -19) && inSahul(lat, lon);
+  if (at.wet && north && (at.sea || at.big) && (at.high || 0) < 250) beasts.push("saltie");
+  else if (fresh && lat > -20.5 && lat < -11 && lon > 122.5 && lon < 146) beasts.push("freshie");
+  // Mostly Queensland, in woodland beside fresh water.
+  if (fresh && lon > 138 && lat > -29.5 && lat < -15 && rain > 400 && rain < 1600 && seed % 3 === 2) beasts.push("quinkana");
+
+  let crow = null;
+  if (mainland) {
+    crow = rain < 300 && lon < 141 ? "little"                       // the dry west and centre
+      : lat > -21 || (lon > 150 && lat > -32) ? "torresian"         // the north, and down the east coast
+      : "raven";                                                    // the east, the south and the centre
+  }
+  return {
+    beasts, crow,
+    web: mainland && rain > 280,                                    // open forest, woodland and coastal scrub
+    // Cool coastal water, round the south from southern Queensland to the north-west.
+    shark: !!at.sea && lat < (lon < 125 ? -21 : -25) && seed % 2 === 0,
+    // The northern grass country in its dry months.
+    fire: mainland && lat > -20.5 && rain > 450 && rain < 1600 && (at.season === 2 || at.season === 3) && !at.raining && seed % 3 === 0
+  };
 }
 
 // Plants beyond the common run, by where each grows today.

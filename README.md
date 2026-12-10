@@ -68,8 +68,22 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    up when you come close, and animals walk to water at dusk. The weather
    and the sounds are the game's own; `SOURCES.md` says so.
 
+10. **A richer map.** Hills lit from the north-west, light that comes and
+    goes on the water, country that greens in its wet season and yellows in
+    its dry, and a faint dotted line from each camp to the next. The lines
+    are the band's own record of its walks and nothing more.
+11. **Reptiles, crows, a spider, a shark and a grass fire.** Saltwater and
+    freshwater crocodiles in the north, which go to the water when you come
+    close. The inland and coastal taipans, a perentie, a lace monitor, and
+    two that are gone: the snake Wonambi and the crocodile Quinkana. Crows
+    or ravens near the camp, a golden orb web, and a white shark off
+    southern beaches. In the northern dry season, a grass fire with kites
+    over it, one of which now and then carries a burning stick to unburnt
+    grass, as is reported. Each has a sourced note. Most are today's animals
+    in today's ranges, and the notes say so.
+
 Not built yet: time on the scale of generations, the climate changing, the
-sea rising, other bands, food, fire, trade.
+sea rising, other bands, food, people's use of fire, trade.
 
 Dated things the later layers can hang on, each already in `SOURCES.md`:
 
