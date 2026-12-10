@@ -1640,13 +1640,41 @@ back partly summarised; only what was read word for word is used.
   freshwater mussels and fish; fish ear-bones in hearths dated about 19,000
   years; the reading that fish were trapped as the lake shrank and, short of
   oxygen, were sluggish and easy to catch; three shell tools 40,000 to
-  30,000 years old and a possible fourth older.** "Lake Mungo", Wikipedia.
-  <https://en.wikipedia.org/wiki/Lake_Mungo>
+  30,000 years old and a possible fourth older.** For the fish: Long and
+  others 2014, "Fish otolith geochemistry, environmental conditions and
+  human occupation at Lake Mungo, Australia", *Quaternary Science Reviews*
+  88: 82-95, doi:10.1016/j.quascirev.2014.01.012: "fish that might have
+  become sluggish through oxygen starvation in an increasingly saline water
+  body" (read abstract only, in the Australian National University
+  repository record, 10 December 2026). The abstract dates five hearths to
+  a span of less than 240 years around 19,350 calibrated years ago, and
+  calls Mungo an overflow lake that filled only in floods and emptied by
+  evaporation.
+  <https://openresearch-repository.anu.edu.au/items/9ee7de16-a576-46cb-933b-f95aeeb28851>
+  **Secondary** still for the list of foods and for the shell tools.
+  Primary sought 10 December 2026: the shell tools are from Weston, Szabo
+  and Stern 2017, *Quaternary International* 427: 229-242, whose record in
+  the University of Wollongong repository refused automated reading. Also:
+  "Lake Mungo", Wikipedia. <https://en.wikipedia.org/wiki/Lake_Mungo>
 - **Willandra lakes: Mulurulu, Garnpung, Leaghur, Mungo, Arumpo and the
   Chibnalwood lakes, with Willandra Creek; full of deep, fairly fresh water
   from about 50,000 to 19,000 years ago; fed by an old channel of the
-  Lachlan; the creek stopped flowing about 14,000 years ago.** "Willandra
-  Lakes Region" and "Lake Mungo", Wikipedia.
+  Lachlan; the creek stopped flowing about 14,000 years ago.** For the
+  creek: Fitzsimmons and others 2015, "The Mungo Mega-Lake Event, Semi-Arid
+  Australia: Non-Linear Descent into the Last Ice Age, Implications for
+  Human Behaviour", *PLOS ONE* 10(6): e0127008,
+  doi:10.1371/journal.pone.0127008: "Since then, the Willandra lakes have
+  remained dry." (read full text, 10 December 2026). The paper calls
+  Willandra Creek the major inflow channel and a paleochannel of the
+  Lachlan River, and has it cease to flow about 14,000 years ago.
+  <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127008>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the paper does not give one full phase from 50,000 to 19,000
+  years. As read, it has the lakes full about 50,000 years ago, lake levels
+  oscillating and drying between 43,000 and 31,000, and a short, very high
+  filling of Lake Mungo at about 24,000.
+  **Secondary** still for the list of lakes, which the paper does not give,
+  and for the span of 50,000 to 19,000 years. Also: "Willandra Lakes
+  Region" and "Lake Mungo", Wikipedia.
   <https://en.wikipedia.org/wiki/Willandra_Lakes_Region>
 - **Floodplain mussel: still fresh water in Queensland, New South Wales,
   Victoria and South Australia; lives over 20 years; food for Aboriginal
@@ -1658,13 +1686,31 @@ back partly summarised; only what was read word for word is used.
   <https://en.wikipedia.org/wiki/Common_yabby>
 - **Emu: to 1.9 metres, 18 to 60 kilograms, 48 kilometres an hour; breeds in
   May and June; the male incubates for about eight weeks, hardly eats or
-  drinks and loses a significant amount of weight.** "Emu", Wikipedia. This
+  drinks and loses a significant amount of weight.** For height and
+  incubation: Australian Museum, "Emu": "The male incubates the eggs
+  without drinking, feeding, defecating or leaving the nest." (read
+  institution page, 10 December 2026). The page gives 1.6 to 1.9 metres
+  standing and 55 days of incubation.
+  <https://australian.museum/learn/animals/birds/emu/>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the museum page gives the breeding season as April to June,
+  where this entry has May and June.
+  **Secondary** still for the weight, the speed and the loss of weight,
+  which the museum page does not give. Also: "Emu", Wikipedia. This
   is why eggs are a winter food in the game, and not a spring one.
   <https://en.wikipedia.org/wiki/Emu>
 - **Red kangaroo: males 1.3 to 1.6 metres head and body and 55 to 90
   kilograms, females 18 to 40; eats mainly green grass; open country; not in
-  the fertile south-west, the east coast or the northern rainforest.** "Red
-  kangaroo", Wikipedia. <https://en.wikipedia.org/wiki/Red_kangaroo>
+  the fertile south-west, the east coast or the northern rainforest.**
+  Australian Museum, "Red Kangaroo": "The Red Kangaroo prefers sparsely
+  wooded or open plains." (read institution page, 10 December 2026).
+  <https://australian.museum/learn/animals/mammals/red-kangaroo/>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the museum page gives males a body length of up to 1.4
+  metres and a weight of up to 92 kilograms, and females up to 1.1 metres
+  and up to 39 kilograms. It says they graze mainly on grasses and also eat
+  forbs and the leaves of shrubs; it does not say "green" grass.
+  **Secondary** still for where the animal is absent, which the museum page
+  does not give. Also: "Red kangaroo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Red_kangaroo>
 - **Murnong: southern Australia; a sweet tuber replaced each year; in the
   south-east women dug it with a digging stick, carried it in a dillybag and
   roasted it in an earth oven; leaving part of the tuber made more plants
@@ -1673,12 +1719,24 @@ back partly summarised; only what was read word for word is used.
   practice, and the card says so.
   <https://en.wikipedia.org/wiki/Microseris_walteri>
 - **Native millet: inland; seeds from December to May; a staple ground to
-  flour.** "Panicum decompositum", Wikipedia.
-  <https://en.wikipedia.org/wiki/Panicum_decompositum>
+  flour.** For the name and the season: National Herbarium of New South
+  Wales, PlantNET, "Panicum decompositum": "Widespread on good soils."
+  (read institution page, 10 December 2026). The page gives the common name
+  Native Millet and has it flowering in summer.
+  <https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Panicum~decompositum>
+  **Secondary** still for seed from December to May and for the flour,
+  which the herbarium page does not give. Also: "Panicum decompositum",
+  Wikipedia. <https://en.wikipedia.org/wiki/Panicum_decompositum>
 - **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
   14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
   Nothing read puts seed grinding at 45,000 years, so the band does not
   grind seed. <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
+  Primary sought 10 December 2026: Fullagar and Field 1997, "Pleistocene
+  seed-grinding implements from the Australian arid zone", *Antiquity*
+  71(272): 300-307, is the paper on the Cuddie Springs stones, but
+  Cambridge Core shows only an extract that gives no date. The paper on
+  seed grinding at Lake Mungo sits in a repository that refused automated
+  reading.
 - **Shell middens: the page read gives no Australian dates.** "Midden",
   Wikipedia. <https://en.wikipedia.org/wiki/Midden>
 
@@ -1695,19 +1753,41 @@ a death in each kind of season.
   "Woomera (spear-thrower)" and "Spear-thrower", Wikipedia.
   <https://en.wikipedia.org/wiki/Woomera_(spear-thrower)>
 - **Wooden spears elsewhere in the world are at least 400,000 years old; the
-  pages read give no date for a hand-thrown spear in Australia.** "Spear",
-  Wikipedia. <https://en.wikipedia.org/wiki/Spear>
+  pages read give no date for a hand-thrown spear in Australia.** For the
+  age: Thieme 1997, "Lower Palaeolithic hunting spears from Germany",
+  *Nature* 385(6619): 807-810, doi:10.1038/385807a0: "about 400,000 years
+  old" (read abstract only, in the Europe PMC record, 10 December 2026).
+  The spears were found in 1995 at Schoningen in Germany.
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/385807a0&resultType=core&format=json>
+  Also: "Spear", Wikipedia. <https://en.wikipedia.org/wiki/Spear>
 - **The oldest boomerang found, from Wyrie Swamp in South Australia, is
   about 10,000 years old.** "Boomerang", Wikipedia. Two pages word the age
   differently, about 10,000 years and 9,500 years.
   <https://en.wikipedia.org/wiki/Boomerang>
+  Primary sought 10 December 2026: the National Museum of Australia's page
+  on the Wyrie Swamp boomerangs refused automated reading, and Europe PMC
+  holds no record of Luebbers 1975 in *Nature* 253.
 - **Nauwalabila I, in Kakadu: axe fragments throughout the deposit, back to
   30,000 years.** "Nauwalabila I", Wikipedia.
   <https://en.wikipedia.org/wiki/Nauwalabila_I>
 - **Fire-stick farming: the practice of regularly burning vegetation; the
   term coined by Rhys Jones in 1969; Lake George pollen read as burning
   about 120,000 years ago; a 2010 study of more than 220 sites found no rise
-  in fire at human arrival.** "Fire-stick farming", Wikipedia.
+  in fire at human arrival.** For the study of sites: Mooney and others
+  2011, "Late Quaternary fire regimes of Australasia", *Quaternary Science
+  Reviews* 30(1-2): 28-46, doi:10.1016/j.quascirev.2010.10.010: "There is
+  no distinct change in fire regime corresponding to the arrival of humans
+  in Australia at 50 ± 10 ka" (read abstract only, in the James Cook
+  University repository record, 10 December 2026). The abstract counts 223
+  sedimentary charcoal records. <https://researchonline.jcu.edu.au/15092/>
+  **Differs:** in a small way. The journal issue is dated 2011, where this
+  entry says a 2010 study, and the 223 are charcoal records, not sites.
+  **Secondary** still for what the term means, for Rhys Jones coining it
+  in 1969 and for the Lake George pollen. Primary sought 10 December 2026:
+  the reprint of Jones 1969 in *Fire Ecology* 8 (2012) would not load
+  without cookies, and the Royal Society's page for Singh and Geissler
+  1985, the Lake George paper, refused automated reading.
+  Also: "Fire-stick farming", Wikipedia.
   <https://en.wikipedia.org/wiki/Fire-stick_farming>
 
 The game's own: that the band carries three plain wooden spears; how fast
@@ -1727,52 +1807,194 @@ Each is placed by the coordinates its page gives.
   ("probably killed and cooked"), Genyornis; mostly yellow-footed
   rock-wallaby; plant fibre that may be nets; found in 2011 by Clifford
   Coulthard and Giles Hamm, who "found a spring surrounded by rock art".
-  "Warratyi", Wikipedia. <https://en.wikipedia.org/wiki/Warratyi>
+  For the date, the ochre, the bone tools and Diprotodon: Hamm and others
+  2016, "Cultural innovation and megafauna interaction in the early
+  settlement of arid Australia", *Nature* 539(7628): 280-283,
+  doi:10.1038/nature20125: "humans occupied arid Australia by around 49 ka,
+  10 thousand years (kyr) earlier than previously reported" (read abstract
+  only, in the Europe PMC record, 10 December 2026). The abstract also
+  gives the earliest known use of ochre in Australia and Southeast Asia, at
+  or before 49,000 to 46,000 years ago, bone tools at 40,000 to 38,000,
+  each up to 10,000 years older than any other known, and Diprotodon
+  optatum beside artefacts more than 46,000 years old.
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature20125&resultType=core&format=json>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the abstract names "hafted tools" at 38,000 to 35,000 years
+  ago and says nothing of stone axes. It speaks of bone tools, not of
+  needles.
+  **Secondary** still for the gorge and the Flinders Ranges, the emu eggs,
+  Genyornis, "probably killed and cooked", the rock-wallaby, the plant
+  fibre and the finding of the site, none of which is in the abstract.
+  Primary sought 10 December 2026: the full text at nature.com refuses
+  automated reading, and a library copy returned an error.
+  **Secondary:** ANSTO, the government agency that took part in the
+  dating, "Cutting-edge nuclear techniques help prove Australia's oldest
+  Aboriginal site", 3 November 2016, a release: "The Warratyi Rock Shelter
+  in the Flinders Ranges" (read institution page, 10 December 2026). It
+  says Clifford Coulthard found the site with Giles Hamm and names the
+  Adnyamathanha people of the Northern Flinders Ranges. It gives no year
+  for the finding and does not speak of a spring.
+  <https://www.ansto.gov.au/news/cutting-edge-nuclear-techniques-help-prove-australias-oldest-aboriginal-site>
+  Also: "Warratyi", Wikipedia. <https://en.wikipedia.org/wiki/Warratyi>
 - **Devil's Lair.** Limestone cave 5 kilometres from the modern coast;
   occupation as early as 48,000 years ago, though the same page also gives
   31,000; hearths, stone and bone artefacts; beads of macropod limb-bone
-  19,000 to 12,700 years old; named for Tasmanian devil remains.
+  19,000 to 12,700 years old; named for Tasmanian devil remains. For the
+  early date: Turney and others 2001, "Early Human Occupation at Devil's
+  Lair, Southwestern Australia 50,000 Years Ago", *Quaternary Research*
+  55(1): 3-13, doi:10.1006/qres.2000.2195: "The ABOX-SC chronology suggests
+  that people were in the area by 48,000 cal yr B.P." (read abstract only,
+  at Cambridge Core, 10 December 2026). The abstract says the first
+  occupation had been dated before then to 35,000 radiocarbon years.
+  <https://www.cambridge.org/core/journals/quaternary-research/article/abs/early-human-occupation-at-devils-lair-southwestern-australia-50000-years-ago/F27F3628F0F59042FF19C3A39B8CD471>
+  **Secondary** still for the 5 kilometres, the 31,000, the hearths and
+  artefacts, the beads and the name, none of which is in the abstract.
+  Also: "Devil's Lair", Wikipedia.
   <https://en.wikipedia.org/wiki/Devil%27s_Lair>
 - **Karnatukul.** About 47,830 years, a 2018 study; the oldest known site of
   continuous occupation in the Western Desert; wattle collected throughout,
   for firewood, food, medicine and tools; the Martu recognised as
   traditional owners today; "used to congregate at Katjarra when other
-  water sources had dried up". "Little Sandy Desert", Wikipedia. The page
+  water sources had dried up". For the date: McDonald and others 2018,
+  "Karnatukul (Serpent's Glen): A new chronology for the oldest site in
+  Australia's Western Desert", *PLOS ONE* 13(9): e0202511,
+  doi:10.1371/journal.pone.0202511: "to before 47,830 cal. BP (modelled
+  median age)" (read full text, 10 December 2026). The paper puts the
+  shelter in the Carnarvon Ranges, at the western end of Katjarra, says it
+  is known as Karnatukul to its traditional custodians, and tells of fairly
+  reliable rock pools near it. It gives no coordinates either.
+  <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202511>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the paper does not call the occupation continuous. It
+  speaks of repeated visits, and of low levels of episodic occupation
+  through the Pleistocene. Its title calls the shelter the oldest site in
+  the Western Desert.
+  **Secondary** still for wattle used for firewood, food, medicine and
+  tools (the paper lists Acacia among the charcoal and calls it a food
+  resource, no more), for the Martu as traditional owners (the paper's
+  acknowledgements speak of the Martu and Birriliburu native title
+  claims), and for people gathering at Katjarra when other water had
+  dried up, which the paper does not say. Also: "Little Sandy Desert",
+  Wikipedia. The page
   gives no coordinates for the shelter, so the mark is at the desert's.
   <https://en.wikipedia.org/wiki/Little_Sandy_Desert>
 - **Naracoorte Caves.** Animals fell into open caves; silt up to 20 metres
   thick in places; the largest Pleistocene vertebrate fossil cave deposit; a
-  Thylacoleo skeleton in the Victoria Fossil Cave.
+  Thylacoleo skeleton in the Victoria Fossil Cave. For the traps:
+  Department for Environment and Water, South Australia, Naracoorte Caves,
+  "Why are these caves so special?": "the caves have acted as pitfall traps
+  and owl roosting sites" (read institution page, 10 December 2026). The
+  page says the caves have collected animals for at least 500,000 years and
+  names Thylacoleo carnifex among the megafauna found.
+  <https://www.naracoortecaves.sa.gov.au/world-heritage/why-are-these-caves-so-special>
+  **Secondary** still for the 20 metres of silt, for the largest
+  Pleistocene deposit and for the skeleton in the Victoria Fossil Cave,
+  which the park's pages read do not give. Primary sought 10 December
+  2026: the Australian Government World Heritage page did not answer, and
+  UNESCO refuses automated reading. Also: "Naracoorte Caves National
+  Park", Wikipedia.
   <https://en.wikipedia.org/wiki/Naracoorte_Caves_National_Park>
 - **Cuddie Springs.** A claypan on the floor of an ancient ephemeral lake;
   Diprotodon, Genyornis and others identified from a well sunk in 1876;
   megafauna bone with stone tools and grinding stones dated 28,000 to
-  33,000 years; the association disputed. <https://en.wikipedia.org/wiki/Cuddie_Springs>
+  33,000 years; the association disputed. For the claypan and the
+  association: Field and Dodson 1999, "Late Pleistocene Megafauna and
+  Archaeology from Cuddie Springs, South-eastern Australia", *Proceedings
+  of the Prehistoric Society* 65: 275-301, doi:10.1017/S0079497X00002024:
+  "fossil deposits preserved in a claypan on the floor of an ancient
+  ephemeral lake" (read abstract only, at Cambridge Core, 10 December
+  2026). The abstract has people arriving some time before 30,000 BP, with
+  flaked stone through that level and five kinds of megafauna, and has the
+  megafauna gone from the record at about 28,000 BP.
+  <https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/late-pleistocene-megafauna-and-archaeology-from-cuddie-springs-southeastern-australia/CE65011C506B32EC52231A826263C706>
+  **Secondary** still for the names of the animals, the well of 1876, the
+  grinding stones, the span of 28,000 to 33,000 years and the dispute,
+  none of which is in the abstract. Also: "Cuddie Springs", Wikipedia.
+  <https://en.wikipedia.org/wiki/Cuddie_Springs>
 - **Weereewa, Lake George.** Names in the Ngunnawal language; Gundungarra,
   Ngunnawal, Ngarigo and Walbanga lands as the page places them; no
-  outflow; 1.5 to 4.5 metres deep when full.
+  outflow; 1.5 to 4.5 metres deep when full. For the outflow: New South
+  Wales Department of Climate Change, Energy, the Environment and Water,
+  "Lake George": "The lake has no surface outflow but water is lost through
+  evaporation and underground seepage." (read institution page, 10 December
+  2026). The page calls the lake very shallow, says it dries up in dry
+  periods, and gives no depth.
+  <https://www.water.dcceew.nsw.gov.au/about-us/learn-about-water/basins-and-catchments/catchment-snapshots/lake-george>
+  **Secondary** still for the names, the lands and the depth, which the
+  department's page does not give. Also: "Lake George (New South Wales)",
+  Wikipedia.
   <https://en.wikipedia.org/wiki/Lake_George_(New_South_Wales)>
 - **Brewarrina.** Stone walls and pens on a rock bar of the Barwon River;
   Baiame's Ngunnhu; Ngemba Wayilwan custodians; "difficult to assign an
   original date"; suggested to be the oldest human construction in the
   world. The page also gives the creation story. The game gives the name
-  and does not retell the story.
+  and does not retell the story. For the name: New South Wales
+  Government, "Brewarrina Fish Traps (Baiame's Ngunnhu)": "Known as one of
+  the oldest human-made structures in the world." (read institution page,
+  10 December 2026). The page says the traps are traditionally known as
+  Baiame's Ngunnhu and are river stones set to make ponds and channels.
+  <https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/brewarrina-fish-traps-baiames-ngunnhu>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the government page says one of the oldest, not the oldest,
+  and gives no age.
+  **Secondary** still for the rock bar and the Barwon River, the Ngemba
+  Wayilwan custodians and the difficulty of dating. Primary sought 10
+  December 2026: the Australian Government's National Heritage page did
+  not answer, and the New South Wales heritage register returned errors.
+  Also: "Brewarrina Aboriginal Fish Traps", Wikipedia.
   <https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps>
 - **Huon Peninsula.** Uplift events of about 3 metres, believed to be from
   earthquakes; reef tracts 33,000 to 52,000 years old; stone tools about
-  40,000 years old on the terraces; the Yabob and Morwap named.
+  40,000 years old on the terraces; the Yabob and Morwap named. For the
+  stone tools: Groube, Chappell, Muke and Price 1986, "A 40,000 year-old
+  human occupation site at Huon Peninsula, Papua New Guinea", *Nature*
+  324(6096): 453-455, doi:10.1038/324453a0: "We now report evidence that
+  the north coast of Papua New Guinea was occupied at least 40,000 years
+  ago." (read abstract only, in the Europe PMC record, 10 December 2026).
+  The abstract speaks of a "waisted axe" culture.
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/324453a0&resultType=core&format=json>
+  For the uplift: Ota, Chappell, Berryman and Omura 1995, "Late Quaternary
+  Coseismic Uplift, Analysed by Coral Terraces of the Huon Peninsula, Papua
+  New Guinea", *Journal of Geography (Chigaku Zasshi)* 104(5): 665-683,
+  doi:10.5026/jgeography.104.5_665: "we infer that repeated meter-scale
+  uplift events have occurred at least since ca. 52 ka" (read abstract
+  only, at J-STAGE, 10 December 2026). The abstract dates the terraces it
+  studied between about 52,000 and 38,000 years and puts the events about
+  1,000 to 1,500 years apart. It says metre-scale, not 3 metres.
+  <https://www.jstage.jst.go.jp/article/jgeography1889/104/5/104_5_665/_article/-char/en>
+  **Secondary** still for the 3 metres, for 33,000 as the younger age of
+  the reefs, and for the Yabob and Morwap. Primary sought 10 December 2026:
+  UNESCO, whose tentative list has the terraces, refuses automated reading.
+  Also: "Huon Peninsula", Wikipedia.
   <https://en.wikipedia.org/wiki/Huon_Peninsula>
 - **Warreen Cave.** Upper Maxwell River valley; 35,000 years; the oldest
   site of known human settlement in Tasmania; nearly 10,000 pieces of stone,
   mostly milky quartz, and about 30,000 of bone, mostly Bennett's wallaby;
   the name means wombat. <https://en.wikipedia.org/wiki/Warreen_Cave>
+  Primary sought 10 December 2026: an Australian Government report on
+  Aboriginal heritage in the Tasmanian Wilderness did not answer; the
+  abstract of Cosgrove, Allen and Marshall 1990 in *Antiquity* 64 speaks
+  only of cave sites used "before 30,000 BP" and does not name this cave;
+  the dig report, Allen and others 1989 in *Australian Archaeology*, was
+  not found in a copy that could be read.
 - **Keilor.** Where Dry Creek meets the Maribyrnong; three terraces; a
   hearth dug in 1971 with charcoal about 31,000 years old; the name Murrup
   Tamboore. The body of the page names no Traditional Owners.
   <https://en.wikipedia.org/wiki/Keilor_archaeological_site>
+  Primary sought 10 December 2026: the Victorian Heritage Database refused
+  automated reading, and no paper on the 1971 hearth was found.
 - **Lake Carpentaria.** An enormous freshwater lake in the centre of what is
   now the Gulf, when land joined Arnhem Land and New Guinea; no dates or
-  size on the page; Torres Strait flooded about 8,000 years ago. "Cape York
+  size on the page; Torres Strait flooded about 8,000 years ago. For the
+  lake: Reeves, Chivas, Garcia and De Deckker 2007, "Palaeoenvironmental
+  change in the Gulf of Carpentaria (Australia) since the last interglacial
+  based on Ostracoda", *Palaeogeography, Palaeoclimatology, Palaeoecology*,
+  doi:10.1016/j.palaeo.2006.09.012: "a large, land-locked freshwater lake"
+  (read abstract only, in the Australian National University repository
+  record, 10 December 2026). The abstract gives what the Wikipedia page
+  does not: Lake Carpentaria is a lasting feature from about 40,000 years
+  ago, reaches at least to today's 60 metre depth contour, is freshest
+  about 16,000 years ago, and the sea comes back in at 10,800.
+  <https://openresearch-repository.anu.edu.au/items/790a1558-07c9-4a9f-beba-4b8d177f4e6e>
+  **Secondary** still for the land joining Arnhem Land to New Guinea and
+  for Torres Strait at 8,000 years. Also: "Cape York
   Peninsula", Wikipedia. <https://en.wikipedia.org/wiki/Cape_York_Peninsula>
 - **Bassian Plain.** People reached Tasmania about 40,000 years ago; a large
   shallow lake at the glacial maximum, 18,000 years ago; flooded about 8,000
@@ -1783,7 +2005,17 @@ Each is placed by the coordinates its page gives.
 - **Kati Thanda, Lake Eyre (a card, not a landmark).** The name is Arabana;
   mostly Arabana lands, Dieri to the east, Kuyani at the southern end;
   lowest point about 15 metres below sea level; most often empty, filled
-  completely three times between 1860 and 2025.
+  completely three times between 1860 and 2025. For the depth and the
+  fillings: Department for Environment and Water, South Australia, National
+  Parks and Wildlife Service, "Kati Thanda-Lake Eyre National Park": "has
+  filled to capacity only three times in the past 160 years" (read
+  institution page, 10 December 2026). The same page gives the lowest point
+  as 15.2 metres below sea level and says the park is managed in
+  partnership with Arabana and Dieri people.
+  <https://www.parks.sa.gov.au/parks/kati-thanda-lake-eyre-national-park>
+  **Secondary** still for the name being Arabana, for the Dieri lying to
+  the east and for the Kuyani at the southern end, which the park page does
+  not say. Also: "Kati Thanda-Lake Eyre", Wikipedia.
   <https://en.wikipedia.org/wiki/Kati_Thanda%E2%80%93Lake_Eyre>
 
 The game's own: the game's rain leaves Warratyi and Karnatukul with no
@@ -1817,7 +2049,26 @@ pages could not be read.
   glacial maximum; a 2021 study's spread of about one kilometre a year and
   5,000 to 6,000 years to reach Tasmania; about 600 nations and 250
   languages at British arrival; 90 per cent dead within 150 years from
-  disease and conflict.** "History of Indigenous Australians", Wikipedia.
+  disease and conflict.** For the 2021 study: Bradshaw and others 2021,
+  "Stochastic models support rapid peopling of Late Pleistocene Sahul",
+  *Nature Communications* 12: 2440, doi:10.1038/s41467-021-21551-3:
+  "rapidly across all ecological environments within 156-208 human
+  generations (4368-5599 years)" (read the abstract and the first 100,000
+  characters of the full text, in the Europe PMC open copy, 10 December
+  2026).
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8085232/fullTextXML>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the paper gives a rate of 0.71 to 0.92 kilometres a year,
+  not about one, and 4,368 to 5,599 years to settle all of Sahul (4,732 to
+  5,796 if people came 75,000 years ago), not 5,000 to 6,000 years to
+  reach Tasmania. As read, it gives no time to reach Tasmania, and says
+  that with an entry 50,000 years ago Tasmania was not peopled within the
+  time the model ran. The abstract has people most likely entering first
+  by the north-west Sahul Shelf, and perhaps a second time through New
+  Guinea.
+  **Secondary** still for the two ways in, the 90 kilometre strait, the
+  600 nations and 250 languages, and the 90 per cent. Primary sought 10
+  December 2026: the AIATSIS page on languages refused automated reading.
+  Also: "History of Indigenous Australians", Wikipedia.
   <https://en.wikipedia.org/wiki/History_of_Indigenous_Australians>
 - **Wallacea lies between deep-water straits.** "Wallacea", Wikipedia.
   <https://en.wikipedia.org/wiki/Wallacea>
@@ -1829,14 +2080,57 @@ pages could not be read.
 - **The Yolngu and the Noongar also count six seasons.** "Indigenous
   Australian seasons", Wikipedia.
   <https://en.wikipedia.org/wiki/Indigenous_Australian_seasons>
+  Primary sought 10 December 2026: the Bureau of Meteorology's Nyoongar
+  calendar page refused automated reading. Nothing was sought for the
+  Yolngu.
 - **Megafauna: one study had all mainland megafauna extinct about 46,000
   years ago, and it was disputed; 50 of 88 species have no dates after the
   penultimate glacial maximum; 8 to 14 species firmly overlap with people;
   eggshell from over 200 sites read as Genyornis, and later given to the
-  megapode Progura.** "Australian megafauna", Wikipedia.
+  megapode Progura.** Roberts and others 2001, "New ages for the last
+  Australian megafauna: continent-wide extinction about 46,000 years ago",
+  *Science* 292(5523): 1888-1892, doi:10.1126/science.1060264: "around
+  46,400 years ago (95% confidence interval, 51,200 to 39,800 years ago)"
+  (read abstract only, in the Europe PMC record, 10 December 2026).
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.1060264&resultType=core&format=json>
+  Wroe and others 2013, "Climate change frames debate over the extinction
+  of megafauna in Sahul (Pleistocene Australia-New Guinea)", *PNAS*
+  110(22): 8777-8781, doi:10.1073/pnas.1302698110: "There is firm evidence
+  for only ∼8–14 now-extinct megafaunal species overlapping with human
+  presence." (read full text, PubMed Central copy, 10 December 2026). The
+  paper also says as many as 50 of the 88 known extinct megafaunal taxa are
+  absent from fossil records after the Penultimate Glacial Maximum. Its
+  abstract says most species were lost before people came, which goes
+  against the first study.
+  <https://pmc.ncbi.nlm.nih.gov/articles/PMC3670326/>
+  Miller and others 2016, "Human predation contributed to the extinction of
+  the Australian megafaunal bird Genyornis newtoni ∼47 ka", *Nature
+  Communications* 7: 10496, doi:10.1038/ncomms10496: "found at >200 sites
+  across Australia" (read abstract only, in the Europe PMC record, 10
+  December 2026).
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/ncomms10496&resultType=core&format=json>
+  **Differs** (the game's words now follow this, changed 10 December 2026): on whose eggs they were, the later record goes the other
+  way. Demarchi and others 2022, "Ancient proteins resolve controversy over
+  the identity of Genyornis eggshell", *PNAS* 119(43): e2109326119,
+  doi:10.1073/pnas.2109326119, tested the shell's proteins, "rejecting the
+  megapode hypothesis" (read abstract only, in the Europe PMC record, 10
+  December 2026), and gives the eggshell back to Genyornis. The paper that
+  gave the eggs to Progura (Grellet-Tinner and others 2016, *Quaternary
+  Science Reviews* 133) was not read: its publisher refuses automated
+  reading.
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.2109326119&resultType=core&format=json>
+  Also: "Australian megafauna", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_megafauna>
 - **Sea level about 125 metres lower at the glacial maximum, 21,000 years
-  ago.** "Last Glacial Maximum", Wikipedia. A map caption on the same page
+  ago.** Lambeck and others 2014, "Sea level and global ice volumes from
+  the Last Glacial Maximum to the Holocene", *PNAS* 111(43): 15296-15303,
+  doi:10.1073/pnas.1411762111: "a slow fall to -134 m from 29 to 21 ka BP"
+  (read abstract only, in the Europe PMC record, 10 December 2026).
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1411762111&resultType=core&format=json>
+  **Differs:** this paper has the sea 134 metres lower at 21,000 years ago,
+  not about 125. The date agrees. No primary was found for 125 metres.
+  **Secondary** still for 125 metres. Also: "Last Glacial Maximum",
+  Wikipedia. A map caption on the same page
   says "more than 110 metres".
   <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
 
@@ -1857,9 +2151,25 @@ The game's own: which card is shown when, and that there is one a season.
 - **Pama-Nyungan: 306 of the 400 Aboriginal languages, across most of the
   mainland; a mid-Holocene spread from the Gulf Plains of the north-east;
   the parent language "may have been spoken as recently as about 5,000
-  years ago".** **Secondary:** "Pama-Nyungan languages", Wikipedia, citing
-  Bouckaert, Bowern and Atkinson 2018 in *Nature Ecology & Evolution*, which
-  refused automated reading.
+  years ago".** For the spread: Bouckaert, Bowern and Atkinson 2018, "The
+  origin and expansion of Pama-Nyungan languages across Australia", *Nature
+  Ecology & Evolution* 2(4): 741-749, doi:10.1038/s41559-018-0489-3: "We
+  find strong and robust support for a Pama-Nyungan origin in the Gulf
+  Plains region during the mid-Holocene" (read abstract only, in the Europe
+  PMC record, 10 December 2026; the journal's own page refuses automated
+  reading).
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41559-018-0489-3&resultType=core&format=json>
+  **Differs** (the game's words now follow this, changed 10 December 2026): in the abstract, 306 is the number of Pama-Nyungan languages
+  whose basic vocabulary the study used. It is not given as the family's
+  share of 400 languages. The abstract gives no age in years.
+  **Secondary:** University of Auckland, "Tracking the spread of early
+  hunter-gatherers through language", 13 March 2018, a release on the
+  paper: "Pama-Nyungan contains more than 75% of Australia's roughly 400
+  indigenous languages" (read institution page, 10 December 2026). The
+  release puts the origin at about 5,700 years ago, south of the Gulf of
+  Carpentaria, where this entry has "as recently as about 5,000".
+  <https://www.auckland.ac.nz/en/news/2018/03/13/tracking-the-spread-of-early-hunter-gatherers-through-language.html>
+  Also: "Pama-Nyungan languages", Wikipedia.
   <https://en.wikipedia.org/wiki/Pama%E2%80%93Nyungan_languages>
 - **Not claimed.** The paper's abstract does not give "4,000 years", does
   not name Cape York as the source, and does not tie the spread to new stone
