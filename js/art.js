@@ -390,3 +390,64 @@ export function shells() {
 export function sun() {
   return sheet(32, 32, (g) => { blob(g, 16, 16, 13, 13, "#fff4d0"); });
 }
+
+// A small bird: wings up, wings down, and standing on the ground.
+export function bird() {
+  const c = "#2a2420";
+  const fly = (up) => sheet(12, 8, (g) => {
+    blob(g, 6, 4.5, 1.6, 1.1, c);
+    line(g, 6, 4.5, 1.5, up ? 1.2 : 6.6, 1.3, c); line(g, 6, 4.5, 10.5, up ? 1.2 : 6.6, 1.3, c);
+  });
+  const stand = sheet(12, 8, (g) => { blob(g, 6, 5, 2.4, 1.7, c); blob(g, 8.4, 3.4, 1.2, 1.1, c); line(g, 5.6, 6, 5.6, 8, 0.8, c); });
+  return [fly(true), fly(false), stand];
+}
+
+// The moon at a phase: 0 new, 0.5 full. The lit side is drawn to the right
+// and turned toward the sun where it is shown.
+export function moon(phase) {
+  const c = document.createElement("canvas"); c.width = c.height = 32;
+  const g = c.getContext("2d"), d = g.createImageData(32, 32), edge = Math.cos(phase * Math.PI * 2);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const u = (x - 15.5) / 14, v = (y - 15.5) / 14, o = (y * 32 + x) * 4;
+    if (u * u + v * v > 1 || u < edge * Math.sqrt(1 - v * v)) continue;
+    const mare = Math.sin(u * 7 + 1) * Math.sin(v * 6 - 2) > 0.45 ? 0.86 : 1;
+    d.data[o] = 236 * mare; d.data[o + 1] = 232 * mare; d.data[o + 2] = 214 * mare; d.data[o + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+
+// Light on water: short bright and dark strokes, made to repeat.
+export function ripple() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), r = rng(77);
+  g.fillStyle = "#d9e2e6"; g.fillRect(0, 0, 64, 64);
+  for (let n = 0; n < 150; n++) {
+    const x = Math.floor(r() * 64), y = Math.floor(r() * 64), w = 2 + Math.floor(r() * 7);
+    g.fillStyle = r() < 0.45 ? "#ffffff" : r() < 0.5 ? "#b9c8cf" : "#eef4f6";
+    g.fillRect(x, y, w, 1); if (x + w > 64) g.fillRect(0, y, x + w - 64, 1);
+  }
+  return c;
+}
+
+// Cloud: soft noise in grey, made to repeat. How much of it counts as cloud
+// is decided where it is shown.
+export function cloud() {
+  const N = 128, c = document.createElement("canvas"); c.width = c.height = N;
+  const g = c.getContext("2d"), d = g.createImageData(N, N), r = rng(4242);
+  const grids = [4, 8, 16, 32].map((n) => ({ n, v: Float32Array.from({ length: n * n }, () => r()) }));
+  const ease = (t) => t * t * (3 - 2 * t);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let sum = 0, amp = 0.5;
+    for (const { n, v } of grids) {
+      const fx = x / N * n, fy = y / N * n, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = ease(fx - x0), ty = ease(fy - y0);
+      const at = (i, j) => v[((j + n) % n) * n + ((i + n) % n)];
+      sum += amp * ((at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx) * (1 - ty) + (at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx) * ty);
+      amp *= 0.5;
+    }
+    const o = (y * N + x) * 4, k = Math.round(Math.min(1, sum / 0.9375) * 255);
+    d.data[o] = d.data[o + 1] = d.data[o + 2] = k; d.data[o + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}

@@ -61,6 +61,12 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    one for each person. "The record" shows the band's numbers season by
    season and a table of where it has lived. All of this is the game's own
    device, and its note says so.
+9. **Sound, light and movement on foot.** Wind, the fire, water, birds by
+   day and insects by night, all made in code. A sky that changes through
+   the day, shadows that lengthen, cloud, rain, dust, a moon, and firelight
+   on the people at night. Plants sway, flocks cross the sky, small birds go
+   up when you come close, and animals walk to water at dusk. The weather
+   and the sounds are the game's own; `SOURCES.md` says so.
 
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, food, fire, trade.
@@ -96,6 +102,8 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 | `js/map.js` | The map on the screen |
 | `js/walk.js` | The country on foot, with three.js |
 | `js/art.js` | Every plant, animal and person, drawn in code |
+| `js/sound.js` | Every sound, made in code |
+| `js/weather.js` | The weather and the moon for one stay |
 | `js/sites.js` | Places with something sourced to say |
 | `js/dreaming.js` | The Dreaming: marked places, who said what, and the source |
 | `js/main.js` | Ties them together |

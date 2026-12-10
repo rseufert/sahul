@@ -353,6 +353,25 @@ and should be replaced by the primary work when someone has read it.
   Ngiyampaa peoples share stories through the park's tours and the Mungo
   Stories app. Those were not read, and nothing from them is in the game.
 
+## Sound, light and weather on foot
+
+All of this is the game's own. None of it is a claim about the past.
+
+- **The weather** is a roll weighted by the same rough model of today's
+  rain that the map uses: wet in the north's summer and the south's winter.
+  It is not a reconstruction of the weather 45,000 years ago.
+- **The moon's phase** is carried on from season to season by a fixed step.
+  It is not worked out from any calendar.
+- **The sounds** are made in code from noise and plain tones. There are no
+  recordings. The bird and insect calls are generic and are not meant as
+  any one species, living or extinct. Nobody knows what Genyornis or
+  Diprotodon sounded like, and the game gives them no voice.
+- **The birds** that cross the sky and go up from the ground are plain dark
+  shapes and are no one kind of bird.
+- **Animals walking to water at dusk** is a general habit of grazing animals
+  in dry country. No source was read for any one of the extinct animals
+  doing so.
+
 ## Software
 
 - three.js 0.187.0, MIT licence, in `vendor/three/`. <https://threejs.org>

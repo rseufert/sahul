@@ -12,6 +12,7 @@ import * as L from "../js/land.js";
 import * as B from "../js/band.js";
 import { siteAt, SITES, GENERAL, genyornisAt, beastsAt, plantsAt } from "../js/sites.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
+import { weatherAt, wetness, moonAt } from "../js/weather.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -187,6 +188,27 @@ test("the band keeps a record: where it lived, how many it was, and a hand for e
   assert.equal(c.seasons, 2); assert.equal(c.born, 1); assert.equal(c.died, 25 - s.people);
   assert.equal(c.good, 1); assert.equal(c.dry, 1); assert.equal(c.most, 25);
   assert.ok(GENERAL.find((n) => n.at === "hands").text({ hands: { people: 25, seasons: 2, now: true } }).startsWith("25 hands"));
+});
+
+test("the weather follows the rain: wet north in summer, wet south in winter, dust only in dry country", () => {
+  assert.deepEqual(weatherAt(280, -33.7, 0, 1289130778, 7), weatherAt(280, -33.7, 0, 1289130778, 7));
+  assert.ok(wetness(1600, -12, 0) > wetness(1600, -12, 2) * 5);          // the north: summer rain
+  assert.ok(wetness(600, -36, 2) > wetness(600, -36, 0) * 2);            // the south: winter rain
+  const tally = (rain, lat, season) => {
+    const n = { clear: 0, cloud: 0, rain: 0, dust: 0 };
+    for (let t = 0; t < 2000; t++) {
+      const w = weatherAt(rain, lat, season, 12345 + t * 7919, t);
+      n[w.kind] += 1;
+      assert.ok(w.cloud >= 0 && w.cloud <= 1 && w.wind >= 0 && w.wind <= 1);
+    }
+    return n;
+  };
+  const wet = tally(1600, -12, 0), dry = tally(180, -25, 0), cold = tally(180, -25, 2), south = tally(700, -36, 0);
+  assert.ok(wet.rain > 700 && dry.rain < 120);
+  assert.ok(dry.dust > 60 && cold.dust === 0 && wet.dust === 0 && south.dust === 0);
+  assert.ok(dry.clear > 1000);
+  for (let t = 0; t < 50; t++) assert.ok(moonAt(t) >= 0 && moonAt(t) < 1);
+  assert.notEqual(moonAt(3), moonAt(4));
 });
 
 let failed = 0;

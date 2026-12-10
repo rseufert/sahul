@@ -4,6 +4,7 @@ import * as Land from "./land.js";
 import * as Band from "./band.js";
 import { createMap } from "./map.js";
 import { siteAt } from "./sites.js";
+import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned } from "./dreaming.js";
 
 const SEA = -65;                    // metres: see SOURCES.md
@@ -178,8 +179,12 @@ function go() {
   }
 }
 
+const sound = createSound();
+const soundWords = () => { $("walk-sound").textContent = sound.muted ? "Sound is off" : "Sound is on"; $("walk-sound").setAttribute("aria-pressed", String(!sound.muted)); };
+
 async function walkIn() {
   $("walk-in").disabled = true;
+  sound.start();                        // inside the tap, as a phone needs
   if (!walk) {
     const { createWalk } = await import("./walk.js");
     $("walk").hidden = false;
@@ -187,7 +192,7 @@ async function walkIn() {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
       note: $("walk-note"), noteTitle: $("walk-note-title"), noteText: $("walk-note-text"),
       noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut")
-    });
+    }, sound);
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";
@@ -223,6 +228,8 @@ async function start() {
   $("go").addEventListener("click", go);
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);
+  $("walk-sound").addEventListener("click", () => { sound.start(); sound.muted = !sound.muted; soundWords(); });
+  soundWords();
   $("view").addEventListener("click", () => {
     const all = $("view").textContent === "All of Sahul";
     if (all) map.whole(); else map.toBand(9);
@@ -245,7 +252,7 @@ async function start() {
   window.Sahul = {
     land, state, map, Band, Land,
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, record, PLACES,
+    go, walkIn, walkOut, begin, openDreaming, record, PLACES, sound,
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };

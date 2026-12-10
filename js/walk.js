@@ -6,6 +6,7 @@ import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt } from "./sites.js";
+import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
 const EYE = 1.62, DAY = 480;         // seconds of play to a day
@@ -46,6 +47,51 @@ function texture(key, make) {
   return textures.get(key);
 }
 
+// A picture that repeats across a wide surface, and softens far off.
+function tiled(key, make, plain) {
+  if (!textures.has(key)) {
+    const t = new THREE.CanvasTexture(make());
+    t.colorSpace = plain ? THREE.NoColorSpace : THREE.SRGBColorSpace;      // plain: numbers, not colours
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    textures.set(key, t);
+  }
+  return textures.get(key);
+}
+
+// The sky: a deep colour overhead, a paler one at the horizon, and a glow
+// around the sun when it is low.
+const SKY_VERT = "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+const SKY_FRAG = `uniform vec3 zenith; uniform vec3 horizon; uniform vec3 glow; uniform vec3 sunDir; uniform float glowK;
+varying vec3 vDir;
+void main() {
+  vec3 d = normalize(vDir);
+  float h = clamp(d.y, 0.0, 1.0), low = 1.0 - h;
+  vec3 c = mix(horizon, zenith, pow(h, 0.5));
+  float s = max(dot(d, sunDir), 0.0);
+  c += glow * glowK * (pow(s, 5.0) * 0.55 + pow(s, 48.0) * 0.6) * (0.3 + 0.7 * low * low);
+  c += glow * glowK * 0.35 * pow(low, 7.0);
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}`;
+
+// Cloud: a flat sheet high up. Where the noise is over a mark there is cloud.
+const CLOUD_VERT = "varying vec2 vAt; varying vec2 vFrom; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vAt = wp.xz; vFrom = position.xz; gl_Position = projectionMatrix * viewMatrix * wp; }";
+const CLOUD_FRAG = `uniform sampler2D map; uniform vec3 tint; uniform vec3 shade; uniform vec2 drift; uniform float mark;
+varying vec2 vAt; varying vec2 vFrom;
+void main() {
+  float vFar = length(vFrom);
+  vec2 uv = vAt / 1900.0 + drift;
+  float n = texture2D(map, uv).r * 0.62 + texture2D(map, uv * 2.9 + drift * 1.7 + 0.37).r * 0.38;
+  float a = smoothstep(mark - 0.02, mark + 0.14, n) * (1.0 - smoothstep(1300.0, 2900.0, vFar));
+  if (a < 0.03) discard;
+  gl_FragColor = vec4(mix(tint, shade, smoothstep(mark + 0.08, mark + 0.4, n)), a * 0.93);
+  #include <colorspace_fragment>
+}`;
+
+// How far each kind of plant bends in the wind, as a share of its width.
+const BEND = { grass: 0.16, reeds: 0.1, spinifex: 0.07, shrub: 0.035, saltbush: 0.035, mallee: 0.02, mulga: 0.016, gum: 0.014, forest: 0.01 };
+const SHADES = new Set(["gum", "mallee", "forest", "mulga", "boab", "shrub", "saltbush"]);
+
 // Two upright cards crossed, standing on the ground: a plant.
 function crossed() {
   const g = new THREE.BufferGeometry();
@@ -75,6 +121,8 @@ function read(land, state, site, record) {
     seed: (i * 2654435761) >>> 0 };
   spot.lon = lonOf(state.x);
   spot.hands = record || null;          // the band's own record of this place
+  spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
+  spot.moon = moonAt(state.turns);
   spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site);
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   if (site && site.toward) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
@@ -92,10 +140,28 @@ function read(land, state, site, record) {
   return spot;
 }
 
-export function createWalk(canvas, hud) {
+export function createWalk(canvas, hud, sound) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "low-power" });
   renderer.setPixelRatio(1);
-  const camera = new THREE.PerspectiveCamera(70, 1.6, 0.3, 1500);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.BasicShadowMap;       // hard edges, like the rest of it
+
+  // The wind, shared by every plant: the time, and how hard it blows now.
+  const wind = { uTime: { value: 0 }, uGust: { value: 0 } };
+  function sway(mat, amount) {
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = wind.uTime; sh.uniforms.uGust = wind.uGust;
+      sh.vertexShader = "uniform float uTime;\nuniform float uGust;\n" + sh.vertexShader.replace("#include <begin_vertex>",
+        `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          float ph = uTime * 1.7 + instanceMatrix[3].x * 0.09 + instanceMatrix[3].z * 0.07;
+          float bend = (sin(ph) * 0.6 + sin(ph * 2.3 + 1.7) * 0.4) * uGust * ${amount.toFixed(4)} * position.y * position.y;
+          transformed.x += bend; transformed.z += bend * 0.6;
+        #endif`);
+    };
+    mat.customProgramCacheKey = () => "sway" + amount;
+  }
+  const camera = new THREE.PerspectiveCamera(70, 1.6, 0.3, 3400);      // far enough for the cloud to thin out before it ends
   camera.rotation.order = "YXZ";
 
   let scene = null, world = null, active = false;
@@ -165,28 +231,67 @@ export function createWalk(canvas, hud) {
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     geo.setIndex(idx); geo.computeVertexNormals();
-    sc.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })));
+    const earthMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+    earthMesh.receiveShadow = true; sc.add(earthMesh);
 
     // The water, where there is any this season.
     let water = null;
     if (spot.wet) {
       water = new THREE.Mesh(new THREE.PlaneGeometry(SIZE * 4, SIZE * 4).rotateX(-Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: spot.sea ? colour(52, 110, 140) : colour(72, 128, 150), transparent: true, opacity: 0.86 }));
+        new THREE.MeshBasicMaterial({ color: spot.sea ? colour(52, 110, 140) : colour(72, 128, 150), transparent: true, opacity: 0.86,
+          map: tiled("ripple", Art.ripple) }));
+      const tile = water.geometry.attributes.uv;
+      for (let k = 0; k < tile.count; k++) tile.setXY(k, tile.getX(k) * 700, tile.getY(k) * 700);
       sc.add(water);
     }
 
     // Light, sky and stars.
     const sun = new THREE.DirectionalLight(0xffffff, 2.4), air = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.1);
     sc.add(sun, sun.target, air);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 900 });
+    sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.5;
     sc.fog = new THREE.Fog(0x9fc4e8, 70, 560);
     sc.background = new THREE.Color();
+    const weather = spot.weather;
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1400, 24, 12), new THREE.ShaderMaterial({
+      uniforms: { zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, glow: { value: new THREE.Color() },
+        sunDir: { value: new THREE.Vector3(0, 1, 0) }, glowK: { value: 0 } },
+      vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false }));
+    dome.renderOrder = -5; dome.frustumCulled = false; sc.add(dome);
+    const clouds = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(Math.PI / 2), new THREE.ShaderMaterial({
+      uniforms: { map: { value: tiled("cloud", Art.cloud, true) }, tint: { value: new THREE.Color() }, shade: { value: new THREE.Color() },
+        drift: { value: new THREE.Vector2(rand(), rand()) }, mark: { value: lerp(0.78, 0.22, weather.cloud) } },
+      vertexShader: CLOUD_VERT, fragmentShader: CLOUD_FRAG, side: THREE.DoubleSide, transparent: true, depthWrite: false, fog: false }));
+    clouds.renderOrder = -1; clouds.frustumCulled = false; sc.add(clouds);
+    let rain = null;
+    if (weather.kind === "rain") {
+      const drops = new Float32Array(700 * 3);
+      for (let k = 0; k < 700; k++) { drops[k * 3] = (rand() - 0.5) * 44; drops[k * 3 + 1] = rand() * 20; drops[k * 3 + 2] = (rand() - 0.5) * 44; }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(700 * 6), 3));
+      rain = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc8d4e0, transparent: true, opacity: 0.4, fog: false }));
+      rain.frustumCulled = false; rain.userData.drops = drops; sc.add(rain);
+    }
+    const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture("moon" + Math.round(spot.moon * 16), () => Art.moon(Math.round(spot.moon * 16) / 16)),
+      transparent: true, depthWrite: false, fog: false }));
+    moon.scale.set(84, 84, 1); moon.renderOrder = -2; sc.add(moon);
+    const lit = [];                    // things near the fire, warmed by it at night
+    const casters = [];                // flat cards that only cast a shadow, for the cards that face you
+    const upright = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
+    const shadowOf = (sprite) => {
+      const m = new THREE.Mesh(upright, new THREE.MeshBasicMaterial({ map: sprite.material.map, alphaTest: 0.5, colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
+      m.castShadow = true; m.scale.set(sprite.scale.x, sprite.scale.y, 1); sc.add(m);
+      casters.push({ mesh: m, sprite });
+    };
     const tinted = [];                 // unlit things, dimmed by hand as the day goes
     const wash = spot.sea ? [52, 110, 140] : [72, 128, 150];      // the colour of the water by day
     const card = (key, make, opts) => {
       const m = new THREE.SpriteMaterial(Object.assign({ map: texture(key, make), alphaTest: 0.5 }, opts));
       tinted.push(m); return m;
     };
-    const disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture("sun", Art.sun), alphaTest: 0.5, fog: false }));
+    const disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture("sun", Art.sun), alphaTest: 0.5, fog: false, depthWrite: false }));
     disc.scale.set(90, 90, 1); sc.add(disc);
     const starAt = new Float32Array(600 * 3);
     for (let s = 0; s < 600; s++) {
@@ -195,8 +300,8 @@ export function createWalk(canvas, hud) {
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.BufferAttribute(starAt, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
-    stars.frustumCulled = false; sc.add(stars);
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
+    stars.frustumCulled = false; stars.renderOrder = -3; sc.add(stars);
 
     // The Milky Way: a band of faint stars with its dark lanes left out, the
     // dark patch by the Southern Cross at one end. Drawn as the sky is now.
@@ -218,14 +323,14 @@ export function createWalk(canvas, hud) {
     }
     const milkyGeo = new THREE.BufferGeometry();
     milkyGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(faint), 3));
-    const milky = new THREE.Points(milkyGeo, new THREE.PointsMaterial({ color: 0xcfd6ee, size: 1, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
-    milky.frustumCulled = false; sc.add(milky);
+    const milky = new THREE.Points(milkyGeo, new THREE.PointsMaterial({ color: 0xcfd6ee, size: 1, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
+    milky.frustumCulled = false; milky.renderOrder = -3; sc.add(milky);
     const brightAt = [[-0.15, 0], [-0.05, 0.01], [-0.105, 0.05], [-0.095, -0.035], [0.13, 0], [0.2, -0.01]]
       .flatMap(([t, d]) => galaxy(sack + t, sackD + d).multiplyScalar(1280).toArray());
     const brightGeo = new THREE.BufferGeometry();
     brightGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(brightAt), 3));
-    const bright = new THREE.Points(brightGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
-    bright.frustumCulled = false; sc.add(bright);
+    const bright = new THREE.Points(brightGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
+    bright.frustumCulled = false; bright.renderOrder = -3; sc.add(bright);
     const eye = { up: false };           // looking up at a dark sky
 
     // Plants: how many of each, by how wet the country is.
@@ -253,7 +358,9 @@ export function createWalk(canvas, hud) {
         if (!count) continue;
         const mat = new THREE.MeshBasicMaterial({ map: texture(kind + v, () => make(v * 31 + 7)), alphaTest: 0.5, side: THREE.DoubleSide });
         tinted.push(mat);
+        if (BEND[kind]) sway(mat, BEND[kind]);
         const mesh = new THREE.InstancedMesh(cross, mat, count);
+        mesh.castShadow = SHADES.has(kind);
         let placed = 0;
         for (let tries = 0; placed < count && tries < count * 30; tries++) {
           const x = (rand() - 0.5) * (SIZE - 20), z = (rand() - 0.5) * (SIZE - 20), h = ground(x, z);
@@ -280,6 +387,7 @@ export function createWalk(canvas, hud) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s).rotateX(-Math.PI / 2),
         new THREE.MeshBasicMaterial({ map: texture(key, make), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
       tinted.push(m.material);
+      lit.push([m.material, 1.5 / (1 + (x * x + z * z) / 12)]);
       m.position.set(x, ground(x, z) + 0.04, z); sc.add(m); return m;
     };
     flat("ash", Art.ash, 0, 0, 2.2);
@@ -287,6 +395,11 @@ export function createWalk(canvas, hud) {
     for (let p = 0; p < 6; p++) {
       const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.3, transparent: true, opacity: 0.5 }));
       s.userData.t = p / 6; sc.add(s); puffs.push(s);
+    }
+    const column = [];                    // the smoke higher up, seen from far off
+    for (let p = 0; p < 10; p++) {
+      const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.02, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+      s.userData.t = p / 10; sc.add(s); column.push(s);
     }
     let teller = [2.5, 1.5];              // someone sitting by the fire
     for (let p = 0; p < 6; p++) {
@@ -296,19 +409,28 @@ export function createWalk(canvas, hud) {
       const tall = sit ? 0.95 : 1.55 + rand() * 0.2;
       s.center.set(0.5, 0); s.scale.set(tall * (sit ? 0.9 : 0.35), tall, 1);
       s.position.set(Math.cos(a) * d, ground(Math.cos(a) * d, Math.sin(a) * d), Math.sin(a) * d);
-      sc.add(s);
+      sc.add(s); shadowOf(s);
+      lit.push([s.material, 4 / (1 + d * d / 10)]);
     }
 
-    // Animals.
+    // Animals. The nearest water to the camp is where they go to drink.
     const beasts = [];
+    let drink = null;
+    if (spot.wet) {
+      for (let d = 30; d < 520 && !drink; d += 12) for (let k = 0; k < 28; k++) {
+        const a = k / 28 * 6.283 + d, x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (Math.abs(x) < HALF - 40 && Math.abs(z) < HALF - 40 && ground(x, z) < 0.05) { drink = [x, z]; break; }
+      }
+    }
     const herd = (kind, make, count, size, home, opts) => {
       const frames = make();
       const mats = {};
       for (const side of ["right", "left"]) mats[side] = frames[side].map((c, f) => card(kind + side + f, () => c));
       for (let k = 0; k < count; k++) {
         const s = new THREE.Sprite(mats.right[0]);
-        s.center.set(0.5, 0); s.scale.set(size[0], size[1], 1); sc.add(s);
+        s.center.set(0.5, 0); s.scale.set(size[0], size[1], 1); sc.add(s); shadowOf(s);
         beasts.push(Object.assign({ kind, sprite: s, mats, home, x: home[0] + (rand() - 0.5) * 40, z: home[1] + (rand() - 0.5) * 40,
+          drink: drink ? [drink[0] + (rand() - 0.5) * 30, drink[1] + (rand() - 0.5) * 30] : null,
           heading: rand() * 6.283, speed: 0, t: rand() * 4, f: 0, shy: 28, walk: 1.4, run: 9, wade: 0.3, hop: 0 }, opts));
       }
     };
@@ -340,12 +462,33 @@ export function createWalk(canvas, hud) {
       eagle = new THREE.Sprite(card("eagle", Art.eagle));
       eagle.scale.set(6, 2.5, 1); sc.add(eagle);
     }
+    // Birds: flocks that cross the sky, and a few small ones on the ground
+    // that go up when you come close. They are no one kind of bird.
+    let frames = null;
+    const feather = (f) => card("bird" + f, () => (frames || (frames = Art.bird()))[f]);
+    const wings = [feather(0), feather(1), feather(2)];
+    const flocks = [];
+    for (let f = 0; f < 2; f++) {
+      const birds = [];
+      for (let k = 0; k < 5 + f * 4; k++) { const s = new THREE.Sprite(wings[0]); s.scale.set(3.2, 2.1, 1); s.visible = false; sc.add(s); birds.push(s); }
+      flocks.push({ sky: true, birds, going: false, t: 6 + f * 35 + rand() * 20, from: [0, 0], dir: [1, 0], high: 0, s: 0 });
+    }
+    {
+      const at = (() => { for (let t = 0; t < 40; t++) { const a = rand() * 6.283, d = 32 + rand() * 45, x = Math.cos(a) * d, z = Math.sin(a) * d; if (ground(x, z) > 0.8) return [x, z]; } return [40, 30]; })();
+      const birds = [];
+      for (let k = 0; k < 7; k++) {
+        const s = new THREE.Sprite(wings[2]); s.center.set(0.5, 0); s.scale.set(0.62, 0.42, 1); sc.add(s);
+        birds.push(s); s.userData.off = [(rand() - 0.5) * 6, (rand() - 0.5) * 6];
+      }
+      flocks.push({ sky: false, birds, at, to: at, up: false, s: 0, dur: 1 });
+    }
     flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
     // The band's hands, on a slab of rock by the camp.
     if (spot.hands) {
       const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97), () => Art.handrock(spot.hands.people, spot.seed % 97)));
       slab.center.set(0.5, 0); slab.scale.set(3.6, 2.4, 1);
-      slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab);
+      slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
+      lit.push([slab.material, 0.55]);
     }
     const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
     if (site && (site.big || []).includes("zygomaturus")) {
@@ -373,42 +516,146 @@ export function createWalk(canvas, hud) {
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
-      time: 0.68, clock: 0 };
+      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings,
+      time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
   }
 
   // The sky at a time of day: 0.25 is sunrise, 0.5 noon, 0.75 sunset.
+  const across = (ang) => new THREE.Vector3(Math.cos(ang), Math.sin(ang) * 0.85, -Math.sin(ang) * 0.5).normalize();
+  const mixed = (p, q, t) => p.map((v, k) => lerp(v, q[k], clamp(t, 0, 1)));
   function sky(w) {
-    const a = (w.time - 0.25) * Math.PI * 2;
-    const dir = new THREE.Vector3(Math.cos(a), Math.sin(a) * 0.85, -Math.sin(a) * 0.5).normalize();
-    const y = dir.y;
-    const day = [150, 196, 232], dusk = [238, 160, 104], night = [10, 14, 34];
-    const blend = (p, q, t) => p.map((v, k) => lerp(v, q[k], clamp(t, 0, 1)));
-    const c = y > 0 ? blend(dusk, day, y / 0.28) : blend(night, dusk, (y + 0.22) / 0.22);
-    const light = y > 0 ? blend([1, 0.76, 0.58], [1, 1, 1], y / 0.28) : blend([0.2, 0.25, 0.42], [1, 0.76, 0.58], (y + 0.22) / 0.22);
-    const sk = colour(c[0], c[1], c[2]);
+    const a = (w.time - 0.25) * Math.PI * 2, wx = w.weather, turn = w.spot.moon * Math.PI * 2;
+    const dir = across(a), y = dir.y, md = across(a - turn), full = (1 - Math.cos(turn)) / 2;
+    const over = smooth((wx.cloud - 0.4) / 0.5);                    // how overcast it is
+    const moonlight = full * smooth(md.y / 0.15) * clamp(-y * 8, 0, 1) * (1 - over * 0.8);
+    const pick = (night, dusk, day) => (y > 0 ? mixed(dusk, day, y / 0.28) : mixed(night, dusk, (y + 0.22) / 0.22));
+    const bright = clamp(y * 4 + 0.35, 0, 1);                       // how much daylight there is at all
+    const grey = mixed([16, 19, 28], [152, 158, 166], bright);
+    let zen = pick([6, 9, 24], [70, 94, 150], [82, 146, 214]);
+    let hor = pick([14, 19, 40], [242, 158, 98], [172, 209, 236]);
+    let light = pick([0.2, 0.25, 0.42], [1, 0.76, 0.58], [1, 1, 1]);
+    let puff = pick([26, 30, 46], [255, 178, 130], [250, 250, 250]), under = pick([14, 16, 28], [150, 108, 122], [172, 182, 196]);
+    zen = mixed(zen, grey.map((v) => v * 0.8), over * 0.92); hor = mixed(hor, grey, over * 0.8);
+    puff = mixed(puff, grey.map((v) => v * 1.08), over * 0.75); under = mixed(under, grey.map((v) => v * 0.66), over * 0.85);
+    if (y > 0) light = mixed(light, [0.8, 0.82, 0.86], over * 0.7);
+    if (wx.kind === "dust") {
+      const dust = mixed([20, 16, 14], [208, 166, 118], bright);
+      zen = mixed(zen, dust, 0.6); hor = mixed(hor, dust, 0.92); light = mixed(light, [1, 0.86, 0.68], 0.5 * bright);
+    }
+    const lift = [12, 16, 30].map((v) => v * moonlight);
+    zen = zen.map((v, k) => v + lift[k] * 0.6); hor = hor.map((v, k) => v + lift[k]); puff = puff.map((v, k) => v + lift[k] * 2.5);
+    const sk = colour(hor[0], hor[1], hor[2]);
     w.scene.background.copy(sk); w.scene.fog.color.copy(sk);
-    w.sun.position.copy(dir).multiplyScalar(100);
-    w.sun.intensity = 1.35 / Math.max(y, 0.3) * smooth(y / 0.12);     // flat ground stays evenly lit while the sun is up
-    w.sun.color.setRGB(light[0], light[1], light[2]);
-    w.air.intensity = 0.5 + 1.4 * clamp(y * 3 + 0.4, 0, 1);
-    const dim = 0.3 + 0.7 * clamp(y * 3 + 0.4, 0, 1);
+    w.scene.fog.near = wx.kind === "rain" ? 25 : wx.kind === "dust" ? 12 : 70;
+    w.scene.fog.far = wx.kind === "rain" ? 330 : wx.kind === "dust" ? 210 : 560;
+    const sky = w.dome.material.uniforms;
+    sky.zenith.value.copy(colour(zen[0], zen[1], zen[2])); sky.horizon.value.copy(sk);
+    sky.glow.value.copy(colour(255, 122, 58)); sky.sunDir.value.copy(dir);
+    sky.glowK.value = (y > 0 ? 1 - clamp(y / 0.28, 0, 1) : clamp((y + 0.22) / 0.22, 0, 1)) * (1 - over) * (wx.kind === "dust" ? 0.5 : 1);
+    w.dome.position.copy(camera.position);
+    const cl = w.clouds.material.uniforms;
+    cl.tint.value.copy(colour(puff[0], puff[1], puff[2])); cl.shade.value.copy(colour(under[0], under[1], under[2]));
+    w.clouds.position.set(camera.position.x, w.base + 320, camera.position.z);
+
+    // One light for the sun by day and the moon by night. Its shadows follow you.
+    const from = y > 0 ? dir : md, ld = new THREE.Vector3(from.x, Math.max(from.y, 0.12), from.z).normalize();
+    w.sun.target.position.set(Math.round(me.x / 2) * 2, w.base, Math.round(me.z / 2) * 2);
+    w.sun.position.copy(w.sun.target.position).addScaledVector(ld, 420);
+    w.sun.target.updateMatrixWorld();
+    if (y > 0) {
+      w.sun.intensity = 1.35 / Math.max(y, 0.3) * smooth(y / 0.12) * (1 - over * 0.6) * (wx.kind === "dust" ? 0.7 : 1);   // flat ground stays evenly lit while the sun is up
+      w.sun.color.setRGB(light[0], light[1], light[2]);
+      w.sun.shadow.intensity = smooth(y / 0.05) * (1 - over);
+    } else {
+      w.sun.intensity = 0.4 * moonlight;
+      w.sun.color.setRGB(0.6, 0.72, 1);
+      w.sun.shadow.intensity = 0.85;
+    }
+    const lightness = clamp(y * 3 + 0.4, 0, 1);
+    w.air.intensity = (0.5 + 1.4 * lightness) * (1 - over * 0.25) + moonlight * 0.1;
+    const blue = clamp(-y * 6, 0, 1);                      // the night is blue, not grey
+    w.air.color.setRGB(lerp(1, 0.5, blue), lerp(1, 0.62, blue), 1);
+    const dim = (0.3 + 0.7 * lightness) * (1 - over * 0.2) + moonlight * 0.3;
     for (const m of w.tinted) m.color.setRGB(light[0] * dim, light[1] * dim, light[2] * dim);
+    const flicker = 0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3), warm = clamp(0.5 - y * 2, 0, 1) * flicker;
+    for (const [m, k] of w.lit) { m.color.r += k * warm; m.color.g += 0.5 * k * warm; m.color.b += 0.18 * k * warm; }
     if (w.water) {
       const base = colour(w.wash[0], w.wash[1], w.wash[2]);
       w.water.material.color.setRGB(base.r * light[0] * dim, base.g * light[1] * dim, base.b * light[2] * dim);
     }
     w.disc.position.copy(camera.position).addScaledVector(dir, 1200);
+    w.disc.visible = over < 0.8;
+    w.moon.position.copy(camera.position).addScaledVector(md, 1200);
+    w.moon.visible = md.y > -0.06 && full > 0.03 && over < 0.8;
+    w.moon.material.opacity = y > 0.02 ? 0.5 : 1;
+    const toSun = dir.clone().sub(md).applyQuaternion(camera.quaternion.clone().invert());
+    w.moon.material.rotation = Math.atan2(toSun.y, toSun.x);
     w.stars.position.copy(camera.position);
-    const dark = clamp(-y * 5, 0, 1);
-    w.stars.material.opacity = dark;
-    w.milky.position.copy(camera.position); w.milky.material.opacity = dark * 0.7;
-    w.bright.position.copy(camera.position); w.bright.material.opacity = dark;
-    w.eye.up = dark > 0.6 && me.pitch > 0.35;
+    const dark = clamp(-y * 5, 0, 1), seen = dark * (1 - over) * (1 - 0.45 * moonlight);
+    w.stars.material.opacity = seen;
+    w.milky.position.copy(camera.position); w.milky.material.opacity = seen * 0.7;
+    w.bright.position.copy(camera.position); w.bright.material.opacity = seen;
+    w.eye.up = dark > 0.6 && over < 0.5 && me.pitch > 0.35;
     if (w.eagle) {
-      w.eagle.visible = y > 0.05;
+      w.eagle.visible = y > 0.05 && wx.kind !== "rain";
       w.eagle.position.set(60 + Math.cos(w.clock * 0.11) * 130, w.base + 95 + Math.sin(w.clock * 0.05) * 12, Math.sin(w.clock * 0.11) * 130);
     }
-    w.glow.intensity = (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * (0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3));
+    w.glow.intensity = (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * flicker;
+    w.sunY = y;
+    w.dusk = (w.time > 0.56 && w.time < 0.8) || (w.time > 0.2 && w.time < 0.32);
+    const yaw = Math.atan2(ld.x, ld.z);
+    for (const c of w.casters) {
+      c.mesh.position.copy(c.sprite.position); c.mesh.rotation.y = yaw; c.mesh.visible = c.sprite.visible;
+      if (c.mesh.material.map !== c.sprite.material.map) c.mesh.material.map = c.sprite.material.map;
+    }
+  }
+
+  // Birds: flocks crossing the sky, and the small ones that go up from the ground.
+  function birds(w, dt) {
+    const y = w.sunY || 0;
+    for (const f of w.flocks) {
+      if (f.sky) {
+        if (!f.going) {
+          f.t -= dt * (w.dusk ? 2.5 : 1);
+          if (f.t <= 0 && y > 0.03 && w.weather.kind !== "rain") {
+            const a = Math.random() * 6.283, side = (Math.random() - 0.5) * 420;
+            f.dir = [Math.cos(a), Math.sin(a)];
+            f.from = [me.x - f.dir[0] * 720 - f.dir[1] * side, me.z - f.dir[1] * 720 + f.dir[0] * side];
+            f.high = w.base + 28 + Math.random() * 45; f.s = 0; f.going = true;
+          } else if (f.t <= 0) f.t = 10;
+        }
+        for (let k = 0; k < f.birds.length; k++) {
+          const b = f.birds[k];
+          b.visible = f.going;
+          if (!f.going) continue;
+          const rank = Math.ceil(k / 2), side = k % 2 ? 1 : -1, along = f.s - rank * 3.4, wide = side * rank * 2.8;
+          b.position.set(f.from[0] + f.dir[0] * along - f.dir[1] * wide, f.high + Math.sin(w.clock * 1.3 + k) * 0.6, f.from[1] + f.dir[1] * along + f.dir[0] * wide);
+          b.material = w.wings[Math.floor(w.clock * 4.5 + k * 0.4) & 1];
+        }
+        if (f.going) { f.s += 14 * dt; if (f.s > 1440) { f.going = false; f.t = 25 + Math.random() * 70; } }
+        continue;
+      }
+      if (!f.up && y > -0.1 && Math.hypot(f.at[0] - me.x, f.at[1] - me.z) < 15) {
+        f.up = true; f.s = 0;
+        for (let t = 0; t < 30; t++) {
+          f.to = w.dry(8);
+          if (Math.hypot(f.to[0] - me.x, f.to[1] - me.z) > 90 && Math.hypot(f.to[0] - f.at[0], f.to[1] - f.at[1]) < 260) break;
+        }
+        f.dur = Math.max(5, Math.hypot(f.to[0] - f.at[0], f.to[1] - f.at[1]) / 11);
+        if (sound) sound.flutter();
+      }
+      if (f.up) { f.s += dt / f.dur; if (f.s >= 1) { f.up = false; f.at = f.to; f.s = 0; } }
+      const s = f.up ? smooth(f.s) : 0, arc = f.up ? Math.sin(Math.PI * f.s) : 0;
+      for (let k = 0; k < f.birds.length; k++) {
+        const b = f.birds[k], off = b.userData.off, spread = 1 + arc * 1.5;
+        const x = lerp(f.at[0], f.to[0], s) + off[0] * spread, z = lerp(f.at[1], f.to[1], s) + off[1] * spread;
+        const hop = !f.up && Math.sin(w.clock * 3 + k * 2.1) > 0.96 ? 0.12 : 0;
+        b.position.set(x, Math.max(w.ground(x, z), 0) + arc * (9 + k * 1.2) + hop, z);
+        b.material = f.up ? w.wings[Math.floor(w.clock * 11 + k) & 1] : w.wings[2];
+        b.scale.set(f.up ? 0.9 : 0.62, f.up ? 0.6 : 0.42, 1);
+        b.visible = y > -0.12;
+      }
+    }
   }
 
   function animals(w, dt) {
@@ -416,28 +663,65 @@ export function createWalk(canvas, hud) {
     for (const b of w.beasts) {
       const away = Math.hypot(b.x - me.x, b.z - me.z);
       b.t -= dt;
-      if (b.shy && away < b.shy) { b.heading = Math.atan2(b.z - me.z, b.x - me.x) + (Math.sin(b.x) * 0.4); b.speed = b.run; b.t = 2.5; }
-      else if (b.t <= 0) {
-        b.t = 2 + Math.random() * 5;
-        if (Math.random() < 0.45) b.speed = 0;
-        else {
-          b.speed = b.walk;
-          const far = Math.hypot(b.x - b.home[0], b.z - b.home[1]) > 70;
-          b.heading = far ? Math.atan2(b.home[1] - b.z, b.home[0] - b.x) : Math.random() * 6.283;
+      const thirsty = w.dusk && !!b.drink, goal = thirsty ? b.drink : b.home;
+      if (b.shy && away < b.shy) {
+        const fresh = b.speed !== b.run;
+        b.heading = Math.atan2(b.z - me.z, b.x - me.x) + (Math.sin(b.x) * 0.4); b.speed = b.run; b.t = 2.5;
+        if (fresh) {                       // one goes, and the rest of its kind go with it
+          for (const o of w.beasts) {
+            if (o === b || o.kind !== b.kind || !o.shy || o.speed === o.run || Math.hypot(o.x - b.x, o.z - b.z) > 45) continue;
+            o.heading = b.heading + (Math.random() - 0.5) * 0.6; o.speed = o.run; o.t = 2 + Math.random();
+          }
+          if (sound && w.clock - w.startled > 1.5) { w.startled = w.clock; sound.thump(away); }
         }
+      } else if (b.t <= 0) {
+        b.t = 2 + Math.random() * 5;
+        const far = Math.hypot(b.x - goal[0], b.z - goal[1]) > (thirsty ? 6 : 70);
+        if (!far && (thirsty || Math.random() < 0.45)) b.speed = 0;
+        else if (far || Math.random() >= 0.45) {
+          b.speed = b.walk * (far && thirsty ? 2.2 : 1);          // it knows where it is going
+          b.heading = far ? Math.atan2(goal[1] - b.z, goal[0] - b.x) + (thirsty ? (Math.random() - 0.5) * 0.3 : 0) : Math.random() * 6.283;
+        } else b.speed = 0;
       }
       if (b.speed) {
         const nx = b.x + Math.cos(b.heading) * b.speed * dt, nz = b.z + Math.sin(b.heading) * b.speed * dt;
-        if (w.ground(nx, nz) < b.wade || Math.abs(nx) > HALF - 20 || Math.abs(nz) > HALF - 20) { b.heading += Math.PI * (0.7 + Math.random() * 0.6); b.t = Math.max(b.t, 1); }
+        const deep = w.ground(nx, nz) < b.wade;
+        if (deep && thirsty && b.speed !== b.run) { b.speed = 0; b.t = 4 + Math.random() * 7; }      // at the edge: it drinks
+        else if (deep || Math.abs(nx) > HALF - 20 || Math.abs(nz) > HALF - 20) { b.heading += Math.PI * (0.7 + Math.random() * 0.6); b.t = Math.max(b.t, 1); }
         else { b.x = nx; b.z = nz; }
-        b.f += dt * (b.speed > b.walk ? 7 : 3.5);
+        b.f += dt * (b.speed >= b.run && b.run > b.walk ? 7 : 3.5);
       }
       const frame = b.speed ? (Math.floor(b.f) & 1) : 0;
       const side = Math.cos(b.heading) * right.x + Math.sin(b.heading) * right.z >= 0 ? "right" : "left";
       b.sprite.material = b.mats[side][frame];
-      const lift = b.hop && b.speed ? Math.abs(Math.sin(b.f * 1.57)) * b.hop * (b.speed > b.walk ? 1.6 : 0.6) : 0;
+      const lift = b.hop && b.speed ? Math.abs(Math.sin(b.f * 1.57)) * b.hop * (b.speed >= b.run ? 1.6 : 0.6) : 0;
       b.sprite.position.set(b.x, Math.max(w.ground(b.x, b.z), -0.4) + lift, b.z);
     }
+  }
+
+  // What can be heard from where you stand.
+  function hear(w, dt) {
+    w.heard -= dt;
+    if (w.heard <= 0) {                  // how far off the nearest water is, now and then
+      w.heard = 0.3; w.wet = 99;
+      if (w.water && w.ground(me.x, me.z) < 0.1) w.wet = 0;
+      else if (w.water) {
+        for (const r of [5, 12, 24, 45, 75]) {
+          for (let k = 0; k < 10 && w.wet > 98; k++) if (w.ground(me.x + Math.cos(k * 0.628) * r, me.z + Math.sin(k * 0.628) * r) < 0.02) w.wet = r;
+          if (w.wet < 99) break;
+        }
+      }
+    }
+    const y = w.sunY || 0, raining = w.weather.kind === "rain", far = Math.hypot(me.x, me.z) || 0.01;
+    const strides = Math.floor(me.bob / Math.PI);
+    if (strides !== w.strides) { w.strides = strides; sound.foot(w.ground(me.x, me.z) < 0.05); }
+    sound.frame(dt, {
+      wind: w.gust, leaves: clamp(w.spot.rain / 900, 0.15, 1),
+      water: Math.pow(clamp(1 - w.wet / 75, 0, 1), 2), rain: raining ? 1 : 0,
+      fire: 0.9 / (1 + Math.pow(far / 7, 2)), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
+      birds: clamp(y * 4 + 0.3, 0, 1) * (w.time > 0.22 && w.time < 0.34 ? 1.6 : 1) * (raining ? 0.15 : 1) * clamp(w.spot.rain / 500, 0.35, 1),
+      insects: clamp(-y * 6, 0, 1) * [1, 0.7, 0.25, 0.7][w.spot.season] * (raining ? 0.2 : 1) * 0.45
+    });
   }
 
   function nearest(w) {
@@ -457,6 +741,9 @@ export function createWalk(canvas, hud) {
     const w = world;
     dt = clamp(dt, 0, 0.1);
     w.clock += dt; w.time = (w.time + dt / DAY) % 1;
+    const blow = w.weather.wind, wdx = Math.cos(w.weather.toward), wdz = Math.sin(w.weather.toward);
+    w.gust = blow * (0.55 + 0.45 * (Math.sin(w.clock * 0.37) * 0.5 + Math.sin(w.clock * 0.83 + 2) * 0.3 + Math.sin(w.clock * 0.13 + 5) * 0.2));
+    wind.uGust.value = w.gust; wind.uTime.value += dt * (0.8 + blow);
 
     // Walking.
     let fwd = (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) - (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0) - stick.y;
@@ -483,12 +770,37 @@ export function createWalk(canvas, hud) {
     for (const p of w.puffs) {
       p.userData.t = (p.userData.t + dt / 7) % 1;
       const t = p.userData.t;
-      p.position.set(t * t * 5, w.base + 1.2 + t * 11, t * 1.5);
+      const lean = t * t * (2 + w.gust * 9);
+      p.position.set(wdx * lean, w.base + 1.2 + t * 11, wdz * lean);
       p.scale.setScalar(0.6 + t * 2.6); p.material.opacity = 0.5 * (1 - t);
     }
-    if (w.water) w.water.position.y = Math.sin(w.clock * 0.7) * 0.03;
+    for (const p of w.column) {
+      p.userData.t = (p.userData.t + dt / 45) % 1;
+      const t = p.userData.t, lean = 2 + blow * 5 + t * (20 + blow * 110);
+      p.position.set(wdx * lean, w.base + 12 + t * 85, wdz * lean);
+      p.scale.setScalar(3.5 + t * 17);
+      p.material.opacity = 0.34 * (1 - t) * smooth(t * 10) * (w.rain ? 0.4 : 1);
+    }
+    if (w.water) {
+      w.water.position.y = Math.sin(w.clock * 0.7) * 0.03;
+      w.water.material.map.offset.set(wdx * w.clock * 0.02 + Math.sin(w.clock * 0.5) * 0.02, wdz * w.clock * 0.02);
+    }
+    w.clouds.material.uniforms.drift.value.x += wdx * dt * (0.002 + blow * 0.006);
+    w.clouds.material.uniforms.drift.value.y += wdz * dt * (0.002 + blow * 0.006);
+    if (w.rain) {
+      const d = w.rain.userData.drops, at = w.rain.geometry.attributes.position, c = camera.position;
+      const sx = wdx * (0.15 + w.gust * 0.5), sz = wdz * (0.15 + w.gust * 0.5);
+      for (let k = 0; k < 700; k++) {
+        d[k * 3 + 1] -= 24 * dt; if (d[k * 3 + 1] < 0) d[k * 3 + 1] += 20;
+        const x = c.x + d[k * 3], h = c.y - 6 + d[k * 3 + 1], z = c.z + d[k * 3 + 2];
+        at.setXYZ(k * 2, x, h, z); at.setXYZ(k * 2 + 1, x + sx, h + 1.1, z + sz);
+      }
+      at.needsUpdate = true;
+    }
     animals(w, dt);
+    birds(w, dt);
     sky(w);
+    if (sound) hear(w, dt);
 
     // Things to look at.
     const note = nearest(w);
@@ -531,11 +843,13 @@ export function createWalk(canvas, hud) {
     me.x = -face[0] * 11; me.z = -face[1] * 11; me.pitch = 0; me.bob = 0;
     me.yaw = Math.atan2(-face[0], -face[1]);
     active = true; open = null; hud.note.hidden = true;
+    if (sound) sound.play();
     resize(); count(); step(0);
   }
 
   function leave() {
     active = false; keys.clear(); stick.x = stick.y = 0;
+    if (sound) sound.hush();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     if (!scene) return;
     scene.traverse((o) => {
@@ -565,6 +879,7 @@ export function createWalk(canvas, hud) {
   const touches = new Map();
   canvas.addEventListener("pointerdown", (e) => {
     if (!active) return;
+    if (sound) sound.start();
     if (e.pointerType === "mouse") {
       if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
         try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (err) { /* drag to look instead */ }
