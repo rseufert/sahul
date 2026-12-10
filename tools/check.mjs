@@ -84,7 +84,7 @@ test("a season with water is good; a season without costs lives", () => {
   const s = B.newGame(land);
   const here = s.y * L.W + s.x;
   let told = B.camp(s, land, here, B.reach(s, land), () => 0);
-  assert.equal(s.season, 1); assert.equal(s.people, 25); assert.equal(s.year, 42000);
+  assert.equal(s.season, 1); assert.equal(s.people, 25); assert.equal(s.year, 45000);
   assert.ok(told.join(" ").includes("good season"));
   // Find a reachable cell with no water next season.
   const found = B.reach(s, land), next = B.nextSeason(s);
@@ -101,7 +101,10 @@ test("the year turns after four seasons, and a band of six is finished", () => {
   const s = B.newGame(land);
   const here = s.y * L.W + s.x;
   for (let n = 0; n < 4; n++) B.camp(s, land, here, B.reach(s, land), () => 1);
-  assert.equal(s.year, 41999); assert.equal(s.season, 0);
+  assert.equal(s.year, 44999); assert.equal(s.season, 0);
+  assert.equal(B.BEGINS, 45000);
+  assert.equal(B.moved(41990, undefined), 44990, "an old save keeps its ten years played");
+  assert.equal(B.moved(44990, 45000), 44990);
   s.people = 7;
   const found = B.reach(s, land);
   let dry = -1;

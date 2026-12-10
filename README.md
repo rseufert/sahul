@@ -2,7 +2,7 @@
 
 A game about deep time in ancient Australia. Working title.
 
-About 42,000 years ago the sea stood some 65 metres lower than it does now.
+About 45,000 years ago the sea stood some 65 metres lower than it does now.
 Australia, New Guinea and Tasmania were one landmass, which geologists call
 Sahul. People had already lived on it for thousands of years.
 
@@ -40,8 +40,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    place, a day that turns to night, the band at its fire. At the lake now
    called Lake Mungo there are five things to look at, each with its source.
 4. **Genyornis.** The big bird turns up on foot at Lake Callabonna and in
-   about one place in three of the dry country. Its note says plainly that
-   the game's season is past the end of its dated record.
+   about one place in three of the dry country. The game's season is inside
+   its dated record, near the end.
 5. **The Dreaming.** A page that says what the Dreaming is, in the words of
    First Nations sources, and what the game will not do. Seven places on the
    map are marked with a diamond: at each, who has said what in public, and

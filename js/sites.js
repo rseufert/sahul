@@ -50,7 +50,7 @@ export const GENERAL = [
     text: "First Nations people pass the Dreaming on by telling, often older people to children. The stories hold law and right conduct, and what a person must know of plants, animals and water to live in a place. Nobody can dig up a story, so the game puts no words in these mouths. The Dreaming, on the map, says more.",
     src: "Common Ground, \u201cThe Dreaming\u201d" },
   { at: "genyornis", title: "Genyornis",
-    text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is at its very end in this season, or already gone. The game draws a last few, in colours that are a guess.",
+    text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is near its end in this season. Its colours here are a guess.",
     src: "Miller and others 2016, as reported by the University of Colorado; Flinders University 2024; Genyornis, Wikipedia" }
 ];
 

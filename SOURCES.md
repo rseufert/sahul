@@ -16,7 +16,7 @@ and should be replaced by the primary work when someone has read it.
   the period this falls in (Marine Isotope Stage 3) sea level ranged between
   about 60 and 90 metres below present, higher early and lower late; a Red
   Sea record puts it near 75 metres below at 50,000 years ago. The figure of
-  65 metres for 42,000 years ago is the game's reading between those, not a
+  65 metres for 45,000 years ago is the game's reading between those, not a
   published value.
   Siddall and others 2008, *Reviews of Geophysics* 46; Grant and others
   2012, *Nature* 491; both as cited in Kuijjer and others (preprint,
@@ -30,7 +30,7 @@ and should be replaced by the primary work when someone has read it.
   (`js/land.js`): today's broad pattern of a summer monsoon in the north,
   winter rain in the south, a wetter east coast and a dry centre, with water
   run downhill over the heights. It is not a reconstruction of the climate
-  42,000 years ago.
+  45,000 years ago.
 - **The ground on foot.** A likeness made from the same model
   (`js/walk.js`). The plants are generic: trees, mallee, shrubs, grass and
   reeds, by how wet the place is. No claim is made about which species grew
@@ -47,7 +47,25 @@ and should be replaced by the primary work when someone has read it.
 - **Most occupation between 45,000 and 42,000 years ago.** University of
   Adelaide news release on the same paper, 2003.
   <https://www.adelaide.edu.au/news/news472.html> Not used in the game's
-  text yet.
+  text. The game begins at the start of that span.
+- **When the game is set, and how early people were here.** The game begins
+  45,000 years ago. It first began at 42,000; the date was moved back on
+  10 December 2026 so that it sits inside the firm record for people at
+  this lake (50,000 to 46,000 years, above) and inside the dated record of
+  Genyornis. Older claims are reported on the About page and not built on:
+  - Madjedbebe, on the country of the Mirarr people: "Human occupation of
+    northern Australia by 65,000 years ago", Clarkson and others 2017,
+    *Nature* 547: 306-310, doi:10.1038/nature22968, as described by its
+    authors in *The Conversation*, 19 July 2017.
+    <https://theconversation.com/buried-tools-and-pigments-tell-a-new-history-of-humans-in-australia-for-65-000-years-81021>
+  - **Secondary:** that the 65,000 date has been questioned (O'Connell and
+    others 2018 among them), that about 50,000 years has been widely
+    accepted since the 1990s, and the uncertainty of about 6,000 years:
+    "Madjedbebe", Wikipedia. <https://en.wikipedia.org/wiki/Madjedbebe>
+  - **Secondary:** Thorne and others 1999 dating one of the Mungo burials to
+    62,000 years, give or take 6,000, and the 2003 agreement on about
+    40,000: "Lake Mungo remains", Wikipedia.
+    <https://en.wikipedia.org/wiki/Lake_Mungo_remains>
 - **About 15 metres deep and about 200 square kilometres; the dune (lunette)
   on the eastern side; fireplaces along the old shoreline; freshwater
   mussels, fish, emus and marsupials eaten; fish ear-bones (otoliths) in the
@@ -94,9 +112,9 @@ and should be replaced by the primary work when someone has read it.
   malleefowl (argued in 2016, settled by proteins in 2022); remains from
   South Australia and New South Wales.** **Secondary:** "Genyornis",
   Wikipedia. <https://en.wikipedia.org/wiki/Genyornis>
-- **The game's choice.** The game is set 42,000 years ago, which is past the
-  end of the dated eggshell. The bird is drawn anyway, as a last few, and
-  its note says so. Where it turns up (Lake Callabonna always, and about one
+- **The game's choice.** The game is set 45,000 years ago, inside the dated
+  range of the scorched eggshell and at the end of the unscorched record.
+  Where it turns up (Lake Callabonna always, and about one
   place in three of the dry country) is the game's rule, not a finding. No
   find is claimed at Lake Mungo. Its colours are a guess.
 
@@ -189,14 +207,14 @@ and should be replaced by the primary work when someone has read it.
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
-  (Bowler and others 2003). The game says so on its About page and does not
-  show them.
+  (Bowler and others 2003), some 5,000 years after the game begins. The game
+  says so on its About page and does not show them.
 - **Kangaroos and emus on the walk.** Drawn as generic animals of the
   mainland. Emus and marsupials are attested as food at Lake Mungo (above);
   no claim is made about species.
 - **Other megafauna.** Zygomaturus and Genyornis are drawn. Zygomaturus has
-  a dated find at these lakes inside the game's period. Genyornis is past
-  the end of its dated record (see above).
+  a dated find at these lakes some 12,000 years after the game begins, so
+  the animal was here throughout. Genyornis is inside its dated record.
 - **Dogs.** There is no dingo at the camp. The oldest dingo bones in
   Australia, from the Madura Caves, are dated to between 3,348 and 3,081
   years ago. **Secondary:** "Dingo", Wikipedia.

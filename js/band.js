@@ -12,6 +12,7 @@ const REACH = 13;                // how far a band walks in a season, in cells
 const SIGHT = 4;                 // how far it sees from the path, in cells
 const HOME = 9;                  // how much country it knows at the start
 const KEY = "sahul.save.1";
+export const BEGINS = 45000;          // years ago: see SOURCES.md
 
 const START = { lon: 143.1, lat: -33.72 };   // Lake Mungo
 
@@ -19,7 +20,7 @@ export function newGame(land) {
   // Camp on dry ground on the east shore of the lake.
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
-  const state = { x, y, people: 24, year: 42000, season: 0, turns: 0, over: false,
+  const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H) };
   // The band knows its own country: every season of the ground around the lake.
   for (let season = 0; season < 4; season++) { state.season = season; look(state, land, x, y, HOME); }
@@ -147,7 +148,7 @@ export function save(state) {
   }
   runs.push(v, n);
   const { x, y, people, year, season, turns, over } = state;
-  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs })); }
+  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -160,11 +161,17 @@ export function load() {
     for (let n = 0; n < d.runs.length; n += 2) { known.fill(d.runs[n] & 31, i, i + d.runs[n + 1]); i += d.runs[n + 1]; }
     if (i !== known.length) return null;
     const whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    d.year = moved(d.year, d.start);
     if (!whole(d.x, 0, W - 1) || !whole(d.y, 0, H - 1) || !whole(d.people, 0, 99)
-      || !whole(d.year, 0, 42000) || !whole(d.season, 0, 3)) return null;
+      || !whole(d.year, 0, BEGINS) || !whole(d.season, 0, 3)) return null;
     return { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
       turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known };
   } catch (e) { return null; }
+}
+
+// A game saved when the game began at another date keeps its seasons played.
+export function moved(year, start) {
+  return year + BEGINS - (Number.isInteger(start) ? start : 42000);
 }
 
 export function forget() {
