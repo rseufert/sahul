@@ -90,6 +90,59 @@ and should be replaced by the primary work when someone has read it.
   <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mungo-national-park>
   <https://www.nationalparks.nsw.gov.au/conservation-programs/mungo-national-park-joint-management-program>
 
+## The climate when the game begins
+
+Each of these was read as the paper's abstract, at the address given. The
+papers themselves were not read.
+
+- **The interior was at least 9 °C cooler on average between 45,000 and
+  16,000 years ago than since 16,000 years ago.** From amino acids in dated
+  emu eggshell from the continental interior. It is an average over that
+  whole span, not a figure for any one time in it. Miller, Magee and Jull
+  1997, *Nature* 385: 241.
+  <https://ideas.repec.org/a/nat/nature/v385y1997i6613d10.1038_385241a0.html>
+- **Lake Mega-Frome, the lakes Frome, Blanche, Callabonna and Gregory
+  joined, was connected to Lake Eyre for the last time 50,000 to 47,000
+  years ago; then came a final disconnection and a progressive drop in its
+  level, which the authors call a major shift to aridity.** The abstract
+  gives no date for the drop, so the game does not say how full the lake
+  was at 45,000 years. It says the drying "coincided with" the arrival of
+  people and the loss of the megafauna, and calls the cause contentious.
+  It names tropical and Southern Ocean sources for the water at different
+  times. Cohen and others 2011, *Geology* 39: 167.
+  <https://apo.ansto.gov.au/dspace/handle/10238/3103>
+- **Off south-western Australia, the dung fungus Sporormiella, a measure of
+  how many large plant-eaters there were, is high from 150,000 to 45,000
+  years ago and declines from 45,000 to 43,100.** The authors say this
+  rules out climate change and points to people as the main cause. It is
+  one record from one region. van der Kaars and others 2017, *Nature
+  Communications* 8: 14142.
+  <https://ideas.repec.org/a/nat/natcom/v8y2017i1d10.1038_ncomms14142.html>
+- **Offshore from the Murray-Darling Basin, C4 plants made up 60 to 70 per
+  cent of the cover from 58,000 to 44,000 years ago and 30 per cent by
+  43,000, with more burning; the shift lasted about 3,000 years.** The
+  authors place it directly after a megafaunal extinction at 48,900 to
+  43,600 years ago, and conclude that the change in plants did not cause
+  the extinction. Lopes dos Santos and others 2013, *Nature Geoscience* 6:
+  627. <https://marineinfo.org/doc/publication/230799>
+- **At the Last Glacial Maximum, about 21,000 years ago, the sea was about
+  125 metres lower than today.** **Secondary:** "Last Glacial Maximum",
+  Wikipedia. <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
+- **What popular summaries add that the game does not repeat.** That the
+  sea was over 100 metres lower at 45,000 years ago: that figure belongs to
+  the glacial maximum, some 24,000 years later, and the game's 65 metres
+  stands. That it was 8 to 9 °C cooler at 50,000 years ago and cooled
+  further: the eggshell figure is an average from 45,000 years on. That the
+  joined lake lasted until about 45,000 years ago: the abstract's dates are
+  50,000 to 47,000 for its last connection to Lake Eyre. That westerlies
+  and Coral Sea trade winds carried the rain: no page read says so. That
+  most megafauna across the continent collapsed at 45,000 to 43,000: the
+  two records are regional.
+- **What the game does with this.** It tells it on the About page and in a
+  note at Lake Callabonna. It does not yet model it: the rain and weather
+  follow today's pattern, the air is no colder, and the animals do not
+  thin out. That belongs to the deep-time layer.
+
 ## Genyornis
 
 - **The eggshell and its dates: scorched shell between about 54,000 and

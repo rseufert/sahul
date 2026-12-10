@@ -75,7 +75,11 @@ Dated things the later layers can hang on, each already in `SOURCES.md`:
 
 | Years ago | What |
 |---|---|
+| 50,000 to 47,000 | The inland megalakes join for the last time, then fall |
+| 45,000 to 43,100 | Large plant-eaters collapse in the south-west |
+| by 43,000 | Plant cover shifts and burning rises in the south-east |
 | about 36,900 | Budj Bim erupts |
+| about 21,000 | The glacial maximum: the sea about 125 metres lower |
 | about 20,000 | The footprints near Lake Mungo |
 | 13,000 to 7,000 | The sea comes in over the coasts |
 | within about 6,000 | The Pama-Nyungan languages spread from the north-east |

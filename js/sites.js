@@ -39,7 +39,10 @@ export const SITES = [
     notes: [
       { at: "fire", title: "The lake bed",
         text: "In 2019 a skull of Genyornis was dug from the dry, salty bed of this lake, joined to most of the bird. It has a tall upper jaw shaped like a goose's, a wide gape and a bony crest on the head, and it showed the bird to be kin to waterfowl.",
-        src: "Flinders University 2024, reporting McInerney, Blokland and Worthy 2024" }
+        src: "Flinders University 2024, reporting McInerney, Blokland and Worthy 2024" },
+      { at: "shore", title: "The great lake",
+        text: "This lake was once part of a far larger one. The lakes now called Frome, Blanche, Callabonna and Gregory were joined, and that great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. After that its level fell, step by step, as the inland dried. How full it stood in this season nobody can say, so what the game shows here is a guess.",
+        src: "Cohen and others 2011, Geology 39: 167" }
     ]
   }
 ];
