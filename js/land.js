@@ -336,6 +336,66 @@ export function build(heights, sea, opts) {
   return { sea, heights, kind, ocean, today, coastKm, rain, level, down, flow, stream, water };
 }
 
+// What the heights alone settle about the sea, for every cell at once:
+//   drown: the height the sea must pass to reach the cell, which is the
+//   lowest rim on any way in from the edge of the map;
+//   bridge: the height the sea must pass to cut the cell off from the
+//   middle of the mainland, the lowest saddle on its best way there by land.
+// A cell is sea when the sea stands above its `drown`, and an island when
+// the sea stands above its `bridge`. js/time.js says in which year that is.
+export function tides(heights) {
+  const N = W * H, drown = new Int16Array(N), bridge = new Int16Array(N), done = new Uint8Array(N);
+  let heap = Heap(drown);
+  for (let i = 0; i < N; i++) {
+    const x = i % W, y = (i / W) | 0;
+    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { drown[i] = heights[i]; done[i] = 1; heap.push(i); }
+  }
+  while (heap.size) {
+    const i = heap.pop(), x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k += 2) {                    // the sea comes in by the four sides
+      const nx = x + DX[k], ny = y + DY[k];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx;
+      if (done[n]) continue;
+      done[n] = 1; drown[n] = Math.max(heights[n], drown[i]); heap.push(n);
+    }
+  }
+  const low = new Int16Array(N), start = yOf(-25) * W + xOf(134);       // the red centre
+  done.fill(0); heap = Heap(low);
+  bridge[start] = heights[start]; low[start] = -heights[start]; done[start] = 1; heap.push(start);
+  while (heap.size) {
+    const i = heap.pop(), x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k++) {                       // land holds by a corner too
+      const nx = x + DX[k], ny = y + DY[k];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx;
+      if (done[n]) continue;
+      done[n] = 1; bridge[n] = Math.min(heights[n], bridge[i]); low[n] = -bridge[n]; heap.push(n);
+    }
+  }
+  return { drown, bridge };
+}
+
+// Water shallower than this is finer than the heights can tell, and the
+// game gives it no year.
+const FINE = -4;
+
+// What the sea will do to a cell, if anything: cover it, cut it off, or
+// (asked with `reach`, a number of cells) come that near to it.
+export function fate(tide, i, reach) {
+  if (tide.drown[i] < 0) return tide.drown[i] <= FINE ? { what: "under", level: tide.drown[i] } : null;
+  if (tide.bridge[i] < 0) return tide.bridge[i] <= FINE ? { what: "island", level: tide.bridge[i] } : null;
+  if (!reach) return null;
+  const x = i % W, y = (i / W) | 0;
+  let least = 0;
+  for (let dy = -reach; dy <= reach; dy++) for (let dx = -reach; dx <= reach; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= W || ny >= H || dx * dx + dy * dy > reach * reach) continue;
+    least = Math.min(least, tide.drown[ny * W + nx]);
+  }
+  return least <= FINE ? { what: "near", level: least, km: Math.round(reach * CELL_KM / 10) * 10 } : null;
+}
+
 // A few words for the ground at a cell.
 export function describe(land, i) {
   const h = land.heights[i], r = land.rain[i];

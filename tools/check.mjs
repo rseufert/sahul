@@ -16,6 +16,7 @@ import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
+import * as Sky from "../js/sky.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -664,6 +665,91 @@ test("named places: a line on whose Country each is today, said of today and onl
 });
 
 function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.sea, w)); }
+
+test("the sky of a year, the sea's arrival and the lake in the gulf: worked out, and said to be", () => {
+  // Today's sky comes out as it is: the Cross 30 degrees from the pole, six degrees long, the Milky Way's heart up on winter evenings.
+  const now = Sky.reading(0, -33.7), old = Sky.reading(45000, -33.7), mid = Sky.reading(12000, -33.7);
+  assert.ok(Math.abs(now.pole - 30) < 1 && Math.abs(now.bar - 6) < 0.3 && now.season === 2 && now.cross === "never" && now.moved < 0.01);
+  // And the sums agree with what the pages say of the past and the future.
+  const greek = Sky.reading(2000, -33.7).pole, briton = Sky.reading(5500, -33.7).pole;
+  assert.ok(greek > 40 && greek < 43, "seen north of 40 degrees in Greek and Roman times: " + greek);
+  assert.ok(briton > 52, "seen from Britain in the fourth millennium BC: " + briton);
+  const alpha = Sky.STARS.find((s) => s.key === "alpha");
+  let near = [9, 0];
+  for (let y = 0; y >= -40000; y -= 100) { const a = Sky.starAt(alpha, y); if (a.far < near[0]) near = [a.far, -y]; }
+  assert.ok(near[0] > 0.85 && near[0] < 1 && near[1] > 23000 && near[1] < 29000, "Alpha Centauri nearest: " + near);
+  // Over the game's years the Cross is pulled out of shape and the nearer Pointer is far off and fainter.
+  assert.ok(old.bar > 8.5 && old.bar < 10 && old.moved > 20 && old.moved < 30 && old.mag > 0.9 && old.far > 7.5 && old.far < 9.5);
+  assert.ok(mid.pole > 55 && mid.cross === "sets" && mid.season === 0);
+  // The turn to the ground is a true turn, and the sky's south pole stands as high as the place is far south.
+  for (const [lat, season, time, years] of [[-33.7, 2, 0.9, 45000], [-12, 0, 0.1, 21000], [-42, 3, 0.5, 0]]) {
+    const m = Sky.matrix(lat, season, time, years);
+    const det = m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
+    assert.ok(Math.abs(det - 1) < 1e-9);
+    const pole = Sky.toGround([0, 0, -1], lat, Sky.turnAt(season, time));
+    assert.ok(Math.abs(pole[0]) < 1e-9 && Math.abs(pole[1] - Math.sin(-lat * Math.PI / 180)) < 1e-9 && pole[2] > 0);
+  }
+  // The Coalsack lies on the band, on the Cross's side of the heart.
+  assert.ok(Sky.COALSACK[0] < -0.9 && Sky.COALSACK[0] > -1.1 && Math.abs(Sky.COALSACK[1]) < 0.03);
+  // The words say what they are.
+  const sky = GENERAL.find((n) => n.at === "sky");
+  for (const spot of [{ year: 45000, lat: -33.7 }, { year: 12000, lat: -12 }, { year: 300, lat: -20 }, {}]) {
+    const said = sky.text(spot);
+    assert.ok(/Kamilaroi/.test(said) && /does not guess/.test(said), "the note keeps its own words");
+    if (spot.year >= 1000) assert.ok(/computed, not observed/.test(said) && /scattered for show/.test(said));
+  }
+  assert.ok(/About 45,000 years ago/.test(sky.text({ year: 45000, lat: -33.7 })) && /close to today/.test(sky.text({ year: 300, lat: -20 })));
+
+  // The sea: one pass over the heights says the same as the land of any sea.
+  const tide = L.tides(heights), cell = (lon, lat) => L.yOf(lat) * L.W + L.xOf(lon);
+  for (const sea of [-65, -20]) {
+    const land = L.build(heights, sea);
+    let bad = 0;
+    for (let i = 0; i < L.W * L.H; i++) if ((tide.drown[i] < sea ? 1 : 0) !== land.ocean[i]) bad++;
+    assert.equal(bad, 0, "sea " + sea);
+  }
+  const year = (lon, lat, reach) => { const f = L.fate(tide, cell(lon, lat), reach); return f ? [f.what, T.seaComes(f.level)] : null; };
+  const tas = year(146.5, -42), png = year(143, -6);
+  assert.ok(tas[0] === "island" && tas[1] > 8000 && tas[1] < 9000, String(tas));
+  assert.ok(png[0] === "island" && png[1] >= 6000 && png[1] <= 6250, String(png));
+  // The land is cut off in that year and not before.
+  for (const [lon, lat, when] of [[146.5, -42, tas[1]], [143, -6, png[1]]]) {
+    assert.ok(tide.bridge[cell(lon, lat)] >= T.seaAt(when + 100) && tide.bridge[cell(lon, lat)] < T.seaAt(when));
+  }
+  assert.equal(year(144.0, -39.85)[0], "island");                    // King Island
+  assert.equal(year(146.25, -18.37), null);                          // Hinchinbrook: never parted in these heights
+  assert.equal(year(130.8, -11.6), null);                            // the Tiwi Islands: parted by water too shallow to tell
+  assert.equal(year(131.04, -25.34, 3), null);                       // Uluru: the sea never comes
+  const wadj = SITES.find((s) => s.key === "wadjemup"), w = year(wadj.lon, wadj.lat);
+  assert.ok(w[0] === "under" && w[1] > 5500 && w[1] < 7000, String(w));
+  assert.equal(T.seaComes(5), undefined); assert.equal(T.seaComes(-90), undefined); assert.equal(T.seaComes(-60), T.seaComes(-60));
+  const line = T.seaWords({ what: "island", level: -23 }, 45000), after = T.seaWords({ what: "island", level: -23 }, 5000);
+  assert.ok(/^In the game the sea cuts this ground off from the mainland about 8,[0-9]00 years ago: /.test(line) && /not a survey\.$/.test(line), line);
+  assert.ok(/the sea cut this ground off/.test(after), after);
+  assert.ok(/comes within about 30 kilometres/.test(T.seaWords({ what: "near", level: -30, km: 30 }, 45000)));
+  assert.equal(T.seaWords(null, 45000), ""); assert.equal(T.seaWords({ what: "under", level: -100 }, 45000), "");
+
+  // The lake in the gulf is the hollow the heights hold, and the note gives its numbers as they are.
+  const start = L.build(heights, T.seaAt(45000)), gulf = SITES.find((s) => s.key === "carpentaria");
+  let cells = 0, km2 = 0, rim = -999, floor = 0, inRing = 0;
+  for (let y = L.yOf(-12.3); y <= L.yOf(-14.2); y++) for (let x = L.xOf(138.5); x <= L.xOf(139.8); x++) {
+    const i = y * L.W + x;
+    if (start.kind[i] !== L.LAKE) continue;
+    cells++; km2 += L.CELL_KM * L.CELL_KM * Math.cos(L.latOf(y) * Math.PI / 180);
+    rim = Math.max(rim, start.level[i]); floor = Math.min(floor, heights[i]);
+    if (siteAt(x, y) === gulf) inRing++;
+  }
+  assert.ok(inRing > cells * 0.6, "most of the lake lies inside the ring that tells of it: " + inRing + " of " + cells);
+  assert.ok(cells > 95 && km2 > 8400 && km2 < 9000 && rim === -36 && floor === -38, [cells, km2, rim, floor].join(" "));
+  assert.equal(Math.round(T.seaComes(-37) / 100) * 100, 9700);     // the rim of the larger hollow
+  const told = gulf.notes[0].text;
+  assert.ok(/8,700 square kilometres/.test(told) && /9,700 years ago/.test(told) && /37 metres/.test(told) && /not a survey/.test(told));
+  // The hills that are islands in later times: land at the start, each with its page.
+  for (const key of ["king", "aru", "torres", "hinchinbrook"]) {
+    const s = LANDMARKS.find((m) => m.key === key);
+    assert.ok(s && /Wikipedia/.test(s.notes[0].src) && start.ocean[cell(s.lon, s.lat)] === 0 && siteAt(L.xOf(s.lon), L.yOf(s.lat)) === s, key);
+  }
+});
 
 let failed = 0;
 for (const [name, run] of tests) {

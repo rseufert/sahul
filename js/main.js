@@ -15,12 +15,13 @@ const $ = (id) => document.getElementById(id);
 const game = $("game");
 
 let land, state, map, found, lived = new Map(), walk = null, last = 0;
-let heights, world, busy = false;
+let heights, world, worldYear, tide, busy = false;
 
 // The land as it is in a year: worked out again only when the sea, the rain
 // or the old lakes have changed.
 function setWorld(year) {
   const w = Time.worldAt(year);
+  worldYear = year;
   if (world && w.key === world.key) return false;
   world = w;
   land = wells(Land.build(heights, w.sea, w));
@@ -111,6 +112,8 @@ function place(hover) {
   const whose = todayOf(site, p);
   $("place").textContent = words;
   $("whose").textContent = whose; $("whose").hidden = !whose;
+  const tideLine = tide ? Time.seaWords(Land.fate(tide, i, site || p ? 3 : 0), state.year) : "";
+  $("tide").textContent = tideLine; $("tide").hidden = !tideLine;
   said.hidden = !p;
   if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
 }
@@ -139,6 +142,8 @@ function dreaming() {
     add("p", p.text);
     const sea = drowned(land, p);
     if (sea && sea.seaToday && sea.dryInGame) add("p", "Where the sea lies here today, the game has dry land.", "whose");
+    const came = p.sea && tide ? Time.seaWords(Land.fate(tide, Land.yOf(p.sea[1]) * Land.W + Land.xOf(p.sea[0])), worldYear) : "";
+    if (came) add("p", came, "whose");
     if (p.inland) {
       const km = Math.round(land.coastKm[Land.yOf(p.lat) * Land.W + Land.xOf(p.lon)] / 10) * 10;
       if (km >= 20) add("p", "Today this is on the coast. In the game the sea is about " + km + " kilometres away.", "whose");
@@ -584,6 +589,7 @@ function frame(now, manual) {
 
 async function start() {
   heights = await Land.loadHeights("data/elevation.png");
+  tide = Land.tides(heights);
   const saved = Band.load();
   setWorld(saved ? saved.year : Band.BEGINS);
   state = saved || Band.newGame(land);
@@ -635,7 +641,7 @@ async function start() {
     get world() { return world; },
     get busy() { return busy; },
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, record, book, Book, PLACES, sound,
+    go, walkIn, walkOut, begin, openDreaming, record, book, Book, PLACES, sound, place,
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };

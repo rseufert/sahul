@@ -1,6 +1,7 @@
 // Places the walk knows something about. Every line a note says has an
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
+import { words as skyWords } from "./sky.js";
 import { W, latOf, lonOf, xOf, yOf } from "./land.js";
 import { about, DINGO } from "./time.js";
 
@@ -91,14 +92,27 @@ export const LANDMARKS = [
     "Where Dry Creek meets the Maribyrnong River, three terraces have been made out in the river’s banks. A fireplace dug out here in 1971 gave charcoal about 31,000 years old, some 14,000 years after the game begins. The page read gives the place a name, Murrup Tamboore. The page for the suburb of Keilor says the Wurundjeri people lived in this area for about 40,000 years.",
     "Keilor archaeological site and Keilor, Victoria, Wikipedia", { today: "In later times, the country of the Wurundjeri people." }),
   mark("carpentaria", "the plain that is now the Gulf of Carpentaria", 139.5, -14, 130, "land",
-    "This flat country is the floor of what is now the Gulf of Carpentaria. When the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times. The page read gives the lake no dates and no size, so the game’s map does not draw it.",
-    "Cape York Peninsula, Wikipedia"),
+    "This flat country is the floor of what is now the Gulf of Carpentaria. Wikipedia says that when the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times, and that at the height of the cold a large, shallow lake filled the centre of the gulf. Neither page gives its size. The lake on the game’s map is only the hollow that the game’s heights hold here: about 8,700 square kilometres of water a metre or two deep, whose rim the game’s sea tops about 9,700 years ago. Those heights put the floor some 37 metres under today’s sea, where Wikipedia has the gulf mostly 55 to 66 metres deep, so the real lake was likely deeper and wider and the sea likely reached it sooner. The game’s heights, not a survey.",
+    "Cape York Peninsula and Gulf of Carpentaria, Wikipedia"),
   mark("bassian", "the plain between the mainland and Tasmania", 148, -40, 70, "land",
-    "This is the Bassian Plain, dry land that joins Tasmania to the mainland while the sea is low. People are thought to have reached Tasmania across it about 40,000 years ago. At the height of the cold, about 18,000 years ago, a large shallow lake lay in its middle. The sea covered the plain about 8,000 years ago and made Bass Strait.",
-    "Bass Strait, Wikipedia"),
+    "This is the Bassian Plain, dry land that joins Tasmania to the mainland while the sea is low. People are thought to have reached Tasmania across it about 40,000 years ago. At the height of the cold, about 18,000 years ago, a large shallow lake lay in its middle. The sea covered the plain about 8,000 years ago and made Bass Strait. The high ground here is Flinders Island in later times: Wikipedia says people first lived on it at least 35,000 years ago and that some remained until about 4,500 years ago.",
+    "Bass Strait and Flinders Island, Wikipedia"),
   mark("arafura", "the plain between Australia and New Guinea", 139, -10.3, 110, "land",
     "While the sea is low, the floors of the Arafura Sea, the Gulf of Carpentaria and Torres Strait make one wide, flat bridge of land between Australia and New Guinea. Most of the Arafura Sea is only 50 to 80 metres deep today. Torres Strait was last flooded about 8,000 years ago.",
     "Arafura Sea and Cape York Peninsula, Wikipedia"),
+  // Islands of later times, which stand as hills on the plain while the sea is low.
+  mark("king", "the rise that is now King Island", 144.0, -39.85, 25, "land",
+    "While the sea is low this is a rise on the plain that joins Tasmania to the mainland. Wikipedia says that bridge of land went under around 12,000 years ago and left it an island. A human skeleton found in a cave here in 1989 was dated to about 14,000 years ago, which the page takes to mean that the ancestors of Aboriginal Tasmanians passed through but did not stay for good. No one lived on the island when Europeans came to it.",
+    "King Island (Tasmania), Wikipedia"),
+  mark("aru", "the hills that are now the Aru Islands", 134.5, -6.2, 40, "land",
+    "Low hills on the great plain between Australia and New Guinea. Wikipedia says the Aru Islands were joined to both by land when the sea was lower in the ice ages. Alfred Russel Wallace came here in 1857, and the page says he saw that a bridge of land must have joined them to New Guinea in the ice age.",
+    "Aru Islands Regency and Sahul Shelf, Wikipedia"),
+  mark("torres", "the hills that are now the islands of Torres Strait", 142.2, -10.58, 40, "land",
+    "While the sea is low these are hills on a bridge of land that Wikipedia calls the Arafura Plain. It says many of the western islands of Torres Strait are the peaks of that bridge, left standing when the sea rose. One of its pages has the bridge going under about 12,000 years ago, and another has the strait last flooded about 8,000 years ago. The strait is very shallow today, 7 to 15 metres. People have lived on the islands for at least 2,500 years, the page says, and possibly much longer.",
+    "Torres Strait Islands, Torres Strait and Cape York Peninsula, Wikipedia"),
+  mark("hinchinbrook", "the range that is now Hinchinbrook Island", 146.25, -18.37, 20, "land",
+    "A rugged range on the coast. Wikipedia says it is an island only at times of high sea such as the present, and is thought to have been joined to the mainland by dry land for most of the past few million years. The channel that parts it today is a river valley, flooded after the last cold. The game’s heights are too coarse to part it from the mainland at all. The page says the island, which it also calls Pouandai, was first the home of the Biyaygiri people.",
+    "Hinchinbrook Island, Wikipedia", { today: "In later times, the country of the Biyaygiri people." }),
   // More named places, added with a line on whose Country each is today.
   mark("wadjemup", "Wadjemup, the hill that is now Rottnest Island", 115.52, -32.0, 15, "land",
     "A low hill of limestone, the remnant of old dune ridges. While the sea is low it stands on a sandy plain joined to the mainland, and at the sea’s lowest, about 18,000 years ago, it was a conspicuous hill high above that plain. People were here at least 17,000 years ago: a few artefacts of chert and calcrete have come from its old soils. The page read gives two dates for when the sea cut it off, about 7,000 and about 6,500 years ago, and says there is no sign and no oral tradition of people living on the island after that. Its Noongar name, Wadjemup, means place across the water where the spirits are. From 1838 to 1931 it was a prison for more than 3,600 Aboriginal people, and those who died there lie in the Wadjemup Aboriginal Burial Ground.",
@@ -207,8 +221,9 @@ GENERAL.push(
       + ". Each hand was held to the rock while wet ochre was sprayed around it from the mouth. The oldest dated hands like these are in a cave on Muna, an island on a likely way to Sahul, and are at least 67,800 years old. None in Australia has been dated as old as this camp, so the rock and its hands are the game's guess.",
     src: "Oktaviana and others 2026, Nature; First Peoples - State Relations, Victoria, \u201cAboriginal rock art\u201d" },
   { at: "sky", title: "The night sky",
-    text: "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. Kamilaroi and Euahlayi people, of what is now northern New South Wales, look to those dark spaces more than to the stars. The Kamilaroi name for the Emu is Gawarrgay, and how it sits through the year tells when to gather emu eggs and when to leave them. The Wiradjuri name is given as Gugurmin. The game draws the Milky Way and its dark lanes as the sky has them now, and leaves the emu to the people whose it is.",
-    src: "Star Stories of the Dreaming, Macquarie University 2014, from stories shared by their Kamilaroi and Euahlayi owners; Australian Aboriginal astronomy, Wikipedia" }
+    text: (spot) => (spot.year === undefined ? "On foot at night, this note gives the game’s sums for the sky of the year: where the Southern Cross stands, how long its bar is, and in which season the Milky Way rides highest. They are computed, not observed. "
+      : skyWords(spot.year, spot.lat) + " ") + "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. Kamilaroi and Euahlayi people, of what is now northern New South Wales, look to those dark spaces more than to the stars. The Kamilaroi name for the Emu is Gawarrgay, and how it sits through the year tells when to gather emu eggs and when to leave them. The Wiradjuri name is given as Gugurmin. The game draws the Milky Way and its dark lanes, and leaves the emu to the people whose it is. That reading is of the sky of later times. How the sky of the game’s years was read, the game does not guess.",
+    src: "Star Stories of the Dreaming, Macquarie University 2014, from stories shared by their Kamilaroi and Euahlayi owners; Australian Aboriginal astronomy, Wikipedia; for the sums, Axial precession and the pages of the six stars, Wikipedia" }
 );
 
 const TODAY = " Nothing the game has read gives it a fossil record, so this is today's animal in today's range.";

@@ -715,9 +715,9 @@ of any rock face.
   years ago.
 - **The game's own.** The Milky Way in the game is a likeness: a band of
   faint stars with a dark patch and a dark rift left out, and six bright
-  stars for the Cross and the Pointers. It is the sky as it is now. The
-  nearer stars stood elsewhere 45,000 years ago, and the game does not
-  work that out. The ochre by every fire is the game's guess outside the
+  stars for the Cross and the Pointers. Since 10 December 2026 the game
+  turns that sky to its year and moves those six stars by their own drift:
+  see "The sky of each year" below. The ochre by every fire is the game's guess outside the
   north.
 
 ### Song
@@ -1577,6 +1577,166 @@ does not say.
 - **Read and not used:** Kutikina Cave (no ages on its page, and it lies
   within Warreen's ring); Carnarvon Gorge (no dates and no people named);
   the Ivane Valley (no page).
+
+## The sky of each year, the sea's arrival, and the lake in the gulf
+
+Added on 10 December 2026. Rick asked what else could safely be worked
+out, and the rule agreed was: physics and geometry can be interpolated,
+people cannot. Everything in this section is a sum the game does
+(`js/sky.js`, `tides` and `fate` in `js/land.js`, `seaComes` in
+`js/time.js`) from figures on pages read. Every page is Wikipedia, so every
+figure is **Secondary**. Nothing here says what anyone saw, thought or did.
+
+### The sky of each year
+
+- **The turning of the Earth's axis.** "Axial precession", Wikipedia: the
+  axis has "a cycle of approximately 26,000 years", and "At present, the
+  rate of precession corresponds to a period of 25,772 years". The poles
+  trace a circle "with an angular radius of about 23.4°".
+  <https://en.wikipedia.org/wiki/Axial_precession>
+  "Milankovitch cycles", Wikipedia: the tilt "varies between 22.1° and
+  24.5°, over a cycle of about 41,000 years".
+  <https://en.wikipedia.org/wiki/Milankovitch_cycles>
+- **The game's own.** It turns the axis at one steady rate, 25,772 years to
+  a turn, with the tilt held at 23.44 degrees. The real rate and tilt both
+  vary, so the sum is rough, and rougher further back: at 45,000 years the
+  axis has gone round one and three-quarter times, and an error of two in a
+  hundred in the rate moves the sky some twelve degrees.
+- **The six stars.** Position, drift across the sky, parallax, speed toward
+  or away from us and brightness, from the infobox of each star's page:
+  "Acrux", "Mimosa (star)", "Gacrux", "Delta Crucis", "Alpha Centauri" and
+  "Beta Centauri", Wikipedia. Alpha Centauri is two stars: the game uses the
+  mean of the two drifts (which gives 6.17 arcminutes a century, against the
+  page's "about 6.1 arcmin each century" for their centre) and the page's
+  "around 22.4 km/s ... towards the Solar System". Each star is moved in a
+  straight line. "Proper motion", Wikipedia, says only that "such
+  constellations change shape, albeit very slowly"; the sizes of the
+  changes are the game's sums.
+- **The Milky Way.** Its pole and centre from "Galactic coordinate system",
+  Wikipedia (12h 51.4m, +27.13°; 17h 45.6m, −28.94°). The Coalsack from
+  "Coalsack Nebula", Wikipedia (12h 50m, −62° 30′; 7° by 5°).
+- **Checks against the pages.** The sums give today's Cross 30 degrees from
+  the pole and six degrees long, with the Milky Way's centre highest on
+  winter evenings. Two thousand years ago they put the Cross 41 degrees
+  from the pole, so in sight up to about 41 degrees north: the Mimosa page
+  says it "was visible north of 40°" to the Greeks and Romans. They put
+  Alpha Centauri nearest the Sun 27,800 years from now at 0.96 parsecs: its
+  page says 0.90 parsecs "By about 26,700 CE", or "in 27,000 AD". The game's
+  sum is about a tenth off that, which is a fair measure of its roughness.
+- **One disagreement, left unsaid in the game.** The "Crux" page says the
+  Cross will reach "up to 67° south declination". The game's sum has it
+  pass about 74 degrees south. The game states neither.
+- **What the note on foot says for 45,000 years ago**, all computed: the
+  Cross 27 degrees from the pole (30 today); its long bar 9 degrees (6
+  today), because Gacrux drifts a quarter of an arcsecond a year; Alpha
+  Centauri 24 degrees from its place today, 8.5 light-years off and about
+  a magnitude and a half fainter; the Milky Way's centre highest on spring
+  evenings. Around 12,000 years ago the Cross stands 60 degrees from the
+  pole and rises and sets from every part of the land.
+- **The other stars are scattered for show.** Only the Cross, the Pointers
+  and the Milky Way are placed. The Sun's path on foot is still the same in
+  every season and at every latitude; the stars are not.
+- **What is not said.** The Emu in the dark lanes is Kamilaroi and Euahlayi
+  knowledge of the sky of later times. Its season in the sky was different
+  in other ages, by these sums. The game draws no conclusion from that
+  about anyone, and says in the note that it does not guess how the sky of
+  its years was read.
+
+### When the sea comes
+
+- **The sum.** For every cell the heights fix two numbers: the height the
+  sea must pass to reach it, and the height the sea must pass to cut it
+  off from the middle of the mainland. `seaComes` then gives the year the
+  game's rising sea first stands above that height, after its lowest at
+  21,000 years ago. The map's panel says it for any ground the sea will
+  cover or cut off, and for a named place the sea comes within about 30
+  kilometres of. The check confirms the two numbers agree with the land the
+  game builds at any sea level.
+- **Every such line ends "the game's sea on the game's heights, not a
+  survey".** Water shallower than four metres is finer than nine-kilometre
+  cells of whole metres can tell, and gets no year: that leaves out the
+  Tiwi Islands, Groote Eylandt and Port Phillip.
+- **The game's sea floor is too shallow where it can be checked.** The
+  heights make the middle of the Gulf of Carpentaria 37 metres deep.
+  "Gulf of Carpentaria", Wikipedia: "The general depth is between 55 and 66
+  metres ... with a maximum depth of 69 metres".
+  <https://en.wikipedia.org/wiki/Gulf_of_Carpentaria> The tiles the heights
+  come from say 37 at that spot, so this is the data and not the game's
+  resampling. The game's sea therefore likely arrives later than the real
+  sea did. The About page says so.
+- **The game's years beside the published ones.**
+
+  | Place | The game | Published, and where |
+  |---|---|---|
+  | Tasmania cut off | 8,400 | about 8,000, and about 14,000 ("Bass Strait", "Prehistory of Australia") |
+  | King Island | 8,400 | the bridge "submerged around 12,000 years ago" ("King Island (Tasmania)") |
+  | New Guinea cut off | 6,100 | "around 8,000 years ago" ("Cape York Peninsula"); "approximately 12,000 years ago" ("Torres Strait Islands") |
+  | The Aru Islands | 9,600 | no date on the page |
+  | Wadjemup covered or cut off | 6,100 | about 7,000 and about 6,500 ("Rottnest Island") |
+  | Spencer Gulf, at the marked spot | 7,700 | 9,550 to 12,450 (Nunn and Reid, for the account) |
+  | Off Fitzroy Island, at the marked spot | 9,400 | 10,000 to 13,000 (Nunn and Reid) |
+  | Off Kangaroo Island, at the marked spot | 10,100 | 9,800 to 10,650 (Nunn and Reid) |
+  | Between the Tiwi Islands and the mainland, at the marked spot | 7,500 | 8,200 to 9,650 (Nunn and Reid) |
+  | Kangaroo Island cut off | never parted in these heights | "around 10,000 years ago" ("Kangaroo Island") |
+  | The Tiwi Islands cut off | no year given | "an estimated 8,200 to 9,650 years ago" ("Tiwi Islands") |
+  | Hinchinbrook Island | never parted in these heights | parted only "at times of high sea-level such as the present" |
+
+### Islands of later times, as hills
+
+- **King Island.** "originally part of a land bridge linking Tasmania with
+  the Australian mainland, which was submerged around 12,000 years ago"; a
+  skeleton "dated to approximately 14,000 years ago", "suggesting that the
+  area was traversed by the ancestors of Aboriginal Tasmanians but not
+  permanently inhabited"; "uninhabited at the time of European discovery".
+  The page's two dates do not sit easily together, and the note gives both.
+  <https://en.wikipedia.org/wiki/King_Island_(Tasmania)>
+- **Flinders Island**, in the note for the Bassian Plain: "first inhabited
+  at least 35,000 years ago"; "A population remained until about 4,500
+  years ago". The page's cause for that end is not repeated.
+  <https://en.wikipedia.org/wiki/Flinders_Island>
+- **The Aru Islands.** "connected to Australia and New Guinea by land when
+  sea levels were lower during the ice ages"; Wallace visited in 1857.
+  <https://en.wikipedia.org/wiki/Aru_Islands_Regency> "Sahul Shelf",
+  Wikipedia: "The Arafura Shelf formed a land bridge between Australia, New
+  Guinea, and the Aru Islands". <https://en.wikipedia.org/wiki/Sahul_Shelf>
+- **The islands of Torres Strait.** The strait "was previously part of a
+  land bridge known as the Arafura Plain"; "Many of the western Torres
+  Strait Islands are the remaining peaks of this land bridge"; submerged
+  "approximately 12,000 years ago".
+  <https://en.wikipedia.org/wiki/Torres_Strait_Islands> "Torres Strait",
+  Wikipedia: "very shallow (water depth of 7 to 15 m)"; "inhabited by humans
+  for at least 2,500 years and possibly much longer".
+  <https://en.wikipedia.org/wiki/Torres_Strait> No line on whose Country:
+  the parts read do not put it in words the game could use.
+- **Hinchinbrook Island.** "only separated from the mainland at times of
+  high sea-level such as the present"; "The channel is the valley of the
+  Herbert River flooded following the last glacial period"; "Hinchinbrook
+  Island or Pouandai was originally inhabited by the indigenous Biyaygiri
+  people". The line reads "In later times", by the rule above. What the
+  page says befell them after 1788 is not in the note.
+  <https://en.wikipedia.org/wiki/Hinchinbrook_Island>
+- **Read and not used.** "Kangaroo Island" (people there "as long ago as
+  16,000 years", gone from the record after it became an island, perhaps
+  "as recently as 2000 years ago"): the island is already a place on the
+  Dreaming page, and the game's heights never part it, so no hill is
+  marked. "Groote Eylandt": nothing on the sea's rise in the part read.
+
+### The lake in the gulf
+
+- "Gulf of Carpentaria", Wikipedia: dry land "at the peak of the last ice
+  age 18,000 years ago", when "a large, shallow lake occupied the centre of
+  what is now the Gulf". "Cape York Peninsula", Wikipedia: "an enormous
+  freshwater lake (Lake Carpentaria)". Neither gives a size or a date for
+  its end.
+- **The game's own.** The map draws the hollows the heights hold in the
+  middle of the gulf: about 8,700 square kilometres, a metre or two deep,
+  with a rim 37 metres under today's sea, which the game's sea tops about
+  9,700 years ago. The game's rule fills a hollow to its rim, so this is
+  the most those heights could hold, in every year until the sea comes. It
+  is not a reconstruction. With the true floor some 20 to 30 metres lower,
+  the real lake was likely deeper and wider and was reached sooner. The
+  note at the place says all of this. Before this date the note wrongly
+  said the map did not draw the lake.
 
 ## What is left out, and why
 

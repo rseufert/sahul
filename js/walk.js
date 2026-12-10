@@ -13,6 +13,7 @@ import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
 import { placeNear, artNote, extraNote, todayOf } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
+import * as Sky from "./sky.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
 const EYE = 1.62, DAY = 480;         // seconds of play to a day
@@ -186,6 +187,7 @@ const THROW = 19;                 // metres a second: the game's guess, see SOUR
 
 export function createWalk(canvas, hud, sound, on) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "low-power" });
+  renderer.localClippingEnabled = true;      // the stars are cut off at the horizon
   renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap;       // hard edges, like the rest of it
@@ -343,44 +345,51 @@ export function createWalk(canvas, hud, sound, on) {
     };
     const disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture("sun", Art.sun), alphaTest: 0.5, fog: false, depthWrite: false }));
     disc.scale.set(90, 90, 1); sc.add(disc);
-    const starAt = new Float32Array(600 * 3);
-    for (let s = 0; s < 600; s++) {
-      const a = rand() * 6.283, e = Math.asin(rand() * 0.98 + 0.02);
-      starAt[s * 3] = Math.cos(a) * Math.cos(e) * 1300; starAt[s * 3 + 1] = Math.sin(e) * 1300; starAt[s * 3 + 2] = Math.sin(a) * Math.cos(e) * 1300;
+    // The stars turn about the sky's pole through the night. The Cross, the
+    // Pointers and the Milky Way stand where js/sky.js works them out for
+    // this year; the other stars are scattered for show.
+    const heavens = new THREE.Group(); heavens.matrixAutoUpdate = false; sc.add(heavens);
+    const horizon = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);            // nothing shows below it
+    const dots = (size, colour, more) => new THREE.PointsMaterial(Object.assign({ color: colour, size, sizeAttenuation: false, fog: false,
+      transparent: true, opacity: 0, depthWrite: false, clippingPlanes: [horizon] }, more));
+    const scatter = new Float32Array(1100 * 3);
+    for (let s = 0; s < 1100; s++) {
+      const a = rand() * 6.283, up = rand() * 2 - 1, flat = Math.sqrt(1 - up * up);
+      scatter[s * 3] = Math.cos(a) * flat * 1300; scatter[s * 3 + 1] = up * 1300; scatter[s * 3 + 2] = Math.sin(a) * flat * 1300;
     }
     const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starAt, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
-    stars.frustumCulled = false; stars.renderOrder = -3; sc.add(stars);
+    starGeo.setAttribute("position", new THREE.BufferAttribute(scatter, 3));
+    const stars = new THREE.Points(starGeo, dots(1.5, 0xffffff));
+    stars.frustumCulled = false; stars.renderOrder = -3; heavens.add(stars);
 
-    // The Milky Way: a band of faint stars with its dark lanes left out, the
-    // dark patch by the Southern Cross at one end. Drawn as the sky is now.
-    const zen = new THREE.Vector3(0, 1, 0), pole = new THREE.Vector3(0.9, 0.3, 0.3).normalize();
-    const ga = new THREE.Vector3().crossVectors(pole, zen).normalize(), gb = new THREE.Vector3().crossVectors(ga, pole).normalize();
-    if (gb.y < 0) gb.negate();
-    const galaxy = (t, d) => new THREE.Vector3().addScaledVector(ga, Math.cos(t) * Math.cos(d))
-      .addScaledVector(gb, Math.sin(t) * Math.cos(d)).addScaledVector(pole, Math.sin(d));
-    const heart = 1.75, sack = heart - 1.31, sackD = -0.035, faint = [];
-    for (let tries = 0; tries < 9000; tries++) {
-      const t = 0.03 + rand() * 3.08, near = Math.exp(-Math.pow((t - heart) / 0.7, 2));
+    // The Milky Way: a band of faint stars with its dark lanes left out, and
+    // the dark patch by the Southern Cross. `t` runs along the band from its heart.
+    const [sack, sackD] = Sky.COALSACK, faint = [];
+    for (let tries = 0; tries < 17000; tries++) {
+      const t = (rand() * 2 - 1) * Math.PI, near = Math.exp(-Math.pow(t / 0.7, 2));
       if (rand() > 0.3 + 0.7 * near) continue;
-      const d = (rand() + rand() + rand() - 1.5) * 1.15 * (0.09 + 0.07 * Math.exp(-Math.pow((t - heart) / 0.5, 2)));
+      const d = (rand() + rand() + rand() - 1.5) * 1.15 * (0.09 + 0.07 * Math.exp(-Math.pow(t / 0.5, 2)));
       if (Math.hypot(t - sack, d - sackD) < 0.062) continue;                       // the dark patch
-      if (t > sack + 0.08 && t < heart + 0.35
+      if (t > sack + 0.08 && t < 0.35
         && Math.abs(d - 0.03 * Math.sin((t - sack) * 5)) < 0.02 + 0.022 * smooth((t - sack) / 1.2)) continue;   // the dark rift
-      const v = galaxy(t, d);
-      if (v.y > 0.02) faint.push(v.x * 1290, v.y * 1290, v.z * 1290);
+      const v = Sky.galactic(t, d);
+      faint.push(v[0] * 1290, v[1] * 1290, v[2] * 1290);
     }
     const milkyGeo = new THREE.BufferGeometry();
     milkyGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(faint), 3));
-    const milky = new THREE.Points(milkyGeo, new THREE.PointsMaterial({ color: 0xcfd6ee, size: 1, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
-    milky.frustumCulled = false; milky.renderOrder = -3; sc.add(milky);
-    const brightAt = [[-0.15, 0], [-0.05, 0.01], [-0.105, 0.05], [-0.095, -0.035], [0.13, 0], [0.2, -0.01]]
-      .flatMap(([t, d]) => galaxy(sack + t, sackD + d).multiplyScalar(1280).toArray());
+    const milky = new THREE.Points(milkyGeo, dots(1, 0xcfd6ee));
+    milky.frustumCulled = false; milky.renderOrder = -3; heavens.add(milky);
+    // The Southern Cross and the two Pointers, each where its own drift has it in this year.
+    const brightAt = [], brightHue = [];
+    for (const one of Sky.STARS) {
+      const was = Sky.starAt(one, spot.year || 0), lit = clamp(1.15 - 0.22 * (was.mag + 0.3), 0.35, 1);
+      brightAt.push(was.at[0] * 1280, was.at[1] * 1280, was.at[2] * 1280); brightHue.push(lit, lit, lit);
+    }
     const brightGeo = new THREE.BufferGeometry();
     brightGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(brightAt), 3));
-    const bright = new THREE.Points(brightGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0, depthWrite: false }));
-    bright.frustumCulled = false; bright.renderOrder = -3; sc.add(bright);
+    brightGeo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(brightHue), 3));
+    const bright = new THREE.Points(brightGeo, dots(4, 0xffffff, { vertexColors: true }));
+    bright.frustumCulled = false; bright.renderOrder = -3; heavens.add(bright);
     const eye = { up: false };           // looking up at a dark sky
 
     // Plants: how many of each, by how wet the country is.
@@ -757,7 +766,7 @@ export function createWalk(canvas, hud, sound, on) {
       notes.push(made);
     }
 
-    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
@@ -834,11 +843,14 @@ export function createWalk(canvas, hud, sound, on) {
     w.moon.material.opacity = y > 0.02 ? 0.5 : 1;
     const toSun = dir.clone().sub(md).applyQuaternion(camera.quaternion.clone().invert());
     w.moon.material.rotation = Math.atan2(toSun.y, toSun.x);
-    w.stars.position.copy(camera.position);
+    const sm = Sky.matrix(w.spot.lat, w.spot.season, w.time, w.spot.year || 0), eyeAt = camera.position;
+    w.heavens.matrix.set(sm[0], sm[1], sm[2], eyeAt.x, sm[3], sm[4], sm[5], eyeAt.y, sm[6], sm[7], sm[8], eyeAt.z, 0, 0, 0, 1);
+    w.heavens.matrixWorldNeedsUpdate = true;
+    w.horizon.constant = -(eyeAt.y + 26);
     const dark = clamp(-y * 5, 0, 1), seen = dark * (1 - over) * (1 - 0.45 * moonlight);
     w.stars.material.opacity = seen;
-    w.milky.position.copy(camera.position); w.milky.material.opacity = seen * 0.7;
-    w.bright.position.copy(camera.position); w.bright.material.opacity = seen;
+    w.milky.material.opacity = seen * 0.7;
+    w.bright.material.opacity = seen;
     w.eye.up = dark > 0.6 && over < 0.5 && me.pitch > 0.35;
     if (w.eagle) {
       w.eagle.visible = y > 0.05 && wx.kind !== "rain";

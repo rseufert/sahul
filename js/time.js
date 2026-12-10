@@ -42,6 +42,28 @@ export const rainAt = (year) => Math.round(along(RAIN, year) * 50) / 50;
 export const coolAt = (year) => (year >= 16000 ? 9 : year <= 10000 ? 0 : Math.round(9 * (year - 10000) / 6000));
 export const DINGO = 4000;        // years ago: the dingo is on the mainland from now
 
+// The year the rising sea first stands above a height, after its lowest.
+// Nothing for ground the sea never passes, or that is already under it when
+// the game begins.
+export function seaComes(level) {
+  if (!(level < 0) || seaAt(45000) > level) return undefined;
+  for (let year = 21000; year >= 0; year -= 50) if (seaAt(year) > level) return year;
+  return undefined;
+}
+
+// A line for the map: what the game's sea does to a place, and when. `fate`
+// is from js/land.js. The year is the game's own, from its sea and its
+// heights, and the line says so.
+export function seaWords(fate, year) {
+  const when = fate && seaComes(fate.level);
+  if (when === undefined || when === false || fate === null) return "";
+  const said = "about " + (Math.round(when / 100) * 100).toLocaleString("en") + " years ago", past = year !== undefined && year <= when;
+  const what = fate.what === "under" ? (past ? "covered this ground " : "covers this ground ")
+    : fate.what === "island" ? (past ? "cut this ground off from the mainland " : "cuts this ground off from the mainland ")
+    : (past ? "came" : "comes") + " within about " + fate.km + " kilometres of here ";
+  return "In the game the sea " + what + said + ": the game\u2019s sea on the game\u2019s heights, not a survey.";
+}
+
 // The Willandra Lakes: full of deep fresh water until 19,000 years ago.
 export const lakesAt = (year) => year > 19000;
 

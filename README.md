@@ -159,6 +159,18 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     said of today or of later times, never of the game's years, and is
     left off where the pages name no people or disagree.
 
+22. **Three things worked out: the sky, the sea's arrival, the lake in the
+    gulf.** The rule: physics and geometry can be interpolated, people
+    cannot. At night on foot the sky is turned to its year (`js/sky.js`):
+    the Southern Cross, the Pointers and the Milky Way stand where the
+    turning of the Earth's axis and each star's own drift put them, and the
+    note gives the figures. The map's panel says when the game's sea
+    covers a piece of ground, cuts it off, or comes near a named place.
+    Four islands of later times are ringed as hills on the plain. The lake
+    in the Gulf of Carpentaria is the hollow the heights hold, and its note
+    says so. Each is labelled as computed, and `SOURCES.md` sets the game's
+    years beside the published ones.
+
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 
