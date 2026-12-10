@@ -124,7 +124,7 @@ test("the band cannot walk on water or across the sea", () => {
 });
 
 test("every marked place names a people and a source, and stands on land in the game", () => {
-  assert.equal(PLACES.length, 9);
+  assert.equal(PLACES.length, 10);
   assert.equal(PLACES.filter((p) => p.art).length, 2);
   for (const p of PLACES) {
     assert.ok(p.whose && p.text && p.src, p.key);

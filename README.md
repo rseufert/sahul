@@ -44,9 +44,9 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    about one place in three of the dry country. The game's season is inside
    its dated record, near the end.
 5. **The Dreaming.** A page that says what the Dreaming is, in the words of
-   First Nations sources, and what the game will not do. Seven places on the
-   map are marked with a diamond: at each, who has said what in public, and
-   the source. Four are coasts that are sea today and dry land in the game.
+   First Nations sources, where the English word comes from, and what the
+   game will not do. Places on the map are marked with a diamond: at each,
+   who has said what in public, and the source. Four are coasts that are sea today and dry land in the game.
    By any fire there is one more thing to look at, on how the Dreaming is
    passed on. The game tells no stories.
 6. **More of the living country.** Diprotodon, Procoptodon, the thylacine

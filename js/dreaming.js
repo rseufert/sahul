@@ -52,6 +52,17 @@ export const PLACES = [
   }
 ];
 
+// A place told of in print by a woman of a neighbouring people. One line of
+// what she says is given, in her words, and the rest is left to her book.
+PLACES.push(
+  {
+    key: "wilgiemia", name: "Wilgie Mia", lon: 117.65, lat: -26.967,
+    whose: "A place of great meaning to the Wajarri Yamatji people and their neighbours. The account here is from Joan Martin (Yaarna), a Widi woman.",
+    text: "A hill of red ochre in the Weld Range, near Cue: the largest and deepest old Aboriginal ochre mine in Australia. The page read says it has been worked for 27,000 to 40,000 years, and does not say how that is known, so it may not have been opened in this season. Joan Martin, who was taught the old stories by her mother, her uncle and her aunt, says of it: “The red ochre is the blood of that red kangaroo.” She says people came from Queensland for it. She tells more in her book, and some she chooses not to tell.",
+    src: "Joan Martin (Yaarna): A Widi Woman, as told to Bruce Shaw, Aboriginal Studies Press 2011, chapter 6; Wilgie Mia, Wikipedia"
+  }
+);
+
 // Places where the art itself can be seen today. The game draws none of it.
 PLACES.push(
   {

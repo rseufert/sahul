@@ -180,6 +180,59 @@ papers themselves were not read.
   Ground, "The Dreaming", written by the Common Ground team, published
   27 May 2019. Common Ground describes itself as a First Nations
   not-for-profit. <https://www.commonground.org.au/article/the-dreaming>
+- **Where the English word comes from: "dream times" first in print in
+  1896, in the report of the Horn Scientific Expedition, as Gillen's
+  rendering of Alcheringa; Carl Strehlow's answer that the word did not mean
+  dream; Stanner's choice of "The Dreaming" in 1953.** **Secondary:** Colin
+  Dean, *The Australian Aboriginal 'Dreamtime' (Its History, Cosmogenesis
+  Cosmology and Ontology)*, Gamahucher Press, West Geelong, 1996, pages 12
+  to 18, from a copy Rick supplied on 10 December 2026; and "The Dreaming",
+  Wikipedia, which gives Gillen's and Spencer's first names, the spelling
+  Arrernte, and Strehlow's Arrernte contacts explaining altjira as eternal
+  and without beginning. Dean notes that another writer gives the first use
+  to a German missionary at Hermannsburg. Dean and Stockton date Stanner's
+  essay 1953; Common Ground gives 1956. The game's page says only "the essay
+  named below".
+  <https://en.wikipedia.org/wiki/The_Dreaming>
+- **"Dreaming" as a mistranslation of an Arrernte phrase better put as
+  originating from eternity (citing T. G. H. Strehlow 1978); that Aboriginal
+  people in many areas prefer "the Law".** Eugene Stockton, "The Dreaming in
+  Australian Aboriginal culture", *The Way*, pages 148-156. The copy gives
+  no volume or year. Stockton is described there as a priest who has also
+  been an archaeologist. From a copy Rick supplied.
+  <https://www.theway.org.uk/Back/40Stockton.pdf>
+- **What the game does not take from those two.** Dean's book is
+  self-published and of its time. It retells creation stories region by
+  region from early ethnographies, and it passes judgement on Aboriginal
+  thought in words the game will not repeat. Only its history of the English
+  word is used, and that is checked against a second page. Stockton writes
+  as a Catholic priest and reads the Dreaming through Christian theology.
+  Only his two points about the word are used. His account of dadirri, the
+  deep listening described by Miriam-Rose Ungunmerr, is left for her own
+  writing to tell.
+- **Wilgie Mia: in the Weld Range near Cue; the largest and deepest historic
+  Aboriginal ochre mine in Australia; in use for 27,000 to 40,000 years;
+  significant and sacred to the Wajarri Yamatji people and their neighbours;
+  the ochre said to be the blood of a red kangaroo; on the National Heritage
+  List since 2011.** **Secondary:** "Wilgie Mia", Wikipedia, which gives no
+  dating method for the age. The game's position is the page's, 26.967
+  degrees south and 117.650 east.
+  <https://en.wikipedia.org/wiki/Wilgie_Mia>
+- **Joan Martin's telling: taught by her Uncle Tom, her mother and her Aunty
+  Eva; "Wilgi Mia" at Cue, with Widi country next to Cue and going east; the
+  red ochre as the blood of the red kangaroo; people coming from Queensland
+  for it; one story she says she will not go into.** *Joan Martin (Yaarna):
+  A Widi Woman*, as told to Bruce Shaw, Aboriginal Studies Press (AIATSIS),
+  2011, chapter 6, "Dreaming stories", pages 76-80, read from the
+  publisher's sample chapter, which Rick supplied. The title and publisher
+  are from the AIATSIS shop page. The game quotes one sentence of hers, of
+  ten words, and points to the book for the rest.
+  <https://shop.aiatsis.gov.au/products/joan-martin-yaarna>
+- **What the game does not take from that chapter.** She tells of a stone in
+  the lake now called Lake Moore, of the snake Beemarra and its track, of
+  the echidna, and of the Bungarra and the Emu. The game retells none of
+  them and marks none of their places. She says that only special people
+  would see the stone, and that part of the snake's story is not for telling.
 - **Tjukurpa: the foundation of Anangu culture, law and "religious
   philosophy"; not written down; passed on to the right people; the secret
   and sacred parts stay with senior Anangu; much is shared with visitors;
@@ -287,12 +340,64 @@ papers themselves were not read.
   Scorpius; Gugurmin as the Wiradjuri name.** **Secondary:** "Australian
   Aboriginal astronomy", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_Aboriginal_astronomy>
+- **Kamilaroi and Euahlayi sky knowledge: the dark spaces of the Milky Way
+  matter more than the stars; the Emu in the sky is Gawarrgay in Kamilaroi;
+  it first shows in the evening in April and May, seeming to run, when emus
+  breed and eggs begin to be gathered; in June and July it sits on the nest
+  and eggs are still gathered; in August it can look like two eggs, a sign
+  that they are hatching and should be left; the peoples' country is in the
+  north-centre and north-west of New South Wales.** *Star Stories of the
+  Dreaming: Astronomy of the Kamilaroi and Euahlayi Peoples and their
+  neighbours*, a study guide for schools, Macquarie University 2014, revised
+  2017. Its stories are by Robert Fuller from his MPhil project, and it says
+  they were made available by their owners or responsible persons: Ghillar
+  Michael Anderson, Greg Griffiths, Rhonda Ashby, Lachie Dennis, Paul
+  Gordon, Brenda McBride and Jason Wilson, whose intellectual property they
+  remain. Read in full from a copy Rick supplied on 10 December 2026. A copy
+  is hosted by the New South Wales Department of Education.
+  <https://new.schoolsequella.det.nsw.edu.au/file/757400a6-bfa1-4286-80a6-09958dab2ade/1/8351.zip/indigenous-astronomy-guide.pdf>
+- **What the game does not take from that guide.** It tells stories of
+  Baiame, the Southern Cross, the Pleiades, the Sun, the Moon and more. The
+  game retells none of them, draws no figure in its sky, and says nothing of
+  the ceremony the guide ties the Emu to. It takes only the reading of the
+  season, which the guide offers for teaching. This is knowledge recorded in
+  this century. Nothing dates it, and the game does not place it 45,000
+  years ago.
 - **The game's own.** The Milky Way in the game is a likeness: a band of
   faint stars with a dark patch and a dark rift left out, and six bright
   stars for the Cross and the Pointers. It is the sky as it is now. The
   nearer stars stood elsewhere 45,000 years ago, and the game does not
   work that out. The ochre by every fire is the game's guess outside the
   north.
+
+### Song
+
+- **The oldest recordings named: wax cylinders made in March and April 1901
+  at Stevenson's Creek and Charlotte Waters by Baldwin Spencer with F. J.
+  Gillen; 36 cylinders, of which 8 cracked in transit; more in 1912 at the
+  Katherine River, Oenpelli and Bathurst Island; an earlier set, of a singer
+  from Tasmania, played to the Royal Society of Tasmania in 1899; singing
+  that with few exceptions begins on the highest note and ends on the
+  lowest; sticks, boomerangs struck together two to a player, clapping, and
+  thuds that may be stamping; the wooden trumpet or didjeridu, which Spencer
+  called a conch, heard in the 1912 recordings from the north; the argument
+  that the trumpet is a later comer than sticks and boomerangs and came in
+  from the north; 14 transcribed examples.** Alice M. Moyle 1959, "Sir
+  Baldwin Spencer's Recordings of Australian Aboriginal Singing", *Memoirs
+  of the National Museum of Victoria* 24: 7-36, read in full from a copy
+  Rick supplied on 10 December 2026. Gillen's first name is from "The
+  Dreaming", Wikipedia. Because of the 1899 cylinders, the game says "among
+  the oldest" and not "the oldest".
+  <https://doi.org/10.24199/j.mmv.1959.24.01>
+- **Why the game plays none of it.** The paper writes out melodies from the
+  cylinders. They are songs of named peoples, and its own list includes
+  songs of initiation, of mourning, of rain-making and one it calls sacred.
+  The Arts Law Centre's guidance on cultural property, given above for
+  pictures, names songs and sound recordings among the forms it covers. The game has no one's consent, so it plays
+  none of these melodies, makes no music in their likeness, and gives none
+  of the song titles. It has no didjeridu, sticks or boomerangs either:
+  nothing dates any of them to the game's season. The paper is of 1959 and
+  uses words for people that the game does not repeat.
 
 ## Hands and the record
 
@@ -450,26 +555,37 @@ animal in today's range, and each note on foot says so.
   crevices and under rocks; leg span up to 15 centimetres.** Australian
   Museum, "Huntsman Spiders".
   <https://australian.museum/learn/animals/spiders/huntsman-spiders/>
-- **Kites at fires.** Black kites are drawn to smoke and fire and take
-  escaping prey; whistling kites hover over the edges of grass fires for the
-  same reason. Black kites, whistling kites and brown falcons are reported
-  to pick up burning sticks and drop them on unburnt ground to flush prey,
-  in northern Australia. The paper is Bonta, Gosford, Eussen, Ferguson,
-  Loveless and Witwer 2017, "Intentional Fire-Spreading by 'Firehawk'
-  Raptors in Northern Australia", Journal of Ethnobiology 37(4): 700-718.
-  **Secondary:** the paper itself could not be read (its page returned
-  nothing, and two press releases are gone). Everything here is from
-  Wikipedia's pages on the three birds, one of which quotes Audubon magazine
-  that the evidence is testimony from firefighters and Aboriginal people,
-  fourteen first-hand accounts, and that it has not been filmed.
-  <https://en.wikipedia.org/wiki/Black_kite>
-  <https://en.wikipedia.org/wiki/Whistling_kite>
-  <https://en.wikipedia.org/wiki/Brown_falcon>
-- **What the game does not say about the fire birds.** The knowledge of
-  these birds is held by Aboriginal peoples of the north. No page read here
-  says which peoples, or how they hold it, so the game names no one and
-  tells no story about it. It shows only the reported behaviour. Reading the
-  paper itself is a follow-up.
+- **Kites at fires: kites gather at fire fronts in hundreds; black kites,
+  whistling kites and brown falcons are said to carry burning sticks in
+  talons or beaks and drop them in unburnt grass, at times across a
+  watercourse, road or firebreak, as far as a kilometre; the purpose, to
+  flush prey, is what observers impute; knowledge from 12 Aboriginal groups
+  (Table 1 names Alawa, MalakMalak, Matngala, Dalabon, Jawoyn, Bilinarra,
+  Gurindji, Malngin, Tiwi, Ngarinyin, Wunambal and Wororra) and from
+  non-Aboriginal observers, firefighters among them; only one bird or a
+  small share of those at a fire does it; no unequivocal photograph or
+  film; often discounted by scientists as unintentional; reported from the
+  Northern Territory, Western Australia and Queensland.** Bonta, Gosford,
+  Eussen, Ferguson, Loveless and Witwer 2017, "Intentional Fire-Spreading
+  by 'Firehawk' Raptors in Northern Australia", *Journal of Ethnobiology*
+  37(4): 700-718. The paper was read in full, from a copy Rick supplied on
+  10 December 2026, and every line of the note was checked back against it.
+  <https://doi.org/10.2993/0278-0771-37.4.700>
+- **Waipuldanya (Philip Roberts), an Alawa man, and the 1963 book.** The
+  same paper, quoting Lockwood 1963, *I, the Aboriginal*, which it calls a
+  ghost-written autobiography and warns is less than rigorous by today's
+  standards. Waipuldanya thought his forefathers might have learnt the use
+  of grass fire in hunting from the birds. The authors say they are not
+  necessarily claiming he was right. The book itself was not read.
+- **What the game does not say about the fire birds.** The paper says
+  firehawk knowledge is tied to protected ceremonies and sites, and its
+  authors left out every unpublished account Aboriginal people gave them.
+  The game names no ceremony, tells no story, and gives none of the names
+  for the birds in Aboriginal languages that the paper lists. The paper
+  gives no age for the habit or for the knowledge of it, so the game claims
+  none. Which bird does it is unsure: the paper marks many identifications
+  as uncertain, and was told the brown falcon is the main fire-spreader on
+  the Roper River. The game draws kites.
 - **The game's own.** Where each animal turns up and how often is the game's
   rule (`livingAt` in `js/sites.js`). The crocodiles and the coastal taipan
   are also placed on the plain between Australia and New Guinea, which is
