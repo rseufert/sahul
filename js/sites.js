@@ -241,8 +241,8 @@ GENERAL.push(
 const TODAY = " Nothing the game has read gives it a fossil record, so this is today's animal in today's range.";
 const CROWS = {
   raven: ["Ravens", "Australian ravens. Today this bird lives across the east, the south and the centre, in every kind of country but the driest of the west. It is mainly a meat-eater and is usually seen in pairs. Its call is slow and rather high, and the last note is drawn out.", "Australian Museum, “Australian Raven”"],
-  torresian: ["Crows", "Torresian crows. Today this crow lives across the north and west, in almost any country with lasting water. It is 48 to 53 centimetres long. It eats insects, berries and a great deal of carrion, and takes fish stranded on the shore.", "Torresian crow, Wikipedia"],
-  little: ["Crows", "Little crows, the small crow of the dry west and centre, 38 to 45 centimetres long. It feeds mostly on the ground, on insects and seeds, and scavenges less than the crow of the north. Gamilaraay and Yuwaalaraay people are recorded as calling it waagaan and waagiyan.", "Little crow, Wikipedia"]
+  torresian: ["Crows", "Torresian crows. Today this crow lives across the north and west, in almost any country with lasting water. It is 48 to 53 centimetres long. The Australian Museum says it eats more grain than any other crow or raven of this land, and also fruit, insects, eggs and carrion.", "Australian Museum, “Torresian Crow”, for the range and the food; Torresian crow, Wikipedia"],
+  little: ["Crows", "Little crows, the small crow of the dry west and centre, 44 to 48 centimetres long by BirdLife Australia’s measure. It feeds mostly on the ground, on insects and seeds, and scavenges less than the crow of the north. Gamilaraay and Yuwaalaraay people are recorded as calling it waagaan and waagiyan.", "Giacon and Nathan, Gaman guladha Gamilaraay, Yuwaalaraay, Yuwaalayaay online dictionary, for the names; BirdLife Australia, “Little Crow”, for the size; Little crow, Wikipedia"]
 };
 
 GENERAL.push(
@@ -256,23 +256,23 @@ GENERAL.push(
     text: "A coastal taipan, about two metres long. Today it lives in the warm, wetter country of the north and east coasts and in southern New Guinea, in forest and woodland. It hunts in the morning and is nervous and alert. The Australian Museum says it is often regarded as the most dangerous snake in Australia, and that it will always choose to vanish if it can." + TODAY,
     src: "Australian Museum, “Coastal Taipan”" },
   { at: "wonambi", title: "Wonambi",
-    text: "Wonambi naracoortensis: a snake more than four metres long, perhaps six, with no venom, that killed by squeezing. It was first described from bones found at Naracoorte in South Australia, and is thought to have lain in wait at waterholes in cool, dry country. Wikipedia says the last of its kind died out some time in the last 50,000 years and gives no closer date. Whether one was alive when the game begins is not known. Its colours are a guess.",
-    src: "Wonambi, Wikipedia" },
+    text: "Wonambi naracoortensis: a snake with no venom, five to six metres long by one reckoning from bones found at Naracoorte in South Australia, where it was first described. Wikipedia says it killed by squeezing and lay in wait at waterholes in cool, dry country. The study that measured it thought its stiff back and weak jaws fitted it for small prey, and that it climbed and may have lived in the caves. Wikipedia says the last of its kind died out some time in the last 50,000 years and gives no closer date. Whether one was alive when the game begins is not known. Its colours are a guess.",
+    src: "Barrie 1990, Memoirs of the Queensland Museum 28; Wonambi, Wikipedia" },
   { at: "perentie", title: "Perentie",
     text: "A perentie, among the largest lizards alive: up to two and a half metres. Today it lives in the arid country, among rock outcrops and gorges. It digs fast, climbs, and stands up on its hind legs and tail to look around. It keeps away from people and is seldom seen." + TODAY,
-    src: "Perentie, Wikipedia" },
+    src: "Government of South Australia, “Perentie Varanus giganteus” fact sheet; Parks Australia, “Perentie”; Perentie, Wikipedia" },
   { at: "lacemonitor", title: "Lace monitor",
     text: "A lace monitor, a goanna of the eastern forests, up to two metres long. It hunts on the ground and goes up a tree when disturbed, and a grown one may keep to the same tree for years. Its bones are known from the middle Pleistocene at Naracoorte Caves, so its kind was here long before the game begins.",
-    src: "Lace monitor, Wikipedia" },
+    src: "NSW National Parks and Wildlife Service, “Lace monitor”; Donato, Palci, Hutchinson and Reed 2024, Journal of Herpetology 58(3): 221–237; Lace monitor, Wikipedia" },
   { at: "saltie", title: "Saltwater crocodile",
-    text: "Saltwater crocodiles. Today they live in the rivers, estuaries, swamps and billabongs of the north, in water from fresh to saltier than the sea, and not above about 250 metres. Grown ones are three to five metres, and one measured at least 6.15. In the cooler months the big ones bask on open mud banks. In the hot months they keep out of the sun. Bones from northern Queensland put to this crocodile are millions of years old, so it was here long before people.",
-    src: "Australian Museum, “Estuarine Crocodile”; Saltwater crocodile, Wikipedia" },
+    text: "Saltwater crocodiles. Today they live in the rivers, estuaries, swamps and billabongs of the north, in water from fresh to saltier than the sea, and not above about 250 metres. Grown ones are three to five metres, and one measured at least 6.15. In the cooler months the big ones bask on open mud banks. In the hot months they keep out of the sun. Bones from northern Queensland put to this crocodile are millions of years old, though a review of 2026 calls its fossil record ambiguous. Crocodiles of its kind were here long before people.",
+    src: "Australian Museum, “Estuarine Crocodile”; Molnar 1979, Memoirs of the Queensland Museum 19(3): 357–365; Ristevski and others 2026, Zoological Journal of the Linnean Society 207(1)" },
   { at: "freshie", title: "Freshwater crocodile",
-    text: "Freshwater crocodiles, up to three metres long. Today they live in the rivers, creeks and billabongs of the north, far more inland than on the coast. They are shy and go to the water when startled. Goannas eat most of their eggs and young. Wikipedia dates the species from the Pleistocene to now and names no place for its oldest bones.",
-    src: "Australian Museum, “Freshwater Crocodile”; Freshwater crocodile, Wikipedia" },
+    text: "Freshwater crocodiles, up to three metres long. Today they live in the rivers, creeks and billabongs of the north, far more inland than on the coast. They are shy and go to the water when startled. Goannas eat most of their eggs and young. Its oldest known bone may be a jaw from Riversleigh in Queensland, perhaps 28,000 years old, by dates that a review of 2026 marks as uncertain.",
+    src: "Australian Museum, “Freshwater Crocodile”; Ristevski and others 2026, Zoological Journal of the Linnean Society 207(1); Freshwater crocodile, Wikipedia" },
   { at: "quinkana", title: "Quinkana",
-    text: "Quinkana: a crocodile about three metres long, by estimates from broken bones, since no whole skeleton is known. Most of its bones are from Queensland, in ground that was woodland beside ponds and streams. Whether it lived on land or partly in water is argued. Wikipedia says it died out somewhere between 40,000 and 20,000 years ago and hedges the figure. Its shape and its long legs here are a guess.",
-    src: "Quinkana, Wikipedia" },
+    text: "Quinkana: a crocodile known only from broken bones, so its size is a guess. Wikipedia has about three metres and the Australian Museum seven. Most of its bones are from Queensland, in ground Wikipedia gives as woodland beside ponds and streams. Whether it lived on land or partly in water is argued. The youngest bones given to it are about 40,000 years old. A tooth some 20,000 years old was once put to it, and a review of 2026 gives that tooth to no one kind of crocodile. Its shape and its long legs here are a guess.",
+    src: "Australian Museum, “Quinkana”; Hocknull and others 2020, Nature Communications 11; Ristevski and others 2026, Zoological Journal of the Linnean Society 207(1); Quinkana, Wikipedia" },
   { at: "web", title: "The web",
     text: "A golden orb weaver in her web. The silk has a golden sheen, and the web is large and kept for a long time, hung in a gap between trees or shrubs where insects fly. The female is two to four centimetres in the body and the male about five millimetres. She is reluctant to bite. Huntsman spiders, with legs spanning up to 15 centimetres, live under loose bark and make no web. Nothing the game has read says how long either has lived here.",
     src: "Australian Museum, “Golden Orb Weaving Spiders” and “Huntsman Spiders”" },

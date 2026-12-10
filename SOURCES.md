@@ -1877,7 +1877,9 @@ of any rock face.
   (`beastsAt` in `js/sites.js`), drawn loosely from the ranges above. The
   plants follow where each grows today, not a reconstruction of 45,000
   years ago. Megalania is left out: its youngest dated remains are about
-  50,000 years old. The Tasmanian devil is left out for now: the page read
+  50,000 years old by the page read then. A paper read on 10 December 2026
+  has it later; see the **Differs** line under "Left out" in the section on
+  reptiles and birds. The Tasmanian devil is left out for now: the page read
   did not say where it stood on the mainland this early.
 ## Reptiles, birds, a spider, a shark and a grass fire
 
@@ -1893,7 +1895,22 @@ animal in today's range, and each note on foot says so.
   October to December.** Australian Museum, "Estuarine Crocodile".
   <https://australian.museum/learn/animals/reptiles/estuarine-crocodile/>
 - **Bones from northern Queensland put to this species are Pliocene in
-  age.** **Secondary:** "Saltwater crocodile", Wikipedia.
+  age.** Molnar 1979, "Crocodylus porosus from the Pliocene Allingham
+  Formation of North Queensland. Results of the Ray E. Lemley Expeditions,
+  Part 5", *Memoirs of the Queensland Museum* 19(3): 357-365: "It indicates
+  that C. porosus has been present in Australia for at least 4 million
+  years" (read full text, the scan held by BioStor and the Internet
+  Archive, 10 December 2026). The bone is one incomplete snout from the
+  Bluff Downs local fauna. <https://biostor.org/reference/260043>
+  **Differs** (the game's note now says this, changed 10 December 2026): the newest review read does not treat this as settled.
+  Ristevski and others 2026, "The late Quaternary crocodylian record from
+  Australasia", *Zoological Journal of the Linnean Society* 207(1):
+  zlag065: "Crocodylus porosus has an ambiguous fossil record potentially
+  going back over 40 kya" (read abstract and part of the full text, 10
+  December 2026). It says species of Crocodylus have been in Australia and
+  New Guinea since the Pliocene, and that which species they were is not
+  yet worked out. <https://doi.org/10.1093/zoolinnean/zlag065>
+  Also: "Saltwater crocodile", Wikipedia.
   <https://en.wikipedia.org/wiki/Saltwater_crocodile>
 - **Freshwater crocodile: rivers, creeks, pools, billabongs and swamps from
   King Sound to northern Cape York, much more common inland; to 3 metres;
@@ -1903,12 +1920,63 @@ animal in today's range, and each note on foot says so.
   **Secondary:** Wikipedia's summary box dates the species "Pleistocene to
   present" and its text names no site.
   <https://en.wikipedia.org/wiki/Freshwater_crocodile>
+  **Differs** (the game's note now says this, changed 10 December 2026): the primary does name a site, and gives a possible age.
+  Ristevski and others 2026, "The late Quaternary crocodylian record from
+  Australasia", *Zoological Journal of the Linnean Society* 207(1):
+  zlag065: "Crocodylus johnstoni occurs in palaeontological (potentially
+  28 kya) and archaeological sites in Australia" (read abstract and part
+  of the full text, 10 December 2026). The fossil is one nearly complete
+  left lower jaw from the Terrace Site at Riversleigh. The paper's table
+  gives 28,000 to 21,000 years and marks the dates as of uncertain
+  reliability. That is late Pleistocene, so "Pleistocene to present"
+  stands, but only just, and "names no site" is true of Wikipedia alone.
+  <https://doi.org/10.1093/zoolinnean/zlag065>
 - **Quinkana: about 3 metres by estimate, from broken remains, with no whole
   skeleton known; most fossils from Queensland, in sediments of woodland
   beside ponds, streams and billabongs; whether it lived on land is argued;
   extinct "somewhere between 40,000 and 20,000 years ago", hedged.**
   **Secondary:** "Quinkana", Wikipedia. The Australian Museum's page did not
   load. <https://en.wikipedia.org/wiki/Quinkana>
+  Primaries read 10 December 2026 bear out part of this and differ on the
+  rest.
+  Broken remains: Sobbe, Price and Knezour 2013, "A ziphodont crocodile
+  from the late Pleistocene King Creek catchment, Darling Downs,
+  Queensland", *Memoirs of the Queensland Museum - Nature* 56(2): 601-606:
+  "all species of Quinkana are described from specimens with limited
+  retained teeth or only associated teeth" (read full text).
+  <https://doi.org/10.17082/j.2204-1478.56.2.2013-14>
+  Queensland, and the argument over land: Molnar 1981 (printed 31 January
+  1982), "Pleistocene ziphodont crocodilians of Queensland", *Records of
+  the Australian Museum* 33(19): 803-834: "Isolated ziphodont teeth have
+  also been found in eastern Queensland" (read abstract; the full text
+  refused automated reading). The type is part of a snout from Tea Tree
+  Cave near Chillagoe. The abstract says the beds give no evidence for or
+  against a fully terrestrial habitat. Ristevski and others 2026 (cited
+  under the freshwater crocodile) say such crocodiles are hypothesised to
+  have been mainly hunters on land.
+  <https://doi.org/10.3853/j.0067-1975.33.1981.198>
+  The end: Hocknull and others 2020, "Extinction of eastern Sahul
+  megafauna coincides with sustained environmental deterioration", *Nature
+  Communications* 11: 2250, whose fauna at South Walker Creek in
+  Queensland includes a 'Quinkana' species: "suffered extinction sometime
+  after 40,100 (±1700) years ago" (read full text, Europe PMC open copy).
+  <https://doi.org/10.1038/s41467-020-15785-w>
+  **Differs** (the game's note now says this, changed 10 December 2026): size. The Australian Museum's page, which loads at a
+  different address from the one first tried, gives the length, head to
+  tail, as 7 metres, not 3, and says without hedging that it lived on
+  land: "It lived 1,600,000 to 40,000 years ago, Pleistocene." (read
+  institution page). Sobbe and others give no length, only about 200
+  kilograms. No primary read gives 3 metres.
+  <https://australian.museum/learn/australia-over-time/extinct-animals/quinkana/>
+  **Differs** (the game's note now says this, changed 10 December 2026): the 20,000 end. Ristevski and others 2026 say the one
+  crocodile fossil dated directly, to about 20,000 years, is a cone-shaped
+  tooth from South Walker Creek that they put to no genus, and that not
+  all the late blade-toothed remains belong to Quinkana. On the primaries
+  the youngest remains called Quinkana are about 40,100 years old, and the
+  animal died out some time after that.
+  Primary sought 10 December 2026 for "woodland beside ponds, streams and
+  billabongs" and for 3 metres: none found. Hocknull and others describe
+  South Walker Creek as sclerophyll forest with a heathy understorey.
 - **Inland taipan: the Channel Country of south-west Queensland and
   north-east South Australia; cracking clay floodplains; shelters in soil
   cracks; active in the early morning; about 2 metres, at most 2.5; often
@@ -1928,14 +1996,80 @@ animal in today's range, and each note on foot says so.
   summary box gives a different end date, about 12,000 years ago, so the
   game claims only what the note says. The Australian Museum's page did not
   load. <https://en.wikipedia.org/wiki/Wonambi>
+  Primaries read 10 December 2026 bear out part of this and differ on the
+  rest. The Australian Museum has no page of its own for this snake; its
+  Naracoorte page only names it as "a gigantic snake".
+  Naracoorte, the length and the end: Barrie 1990, "Skull elements and
+  additional remains of the Pleistocene boid snake Wonambi
+  naracoortensis", *Memoirs of the Queensland Museum* 28(1): 139-151:
+  "Wonambi survived well into the Pleistocene, to become extinct along
+  with much of the Australian megafauna." (read full text, the scan held
+  by BioStor and the Internet Archive, whose machine-read text has
+  slips). It says the first description, by Smith in 1976, rested on
+  eight vertebrae and a jaw fragment, and its reference list gives that
+  paper as on Victoria Fossil Cave, Naracoorte. Smith's paper itself was
+  not found in a readable copy. <https://biostor.org/reference/109957>
+  Cool, dry country: Palci, Hutchinson, Caldwell, Scanlon and Lee 2018,
+  "Palaeoecological inferences for the fossil Australian snakes
+  Yurlunggur and Wonambi (Serpentes, Madtsoiidae)", *Royal Society Open
+  Science* 5(3): 172012: "W. naracoortensis occupied much cooler and drier
+  regions of the Australian continent" (read full text, Europe PMC open
+  copy). <https://doi.org/10.1098/rsos.172012>
+  **Differs** (the game's note now says this, changed 10 December 2026): length. Barrie works out one snake, from Henschke's Quarry
+  Fossil Cave at Naracoorte, at between 5.39 and 6.13 metres. No primary
+  read gives "more than 4".
+  **Differs** (the game's note now says this, changed 10 December 2026): squeezing. Barrie says the stiffness of its back would
+  limit its ability to constrict, that its jaws were rather weak, and
+  that it probably lived mainly on small prey. He does not speak of
+  venom. He thinks it was built for climbing and may have lived in the
+  caves, which held water; nothing read has it lying in wait at
+  waterholes.
+  Primary sought 10 December 2026 for "in the last 50,000 years": no date
+  found. Scanlon and Lee 2000, "The Pleistocene serpent Wonambi and the
+  early evolution of snakes", *Nature* 403: 416-420, say only: "Despite
+  its recent age, which could have overlapped with human history in
+  Australia" (read abstract, Europe PMC; the publisher's page refuses
+  automated reading). <https://doi.org/10.1038/35000188>
 - **Perentie: arid Western Australia, South Australia, the Northern
   Territory and Queensland; rock outcrops and gorges; to 2.5 metres; digs,
   climbs, stands on hind legs and tail; shy and rarely seen.**
-  **Secondary:** "Perentie", Wikipedia. The habitat sentence there is
-  flagged as needing a citation. <https://en.wikipedia.org/wiki/Perentie>
+  Government of South Australia, Natural Resources Adelaide and Mt Lofty
+  Ranges, "Perentie Varanus giganteus", bioregion fact sheet (undated;
+  the file was made in 2012): "To get a better view of their surroundings
+  they can stand on their hind legs and balance on their tails." (read
+  institution fact sheet in full, 10 December 2026). It gives up to 2.5
+  metres, arid and semi-arid country from western Queensland to coastal
+  Western Australia, a liking for rocky hills and outcrops, and burrows
+  dug with the front legs.
+  <https://cdn.environment.sa.gov.au/landscape/docs/hf/perentie-bio-region-fact.pdf>
+  Parks Australia, "Perentie", Uluru-Kata Tjuta National Park: "They
+  generally try to avoid people and can run away extremely fast when
+  detected." (read institution page, 10 December 2026). It says they
+  climb trees easily. <https://uluru.gov.au/discover/nature/animals/perentie>
+  Neither page names gorges, lists the four states one by one, or says
+  the animal is rarely seen; those words rest on Wikipedia still.
+  Also: "Perentie", Wikipedia. The habitat sentence there is flagged as
+  needing a citation. <https://en.wikipedia.org/wiki/Perentie>
 - **Lace monitor: eastern Australia from Cape Bedford to south-east South
   Australia; forests; to 2 metres; climbs when disturbed; middle Pleistocene
-  fossils at Naracoorte Caves.** **Secondary:** "Lace monitor", Wikipedia.
+  fossils at Naracoorte Caves.** NSW National Parks and Wildlife Service,
+  "Lace monitor": "can grow to 2m in length and is found in forests and
+  coastal tablelands across eastern Australia" (read institution page, 10
+  December 2026). It calls the animal tree-dwelling.
+  <https://www.nationalparks.nsw.gov.au/plants-and-animals/lace-monitor>
+  The fossils: Donato, Palci, Hutchinson and Reed 2024, "Putting a Name to
+  a Face: Using Geometric Morphometrics to Identify Middle Pleistocene
+  Varanid Cranial Fossils from Naracoorte Caves", *Journal of Herpetology*
+  58(3): 221-237: "Our sample of fossils were all unambiguously classified
+  as V. varius." (read abstract only, from the Crossref record of the
+  paper, 10 December 2026; the publisher's page gave no text). They are
+  five skull and jaw bones from the Fossil Chamber of Victoria Fossil
+  Cave. <https://doi.org/10.1670/23-056>
+  **Secondary:** Cape Bedford, south-east South Australia and climbing
+  when disturbed rest on Wikipedia still. Primary sought 10 December 2026:
+  no Australian Museum page for this lizard was found, and Museums
+  Victoria's pages refuse automated reading.
+  Also: "Lace monitor", Wikipedia.
   <https://en.wikipedia.org/wiki/Lace_monitor>
 - **White shark: recorded in Australia from southern Queensland round to
   north-western Western Australia; temperate coastal water over the shelf;
@@ -1953,11 +2087,52 @@ animal in today's range, and each note on foot says so.
   coast; almost any habitat with permanent water; 48 to 53 centimetres;
   invertebrates, berries, much carrion, stranded fish.** **Secondary:**
   "Torresian crow", Wikipedia. <https://en.wikipedia.org/wiki/Torresian_crow>
+  The range is borne out by a primary: Australian Museum, "Torresian
+  Crow": "The Torresian Crow is found across northern Australia and in
+  Western Australia, from Geraldton to Norseman." (read institution page,
+  10 December 2026). It calls this the most common crow or raven of
+  coastal towns from Forster to Brisbane, and in Darwin.
+  <https://australian.museum/learn/animals/birds/torresian-crow/>
+  **Differs** (the game's note now says this, changed 10 December 2026): food. The museum says it eats the most grain of all the
+  crows and ravens, and also fruit, insects and other invertebrates, eggs,
+  garbage and carrion. Rowley and Vestjens 1973, "The comparative ecology
+  of Australian corvids. V. Food", *CSIRO Wildlife Research* 18: 131-155:
+  "C. orru ate a large quantity of seeds including grain grown for
+  commercial purposes" (read abstract, 10 December 2026). The abstract
+  names two ravens, not this crow, as the main eaters of carrion. Neither
+  source says "much carrion", and neither names berries or stranded fish.
+  <https://doi.org/10.1071/CWR9730131>
+  Primary sought 10 December 2026 for 48 to 53 centimetres and for
+  permanent water: the museum's page gives no length and lists
+  watercourses, beaches and dry areas among its habitats; BirdLife
+  Australia's page gives only a size class, 45 to 60 centimetres; Rowley
+  1970, the paper Wikipedia cites for water, is open as an abstract only,
+  which does not carry it.
 - **Little crow: western and central Australia, often very dry country; 38
   to 45 centimetres; feeds mainly on the ground; less of a scavenger; called
   waagaan and waagiyan by Gamilaraay and Yuwaalaraay people, per a
   dictionary the page cites.** **Secondary:** "Little crow (bird)",
   Wikipedia. <https://en.wikipedia.org/wiki/Little_crow_(bird)>
+  The names are borne out by the dictionary's own online edition: Giacon
+  and Nathan 2021 (version 2, 2023), *Gaman guladha Gamilaraay,
+  Yuwaalaraay, Yuwaalayaay*, built on the printed dictionary of Ash,
+  Giacon and Lissarrague. Its entries give waagaan as a Gamilaraay noun
+  and waagiyan as a Yuwaalaraay and Yuwaalayaay noun, each glossed
+  "little crow" with the name Corvus bennetti (read the dictionary's W
+  page, 10 December 2026). <https://dnathan.com/gaman/>
+  **Differs** (the game's note now says this, changed 10 December 2026): size. BirdLife Australia, Birds in Backyards, "Little
+  Crow", gives 44 to 48 centimetres, 46 on average, not 38 to 45: "Little
+  Crows are found mainly in dry open woodlands, especially in Mallee,
+  Mulga and other acacia scrubs." (read institution page, 10 December
+  2026). It places the bird west of the Great Divide on the mainland.
+  <https://www.birdsinbackyards.net/species/Corvus-bennetti>
+  Dry country is also in Rowley and Vestjens 1973 (cited under the
+  Torresian crow): "C. bennetti, the nomadic species of the arid interior,
+  was particularly versatile in its range of food" (read abstract).
+  Primary sought 10 December 2026 for feeding mainly on the ground and
+  for scavenging less: none found. BirdLife Australia lists meat or
+  carrion among its foods, and no Australian Museum page for this bird
+  was found.
 - **Golden orb weavers: dry open forest and woodland, coastal dune scrub and
   mangroves; large webs kept for a long time, in gaps where insects fly;
   silk with a golden sheen; female 2 to 4 centimetres, male about 5
@@ -2018,6 +2193,19 @@ animal in today's range, and each note on foot says so.
   says it lasted to at least 50,000 years ago and calls its later dates
   uncertain. Both stop short of the game's season on what was read. No crow
   is drawn in Tasmania or New Guinea, since no page read covers them.
+  **Differs:** on a primary read 10 December 2026, neither stops short.
+  Hocknull and others 2020 (cited under Quinkana) list Varanus priscus
+  ("Megalania") and a Pallimnarchus species, the name the big freshwater
+  crocodile went by before Ristevski and others 2020 set up Paludirex, in
+  the South Walker Creek fauna that lasted to 40,100 years ago, give or
+  take 1,700: "Our discoveries provide the first reliably-dated
+  occurrences for several megafauna taxa within the last 50 ka" (read full
+  text, Europe PMC open copy). That is after the game begins. Ristevski
+  and others 2026 (cited under the freshwater crocodile) are more
+  careful about the crocodile: they call a late Pleistocene record of
+  Paludirex vincenti uncertain. The Australian Museum's Megalania page,
+  read again the same day, still gives only "Pleistocene".
+  <https://australian.museum/learn/australia-over-time/extinct-animals/megalania-prisca/>
 ## Food, hunting, landmarks and the field book
 
 Almost everything in this section is from Wikipedia, read on 2026-12-10, so
