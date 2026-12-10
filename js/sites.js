@@ -96,7 +96,26 @@ export const LANDMARKS = [
     "Bass Strait, Wikipedia"),
   mark("arafura", "the plain between Australia and New Guinea", 139, -10.3, 110, "land",
     "While the sea is low, the floors of the Arafura Sea, the Gulf of Carpentaria and Torres Strait make one wide, flat bridge of land between Australia and New Guinea. Most of the Arafura Sea is only 50 to 80 metres deep today. Torres Strait was last flooded about 8,000 years ago.",
-    "Arafura Sea and Cape York Peninsula, Wikipedia")
+    "Arafura Sea and Cape York Peninsula, Wikipedia"),
+  // Great landforms. `form` names the far shape drawn on foot (js/art.js).
+  mark("uluru", "Uluṟu", 131.036, -25.345, 12, "land",
+    "A single great rock of arkose, a coarse sandstone, 348 metres high and 9.4 kilometres around. The park says the rock began to form about 550 million years ago, and that over the last 300 million years the softer rock around it wore away. The game takes it that the rock stood here in this season much as it does now. This is the country of Aṉangu. Ownership was returned to them in 1985, and they share in the decisions of the park. Aṉangu do not climb the rock, and the chain that climbers used was taken down in 2019. Parts of it are sacred sites. The park likens their details to sacred scripture, to be seen only where they are and by the right people, and asks that the north-east face be pictured only from far off. So the game draws the rock as a far shape with nothing on its face. The page read says people have lived in this country for more than 10,000 years, and gives no older date.",
+    "Parks Australia, Uluṟu-Kata Tjuṯa National Park, pages on geology and photography; Uluru, Wikipedia", { form: "uluru" }),
+  mark("katatjuta", "Kata Tjuṯa", 130.733, -25.3, 12, "land",
+    "Thirty-six domes of conglomerate, 25 kilometres west of Uluṟu. The highest, Mount Olga, is 1,066 metres above the sea. The name means many heads. The rock began to form with Uluṟu’s about 550 million years ago, and the softer rock around it wore away over the last 300 million years. This is the country of Aṉangu. There are sensitive sites here that they ask people not to photograph, so the game draws the domes as a far shape and no more.",
+    "Parks Australia, Uluṟu-Kata Tjuṯa National Park, pages on geology and photography; Kata Tjuta, Wikipedia", { form: "katatjuta" }),
+  mark("karlukarlu", "Karlu Karlu", 134.283, -20.55, 15, "land",
+    "Round boulders of granite on a plain. The name means round boulders. Weather wore them into their shapes, and heat and cold have split some of them in two. The page read says only that the granite formed millions of years ago, so whether the boulders looked like this in the game’s season is the game’s guess. Most of the reserve is a registered sacred site. It was handed back to its traditional owners in 2008, and they run it together with park rangers. The page names the Kaytetye, Warumungu, Warlpiri and Alyawarre peoples as having ties to it. Only a few of its stories are told to visitors. The game tells none.",
+    "Karlu Karlu / Devils Marbles Conservation Reserve, Wikipedia", { form: "karlukarlu" }),
+  mark("purnululu", "the range now called the Bungle Bungles", 128.564, -17.463, 25, "land",
+    "Domes of banded sandstone, in what is now Purnululu National Park. The range rises as high as 578 metres. It was a plateau of Devonian sandstone, worn down over some 20 million years, and how the domes came by their shape is not fully understood. The bands come from cyanobacteria and iron oxide. The colours in the game’s picture are its own. The Bungle Bungles Aboriginal Corporation holds native title for the Jaru, Gija and Malngin peoples, and the park is run together with its traditional owners.",
+    "Purnululu National Park, Wikipedia", { form: "purnululu" }),
+  mark("kandimalal", "Kandimalal, the crater also called Wolfe Creek", 127.796, -19.172, 12, "land",
+    "A crater 875 metres across, made when a meteorite about 15 metres wide struck the ground. Its floor lies 60 metres below the rim. The page read gives two ages, less than 120,000 years and about 150,000. By either, the crater was here in this season. Jaru people named it Kandimalal, and there are several Dreaming stories of how it was made. The game tells none of them.",
+    "Wolfe Creek Crater, Wikipedia", { form: "kandimalal" }),
+  mark("ikara", "Ikara, the range also called Wilpena Pound", 138.574, -31.559, 20, "land",
+    "A ring of mountains around a high basin, in the Flinders Ranges. Its walls are quartzite and sandstone laid down in the Ediacaran Period. The basin is a fold in the rock and not an old volcano, as people once thought. The highest point, St Mary Peak, is 1,171 metres. Ikara means meeting place in the language of the Adnyamathanha people, who share in running the park. Some Adnyamathanha people ask walkers to stop short of the peak, which is sacred.",
+    "Wilpena Pound, Wikipedia", { form: "ikara" })
 ];
 SITES.push(...LANDMARKS);
 

@@ -58,8 +58,12 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    drawn for the game of art that is shown to the public where it stands,
    on the Dreaming page and on a rock when the band camps there. There is
    ochre by the fire. At night the Milky Way is drawn with its dark lanes.
-   The game draws no Ancestral Beings and no human figures, and makes up no
-   designs in an Aboriginal style; `SOURCES.md` gives the rule.
+   Ubirr also has a wall of X-ray paintings: three fish and two turtles,
+   each after a painting shown there. Six great landforms stand far off on
+   foot as plain shapes: Uluṟu, Kata Tjuṯa, Karlu Karlu, the Bungle Bungles,
+   Kandimalal and Ikara. The game draws no Ancestral Beings and no human
+   figures, and makes up no designs in an Aboriginal style; `SOURCES.md`
+   gives the rule.
 8. **Hands and the record.** Every place the band has lived gets a red hand
    on the map. On foot, a rock by the camp carries the band's hand stencils,
    one for each person. "The record" shows the band's numbers season by

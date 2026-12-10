@@ -8,7 +8,7 @@ import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
-import { placeNear, artNote } from "./dreaming.js";
+import { placeNear, artNote, extraNote } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
@@ -619,10 +619,18 @@ export function createWalk(canvas, hud, sound, on) {
       lit.push([slab.material, 0.55]);
     }
     // A likeness of the ancient picture that is shown at this place.
-    let pictured = null;
+    let pictured = null, wall2 = null;
     if (spot.art) {
       const key = "art-" + spot.art.pic, make = () => Art.rockart(spot.art.pic);
-      pictured = [[11, -9], [-11, -9], [9, 11], [-12, 10]].reduce((best, at) => (ground(at[0], at[1]) > ground(best[0], best[1]) ? at : best));
+      const spots = [[11, -9], [-11, -9], [9, 11], [-12, 10]].sort((p, q) => ground(q[0], q[1]) - ground(p[0], p[1]));
+      pictured = spots[0];
+      if (spot.art.extra) {                       // a second, wider wall: the X-ray paintings
+        wall2 = [spots[1][0] * 1.5, spots[1][1] * 1.5];
+        const wide = new THREE.Sprite(card("art-" + spot.art.extra.key, Art.xraywall));
+        wide.center.set(0.5, 0); wide.scale.set(9.5, 3.8, 1);
+        wide.position.set(wall2[0], ground(wall2[0], wall2[1]) - 0.1, wall2[1]); sc.add(wide); shadowOf(wide);
+        lit.push([wide.material, 0.25]);
+      }
       if (spot.art.pic === "elvina") flat(key, make, pictured[0], pictured[1], 7);
       else {
         const wall = new THREE.Sprite(card(key, make));
@@ -630,6 +638,14 @@ export function createWalk(canvas, hud, sound, on) {
         wall.position.set(pictured[0], ground(pictured[0], pictured[1]) - 0.1, pictured[1]); sc.add(wall); shadowOf(wall);
         lit.push([wall.material, 0.3]);
       }
+    }
+    // A great landform, far off: a plain shape against the sky.
+    if (spot.site && spot.site.form) {
+      const [wide, high, far] = { uluru: [225, 25.6, 232], katatjuta: [245, 44.5, 245], karlukarlu: [84, 18, 120],
+        purnululu: [270, 40.5, 236], kandimalal: [290, 13.2, 228], ikara: [310, 49.3, 250] }[spot.site.form];
+      const shape = new THREE.Sprite(card("form-" + spot.site.form, () => Art.landform(spot.site.form)));
+      shape.center.set(0.5, 0); shape.scale.set(wide, high, 1);
+      shape.position.set(40, Math.min(ground(40, -far), ground(-60, -far), ground(140, -far)) - 1.5, -far); sc.add(shape);
     }
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
@@ -655,7 +671,7 @@ export function createWalk(canvas, hud, sound, on) {
         n.center.set(0.5, 0); n.scale.set(1.5, 0.75, 1); n.position.set(nest[0], ground(nest[0], nest[1]) - 0.05, nest[1]); sc.add(n);
       }
     }
-    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art)] : []);
+    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art)] : [], wall2 ? [extraNote(spot.art)] : []);
     if (site && (site.big || []).includes("zygomaturus")) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
@@ -673,6 +689,7 @@ export function createWalk(canvas, hud, sound, on) {
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
       else if (note.at === "spears") made.where = () => [-3.2, -3.4, 2.4];
       else if (note.at === "rockart") made.where = () => [pictured[0], pictured[1], 8];
+      else if (note.at === "rockart2") made.where = () => [wall2[0], wall2[1], 10];
       else if (note.at === "mussels") { made.where = () => [mussels[0], mussels[1], 4]; made.gather = "mussels"; }
       else if (note.at === "nest") { made.where = () => [nest[0], nest[1], 4]; made.gather = "emu eggs"; }
       else if (note.at === "crow") made.where = () => [crows.birds[0].position.x, crows.birds[0].position.z, 26];

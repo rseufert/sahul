@@ -714,3 +714,117 @@ export function rockart(kind) {
     }
   });
 }
+
+// A fish in the X-ray manner: the shape laid down first, then what is
+// inside it drawn in ochre. Nose to the left. `kind` 0 is banded, 1 has
+// its gut drawn, 2 is deep in the body.
+function xfish(g, cx, cy, len, tilt, body, ink, kind) {
+  const h = len * (kind === 2 ? 0.3 : 0.2);
+  g.save(); g.translate(cx, cy); g.rotate(tilt);
+  const p = new Path2D();
+  p.moveTo(-len / 2, 0);
+  p.quadraticCurveTo(-len * 0.2, -h * 1.5, len * 0.3, -h * 0.35);
+  p.lineTo(len / 2, -h * 0.9); p.lineTo(len * 0.44, 0); p.lineTo(len / 2, h * 0.9); p.lineTo(len * 0.3, h * 0.35);
+  p.quadraticCurveTo(-len * 0.2, h * 1.5, -len / 2, 0);
+  g.fillStyle = body; g.fill(p);
+  line(g, -len * 0.05, -h * 0.95, len * 0.03, -h * 1.5, 0.5, body); line(g, -len * 0.1, h * 0.95, -len * 0.03, h * 1.45, 0.5, body);   // fins
+  g.save(); g.clip(p);
+  line(g, -len * 0.3, 0, len * 0.42, 0, 0.5, ink);                                   // the backbone
+  for (let x = -len * 0.26; x < len * 0.3; x += len * 0.05) {                         // the ribs
+    line(g, x, 0, x + len * 0.03, -h * 0.8, 0.3, ink); line(g, x, 0, x + len * 0.03, h * 0.8, 0.3, ink);
+  }
+  g.strokeStyle = ink;
+  if (kind === 1) { g.lineWidth = 0.45; g.beginPath(); g.ellipse(-len * 0.05, h * 0.42, len * 0.15, h * 0.3, 0, 0, 6.3); g.stroke(); }   // the gut
+  if (kind === 0) for (const x of [-0.12, 0.08, 0.25]) { line(g, x * len, -h * 1.3, x * len, h * 1.3, 0.5, ink); line(g, x * len + 1.2, -h * 1.3, x * len + 1.2, h * 1.3, 0.5, ink); }
+  g.lineWidth = 0.5; g.beginPath(); g.arc(-len * 0.5, 0, len * 0.2, -1.2, 1.2); g.stroke();    // the gill
+  g.restore();
+  g.strokeStyle = ink; g.lineWidth = 0.6; g.lineJoin = "round"; g.stroke(p);
+  blob(g, -len * 0.41, -h * 0.25, 0.6, 0.6, ink);
+  g.restore();
+}
+
+// A long-necked turtle seen from above, in the same manner.
+function xturtle(g, cx, cy, size, tilt, body, ink) {
+  g.save(); g.translate(cx, cy); g.rotate(tilt);
+  g.strokeStyle = body; g.lineCap = "round";
+  g.lineWidth = size * 0.14; g.beginPath(); g.moveTo(size * 0.4, 0); g.quadraticCurveTo(size * 0.8, -size * 0.16, size * 1.05, -size * 0.05); g.stroke();
+  blob(g, size * 1.12, -size * 0.05, size * 0.11, size * 0.085, body);
+  for (const [x, y] of [[0.3, -0.42], [0.3, 0.42], [-0.32, -0.4], [-0.32, 0.4]]) {
+    g.lineWidth = size * 0.12; g.beginPath(); g.moveTo(x * size * 0.7, y * size * 0.7); g.lineTo(x * size * 1.2, y * size * 1.3); g.stroke();
+  }
+  g.lineWidth = size * 0.06; g.beginPath(); g.moveTo(-size * 0.5, 0); g.lineTo(-size * 0.74, 0); g.stroke();
+  const shell = new Path2D(); shell.ellipse(0, 0, size * 0.52, size * 0.4, 0, 0, 6.3);
+  g.fillStyle = body; g.fill(shell);
+  g.save(); g.clip(shell);
+  line(g, -size * 0.5, 0, size * 0.5, 0, 0.45, ink);
+  for (let x = -0.4; x <= 0.41; x += 0.2) line(g, x * size, -size * 0.4, x * size, size * 0.4, 0.4, ink);
+  g.strokeStyle = ink; g.lineWidth = 0.4; g.beginPath(); g.ellipse(0, 0, size * 0.4, size * 0.28, 0, 0, 6.3); g.stroke();
+  g.restore();
+  g.strokeStyle = ink; g.lineWidth = 0.6; g.stroke(shell);
+  g.restore();
+}
+
+// The wall of X-ray paintings at Ubirr: three fish and two turtles, each
+// a likeness of a painting that is shown to the public there.
+export function xraywall() {
+  return sheet(480, 192, (g) => {
+    g.scale(3, 3);
+    g.fillStyle = "#7a4a3c";
+    g.beginPath(); g.moveTo(2, 64); g.quadraticCurveTo(0, 22, 20, 9); g.quadraticCurveTo(80, -3, 140, 8);
+    g.quadraticCurveTo(160, 20, 158, 64); g.closePath(); g.fill();
+    blob(g, 40, 14, 22, 5, "#875646"); blob(g, 112, 54, 30, 7, "#6c4034"); blob(g, 22, 52, 12, 6, "#6c4034"); blob(g, 132, 20, 14, 6, "#845343");
+    xfish(g, 46, 25, 56, -0.1, "#e6ddd0", "#7b2c2c", 0);
+    xfish(g, 40, 49, 36, 0.1, "#d9a84a", "#8a2f1c", 1);
+    xfish(g, 96, 44, 38, -0.05, "#dccbb4", "#9a3324", 2);
+    xturtle(g, 108, 19, 15, -0.45, "#d9a23c", "#8a2f1c");
+    xturtle(g, 138, 44, 12, -1.25, "#e4dccf", "#7b2c2c");
+  });
+}
+
+// Great landforms, seen far off. Each is a plain shape against the sky and
+// nothing more: no face of the rock is drawn in detail.
+export function landform(kind) {
+  const r = rng(kind.length * 977 + 13);
+  const shape = (g, pts, colour) => { g.fillStyle = colour; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts.slice(1)) g.lineTo(x, y); g.closePath(); g.fill(); };
+  if (kind === "uluru") return sheet(440, 50, (g) => {
+    const top = [[4, 50], [10, 34], [22, 20], [40, 12], [70, 8], [120, 6], [170, 8], [220, 5], [280, 7], [330, 6], [380, 10], [408, 18], [424, 30], [436, 50]];
+    shape(g, top, "#a9502c");
+    shape(g, top.map(([x, y]) => [x, Math.min(50, y + 0)]).slice(2, 12).concat([[380, 24], [280, 20], [170, 22], [70, 22], [40, 26]]), "#b96136");
+  });
+  if (kind === "katatjuta") return sheet(440, 80, (g) => {
+    const dome = (cx, w, h, colour) => { g.fillStyle = colour; g.beginPath(); g.moveTo(cx - w, 80); g.bezierCurveTo(cx - w, 80 - h * 1.25, cx + w, 80 - h * 1.25, cx + w, 80); g.fill(); };
+    for (const [cx, w, h] of [[60, 50, 40], [150, 60, 58], [330, 70, 46], [400, 36, 30]]) dome(cx, w, h, "#96472a");
+    for (const [cx, w, h] of [[105, 46, 52], [215, 62, 76], [282, 44, 60], [366, 40, 40], [28, 26, 24]]) dome(cx, w, h, "#ab5530");
+    for (const [cx, w, h] of [[215, 40, 60], [105, 28, 40], [282, 26, 46]]) dome(cx - 6, w, h, "#b96236");
+  });
+  if (kind === "karlukarlu") return sheet(400, 86, (g) => {
+    for (const [x, y, rx, ry] of [[50, 62, 40, 26], [120, 66, 30, 20], [190, 56, 46, 30], [270, 66, 34, 20], [340, 60, 42, 26], [186, 20, 22, 17], [346, 26, 16, 13]]) {
+      blob(g, x, y, rx, ry, "#a85c36"); blob(g, x - rx * 0.15, y - ry * 0.2, rx * 0.75, ry * 0.7, "#bd7146");
+    }
+    g.clearRect(118, 40, 3, 50);                                   // one boulder split through
+  });
+  if (kind === "purnululu") return sheet(440, 66, (g) => {
+    const domes = [[40, 34, 40], [100, 40, 52], [165, 36, 44], [228, 44, 60], [296, 38, 50], [356, 36, 42], [410, 30, 32]];
+    for (const [cx, w, h] of domes) {
+      const p = new Path2D(); p.moveTo(cx - w, 66); p.bezierCurveTo(cx - w, 66 - h * 1.3, cx + w, 66 - h * 1.3, cx + w, 66);
+      g.save(); g.clip(p);
+      g.fillStyle = "#c27338"; g.fillRect(cx - w, 0, w * 2, 66);
+      g.fillStyle = "#5c4a40"; for (let y = 66 - h + 5; y < 66; y += 9) g.fillRect(cx - w, y, w * 2, 3.4);
+      g.restore();
+    }
+  });
+  if (kind === "kandimalal") return sheet(440, 20, (g) => {
+    const pts = [[0, 20]];
+    for (let x = 0; x <= 440; x += 20) pts.push([x, 20 - (4 + 10 * Math.sin(Math.PI * x / 440) * (0.85 + 0.15 * r()))]);
+    pts.push([440, 20]);
+    shape(g, pts, "#94623f");
+    shape(g, pts.map(([x, y]) => [x, Math.min(20, y + 6)]), "#a67449");
+  });
+  return sheet(440, 70, (g) => {                                // Ikara: a wall of tilted rock
+    const pts = [[0, 70]];
+    for (let x = 0; x <= 440; x += 22) pts.push([x, 70 - (24 + 30 * Math.sin(Math.PI * x / 440) + (x % 44 ? 9 : -3) + r() * 6)]);
+    pts.push([440, 70]);
+    shape(g, pts, "#77675f");
+    shape(g, pts.map(([x, y]) => [x, Math.min(70, y + 20)]), "#857469");
+  });
+}

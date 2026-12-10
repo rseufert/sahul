@@ -87,7 +87,14 @@ PLACES.push(
     whose: "In Kakadu National Park. The park names the people of this country as Bininj/Mungguy.",
     text: "A rock outcrop whose painted galleries the park opens to walkers, and where rangers give talks. Near the main gallery is a painting of a thylacine. The park says the animal is believed to have died out on the mainland 2,000 to 3,000 years ago, and that the painting gives an idea of the age of some of this art. Much of the art at Ubirr shows fish, turtles, goanna and other animals that are food, some in the X-ray style of the last 1,500 years. The park says that some paintings in Kakadu are up to 20,000 years old, that the act of painting generally matters more than the painting, and that some could only be painted by people with the right knowledge. Ubirr also has paintings that tell of creation, the Rainbow Serpent among them. The game draws none of those. The picture is a likeness drawn for the game, after a photograph that Dave Pape gave to the public domain.",
     ahead: "The game shows it ahead of its time. Nothing dates this painting to the game’s own season.",
-    src: "Kakadu National Park, pages on rock art, Ubirr and the Ubirr walk; Ubirr, Wikipedia"
+    src: "Kakadu National Park, pages on rock art, Ubirr and the Ubirr walk; Ubirr, Wikipedia",
+    // A second picture at the same place: the paintings of food animals.
+    extra: {
+      key: "xray", name: "The X-ray paintings at Ubirr",
+      text: "A painting in the X-ray style shows an animal with what is inside it: the backbone, the ribs and the organs, and in later work the muscle, the body fat and the nerve of the eye. The painter lays down the animal’s shape, often in white, then draws the inside in red or yellow ochre. An essay from the Metropolitan Museum puts the start of the style at about 4,000 years ago and says it is painted to this day. It says that some X-ray paintings are sacred images of ancestral beings, that others show the fish and game people ate, and that through them painters express their ties to the natural world and the world beyond it. Ubirr was a camp for the wet season. The park says most of its X-ray paintings are from the last 1,500 years and show the foods of the country round about: fish, waterfowl, mussels, wallabies, goanna, echidnas and yams. Another page lists barramundi, catfish, mullet, two kinds of turtle and a possum in the main gallery. Painters crushed pigment on a stone, mixed it with water, and used brushes of hair, reeds, feathers and chewed sticks. The park says the art shows animals that people still hunt. One reason a page gives for painting an animal is to make it plentiful and the hunt go well. The picture holds five likenesses drawn for the game, after photographs of paintings at Ubirr: three fish and two turtles with long necks. The game does not say which fish is which. It draws no wallaby, goanna, echidna or bird, for it found no photograph clear enough to draw one from, and it will not make one up.",
+      ahead: "The game shows them more than 40,000 years ahead of their time.",
+      src: "Wagelie 2002, “X-ray Style in Arnhem Land Rock Art”, Metropolitan Museum of Art; Kakadu National Park, pages on rock art and Ubirr; Ubirr and Kakadu National Park, Wikipedia"
+    }
   },
   {
     key: "kangaroo", name: "The Kimberley kangaroo", lon: 126.78, lat: -15.16, art: true, pic: "kangaroo",
@@ -130,4 +137,10 @@ export function placeNear(i, km) {
 export function artNote(p) {
   const painted = p.pic === "ubirr" || p.pic === "kangaroo";
   return { at: "rockart", title: p.name, prompt: painted ? "the painted rock" : "the engraved rock", text: p.text + " " + p.ahead, src: p.src };
+}
+
+// The same for a place's second picture.
+export function extraNote(p) {
+  const e = p.extra;
+  return { at: "rockart2", title: e.name, prompt: "the painted wall", text: e.text + " " + e.ahead, src: e.src };
 }

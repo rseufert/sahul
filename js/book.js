@@ -6,7 +6,7 @@
 // SOURCES.md.
 
 import { SITES, GENERAL } from "./sites.js";
-import { PLACES, artNote } from "./dreaming.js";
+import { PLACES, artNote, extraNote } from "./dreaming.js";
 
 export const GROUPS = [
   ["places", "Places"],
@@ -124,6 +124,7 @@ export const CARDS = [
 export function noteId(site, note, spot) {
   if (site && site.notes.includes(note)) return site.key + "/" + note.at;
   if (note.at === "rockart") return "art/" + spot.art.key;
+  if (note.at === "rockart2") return "art/" + spot.art.extra.key;
   return note.at === "crow" ? "crow/" + spot.living.crow : note.at;
 }
 
@@ -153,6 +154,10 @@ export function catalogue() {
   for (const p of PLACES) if (p.pic) {
     const n = artNote(p);
     out.push({ id: "art/" + p.key, group: "places", title: n.title, text: n.text, src: n.src, hint: "On foot at its diamond on the map." });
+    if (p.extra) {
+      const e = extraNote(p);
+      out.push({ id: "art/" + p.extra.key, group: "food", title: e.title, text: e.text, src: e.src, hint: "On foot at " + p.name + ", by the painted wall." });
+    }
   }
   for (const c of CARDS) out.push({ id: "card/" + c.id, group: c.group, title: c.title, text: c.text, src: c.src, hint: "Told after a season, when it fits." });
   return out;

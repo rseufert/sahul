@@ -286,6 +286,65 @@ papers themselves were not read.
 - **That the four coastal places are sea today and dry land in the game** is
   worked out from the heights, and `tools/check.mjs` checks it.
 
+## Great landforms
+
+Each is a landmark on the map and a far shape on foot (`js/art.js`,
+`landform`). The shapes are the game's own drawings, plain, with no detail
+of any rock face.
+
+- **Uluṟu: arkose; began to form about 550 million years ago; the softer
+  rock eroded away "over the last 300 million years".** Parks Australia,
+  Uluṟu-Kata Tjuṯa National Park, "Geology".
+  <https://uluru.gov.au/discover/nature/geology/>
+  **348 m high; perimeter 9.4 km; ownership returned on 26 October 1985;
+  shared decision-making; Aṉangu do not climb it; the chain removed in
+  2019; people in the area more than 10,000 years ago; coordinates.**
+  **Secondary:** "Uluru", Wikipedia. <https://en.wikipedia.org/wiki/Uluru>
+  That the rock stood in the game's season much as it does now is the
+  game's inference from those dates.
+- **How Aṉangu ask Uluṟu and Kata Tjuṯa to be pictured.** The park's
+  photography page: the details of sensitive sites "are equivalent to sacred
+  scripture for Aṉangu"; images of them should not be viewed elsewhere, so
+  photographing them is prohibited; of the north-east face, photographers
+  are asked to "only take wide shots from a distance"; photos or videos of
+  the park used for commercial purposes or public display need a media
+  permit. The page speaks of photographs and video, not drawings. The game
+  uses no photograph or video of the park. Its shapes are drawn from
+  nothing captured there, from far off, with no surface detail.
+  <https://uluru.gov.au/things-do/activities/photography/>
+  <https://uluru.gov.au/discover/culture/respecting-culture>
+- **Kata Tjuṯa: 36 domes; conglomerate; Mount Olga 1,066 m above sea level;
+  25 km west of Uluṟu; the name means "many heads".** **Secondary:** "Kata
+  Tjuta", Wikipedia. <https://en.wikipedia.org/wiki/Kata_Tjuta>
+- **Karlu Karlu: granite boulders; the name "translates as 'round
+  boulders'"; shaped by weathering; some split by thermal stress; most of
+  the reserve a Registered Sacred Site; handed back in October 2008 and
+  jointly managed; the Kaytetye, Warumungu, Warlpiri and Alyawarre; "Only a
+  handful of stories are considered suitable to tell to uninitiated
+  visitors."** **Secondary:** "Karlu Karlu / Devils Marbles Conservation
+  Reserve", Wikipedia. The page gives no age for the boulders' shapes.
+  <https://en.wikipedia.org/wiki/Karlu_Karlu_/_Devils_Marbles_Conservation_Reserve>
+- **The Bungle Bungle Range: up to 578 m; a plateau of Devonian sandstone
+  eroded over 20 million years; formation "not yet completely understood";
+  banding from cyanobacteria and iron oxide; the Bungle Bungles Aboriginal
+  Corporation holding native title for the Jaru, Gija (or Kija) and Malngin
+  people.** **Secondary:** "Purnululu National Park", Wikipedia.
+  <https://en.wikipedia.org/wiki/Purnululu_National_Park>
+- **Kandimalal (Wolfe Creek Crater): 875 m across; 60 m from rim to floor;
+  a meteorite of about 15 m; "less than 120,000 years old" in the text and
+  about 150,000 in the page's summary box; named by the Djaru (Jaru)
+  people; "multiple Dreaming stories about the formation of the crater".**
+  **Secondary:** "Wolfe Creek Crater", Wikipedia.
+  <https://en.wikipedia.org/wiki/Wolfe_Creek_Crater>
+- **Ikara (Wilpena Pound): Rawnsley Quartzite and Bonney Sandstone of the
+  Ediacaran Period; a synclinal basin, not a volcano; St Mary Peak 1,171 m;
+  Ikara meaning "meeting place" in Adnyamathanha; co-managed with
+  Adnyamathanha people; some ask walkers to stop short of the peak.**
+  **Secondary:** "Wilpena Pound", Wikipedia.
+  <https://en.wikipedia.org/wiki/Wilpena_Pound>
+- **Not told.** No story of any of these places is told. Mount Augustus
+  (Burringurrah) was read and left out for now.
+
 ## Art, ochre and the sky
 
 - **The rule for pictures (set by Rick Seufert, 10 December 2026).** The
@@ -364,8 +423,51 @@ papers themselves were not read.
   public domain, on Wikimedia Commons. The photograph is not used.
   <https://commons.wikimedia.org/wiki/File:Ubirr_rock_art_Jul2013_17.jpg>
 - **What the game does not draw at Ubirr.** The paintings of creation that
-  the park names (Mabuyu, the Narmarrkan Sisters, the Rainbow Serpent), the
-  X-ray fish, and the paintings of people.
+  the park names (Mabuyu, the Narmarrkan Sisters, the Rainbow Serpent) and
+  the paintings of people, including the figures painted over and beside
+  the fish.
+- **The X-ray style: internal organs and bone structure shown; a silhouette
+  "often in white" with the inside added "in red or yellow"; ochre pigments
+  and charcoal; early work showing backbone, ribs and organs, later work
+  muscle, body fat and optic nerves; "thought to have developed around 2000
+  B.C." and continuing to the present; sacred images of ancestral beings as
+  well as "fish and animals that were important food sources"; painters
+  expressing their relationships with the natural and supernatural worlds;
+  Ubirr as a camp for the wet season.** Jennifer Wagelie, "X-ray Style in
+  Arnhem Land Rock Art", Heilbrunn Timeline of Art History, Metropolitan
+  Museum of Art, October 2002.
+  <https://www.metmuseum.org/essays/x-ray-style-in-arnhem-land-rock-art>
+- **Most X-ray paintings at Ubirr "from the freshwater period, within the
+  last 1,500 years", showing "fish, waterfowl, mussels, wallabies, goanna,
+  echidnas and yams"; pigments crushed on a stone palette and mixed with
+  water; brushes of human hair, reeds, feathers and chewed sticks; the art
+  showing "animals they still hunt".** Kakadu National Park, as above.
+  **Barramundi, catfish, mullet, goanna, snake-necked turtle, pig-nosed
+  turtle, a ringtail possum and wallaby in the main gallery.**
+  **Secondary:** "Ubirr", Wikipedia. **Animals painted "to increase their
+  abundance and to ensure a successful hunt".** **Secondary:** "Kakadu
+  National Park", Wikipedia, of rock art in general and not of the X-ray
+  style alone. <https://en.wikipedia.org/wiki/Kakadu_National_Park>
+- **What the sources read do not say about X-ray painting.** That it taught
+  how to butcher, share out or cook an animal, or which parts are best to
+  eat. That is often said, and the game does not say it.
+- **The five X-ray likenesses.** Each is drawn in code after a photograph of
+  a painting at Ubirr on Wikimedia Commons, in the category "Ubirr rock
+  art": a banded fish after "Ubirr Rock Art004a.jpg", a yellow fish after
+  "(1)Ubirr-3.jpg", a deep-bodied fish after "(1)Ubirr-7.jpg", a yellow
+  turtle after "Ubirr rock art Jul2013 06.jpg" and a white turtle after
+  "Ubirr rock art Jul2013 26.jpg". The photographs are not used. The game
+  does not say which kind of fish each is: no page read matches a painting
+  to a species. The inner lines of each likeness are simplified, and are
+  the game's own in their detail. No wallaby, goanna, echidna or bird is
+  drawn, because no photograph found was clear enough to draw one from.
+  <https://commons.wikimedia.org/wiki/Category:Ubirr_rock_art>
+- **Images taken in Kakadu and commercial use.** Wikimedia Commons carries a
+  notice that images captured in Kakadu National Park cannot be used for
+  commercial gain without a permit, under the Environment Protection and
+  Biodiversity Conservation Regulations 2000. The game is free, uses no
+  such image, and only draws after them. If the game is ever sold, this
+  needs a second look.
 - **Murujuga: the engravings made by taking away the outer millimetres of
   red-brown iron oxide; the thylacine among the subjects.** **Secondary:**
   "Burrup Peninsula", Wikipedia.

@@ -107,6 +107,16 @@ function dreaming() {
       if (km >= 20) add("p", "Today this is on the coast. In the game the sea is about " + km + " kilometres away.", "whose");
     }
     add("p", "Source: " + p.src + ".", "src");
+    if (p.extra) {
+      add("h3", p.extra.name);
+      const wall = Art.xraywall();
+      wall.className = "pic"; wall.setAttribute("role", "img");
+      wall.setAttribute("aria-label", "Likenesses of X-ray paintings at Ubirr, drawn for the game");
+      item.appendChild(wall);
+      add("p", "Likenesses drawn for the game. They are not copies, and the real ones are where their people keep them.", "whose");
+      add("p", p.extra.text);
+      add("p", "Source: " + p.extra.src + ".", "src");
+    }
     const show = add("button", "Show on the map");
     show.type = "button";
     show.addEventListener("click", () => {

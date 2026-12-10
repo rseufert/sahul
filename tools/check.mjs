@@ -131,6 +131,8 @@ test("every marked place names a people and a source, and stands on land in the 
   assert.deepEqual(drawn.map((p) => p.key).sort(), ["elvina", "kangaroo", "murujuga", "ubirr"]);
   for (const p of drawn) assert.ok(p.art && typeof p.ahead === "string" && p.ahead.length > 20 && /drawn for the game/.test(p.text), p.key);
   assert.ok(!PLACES.find((p) => p.key === "gabarnmang").pic);
+  const xray = PLACES.find((p) => p.key === "ubirr").extra;
+  assert.ok(xray && xray.key === "xray" && xray.src.length > 20 && xray.ahead.length > 20 && /drawn for the game/.test(xray.text));
   for (const p of PLACES) {
     assert.ok(p.whose && p.text && p.src, p.key);
     assert.equal(land.ocean[cellOf(p)], 0, p.key + " is not under the sea");
