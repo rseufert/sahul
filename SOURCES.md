@@ -1515,8 +1515,16 @@ of any rock face.
   and under the paint; its authors say it supports people reaching Sahul by
   a northern route through Sulawesi.** Oktaviana, Joannes-Boyau, Hakim and
   others 2026, "Rock art from at least 67,800 years ago in Sulawesi",
-  *Nature*, doi:10.1038/s41586-025-09968-y, as given in the journal's press
-  release of 22 January 2026.
+  *Nature* 650: 652-656, doi:10.1038/s41586-025-09968-y: "providing a
+  minimum-age constraint of 67.8 ka for the underlying motif", a hand
+  stencil at Liang Metanduno on Muna; the paper places the cave on the
+  northern route to Sahul (read full text, the open copy at Europe PMC,
+  PMC12916292, 10 December 2026).
+  <https://europepmc.org/article/PMC/PMC12916292>
+  **Differs:** the 67,800 years rests on calcite over the paint only. The
+  paper dated calcite under the paint in some cases, for other motifs,
+  and reports no such date for this stencil.
+  Also: the journal's press release of 22 January 2026.
   <https://www.natureasia.com/en/info/press-releases/detail/9213>
 - **How a hand stencil is made: ochre ground with water on a slab, then
   "spraying paint from the mouth over a hand held against the wall"; red,
@@ -1528,6 +1536,17 @@ of any rock face.
 - **Hand stencils are found in Europe, eastern Asia, Australia and South
   America; no age is given for any in Australia.** **Secondary:** "Cave
   painting", Wikipedia. <https://en.wikipedia.org/wiki/Cave_painting>
+  Primary sought 10 December 2026: no one primary read gives all four
+  regions. Oktaviana and others 2026, above, has hand stencils in Sulawesi
+  and compares a hand stencil in Spain (read full text). Aubert, Brumm,
+  Ramli and others 2014, "Pleistocene cave art from Sulawesi, Indonesia",
+  *Nature* 514: 223-227, doi:10.1038/nature13422, has one at Maros that
+  was then "the oldest known hand stencil in the world" (read abstract
+  only, the record at Europe PMC). Australia rests on the Victorian fact
+  sheet above. For South America nothing could be read: UNESCO, which
+  lists Cueva de las Manos, is known to refuse automated reading and was
+  not tried, and an open paper on the cave by Aschero asked for payment
+  (402). The game does not state this fact.
 - **The game's own.** The rock by the camp, the hands on it (one for each
   person in the band the last season it lived there), the red hands on the
   map and the band's record are all the game's invention. A hand stencil is
@@ -1556,8 +1575,28 @@ of any rock face.
 - **What the rule leans on.** Songlines: "A knowledgeable person is able to
   navigate across the land by repeating the words of the song", which tell
   of landmarks, waterholes and other natural features; songlines "are
-  often passed down in families". **Secondary:** "Songline", Wikipedia.
-  <https://en.wikipedia.org/wiki/Songline>
+  often passed down in families". These words are from "Songline",
+  Wikipedia, which gives no footnote for the first. The primary read:
+  Norris 2016, "Dawes Review 5: Australian Aboriginal Astronomy and
+  Navigation", *Publications of the Astronomical Society of Australia*,
+  doi:10.1017/pasa.2016.25, arXiv:1607.02215. Of a Yolngu song it says the
+  song "describes her path across the land, including the location of
+  mountains, waterholes, landmarks, and boundaries", and so is an oral map
+  by which a traveller can find the way. It also says a songline, or
+  dreaming track, is typically the path said to have been followed by a
+  creator spirit or ancestor; that this song is known in a number of
+  languages along its path; and that some songlines cross the whole
+  continent (read full text, the ar5iv web rendering of the arXiv copy,
+  all but the last tenth, 10 December 2026).
+  <https://ar5iv.labs.arxiv.org/html/1607.02215>
+  "Often passed down in families" stays **Secondary:** on Wikipedia, which
+  cites an ABC Radio National programme of 8 July 2016. Primary sought 10
+  December 2026: Norris says only that songlines are passed to present
+  generations by a line of singers, and names no families; Norris and
+  Harney 2014 (arXiv:1404.2361) was readable in abstract only, which calls
+  songlines oral maps of the landscape. No primary read says songlines are
+  held in "song cycles, stories, dance and art" in those words.
+  Also: <https://en.wikipedia.org/wiki/Songline>
   Accounts of the sea coming in, argued to be more than 7,000 years old:
   Nunn and Reid, under "The Dreaming" above.
 - **Where the game goes beyond its sources.** No song survives from 45,000
@@ -1575,10 +1614,22 @@ of any rock face.
   tracks on the map are its own walks and are not called songlines.
 - **"The eldest", not "Elder".** An Elder is "someone who has gained
   recognition as a custodian of knowledge and lore", and "may be male or
-  female, and of any age". **Secondary:** "Australian Aboriginal elder",
-  Wikipedia. So the game says "the eldest" and "the old", which are about
+  female, and of any age". These words are from "Australian Aboriginal
+  elder", Wikipedia. The primary read: Deadly Story, "Do we reference
+  Elders, older family members as Aunty, Uncle?", undated, a site made in
+  partnership by the Koorie Heritage Trust, SNAICC, the Federation of
+  Victorian Traditional Owner Corporations, the Victorian Aboriginal Child
+  Care Agency and Victoria's Department of Health and Human Services:
+  "They have gained recognition as a custodian of knowledge and lore."
+  The page also says that age alone does not decide whether someone is
+  recognised as an Elder (read institution page, 10 December 2026).
+  <https://www.deadlystory.com/page/tools/aboriginal-cultural-support-planning/cultural-planning---frequently-asked-questions/do-we-reference-elders-older-family-members-as-aunty-uncle>
+  "Male or female" stays **Secondary:** on Wikipedia. Primary sought 10
+  December 2026: the Deadly Story page does not say it, and the SNAICC
+  page Wikipedia cites for it no longer resolves. The game's card does not
+  say it. So the game says "the eldest" and "the old", which are about
   age alone, and does not call anyone in the band an Elder.
-  <https://en.wikipedia.org/wiki/Australian_Aboriginal_elder>
+  Also: <https://en.wikipedia.org/wiki/Australian_Aboriginal_elder>
 - **Not used.** The Songline page's sentence that some songlines run
   hundreds of kilometres through the lands of many peoples carries a
   "citation needed" tag. No page read says who in a community holds a
@@ -1632,8 +1683,34 @@ of any rock face.
   'bumper crops'" about every three or four years; "evidently the largest
   and widest-attended Indigenous gatherings in Australia"; among what was
   done there, "the arrangement of marriages and the settling of disputes";
-  "1902 was the final known gathering on the range". **Secondary:** "Bunya
-  Mountains", Wikipedia. <https://en.wikipedia.org/wiki/Bunya_Mountains>
+  "1902 was the final known gathering on the range". These words are from
+  "Bunya Mountains", Wikipedia. Two primaries were read for them.
+  Queensland Museum, "Giant pine nut", Question of the month, October 2019
+  (no author named): at the festival people could "create kinship ties
+  such as arranged marriages, and to resolve any disputes"; the page also
+  says the last recorded Bunya festival was in 1902, and that people came
+  from about 450 kilometres around (read institution page, 10 December
+  2026).
+  <https://www.museum.qld.gov.au/learn-and-discover/ask-an-expert/question-of-the-month/giant-pine-nut/>
+  Office of the Registrar of Indigenous Corporations, "Bunya governance",
+  2 May 2022: "largest and most significant gathering of Aboriginal people
+  in Queensland", and, the sentence goes on, possibly in all of Australia
+  (read institution page, 10 December 2026).
+  <https://www.oric.gov.au/spotlight/bunya-governance>
+  **Differs** (the game's card now says about every three years and gives "largest" as Wikipedia's, changed 10 December 2026): the museum says a bumper harvest comes once every three
+  years, not every three or four; the Registrar says every 3 years too.
+  The Registrar says only that the festival is possibly the largest in
+  Australia, and says it of the festival as held today; neither page says
+  "evidently", and neither says "widest-attended". "The largest
+  pan-tribal gathering place in eastern Australia" was found in no
+  primary: that phrase stays **Secondary:** on Wikipedia, and the game
+  does not use it. Primary sought 10 December 2026: the
+  Queensland parks page on the park's culture refused automated reading
+  (403); the Bunya Peoples' Aboriginal Corporation site was down (503);
+  Evans 2002, *Queensland Review* 9(2): 47-64,
+  doi:10.1017/S1321816600002956, showed only an extract, which calls the
+  festivals triennial.
+  Also: <https://en.wikipedia.org/wiki/Bunya_Mountains>
 - **Shell carried far from the sea.** "Aboriginal people carried other
   types of shell over great distances": "32,000-year-old baler shell from
   Widgingarri, 32,000-year-old cone shell beads from Mandu Mandu Creek,
@@ -1650,9 +1727,21 @@ of any rock face.
   Past", in *Not Just For Show*, Oxbow Books: the abstract only. The
   abstract places the beads that far inland mainly in the early Holocene.
   <https://openresearch-repository.anu.edu.au/items/088a1f69-18bb-4a9c-8485-a533ad699069>
-  That Riwi is in the Kimberley and Mandu Mandu Creek on the Cape Range
-  peninsula of Western Australia: the title of Morse 1993, *Antiquity* 67,
-  and search results. **Secondary.**
+  That Riwi is in the Kimberley: Balme, O'Connor, Maloney,
+  Vannieuwenhuyse, Aplin and Dilkes-Hall 2019, "Long-term occupation on
+  the edge of the desert: Riwi Cave in the southern Kimberley, Western
+  Australia", *Archaeology in Oceania*, doi:10.1002/arco.5166: "Aboriginal
+  people occupied Riwi, a limestone cave in the south-central Kimberley
+  region" (read abstract only, the Australian National University's
+  repository record, 10 December 2026).
+  <https://openresearch-repository.anu.edu.au/items/5ce3cb7a-fa13-4f32-aee1-c0178106cc26>
+  That Mandu Mandu Creek is on the Cape Range peninsula of Western
+  Australia: Morse 1993, "Shell beads from Mandu Mandu Creek rock-shelter,
+  Cape Range peninsula, Western Australia, dated before 30,000 b.p.",
+  *Antiquity* 67(257): 877-883, doi:10.1017/S0003598X00063894 (read the
+  title and one-line extract on the journal's page, 10 December 2026; the
+  page shows no abstract).
+  <https://www.cambridge.org/core/journals/antiquity/article/shell-beads-from-mandu-mandu-creek-rockshelter-cape-range-peninsula-western-australia-dated-before-30000-bp/AE2F11951EA74939D1548B167A8CBACD>
 - **The game is ahead of this evidence.** The oldest shell in these sources
   is about 35,000 years old, some 10,000 years after the game's season.
   The card "Shell far from the sea" says so.
@@ -1663,6 +1752,29 @@ of any rock face.
   Lake Mungo" and shows nothing of it. Whether the ochre was fetched or
   exchanged, the page does not say.
   <https://en.wikipedia.org/wiki/Lake_Mungo_remains>
+  The Wikipedia sentence carries no footnote. Bowler, Johnston, Olley,
+  Prescott, Roberts, Shawcross and Spooner 2003, "New ages for human
+  occupation and climatic change at Lake Mungo, Australia", *Nature* 421:
+  837-840, doi:10.1038/nature01383: the remains "include the world's
+  oldest ritual ochre burial (Mungo III) and the first recorded cremation
+  (Mungo I)", both about 40,000 years ago, give or take 2,000 (read
+  abstract only, the record at Europe PMC, 10 December 2026).
+  <https://europepmc.org/search?query=DOI:10.1038/nature01383>
+  **Differs:** the paper names the ochre burial as Mungo III, known as
+  Mungo Man, and names the cremation, Mungo I, apart from it. It does not
+  say the cremated bones were covered with ochre. The game's card says
+  only "a burial", which holds for Mungo III.
+  That the ochre was not local: NSW Department of Education, Lake Mungo
+  virtual excursion, "Burial customs", where a park ranger says of the
+  ochre on Mungo Man, "You cannot get ochre from around this here area."
+  (read institution page, 10 December 2026). The page gives no distance.
+  <https://education.nsw.gov.au/teaching-and-learning/curriculum/hsie/planning-programming-and-assessing-hsie-7-10/virtual-excursions-hsie/lake-mungo-virtual-excursion/burial-customs>
+  "Several hundred kilometres" stays **Secondary:** on Wikipedia. Primary
+  sought 10 December 2026: Stern 2015 (ANU Press) does not speak of the
+  burial's ochre; the Australian Dictionary of Biography entry "Mungo Man"
+  came back without its text; the National Museum of Australia refuses
+  automated reading; search results give distances from about 100 to more
+  than 200 kilometres, none from a primary that could be read.
   Red ochre mined in the north-west of South Australia; goods "transported
   and exchanged along the trade routes"; "Trade exchanges happened either
   with just one person or with large groups at market places and trading
@@ -1700,16 +1812,66 @@ of any rock face.
   <https://australian.museum/learn/australia-over-time/extinct-animals/the-thylacine/>
 - **Thylacoleo carnifex: 101 to 130 kilograms on average; until around
   40,000 years ago; the Nullarbor the greatest finding site; "limited
-  evidence of human interaction".** **Secondary:** "Thylacoleo", Wikipedia.
-  <https://en.wikipedia.org/wiki/Thylacoleo>
+  evidence of human interaction".** The weight: Wroe, Myers, Wells and
+  Gillespie 1999, "Estimating the weight of the Pleistocene marsupial
+  lion, Thylacoleo carnifex (Thylacoleonidae: Marsupialia)", *Australian
+  Journal of Zoology* 47(5): 489-498, doi:10.1071/ZO99006: "Our estimates
+  of average weight for the species range from 101 to 130 kg." (read
+  abstract only, 10 December 2026).
+  <https://connectsci.au/zo/article/47/5/489/43361/Estimating-the-weight-of-the-Pleistocene-marsupial>
+  The date and the evidence: Hocknull, Lewis, Arnold and others 2020,
+  "Extinction of eastern Sahul megafauna coincides with sustained
+  environmental deterioration", *Nature Communications* 11: 2250,
+  doi:10.1038/s41467-020-15785-w. Thylacoleo is among the megafauna of
+  South Walker Creek in Queensland, which "suffered extinction sometime
+  after 40,100 (±1700) years ago"; the paper speaks of megafauna as a
+  whole as having no evidence of butchery or kill sites, which is stronger
+  than "limited", and gives no date for Thylacoleo alone (read abstract
+  and the first 100,000 characters of the full text, the open copy at
+  Europe PMC, PMC7231803, 10 December 2026).
+  <https://europepmc.org/article/PMC/PMC7231803>
+  The Nullarbor: Musser, "Thylacoleo carnifex", Australian Museum:
+  "Several complete individuals have been discovered in Thylacoleo Cave on
+  the Nullarbor Plain" (read institution page, 10 December 2026). The page
+  does not call the Nullarbor the greatest finding site in those words; it
+  gives the weight as 90 to 160 kilograms, a range and not an average.
+  <https://australian.museum/learn/animals/mammals/thylacoleo-carnifex/>
+  Also: "Thylacoleo", Wikipedia. <https://en.wikipedia.org/wiki/Thylacoleo>
 - **Wedge-tailed eagle, red kangaroo, emu and saltbush at Mungo today.** NSW
   National Parks and Wildlife Service, Mungo National Park, "Learn more".
   <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mungo-national-park/learn-more>
 - **Spinifex (Triodia) in the arid regions; mulga (Acacia aneura) across the
   inland of five states, in New South Wales west of Nyngan and Griffith;
   the boab (Adansonia gregorii) in the Kimberley and east into the Northern
-  Territory.** **Secondary:** Wikipedia, "Triodia (plant)", "Acacia aneura",
-  "Adansonia gregorii".
+  Territory.** Spinifex: Australian National Botanic Gardens and Centre
+  for Australian National Biodiversity Research, "Hummock grasslands",
+  Australian Vegetation, undated: hummock grasslands are typified by
+  Triodia, called spinifex or porcupine grass, in "communities of the arid
+  lands" (read institution page, 10 December 2026).
+  <https://anbg.gov.au/photo/vegetation/hummock-grasslands.html>
+  Mulga: Harden and Kodela, "Acacia aneura", PlantNET, New South Wales
+  Flora Online, National Herbarium of New South Wales, Royal Botanic
+  Garden Sydney, undated: "in New South Wales chiefly west from Nyngan and
+  Griffith but as far east as the upper Hunter Valley", where it may have
+  been introduced; elsewhere in Queensland, Western Australia, the
+  Northern Territory and South Australia, which makes four states and a
+  territory (read institution page, 10 December 2026; the authors' names
+  are as Wikipedia's footnote gives them).
+  <https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~aneura>
+  Boab: Rangan, Bell, Baum and others 2015, "New Genetic and Linguistic
+  Analyses Show Ancient Human Influence on Baobab Evolution and
+  Distribution in Australia", *PLoS ONE* 10(4): e0119758,
+  doi:10.1371/journal.pone.0119758: mainly in the Kimberley, "with a small
+  extension eastward into the Victoria River District in the Northern
+  Territory" (read full text, the first two thirds, the open copy at
+  Europe PMC, PMC4382155, 10 December 2026).
+  <https://europepmc.org/article/PMC/PMC4382155>
+  Western Australian Herbarium, Florabase, "Adansonia gregorii", lists it
+  only for the Kimberley shires of Broome, Derby-West Kimberley, Halls
+  Creek and Wyndham-East Kimberley (read institution page, 10 December
+  2026). <https://florabase.dbca.wa.gov.au/browse/profile/4995>
+  Also: Wikipedia, "Triodia (plant)", "Acacia aneura", "Adansonia
+  gregorii".
 - **The game's own.** None of these animals is claimed at Lake Mungo by a
   source read here. Where each turns up, and how often, is the game's rule
   (`beastsAt` in `js/sites.js`), drawn loosely from the ranges above. The
