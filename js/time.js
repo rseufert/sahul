@@ -121,6 +121,9 @@ export const CHRONICLE = [
   { year: 14500, id: "pulse", title: "The sea comes in",
     text: "From about 16,500 to 8,200 years ago the sea rises about 12 metres in every thousand years. It is fastest from 14,500 to 14,000 years ago, at 40 millimetres a year or more: four metres in a hundred years. On flat country the shore moves a long way in one lifetime. The Dreaming, on the map, has what two researchers say people may remember of it.",
     src: "Lambeck and others 2014, PNAS 111, abstract; Nunn and Reid 2015" },
+  { year: 10000, id: "boomerang", title: "The oldest boomerang",
+    text: "The oldest boomerang found in this land, from a peat bog at Wyrie Swamp in South Australia, is about 10,000 years old. From now the game puts hunting sticks at camps on the mainland. Most such sticks did not come back to the hand: they were thrown at game.",
+    src: "Boomerang and Australian Aboriginal artefacts, Wikipedia" },
   { year: 9000, id: "gardens", title: "Gardens in the highlands",
     text: "In the highlands of New Guinea people dig ditches to drain a swamp for gardens, at the place now called Kuk. By 6,900 to 6,400 years ago they are growing bananas and sugar cane there. Wikipedia calls it one of the earliest places known for the beginning of farming. The game\u2019s band plants nothing.",
     src: "Kuk Swamp, Wikipedia" },
@@ -130,9 +133,18 @@ export const CHRONICLE = [
   { year: 6500, id: "settles", title: "The sea settles",
     text: "Wikipedia says the sea settled near where it is today about 6,500 years ago, and that between 8,000 and 6,000 years ago thousands of islands were made around the coast. New ways of living grew up on the new coasts. In western Victoria, traps for fish and eels with channels up to three kilometres long were in use from about 6,500 years ago.",
     src: "Prehistory of Australia, Wikipedia" },
+  { year: 5000, id: "thrower", title: "The spear-thrower",
+    text: "Records show the spear-thrower in use in Australia from about 5,000 years ago. It works as a longer arm, and a spear leaves it with more speed and force. From now the band on the mainland throws with one, and its spears fly further. How much further is the game’s guess.",
+    src: "Woomera (spear-thrower) and Spear-thrower, Wikipedia" },
   { year: 4000, id: "dingo", title: "The dingo, and the last thylacines of the mainland",
     text: "Wikipedia says the dingo reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. The thylacine died out on the mainland and in New Guinea between about 3,600 and 3,200 years ago, and the Tasmanian devil with it. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s.",
-    src: "Prehistory of Australia, Thylacine and Dingo, Wikipedia" }
+    src: "Prehistory of Australia, Thylacine and Dingo, Wikipedia" },
+  { year: 1000, id: "didj", title: "The didgeridoo",
+    text: "In the far north a branch hollowed by termites is cut and cleaned and played. Its age is not agreed: the page read says at least 1,000 years in one place and less than 1,000 in another, from the dating of rock paintings. The game shows one at camps in Arnhem Land and Kakadu from now, and gives it no sound.",
+    src: "Didgeridoo, Wikipedia" },
+  { year: 390, id: "dugout", title: "Dugout canoes on the northern coasts",
+    text: "From around 1640, the page read says, people of the northern coasts began to use canoes cut from a single log, brought by fishers of sea cucumber from Makassar. People hunted dugong and sea turtle from them.",
+    src: "Aboriginal dugout canoe and Australian Aboriginal artefacts, Wikipedia" }
 ];
 
 // The entries passed in going from one year to a later one.

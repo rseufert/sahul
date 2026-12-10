@@ -5,7 +5,7 @@
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
-import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
+import { GENERAL, KIT, kitAt, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { about, coolAt, rainAt } from "./time.js";
 import { others } from "./others.js";
 import { airAt } from "./weather.js";
@@ -179,13 +179,15 @@ function read(land, state, site, record) {
     if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi") && about("wonambi", spot.year, spot.seed, true)) spot.living.beasts.push("wonambi");
   }
   spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
+  spot.kit = kitAt(state.year, spot.lat, spot.lon, { rain: spot.rain, sea: spot.sea && spot.shape === "shore" });   // made things, each from its own year
   return spot;
 }
 
 // What a spear can bring down, and the big animals it will not.
-const GAME = { kangaroo: "a kangaroo", emu: "an emu" };
+const GAME = { kangaroo: "a kangaroo", emu: "an emu", fish: "a fish" };
 const TOO_BIG = new Set(["diprotodon", "zygomaturus", "genyornis", "procoptodon", "thylacoleo"]);
 const THROW = 19;                 // metres a second: the game's guess, see SOURCES.md
+const THROWER = 1.4;              // and how much faster from a spear-thrower: a guess again
 
 export function createWalk(canvas, hud, sound, on) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "low-power" });
@@ -768,6 +770,38 @@ export function createWalk(canvas, hud, sound, on) {
     rack.center.set(0.5, 0); rack.scale.set(0.95, 2.2, 1);
     rack.position.set(-3.2, ground(-3.2, -3.4) - 0.05, -3.4); sc.add(rack); shadowOf(rack);
     lit.push([rack.material, 0.8]);
+    const kit = spot.kit, kitAtCamp = {};
+    if (kit.has("thrower")) {
+      const t = new THREE.Sprite(card("thrower", Art.thrower));
+      t.center.set(0.5, 0); t.scale.set(0.24, 0.9, 1); t.position.set(-2.55, ground(-2.55, -3.4) - 0.03, -3.4); sc.add(t); lit.push([t.material, 0.8]);
+    }
+    const put = (key, make, x, z, s) => { if (kit.has(key)) { flat(key, make, x, z, s); kitAtCamp[key] = [x, z, 2.2]; } };
+    put("boomerang", Art.boomerang, -4.7, -2.3, 1.2);
+    put("axe", Art.axe, 2.7, -5.9, 1.1);
+    put("grindstone", Art.grindstone, -3.1, 4.5, 1.4);
+    put("didj", Art.didj, 5.9, -3.9, 2.1);
+    if (kit.has("dugout") && edge) {             // drawn up on the beach
+      for (let t = 0; t < 80 && !kitAtCamp.dugout; t++) {
+        const x = edge[0] + (rand() - 0.5) * 40, z = edge[1] + (rand() - 0.5) * 40, h = ground(x, z);
+        if (h < 0.3 || h > 0.9 || Math.hypot(x, z) < 12) continue;
+        const d = new THREE.Sprite(card("dugout", Art.dugout));
+        d.center.set(0.5, 0); d.scale.set(5.6, 1.03, 1); d.position.set(x, h - 0.08, z); sc.add(d); shadowOf(d);
+        kitAtCamp.dugout = [x, z, 6];
+      }
+    }
+    // Fish in the shallows of fresh water. Each is a dark shape under the surface.
+    const fish = [];
+    if (edge && !spot.sea && spot.foods.has("fish")) {
+      const mat = new THREE.MeshBasicMaterial({ map: texture("fish", Art.fish), transparent: true, opacity: 0.72, alphaTest: 0.3, depthWrite: false });
+      tinted.push(mat);
+      for (let t = 0; t < 400 && fish.length < 7; t++) {
+        const x = edge[0] + (rand() - 0.5) * 70, z = edge[1] + (rand() - 0.5) * 70, h = ground(x, z);
+        if (h > -0.14 || h < -0.5 || Math.abs(x) > HALF - 30 || Math.abs(z) > HALF - 30) continue;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 1.15).rotateX(-Math.PI / 2), mat);
+        m.renderOrder = 2; m.position.set(x, 0.05, z); sc.add(m);
+        fish.push({ kind: "fish", sprite: m, x, z, heading: rand() * 6.283, t: rand() * 3, dart: 0, dead: false });
+      }
+    }
     // Mussels at the edge of fresh water, and in winter an emu's nest out on dry ground.
     let mussels = null, nest = null;
     if (edge && !spot.sea && spot.foods.has("mussels")) {
@@ -796,6 +830,8 @@ export function createWalk(canvas, hud, sound, on) {
       const made = Object.assign({ seen: false, from: note }, note);
       if (note.at === "hands" && !spot.hands) continue;
       if (note.at === "leavings" && lived < 2) continue;
+      if (note.at in KIT && !kitAtCamp[note.at]) continue;
+      if (note.at === "fishing" && !fish.length) continue;
       if ((note.at === "mussels" && !mussels) || (note.at === "nest" && !nest)) continue;
       if ((note.at === "crow" && !crows) || (note.at === "web" && !web) || (note.at === "shark" && !shark) || (note.at === "grassfire" && !blaze)) continue;
       for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
@@ -806,6 +842,12 @@ export function createWalk(canvas, hud, sound, on) {
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
       else if (note.at === "spears") made.where = () => [-3.2, -3.4, 2.4];
       else if (note.at === "leavings") made.where = () => [3.6, -2.2, 2.2];
+      else if (note.at in KIT) made.where = () => kitAtCamp[note.at];
+      else if (note.at === "fishing") made.where = () => {      // the nearest fish still in the water
+        let best = fish[0], least = 1e9;
+        for (const f of fish) { const d = Math.hypot(f.x - me.x, f.z - me.z); if (!f.dead && d < least) { least = d; best = f; } }
+        return [best.x, best.z, 7];
+      };
       else if (note.at === "ktracks" || note.at === "etracks") {
         const tr = trails.find((t) => t.kind === (note.at === "ktracks" ? "kangaroo" : "emu"));
         if (!tr) continue;
@@ -840,7 +882,7 @@ export function createWalk(canvas, hud, sound, on) {
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
-      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails,
+      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails, fish,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
       time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
@@ -1067,8 +1109,23 @@ export function createWalk(canvas, hud, sound, on) {
     w.tinted.push(mesh.material);
     const p = camera.position.clone().addScaledVector(dir, 0.9); p.y -= 0.2;
     w.scene.add(mesh);
-    w.hunt.shots.push({ mesh, p, v: dir.multiplyScalar(THROW), flying: true, kill: null });
+    w.hunt.shots.push({ mesh, p, v: dir.multiplyScalar(w.spot.kit.has("thrower") ? THROW * THROWER : THROW), flying: true, kill: null });
     w.hunt.spears -= 1; tally(w);
+  }
+
+  // Fish idle in the shallows, and dart from a heavy step or a spear.
+  function fishSwim(w, dt) {
+    for (const f of w.fish) {
+      if (f.dead) continue;
+      const away = Math.hypot(f.x - me.x, f.z - me.z);
+      if (f.dart <= 0 && away < 5 && me.pace > 0.6) { f.dart = 1.3; f.heading = Math.atan2(f.z - me.z, f.x - me.x); }
+      f.t -= dt; f.dart = Math.max(0, f.dart - dt);
+      if (f.t < 0) { f.t = 1.5 + Math.random() * 3; f.heading += (Math.random() - 0.5) * 1.6; }
+      const v = f.dart > 0 ? 3.2 : 0.22, nx = f.x + Math.cos(f.heading) * v * dt, nz = f.z + Math.sin(f.heading) * v * dt, h = w.ground(nx, nz);
+      if (h < -0.12 && h > -0.55) { f.x = nx; f.z = nz; } else f.heading += 2.4 + Math.random();   // it keeps to the shallows
+      f.sprite.position.set(f.x, w.water ? w.water.position.y + 0.05 : 0.05, f.z);
+      f.sprite.rotation.y = Math.atan2(-Math.cos(f.heading), -Math.sin(f.heading));
+    }
   }
 
   const UP = new THREE.Vector3(0, 1, 0);
@@ -1096,6 +1153,16 @@ export function createWalk(canvas, hud, sound, on) {
           for (const o of w.beasts) if (!o.dead && o.shy && Math.hypot(o.x - b.x, o.z - b.z) < 60) o.spooked = true;
           if (sound) sound.thump(Math.hypot(b.x - me.x, b.z - me.z));
           break;
+        }
+        if (s.flying && floor < 0 && s.p.y <= 0.08 && w.fish.length) {      // into the water: is there a fish under it?
+          const f = w.fish.find((q) => !q.dead && Math.hypot(q.x - s.p.x, q.z - s.p.z) < 0.8);
+          if (f) {
+            f.dead = true; s.kill = f; s.flying = false;
+            s.p.set(f.x, 0.5, f.z); s.v.set(0.2, -1, 0.1);
+            say(w, "The spear takes a fish. Wade in for it.");
+            if (sound) sound.thump(Math.hypot(f.x - me.x, f.z - me.z));
+          }
+          for (const q of w.fish) if (!q.dead && Math.hypot(q.x - s.p.x, q.z - s.p.z) < 5) q.dart = 1.3;
         }
         if (s.flying && s.p.y <= floor) {
           s.flying = false; s.p.y = floor + 0.55;
@@ -1301,6 +1368,7 @@ export function createWalk(canvas, hud, sound, on) {
       at.needsUpdate = true;
     }
     animals(w, dt);
+    fishSwim(w, dt);
     spearsFly(w, dt);
     birds(w, dt);
     sky(w);

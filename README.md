@@ -98,8 +98,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 13. **Hunting on foot.** Three wooden spears, thrown by hand, for kangaroo
     and emu. Creep, stand still and keep the wind in your face to get close.
     Mussels and emu eggs can be gathered. What is brought in helps in the
-    season after. No spear-thrower, boomerang or dog: all are thousands of
-    years in the future.
+    season after. No spear-thrower, boomerang or dog at the start: each
+    comes in its own year (see 25).
 14. **Landmarks.** Thirteen rings on the map, each a real place with a dated
     record or a piece of the old geography. Camping near one tells what was
     found there and who says so.
@@ -186,6 +186,13 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     on toward them. A camp the band has lived in gathers chips of stone,
     burnt bone, shell and cold hearths. In deep time each ancient picture
     comes onto its rock in its own year, and the rock is bare before.
+25. **Made things in their own year, and fishing.** In deep time a
+    ground-edge axe, a grinding stone, hunting sticks, the spear-thrower,
+    a didgeridoo and a dugout canoe each come to the camp from the year
+    of their oldest dated find or record, in the country it speaks for.
+    The spear-thrower makes a spear fly further. The didgeridoo is shown
+    and given no sound. Where fresh water holds fish, they lie in the
+    shallows and a thrown spear can take one.
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.

@@ -1983,6 +1983,81 @@ note in the game says which part is a source's and which is the game's.
   year. A painting stays on its rock to the end of the game: the game does
   not model fading or repainting.
 
+## Made things in their own year, and fishing
+
+Built on 10 December 2026. The rule: a made thing is at the camp only from
+the year of its oldest dated find or record, and only in the country that
+find or record speaks for (`kitAt` in `js/sites.js`). Each is drawn plain,
+with no carving, paint or pattern, because the game makes up no design.
+
+| Thing | From (years ago) | Where in the game | Basis |
+|---|---|---|---|
+| Ground-edge axe | 32,000 | The tropical north of Australia | Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
+| Grinding stone | 30,000 | The dry inland | **Secondary:** Cuddie Springs, "Australian Aboriginal artefacts", Wikipedia (entry above) |
+| Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ |
+| Spear-thrower | 5,000 | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004 |
+| Didgeridoo | 1,000 | Arnhem Land and Kakadu | **Secondary:** "Didgeridoo", Wikipedia. The page says "at least 1,000 years ago" in its lead and "less than 1,000 years" in its history, and "no consensus on the exact age". The note says so |
+| Dugout canoe | 390 | Sea shores of the north | **Secondary:** "Aboriginal dugout canoe", Wikipedia: "from around 1640", brought by trepang fishers from Makassar |
+
+- **What each note says beyond its date.** Boomerang: "most hunting sticks
+  used by Aboriginal groups in Australia were non-returning"; used "from
+  kangaroos to parrots"; Tony Butz, quoted on the page, that the returning
+  kind was unknown in "most of the Northern Territory, all of Tasmania,
+  half of South Australia". Spear-thrower: "an extension of the human
+  arm, enabling a spear to travel at a greater speed and force" (Woomera
+  page, read 10 December 2026). Didgeridoo: made from a living eucalypt
+  hollowed by termites, then "cut down and cleaned out"; yiḏaki in
+  north-east Arnhem Land, mako in Bininj Kunwok; "Traditionally, only men
+  play the didgeridoo and sing during ceremonial occasions". Dugout: "may
+  have been stronger, faster, and more efficient than previous types of
+  bark canoes"; used for "hunting dugongs and sea turtles"; bark canoes
+  shaped "by a combination of heating with fire and soaking with water",
+  ends "fastened with plant-fibre string".
+- **The game's own.** Where each thing lies at the camp. That Tasmania and
+  New Guinea get no boomerang or spear-thrower (the sources speak of
+  Australia; the sea had cut Tasmania off before either date). That a
+  spear from a thrower leaves the hand 1.4 times as fast. The axe's
+  handle. That the boomerang is not thrown.
+- **Not used.** The Boomerang page's line that Kimberley art showing
+  boomerangs is "potentially up to 50,000 years old": nothing read dates
+  it. The Woomera page's line that Mungo Man's elbow shows use of a
+  spear-thrower 42,000 or 43,000 years ago: it contradicts the same
+  page's 5,000 years. The didgeridoo page on who may and may not play:
+  the game has nobody play it. Any sound for it: see "Song", above.
+  Bark canoes and rafts: no page read gives them an age, so none is
+  drawn. Message sticks, coolamons, bags and cloaks: no ages read.
+- **Fish in the shallows.** Where fresh water holds fish, dark shapes lie
+  in the shallows and a thrown spear can take one. The spearing is the
+  game's own, and the note says so. Facts beside it: the Lake Mungo
+  ear-bones (entry above); Jerimalai on Timor, "evidence for advanced
+  fishing technique by inhabitants of Timor 42,000 years ago", "the oldest
+  evidence of fishing far from the shore", a shell hook "between 16,000
+  and 23,000 years old" (**Secondary:** "Jerimalai", Wikipedia); the
+  oldest known hooks, from Sakitari Cave on Okinawa, "between 22,380 and
+  22,770 years old" (**Secondary:** "Fish hook", Wikipedia, which says
+  nothing of Australian hooks); in later times men "would throw spears to
+  catch fish from the canoe, whereas women would use hooks and lines"
+  ("Australian Aboriginal artefacts", Wikipedia). Sea fishing is not built.
+- **Eel traps at Budj Bim.** "one of five eel trap systems at Lake Condah
+  has been carbon dated to 6,600 years old"; channels "up to 8,000 years
+  old"; eels "harvested with woven traps and often smoked in hollows of
+  the manna gum" (**Secondary:** "Budj Bim heritage areas", Wikipedia). A
+  field-book card from 6,600 years ago in that country. Not drawn.
+- **Brewarrina.** The page read gives the fish traps no age ("difficult to
+  assign an original date"), so the game still gives none.
+
+Pages read on 10 December 2026:
+<https://en.wikipedia.org/wiki/Boomerang>,
+<https://en.wikipedia.org/wiki/Didgeridoo>,
+<https://en.wikipedia.org/wiki/Woomera_(spear-thrower)>,
+<https://en.wikipedia.org/wiki/Spear-thrower>,
+<https://en.wikipedia.org/wiki/Aboriginal_dugout_canoe>,
+<https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>,
+<https://en.wikipedia.org/wiki/Jerimalai>,
+<https://en.wikipedia.org/wiki/Fish_hook>,
+<https://en.wikipedia.org/wiki/Budj_Bim_heritage_areas>,
+<https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps>
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago

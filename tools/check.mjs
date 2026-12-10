@@ -10,7 +10,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt, KIT, kitAt } from "../js/sites.js";
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
@@ -791,6 +791,30 @@ test("tracks to read, what a camp leaves, and each picture in its own year", () 
   const leave = GENERAL.find((n) => n.at === "leavings");
   assert.ok(!/Burnt bone/.test(leave.text({ hands: { seasons: 2 } })) && /Burnt bone/.test(leave.text({ hands: { seasons: 4 } })) && /older one/.test(leave.text({ hands: { seasons: 16 } })));
   assert.ok(/not known/.test(GENERAL.find((n) => n.at === "ktracks").text));
+});
+
+test("made things come in their own year and their own country, and fishing is sourced", () => {
+  const mungo = [-33.7, 143.1], kakadu = [-12.4, 132.9], tas = [-42, 146.5], png = [-6, 145];
+  assert.equal(kitAt(45000, ...kakadu, { rain: 1400 }).size + kitAt(45000, ...mungo, { rain: 280 }).size, 0, "nothing at the start");
+  assert.ok(!kitAt(32001, ...kakadu, {}).has("axe") && kitAt(32000, ...kakadu, {}).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"));
+  assert.ok(!kitAt(30001, ...mungo, { rain: 280 }).has("grindstone") && kitAt(30000, ...mungo, { rain: 280 }).has("grindstone") && !kitAt(30000, ...kakadu, { rain: 1400 }).has("grindstone"));
+  assert.ok(!kitAt(10001, ...mungo, {}).has("boomerang") && kitAt(10000, ...mungo, {}).has("boomerang"));
+  assert.ok(!kitAt(5001, ...mungo, {}).has("thrower") && kitAt(5000, ...mungo, {}).has("thrower"));
+  for (const far of [tas, png]) assert.ok(!kitAt(300, ...far, {}).has("boomerang") && !kitAt(300, ...far, {}).has("thrower"), "not Tasmania, not New Guinea");
+  assert.ok(!kitAt(1001, ...kakadu, {}).has("didj") && kitAt(1000, ...kakadu, {}).has("didj") && !kitAt(300, ...mungo, {}).has("didj"));
+  assert.ok(!kitAt(391, ...kakadu, { sea: true }).has("dugout") && kitAt(390, ...kakadu, { sea: true }).has("dugout") && !kitAt(300, ...kakadu, { sea: false }).has("dugout"));
+  const all = K.catalogue();
+  for (const id of [...Object.keys(KIT).filter((k) => k !== "thrower"), "fishing"]) {
+    const p = all.find((q) => q.id === id);
+    assert.ok(p && p.text.length > 150 && p.src.length > 15, id);
+  }
+  // The didgeridoo is shown and not sounded, and no design is put on it.
+  assert.ok(/no sound/.test(all.find((q) => q.id === "didj").text) && /unpainted/.test(all.find((q) => q.id === "didj").text));
+  assert.ok(/game’s choice/.test(all.find((q) => q.id === "fishing").text) && /not known/.test(all.find((q) => q.id === "fishing").text));
+  const spears = GENERAL.find((n) => n.at === "spears");
+  assert.ok(/thrown by hand/.test(spears.text({ kit: new Set() })) && /faster and further/.test(spears.text({ kit: new Set(["thrower"]) })) && /thrown by hand/.test(spears.text({})));
+  for (const id of ["boomerang", "thrower", "didj", "dugout"]) assert.ok(T.CHRONICLE.find((e) => e.id === id && e.year === KIT[id]), id);
+  for (const id of ["hook", "eels"]) assert.ok(K.CARDS.find((c) => c.id === id && c.src.length > 10), id);
 });
 
 let failed = 0;

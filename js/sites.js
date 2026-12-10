@@ -284,9 +284,44 @@ GENERAL.push(
     src: "Bonta, Gosford, Eussen, Ferguson, Loveless and Witwer 2017, Journal of Ethnobiology 37(4): 700–718" }
 );
 
+// Made things, each from the year of its oldest dated find and no earlier,
+// and only in the country the find or the record speaks for. Years ago.
+export const KIT = { axe: 32000, grindstone: 30000, boomerang: 10000, thrower: 5000, didj: 1000, dugout: 390 };
+export function kitAt(year, lat, lon, place) {
+  const at = place || {}, has = new Set(), y = year === undefined ? 45000 : year;
+  const mainland = lat < -10.8 && lat > -39.3;       // Tasmania is cut off by the sea before any of these
+  if (y <= KIT.axe && lat > -20 && lat < -10.8) has.add("axe");
+  if (y <= KIT.grindstone && mainland && lat < -20 && at.rain < 450) has.add("grindstone");
+  if (y <= KIT.boomerang && mainland) has.add("boomerang");
+  if (y <= KIT.thrower && mainland) has.add("thrower");
+  if (y <= KIT.didj && lat > -15 && lat < -11 && lon > 131.8 && lon < 137) has.add("didj");   // Arnhem Land and Kakadu
+  if (y <= KIT.dugout && at.sea && lat > -18 && lat < -10.8 && lon > 122 && lon < 146) has.add("dugout");
+  return has;
+}
+
 GENERAL.push(
+  { at: "boomerang", title: "A hunting stick", prompt: "the curved sticks",
+    text: "Curved sticks of hard wood, for throwing. The oldest boomerang found in this land came out of a peat bog at Wyrie Swamp in South Australia in 1973. It is about 10,000 years old, and the two pages read word its age differently. So the game puts hunting sticks at the camp from 10,000 years ago. Most of this land’s hunting sticks did not come back to the hand. They were thrown at game from kangaroos to parrots. One writer says the kind that returns was unknown in most of the Northern Territory, all of Tasmania and half of South Australia. In the game they lie by the spears and are not thrown.",
+    src: "Boomerang and Australian Aboriginal artefacts, Wikipedia; where they lie is the game’s own" },
+  { at: "axe", title: "An axe with a ground edge", prompt: "the axe",
+    text: "A stone axe, its edge ground sharp. Near Laura in Cape York a small one came from the bottom of a rock shelter, from ground about 32,000 years old. When a review was written in 1996, axes of the ice age with ground edges were known only from the tropical north. So the game puts one at camps of the north from 32,000 years ago. Its handle is the game’s guess, since wood does not last.",
+    src: "Flood 1996, “Culture in Early Aboriginal Australia”; the handle is the game’s own" },
+  { at: "grindstone", title: "A grinding stone", prompt: "the grinding stone",
+    text: "A flat stone worn smooth, and a smaller one to rub on it. The oldest grinding stones known in this land are about 30,000 years old, at Cuddie Springs, and those at Lake Mungo are 25,000 to 14,000. In later times the seed of the inland’s native millet was gathered and ground to flour. The game puts a stone at camps of the dry inland from 30,000 years ago. It does not yet count ground seed among the band’s food.",
+    src: "Australian Aboriginal artefacts, Lake Mungo and Panicum decompositum, Wikipedia; where it lies is the game’s own" },
+  { at: "didj", title: "A didgeridoo", prompt: "the hollow branch",
+    text: "A length of eucalypt hollowed in the living tree by termites, then cut down, cleaned out and trimmed. Aboriginal peoples of northern Australia developed it, possibly in Arnhem Land. Its age is not agreed: the page read says at least 1,000 years in one place and less than 1,000 in another, from the dating of rock paintings. In north-east Arnhem Land it is yiḏaki, and in the Bininj Kunwok language of west Arnhem Land it is mako. By tradition men play it at ceremonies. The game shows one at camps in Arnhem Land and Kakadu in its last 1,000 years, plain and unpainted, and gives it no sound. The game plays no music.",
+    src: "Didgeridoo, Wikipedia; see Song, in SOURCES.md" },
+  { at: "dugout", title: "A dugout canoe", prompt: "the canoe",
+    text: "A canoe cut from a single log. The page read says people of the northern coasts began to use them from around 1640, brought by fishers of sea cucumber from Makassar. They may have been stronger and faster than the bark canoes before them, and people hunted dugong and sea turtle from them. Bark canoes were shaped with fire and water, and their ends tied with string of plant fibre. The pages read give bark canoes no age, so the game draws none before this one. What the first people crossed to this land in is not known.",
+    src: "Aboriginal dugout canoe and Australian Aboriginal artefacts, Wikipedia" },
+  { at: "fishing", title: "Fish in the shallows", prompt: "the fish",
+    text: "Fish lie in the shallows here. With a spear in hand, come quietly to the edge and throw at one. They dart from a heavy step. How the people of these years took fish is not known. The ear-bones of fish lie in old fireplaces at Lake Mungo, and one reading is that fish trapped in the shrinking lake were easy to take. On Timor, on a likely way to this land, people were catching fish of the open sea 42,000 years ago, and a hook of shell found there is 23,000 to 16,000 years old. No page the game read dates a hook, a net or a fish spear in this land. In later times men speared fish from canoes and women fished with hook and line. So the spear here is the game’s choice.",
+    src: "Lake Mungo, Jerimalai, Fish hook and Australian Aboriginal artefacts, Wikipedia; the spearing is the game’s own" },
   { at: "spears", title: "Spears",
-    text: "Wood rots, and no spear of this age has been found in this land. Wooden spears from elsewhere in the world are at least 400,000 years old, so the game gives the band plain wooden spears, thrown by hand. The spear-thrower came into use in Australia only about 5,000 years ago. The oldest boomerang found, in a swamp in South Australia, is about 10,000 years old. Neither is here, and there are no dogs. How far a thrown spear carries is the game’s guess.",
+    text: (spot) => "Wood rots, and no spear of the game’s first years has been found in this land. Wooden spears from elsewhere in the world are at least 400,000 years old, so the game gives the band plain wooden spears. "
+      + (spot.kit && spot.kit.has("thrower") ? "A spear-thrower stands with them. It is a wooden device that works as a longer arm, so that a spear flies with more speed and force. Records show it in use in Australia from about 5,000 years ago, so the game gives it to the band from then, and a spear thrown here now flies faster and further. How much further is the game’s guess."
+        : "They are thrown by hand. The spear-thrower came into use in Australia only about 5,000 years ago, and the game gives it to the band from then. How far a thrown spear carries is the game’s guess."),
     src: "Spear-thrower, Woomera (spear-thrower), Boomerang, Australian Aboriginal artefacts and Dingo, Wikipedia" },
   { at: "kangaroo", title: "Kangaroos",
     text: "The red kangaroo of the open inland: a grown male is 1.3 to 1.6 metres in the body and 55 to 90 kilograms, a female 18 to 40. It eats mostly green grass, so it goes where rain has fallen. In the Warratyi shelter, first used about 49,000 years ago, most of the bone is rock-wallaby. The ones here are drawn as no one kind.",

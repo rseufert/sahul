@@ -954,3 +954,53 @@ export function landform(kind, white) {
     shape(g, pts.map(([x, y]) => [x, Math.min(70, y + 20)]), "#857469");
   });
 }
+
+// Made things, each drawn plain. No carving, paint or pattern is put on any
+// of them: the game makes up no design.
+export function fish() {                 // seen from above, head to the top
+  return sheet(16, 40, (g) => {
+    const dark = "#16242b";
+    blob(g, 8, 17, 3.4, 12, dark);
+    g.fillStyle = dark; g.beginPath(); g.moveTo(8, 26); g.lineTo(3, 39); g.lineTo(13, 39); g.closePath(); g.fill();
+  });
+}
+
+export function boomerang() {
+  return sheet(40, 40, (g) => {
+    g.lineCap = "round";
+    g.strokeStyle = "#7a5632"; g.lineWidth = 3.4; g.beginPath(); g.arc(18, 40, 22, Math.PI * 1.2, Math.PI * 1.8); g.stroke();
+    g.strokeStyle = "#5e4126"; g.lineWidth = 3; g.beginPath(); g.arc(24, 46, 22, Math.PI * 1.22, Math.PI * 1.78); g.stroke();
+  });
+}
+
+export function thrower() {
+  return sheet(12, 44, (g) => { line(g, 6, 43, 6, 5, 2.6, "#6b4a2b"); line(g, 6, 6, 9, 2, 1.6, "#3a2a1a"); });
+}
+
+export function grindstone() {
+  const r = rng(41);
+  return sheet(40, 40, (g) => {
+    blob(g, 20, 22, 15, 10, "#9c958a"); blob(g, 19, 21, 10, 6, "#b6afa3");
+    blob(g, 27, 18, 4.6, 3.6, "#6f6a62");
+    for (let n = 0; n < 12; n++) blob(g, 12 + r() * 12, 18 + r() * 7, 0.7, 0.7, "#e9dfc2");
+  });
+}
+
+export function axe() {
+  return sheet(40, 40, (g) => {
+    line(g, 7, 33, 29, 13, 2.4, "#6b4a2b");
+    blob(g, 30, 12, 5.4, 3.8, "#59605d"); line(g, 34, 9, 35.5, 14, 1.2, "#cfd5d2");
+  });
+}
+
+export function didj() {
+  return sheet(64, 64, (g) => { line(g, 8, 55, 55, 12, 4.6, "#7a5632"); blob(g, 56, 11, 3, 3, "#2e2118"); blob(g, 8, 55, 2, 2, "#2e2118"); });
+}
+
+export function dugout() {
+  return sheet(120, 22, (g) => {
+    g.fillStyle = "#5b4330"; g.beginPath(); g.moveTo(2, 6); g.quadraticCurveTo(10, 20, 26, 20); g.lineTo(96, 20); g.quadraticCurveTo(112, 20, 118, 5);
+    g.lineTo(110, 8); g.lineTo(10, 8); g.closePath(); g.fill();
+    line(g, 12, 9.5, 108, 9.5, 1.4, "#33251a");
+  });
+}
