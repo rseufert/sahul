@@ -372,6 +372,28 @@ All of this is the game's own. None of it is a claim about the past.
   in dry country. No source was read for any one of the extinct animals
   doing so.
 
+## The two charities on the About page
+
+Checked on 10 December 2026. The game has no tie to either.
+
+- **Country Needs People Ltd, ABN 76 639 858 969: registered, medium.**
+  ACNC Charity Register. <https://www.acnc.gov.au/charity/charities?search=Country%20Needs%20People>
+- **It supports Indigenous rangers and Indigenous Protected Areas, and is
+  "led by a majority Indigenous board".** Its own pages.
+  <https://www.countryneedspeople.org.au/about>,
+  <https://www.countryneedspeople.org.au/our_people>
+  It is also an advocacy group, and its site carries campaigns.
+- **Indigenous Literacy Foundation, ABN 45 146 631 843: registered, large,
+  last reported 28 April 2026.** ACNC Charity Register.
+  <https://www.acnc.gov.au/charity/charities/1fae377e-38af-e811-a963-000d3ad244fd/profile>
+- **It supplies books to remote communities and supports them to publish
+  their stories in languages of their choice.** Its own pages and its
+  register entry. <https://www.ilf.org.au/who-we-are>
+  It calls itself community-led. It does not call itself Indigenous-
+  controlled, so the About page does not say that. Five of the eight
+  directors on its board page are described there as Indigenous.
+  <https://www.ilf.org.au/our-board>
+
 ## Software
 
 - three.js 0.187.0, MIT licence, in `vendor/three/`. <https://threejs.org>
