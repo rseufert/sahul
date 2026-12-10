@@ -135,6 +135,26 @@ export function emu() {
   return pair(draw(false), draw(true));
 }
 
+// Genyornis: heavier than an emu, with a short thick neck, a deep bill and a
+// crest on the head. Nobody knows its colours; these are a guess.
+export function genyornis() {
+  const draw = (step) => sheet(40, 48, (g) => {
+    const c = "#5c4a3a", d = "#7a6450", bill = "#b89a6a";
+    blob(g, 17, 24, 13, 9.5, c);                                // body
+    blob(g, 8, 26, 6, 5, c);                                    // rump
+    line(g, 26, 19, 30, 9, 5.5, c);                             // thick neck
+    blob(g, 31, 7, 4.2, 3.6, c);                                // head
+    blob(g, 30, 3.4, 2.2, 1.6, d);                              // crest
+    g.fillStyle = bill;                                         // deep bill
+    g.beginPath(); g.moveTo(33, 4.5); g.lineTo(39, 7.5); g.lineTo(38.5, 10); g.lineTo(33, 10.5); g.closePath(); g.fill();
+    blob(g, 31.5, 6.5, 0.8, 0.8, "#1a1410");                    // eye
+    const a = step ? 3 : 0;
+    line(g, 15, 32, 13 - a, 46, 3.4, d); line(g, 20, 32, 22 + a, 46, 3.4, d);
+    line(g, 13 - a, 46, 16 - a, 47, 2, d); line(g, 22 + a, 46, 25 + a, 47, 2, d);
+  });
+  return pair(draw(false), draw(true));
+}
+
 export function zygomaturus() {
   const draw = (step) => sheet(52, 32, (g) => {
     const c = "#6e5a48", d = "#57463a";

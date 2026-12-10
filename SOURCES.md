@@ -72,6 +72,96 @@ and should be replaced by the primary work when someone has read it.
   <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mungo-national-park>
   <https://www.nationalparks.nsw.gov.au/conservation-programs/mungo-national-park-joint-management-program>
 
+## Genyornis
+
+- **The eggshell and its dates: scorched shell between about 54,000 and
+  44,000 years ago, no shell younger than about 45,000, the scorching
+  "likely" from people's fires, "presumably to cook the eggs".**
+  **Secondary:** University of Colorado Boulder, "Ancient extinction of
+  giant Australian bird points to humans", 28 January 2016, reporting
+  Miller and others 2016, "Human predation contributed to the extinction of
+  the Australian megafaunal bird Genyornis newtoni ~47 ka", *Nature
+  Communications* 7:10496, doi:10.1038/ncomms10496. The paper itself sits
+  behind a sign-in for automated reading and was not read.
+  <https://www.colorado.edu/asmagazine/2016/01/28/ancient-extinction-giant-bird-points-humans>
+- **The skull from Lake Callabonna, found in 2019: a tall upper jaw shaped
+  like a goose's, a wide gape, a casque on the head, kin to waterfowl; about
+  230 kilograms.** Flinders University, "'Giga-goose' shows its face",
+  4 June 2024, reporting McInerney, Blokland and Worthy 2024 in *Historical
+  Biology*, doi:10.1080/08912963.2024.2308212.
+  <https://news.flinders.edu.au/blog/2024/06/04/giga-goose-shows-its-face/>
+- **More than two metres tall; the eggshell is Genyornis and not a giant
+  malleefowl (argued in 2016, settled by proteins in 2022); remains from
+  South Australia and New South Wales.** **Secondary:** "Genyornis",
+  Wikipedia. <https://en.wikipedia.org/wiki/Genyornis>
+- **The game's choice.** The game is set 42,000 years ago, which is past the
+  end of the dated eggshell. The bird is drawn anyway, as a last few, and
+  its note says so. Where it turns up (Lake Callabonna always, and about one
+  place in three of the dry country) is the game's rule, not a finding. No
+  find is claimed at Lake Mungo. Its colours are a guess.
+
+## The Dreaming
+
+- **What the Dreaming is; the word and its translation; Jukurrpa (Warlpiri)
+  and Manguny (Martu Wangka); "everywhen" and W. E. H. Stanner's 1956 essay;
+  that it is passed on by telling and carries law and knowledge of Country;
+  that it is not a religion and Ancestral Beings are not gods.** Common
+  Ground, "The Dreaming", written by the Common Ground team, published
+  27 May 2019. Common Ground describes itself as a First Nations
+  not-for-profit. <https://www.commonground.org.au/article/the-dreaming>
+- **Tjukurpa: the foundation of Anangu culture, law and "religious
+  philosophy"; not written down; passed on to the right people; the secret
+  and sacred parts stay with senior Anangu; much is shared with visitors;
+  Anangu are Yankunytjatjara and Pitjantjatjara people.** Parks Australia,
+  Uluru-Kata Tjuta National Park, "Tjukurpa" and "Anangu culture", written
+  in Anangu's voice. The park is jointly managed by Anangu and the
+  Australian Government.
+  <https://uluru.gov.au/discover/culture/tjukurpa/>
+  <https://uluru.gov.au/discover/culture>
+- **Budj Bim as a Gunditjmara Ancestral Being and the volcano; the story
+  "intimately related" to the eruption; the eel traps at least 6,600 years
+  old.** Budj Bim Cultural Landscape, "Gunditjmara Culture & People" and
+  "World Heritage". The site names Gunditj Mirring Traditional Owners
+  Aboriginal Corporation, Winda-Mara Aboriginal Corporation and Parks
+  Victoria as partners. It gives the eruption as "around 30,000 years ago".
+  <https://www.budjbim.com.au/about-us/our-culture/>
+  <https://www.budjbim.com.au/about-us/world-heritage/>
+- **The eruption dated to 36,900 years, give or take 3,100; the "if" about
+  the story.** **Secondary:** AuScope, "Uncovering a new layer of history in
+  southwest Victoria", 4 May 2020, reporting Matchan, Phillips, Jourdan and
+  Oostingh 2020, "Early human occupation of southeastern Australia: New
+  insights from 40Ar/39Ar dating of young volcanoes", *Geology* 48(4):
+  390-394, doi:10.1130/G47166.1. The journal page refused automated reading.
+  <https://auscope.org.au/posts/uncovering-history-in-southwest-victoria>
+- **The Mungo footprints, about 20,000 years old, and Leanne Mitchell's
+  words.** Australian Museum, "Mungo footprint mould", quoting the 2018
+  short film *No Distance Between Us*. The museum writes
+  "Barkandji/Paakantji, Ngiyampaa, and Mutthi Mutthi".
+  <https://australian.museum/learn/first-nations/unsettled/unsettled-introduction/mungo-footprint-mould/>
+- **Accounts of the sea coming in: Spencer Gulf (Narungga, spelt Narrangga
+  in the account), Fitzroy Island and Green Island (Yidindji), 21 places in
+  all, "plausible" in most cases, more than 7,000 years.** Nunn and Reid,
+  "Ancient Aboriginal stories preserve history of a rise in sea level",
+  *The Conversation*, 12 January 2015; and Nunn and Reid 2016, "Aboriginal
+  Memories of Inundation of the Australian Coast Dating from More than 7000
+  Years Ago", *Australian Geographer* 47(1): 11-47,
+  doi:10.1080/00049182.2015.1077539 (abstract read, not the full paper).
+  <https://theconversation.com/ancient-aboriginal-stories-preserve-history-of-a-rise-in-sea-level-36010>
+  <https://hdl.handle.net/1959.11/22097>
+- **Kangaroo Island (Ngarrindjeri, Ngurunderi), the Tiwi Islands (Tiwi), and
+  the age ranges for each place.** **Secondary:** Upton, "Ancient Sea Rise
+  Tale Told Accurately for 10,000 Years", *Scientific American*, 26 January
+  2015, reporting Nunn and Reid's early results.
+  <https://www.scientificamerican.com/article/ancient-sea-rise-tale-told-accurately-for-10-000-years/>
+- **A caution.** Some of the coastal accounts reached print through
+  outsiders who wrote them down, not through the nations themselves. The
+  game repeats one or two sentences of each, as the studies give them, and
+  no more. Port Phillip Bay, Rottnest Island and the Wellesley Islands are
+  in the same studies and are left off the map, because the pages read did
+  not name whose accounts they are.
+- **That the four coastal places are sea today and dry land in the game** is
+  worked out from the heights, and `tools/check.mjs` checks it.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
@@ -80,12 +170,14 @@ and should be replaced by the primary work when someone has read it.
 - **Kangaroos and emus on the walk.** Drawn as generic animals of the
   mainland. Emus and marsupials are attested as food at Lake Mungo (above);
   no claim is made about species.
-- **Other megafauna.** Only Zygomaturus is drawn, because it is the one with
-  a dated find at these lakes inside the game's period. Genyornis, for one,
-  is left out: its eggshell record ends some thousands of years before
-  42,000 years ago, and that needs checking before it goes in.
-- **The Dreaming.** The game tells no Dreaming stories. None has been added
-  because none has yet been checked against what its owners have published.
+- **Other megafauna.** Zygomaturus and Genyornis are drawn. Zygomaturus has
+  a dated find at these lakes inside the game's period. Genyornis is past
+  the end of its dated record (see above).
+- **Dreaming stories.** The game tells none and invents none. See "The
+  Dreaming" above for what it does say and where each line comes from.
+- **What the nations at Lake Mungo tell.** The Paakantyi, Mutthi Mutthi and
+  Ngiyampaa peoples share stories through the park's tours and the Mungo
+  Stories app. Those were not read, and nothing from them is in the game.
 
 ## Software
 

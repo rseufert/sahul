@@ -4,6 +4,7 @@ import * as Land from "./land.js";
 import * as Band from "./band.js";
 import { createMap } from "./map.js";
 import { siteAt } from "./sites.js";
+import { PLACES, placeNear, drowned } from "./dreaming.js";
 
 const SEA = -65;                    // metres: see SOURCES.md
 const $ = (id) => document.getElementById(id);
@@ -37,6 +38,45 @@ function place(hover) {
   const here = state.y * Land.W + state.x;
   const i = map.picked >= 0 ? map.picked : hover >= 0 ? hover : here;
   $("place").textContent = (i === here ? "The camp. " : "") + map.words(i);
+  const p = placeNear(i, 30), said = $("said");
+  said.hidden = !p;
+  if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
+}
+
+// The Dreaming page: the marked places, each with who said what and where.
+function dreaming() {
+  const list = $("told");
+  for (const p of PLACES) {
+    const item = document.createElement("article");
+    item.id = "told-" + p.key;
+    const add = (tag, text, cls) => {
+      const e = document.createElement(tag);
+      e.textContent = text; if (cls) e.className = cls;
+      item.appendChild(e); return e;
+    };
+    add("h3", p.name);
+    add("p", p.whose, "whose");
+    add("p", p.text);
+    const sea = drowned(land, p);
+    if (sea && sea.seaToday && sea.dryInGame) add("p", "Where the sea lies here today, the game has dry land.", "whose");
+    add("p", "Source: " + p.src + ".", "src");
+    const show = add("button", "Show on the map");
+    show.type = "button";
+    show.addEventListener("click", () => {
+      $("dreaming").close();
+      map.goTo(Land.xOf(p.lon), Land.yOf(p.lat), 5);
+      $("view").textContent = "The band";
+    });
+    list.appendChild(item);
+  }
+  map.marks = PLACES.map((p) => ({ x: Land.xOf(p.lon), y: Land.yOf(p.lat) }));
+}
+
+function openDreaming(key) {
+  const d = $("dreaming");
+  if (!d.open) d.showModal();
+  const item = key && $("told-" + key);
+  if (item) item.scrollIntoView({ block: "start" }); else d.scrollTop = 0;
 }
 
 function onPick(kind, i) {
@@ -109,6 +149,7 @@ async function start() {
   state = Band.load() || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
   game.dataset.mode = "map";
+  dreaming();
   begin(false);
 
   $("go").addEventListener("click", go);
@@ -124,6 +165,8 @@ async function start() {
     $("coast").setAttribute("aria-pressed", String(map.coast));
   });
   $("about-open").addEventListener("click", () => $("about").showModal());
+  $("dreaming-open").addEventListener("click", () => openDreaming(""));
+  $("said").addEventListener("click", () => openDreaming($("said").dataset.key));
   $("again").addEventListener("click", () => { $("about").close(); begin(true); });
   window.addEventListener("keydown", (e) => {
     if (e.code === "KeyM" && walk && walk.active) walkOut();
@@ -133,7 +176,7 @@ async function start() {
   window.Sahul = {
     land, state, map, Band, Land,
     get walk() { return walk; },
-    go, walkIn, walkOut, begin,
+    go, walkIn, walkOut, begin, openDreaming, PLACES,
     step(ms) { frame(last + ms, true); }
   };
   requestAnimationFrame(frame);

@@ -5,6 +5,7 @@
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, describe } from "./land.js";
+import { GENERAL, genyornisAt } from "./sites.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
 const EYE = 1.62, DAY = 480;         // seconds of play to a day
@@ -72,6 +73,7 @@ function read(land, state, site) {
   const spot = { rain: land.rain[i], relief, season, shape: "plain", wet: false, sea, site,
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
+  spot.geny = genyornisAt(spot.rain, spot.lat, spot.seed, site);
   if (site && site.toward) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
   else if (land.kind[i] === PAN) { spot.shape = "pan"; spot.wet = !!(land.water[i] & bit); }
   else if (shore) {
@@ -247,8 +249,10 @@ export function createWalk(canvas, hud) {
       const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.3, transparent: true, opacity: 0.5 }));
       s.userData.t = p / 6; sc.add(s); puffs.push(s);
     }
+    let teller = [2.5, 1.5];              // someone sitting by the fire
     for (let p = 0; p < 6; p++) {
       const a = 0.6 + p * 0.95 + rand() * 0.3, d = 2.4 + rand() * 1.8, sit = p % 3 === 0;
+      if (p === 3) teller = [Math.cos(a) * d, Math.sin(a) * d];      // across the fire from the shells
       const s = new THREE.Sprite(card("person" + (sit ? "s" : "u") + p, () => Art.person(sit ? "sit" : "stand", p + 3)));
       const tall = sit ? 0.95 : 1.55 + rand() * 0.2;
       s.center.set(0.5, 0); s.scale.set(tall * (sit ? 0.9 : 0.35), tall, 1);
@@ -280,25 +284,25 @@ export function createWalk(canvas, hud) {
       herd("kangaroo", Art.kangaroo, spot.rain < 250 ? 3 : 6, [1.9, 1.7], dry(30), { hop: 0.55 });
       herd("emu", Art.emu, 3, [1.4, 1.75], dry(30), { run: 11 });
     }
-    const notes = [];
-    if (spot.site) {
-      if ((spot.site.big || []).includes("zygomaturus")) {
-        herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
+    if (spot.geny) herd("genyornis", Art.genyornis, 2, [1.95, 2.35], dry(30), { shy: 16, walk: 1.1, run: 7.5 });
+    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
+    if (site && (site.big || []).includes("zygomaturus")) {
+      herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
+    }
+    if (told.some((note) => note.at === "shells")) flat("shells", Art.shells, 5, 3, 2.4);
+    for (const note of told) {
+      const made = Object.assign({ seen: false }, note);
+      if (note.at === "fire") made.where = () => [0, 0, 7];
+      else if (note.at === "teller") made.where = () => [teller[0], teller[1], 2.6];
+      else if (note.at === "shells") made.where = () => [5, 3, 3.5];
+      else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
+      else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
+      else {
+        const b = beasts.find((c) => c.kind === note.at);
+        if (!b) continue;
+        made.where = () => [b.x, b.z, 30];
       }
-      flat("shells", Art.shells, 5, 3, 2.4);
-      for (const note of spot.site.notes) {
-        const made = Object.assign({ seen: false }, note);
-        if (note.at === "fire") made.where = () => [0, 0, 7];
-        else if (note.at === "shells") made.where = () => [5, 3, 3.5];
-        else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
-        else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
-        else {
-          const b = beasts.find((c) => c.kind === note.at);
-          if (!b) continue;
-          made.where = () => [b.x, b.z, 30];
-        }
-        notes.push(made);
-      }
+      notes.push(made);
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, tinted, fire, flames, glow, puffs, beasts, notes,
@@ -436,7 +440,7 @@ export function createWalk(canvas, hud) {
   function count() {
     const w = world;
     let s = w.spot.words.charAt(0).toUpperCase() + w.spot.words.slice(1) + ", " + SEASONS[w.spot.season] + ".";
-    if (w.spot.site) s = "The shore of " + w.spot.site.name + ", " + SEASONS[w.spot.season] + ".";
+    if (w.spot.site) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
     if (w.notes.length) s += " " + w.notes.filter((n) => n.seen).length + " of " + w.notes.length + " things looked at.";
     hud.where.textContent = s;
   }

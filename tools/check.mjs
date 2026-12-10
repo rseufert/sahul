@@ -10,7 +10,8 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, genyornisAt } from "../js/sites.js";
+import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -115,6 +116,33 @@ test("the band cannot walk on water or across the sea", () => {
   for (const i of B.reach(s, land).cost.keys()) {
     assert.equal(land.ocean[i], 0); assert.notEqual(land.kind[i], L.LAKE);
   }
+});
+
+test("every marked place names a people and a source, and stands on land in the game", () => {
+  assert.equal(PLACES.length, 7);
+  for (const p of PLACES) {
+    assert.ok(p.whose && p.text && p.src, p.key);
+    assert.equal(land.ocean[cellOf(p)], 0, p.key + " is not under the sea");
+    assert.equal(placeNear(cellOf(p), 30), p);
+  }
+  assert.equal(placeNear(at(133.9, -23.7), 30), null);
+});
+
+test("the four coastal places are sea today and dry land in the game", () => {
+  const coastal = PLACES.filter((p) => p.sea);
+  assert.equal(coastal.length, 4);
+  for (const p of coastal) assert.deepEqual(drowned(land, p), { seaToday: true, dryInGame: true }, p.key);
+});
+
+test("every note has a source, and Genyornis keeps to the dry country", () => {
+  for (const note of GENERAL.concat(...SITES.map((s) => s.notes))) assert.ok(note.title && note.text && note.src);
+  const callabonna = siteAt(L.xOf(140.1), L.yOf(-29.7));
+  assert.equal(callabonna.key, "callabonna");
+  assert.ok(genyornisAt(1200, -30, 3, callabonna), "always at Lake Callabonna");
+  assert.ok(genyornisAt(200, -30, 3, null));
+  assert.ok(!genyornisAt(200, -30, 4, null), "not everywhere");
+  assert.ok(!genyornisAt(900, -30, 3, null), "not in wet country");
+  assert.ok(!genyornisAt(200, -6, 3, null), "not in New Guinea");
 });
 
 let failed = 0;

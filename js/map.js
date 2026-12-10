@@ -70,6 +70,7 @@ export function createMap(canvas, land, state, onPick) {
   let rim = [];                              // the edge of that, as line ends
   let picked = -1;                           // the cell chosen, or -1
   let coast = false;                         // draw today's coast
+  let marks = [];                            // marked places, as cells
   let pulse = 0;
 
   // What is shown: full colour where the band has been, a plain shape where
@@ -122,6 +123,14 @@ export function createMap(canvas, land, state, onPick) {
     bound();
   }
 
+  function goTo(x, y, scale) {
+    size();
+    view.scale = (scale || 9) * Math.min(2, window.devicePixelRatio || 1);
+    view.x = x + 0.5 - canvas.width / view.scale / 2;
+    view.y = y + 0.5 - canvas.height / view.scale / 2;
+    bound();
+  }
+
   function toBand(scale) {
     size();
     view.scale = (scale || 9) * Math.min(2, window.devicePixelRatio || 1);
@@ -167,6 +176,16 @@ export function createMap(canvas, land, state, onPick) {
       g.beginPath();
       g.arc(px, py, Math.max(6 * u, view.scale * 0.9), 0, Math.PI * 2);
       g.stroke();
+    }
+
+    // Places where something has been said in public: a plain diamond.
+    const m = Math.max(4.5 * u, Math.min(9 * u, view.scale * 0.8));
+    g.lineWidth = 1.5 * u;
+    for (const p of marks) {
+      const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
+      g.beginPath(); g.moveTo(px, py - m); g.lineTo(px + m, py); g.lineTo(px, py + m); g.lineTo(px - m, py); g.closePath();
+      g.fillStyle = "rgba(26, 20, 16, 0.55)"; g.fill();
+      g.strokeStyle = "#f3e9d6"; g.stroke();
     }
 
     // The band: a fire, and a ring so it can be found from far off.
@@ -269,7 +288,8 @@ export function createMap(canvas, land, state, onPick) {
   }
 
   return {
-    view, draw, compose, whole, toBand, words, zoom,
+    view, draw, compose, whole, toBand, goTo, words, zoom,
+    set marks(list) { marks = list; },
     get picked() { return picked; },
     set picked(i) { picked = i; },
     set found(f) {

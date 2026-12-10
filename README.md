@@ -25,8 +25,6 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 
 ## What is built
 
-The first slice.
-
 1. **The map of Sahul** with the sea 65 metres lower. Torres Strait and Bass
    Strait are land, and a lake stands in the Gulf of Carpentaria. None of
    that is drawn by hand: it follows from the heights. A button draws
@@ -41,6 +39,15 @@ The first slice.
 3. **A walk on foot** from any camp: the ground, plants and water of the
    place, a day that turns to night, the band at its fire. At the lake now
    called Lake Mungo there are five things to look at, each with its source.
+4. **Genyornis.** The big bird turns up on foot at Lake Callabonna and in
+   about one place in three of the dry country. Its note says plainly that
+   the game's season is past the end of its dated record.
+5. **The Dreaming.** A page that says what the Dreaming is, in the words of
+   First Nations sources, and what the game will not do. Seven places on the
+   map are marked with a diamond: at each, who has said what in public, and
+   the source. Four are coasts that are sea today and dry land in the game.
+   By any fire there is one more thing to look at, on how the Dreaming is
+   passed on. The game tells no stories.
 
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, food, fire, trade.
@@ -67,6 +74,7 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 | `js/walk.js` | The country on foot, with three.js |
 | `js/art.js` | Every plant, animal and person, drawn in code |
 | `js/sites.js` | Places with something sourced to say |
+| `js/dreaming.js` | The Dreaming: marked places, who said what, and the source |
 | `js/main.js` | Ties them together |
 | `data/elevation.png` | The heights: metres = R x 256 + G - 32768 |
 | `SOURCES.md` | Where every stated fact comes from |
@@ -79,8 +87,10 @@ This is the rule for everything the game says about people, law and story.
   evidence**: published archaeology and palaeoclimate work, and material
   that Aboriginal communities and bodies such as AIATSIS have themselves
   made public.
-- The Dreaming is a living religion, not mythology. Its stories belong to
-  particular nations, and some are restricted. The game **does not invent
+- The Dreaming is living law and belief, not the mythology of a vanished
+  people. Whether to call it a religion is something the sources differ on
+  (see `SOURCES.md`). Its stories belong to particular nations, and some
+  are restricted. The game **does not invent
   Dreaming stories**, and it does not retell a story beyond what its owners
   have published. Where it uses one, it names the nation and the source.
 - Every fact in the game traces to an entry in `SOURCES.md`. If a thing has

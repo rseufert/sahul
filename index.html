@@ -22,6 +22,7 @@
   <section id="panel" aria-label="The band">
     <p id="tell" aria-live="polite"></p>
     <p id="place"></p>
+    <button id="said" type="button" hidden></button>
     <div class="acts">
       <button id="go" type="button" class="main" disabled>&hellip;</button>
       <button id="walk-in" type="button" disabled>Walk this country</button>
@@ -29,6 +30,7 @@
     <div class="acts small">
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
+      <button id="dreaming-open" type="button">The Dreaming</button>
       <button id="about-open" type="button">About</button>
     </div>
   </section>
@@ -54,8 +56,28 @@
     <p>About 42,000 years ago the sea stood lower than it does now, somewhere between 60 and 90 metres lower. The game draws it 65 metres lower. Australia, New Guinea and Tasmania were one land, which is now called Sahul.</p>
     <p>You guide one band of people. A turn is a season. Choose where the band will camp for the coming season. If there is water there, it is a good season. What the band has seen of a place in a season, it knows from then on. Bright water on the map is water the band has seen in the season to come.</p>
     <p>The game begins on the shore of the lake now called Lake Mungo, in the country of the Paakantyi, Mutthi Mutthi and Ngiyampaa peoples, who look after it today together with the park service. Two people were buried by this lake about 40,000 years ago. The game does not show them.</p>
-    <p>The heights of the land are measured. The rain, the rivers and the look of the ground on foot are the game&rsquo;s own rough model. The game tells no Dreaming stories of its own, and says nothing about people, law or story that does not come from a public source. The sources are listed in <a href="SOURCES.md">SOURCES.md</a>.</p>
+    <p>The heights of the land are measured. The rain, the rivers and the look of the ground on foot are the game&rsquo;s own rough model. The game tells no Dreaming stories, and says nothing about people, law or story that does not come from a public source. The Dreaming, on the map, says what it does draw on. The sources are listed in <a href="SOURCES.md">SOURCES.md</a>.</p>
     <form method="dialog"><button type="submit" class="main">Close</button> <button type="button" id="again">Begin again</button></form>
+  </dialog>
+
+  <dialog id="dreaming">
+    <h2>The Dreaming</h2>
+    <p>Common Ground, a First Nations organisation, describes the Dreaming as First Nations peoples&rsquo; understanding of the world and its creation. It is passed on by telling, often by older people to children. Its stories set out law and right conduct, and they carry what people must know of Country, its plants, animals and water, to live in a place. In many of them Ancestral Beings travel the land and make its rocks, animals and plants.</p>
+    <h3>The word</h3>
+    <p>&ldquo;The Dreaming&rdquo; is an English word for ideas that have their own names in their own languages: Jukurrpa in Warlpiri, Manguny in Martu Wangka, Tjukurpa for A&#7753;angu. Common Ground calls the English a poor translation, because it can suggest sleep or fantasy.</p>
+    <h3>Not a time long ago</h3>
+    <p>The Dreaming is not only the beginning of things. It takes in the past, the present and the future, and many First Nations people live by it now. The anthropologist W. E. H. Stanner wrote in 1956 that it cannot be fixed in time, and called it &ldquo;everywhen&rdquo;. So this game, set 42,000 years ago, is not set in &ldquo;the Dreamtime&rdquo;. It is set in one season, long ago.</p>
+    <h3>Is it a religion?</h3>
+    <p>The sources differ. Common Ground says the Dreaming is not a religion and that Ancestral Beings are not gods. A&#7753;angu, on the pages of the park at Ulu&#7775;u, call Tjukurpa their law and their religious philosophy. The game does not choose between them.</p>
+    <h3>What the game will not do</h3>
+    <p>A&#7753;angu say that Tjukurpa is not written down, that it is passed on to the right people, and that its secret and sacred parts stay with senior people. Stories belong to the nations who hold them. So the game invents none and retells none. It marks a few places where something has been said in public, says who said it, and names the source. Those places are the diamonds on the map.</p>
+    <h3>Stories and the sea</h3>
+    <p>Four of the places are on coasts. Patrick Nunn and Nicholas Reid studied accounts from 21 places around Australia that tell of the sea coming in over land. They judge it plausible, in most cases, that the accounts describe the sea rising after the last ice age, more than 7,000 years ago. That is their reading, and they offer it with care. Some of these accounts reached print through outsiders who wrote them down. The game repeats only the line or two that the published studies give.</p>
+    <p>In the game&rsquo;s season those coasts are dry land as well, because the sea stands 65 metres lower. The rise that the accounts may describe comes some 30,000 years later.</p>
+    <h3>The places</h3>
+    <div id="told"></div>
+    <p>Every line here is traced in <a href="SOURCES.md">SOURCES.md</a>.</p>
+    <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>
 
   <noscript><p class="noscript">Sahul needs JavaScript to run.</p></noscript>

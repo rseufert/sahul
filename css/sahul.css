@@ -113,7 +113,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--fire); outline-
   padding: 1rem 1.1rem;
 }
 
-#walk-note h2, #about h2 {
+#walk-note h2, dialog h2 {
   margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: normal;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--fire);
 }
@@ -136,6 +136,14 @@ dialog {
 
 dialog::backdrop { background: rgba(6, 10, 16, 0.7); }
 dialog p { margin: 0 0 0.8rem; }
+dialog h3 { margin: 1.1rem 0 0.35rem; font-size: 1rem; font-weight: normal; color: var(--fire); }
+#told article { border-top: 1px solid var(--edge); padding: 0.2rem 0 0.9rem; }
+#told .whose { color: var(--dim); font-size: 0.92rem; margin-bottom: 0.45rem; }
+#told .src { color: var(--dim); font-size: 0.85rem; font-style: italic; }
+#told button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+dialog form { position: sticky; bottom: -1.1rem; background: #1a1410; padding: 0.6rem 0 0.2rem; }
+#said { display: block; margin: 0 0 0.6rem; font-size: 0.9rem; text-align: left; border-color: var(--fire); }
+#said[hidden] { display: none; }
 a { color: var(--fire); }
 
 .noscript { position: absolute; inset: auto 1rem 1rem; }
