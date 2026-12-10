@@ -57,7 +57,7 @@ export function newGame(land, random = Math.random) {
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
-    known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, book: {},
+    known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
     kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [],
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
@@ -332,6 +332,7 @@ export function camp(state, land, target, found, random = Math.random) {
   }
   // The record: where the band lived this season, how many it was, and how the season went.
   state.log.push(at, state.people, mark);
+  state.well = mark === 1 ? Math.min(99, (state.well || 0) + 1) : 0;      // good seasons one after another
   if (state.log.length > 9000) fold(state, 1000);
   ended(state, told);
   return told;
@@ -486,6 +487,7 @@ export function generation(state, land, random = Math.random, was) {
     told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
   } else if (state.people <= 10) out.stop = true;
   if (ended(state, told)) out.stop = true;
+  state.well = state.last.good && state.people >= before ? Math.max(state.well || 0, 8) : 0;   // a generation that fared well
   return out;
 }
 
@@ -734,7 +736,7 @@ export function save(state) {
   }
   const { x, y, people, year, season, turns, over } = state;
   try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log,
-    meat: state.meat || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died,
+    meat: state.meat || 0, well: state.well || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died,
     kin: state.kin || {}, shell: state.shell, ochre: state.ochre, did: state.did || {},
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0,
@@ -758,7 +760,7 @@ export function load() {
       turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known,
       log: Array.isArray(d.log) && d.log.length % 3 === 0 && d.log.length <= 9000
         && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 3)) ? d.log : [],
-      meat: whole(d.meat, 0, 9) ? d.meat : 0, book: readBook(d.book) };
+      meat: whole(d.meat, 0, 9) ? d.meat : 0, well: whole(d.well, 0, 99) ? d.well : 0, book: readBook(d.book) };
     // Who is in the band, and what they carry. A game saved before the
     // band had ages is given a spread of them, and carries all it knows.
     const far = (v) => whole(v, -1e7, 2e7);

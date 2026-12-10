@@ -10,7 +10,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt, KIT, kitAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt, KIT, kitAt, paintsOf } from "../js/sites.js";
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
@@ -815,6 +815,24 @@ test("made things come in their own year and their own country, and fishing is s
   assert.ok(/thrown by hand/.test(spears.text({ kit: new Set() })) && /faster and further/.test(spears.text({ kit: new Set(["thrower"]) })) && /thrown by hand/.test(spears.text({})));
   for (const id of ["boomerang", "thrower", "didj", "dugout"]) assert.ok(T.CHRONICLE.find((e) => e.id === id && e.year === KIT[id]), id);
   for (const id of ["hook", "eels"]) assert.ok(K.CARDS.find((c) => c.id === id && c.src.length > 10), id);
+});
+
+test("people are drawn in the colours of paint, and more of them after good seasons", () => {
+  assert.deepEqual(paintsOf(0), ["charcoal", "red"]);
+  assert.deepEqual(paintsOf(4), ["charcoal", "red", "yellow"]);
+  assert.deepEqual(paintsOf(8), ["charcoal", "red", "yellow", "white"]);
+  const note = GENERAL.find((n) => n.at === "people");
+  assert.ok(/not skin/.test(note.text({})) && /not body paint/.test(note.text({})) && /game’s own device/.test(note.text({})) && /no faces and no designs/.test(note.text({})));
+  assert.ok(/charcoal and red ochre\./.test(note.text({ well: 0 })) && /yellow ochre and white clay\./.test(note.text({ well: 9 })));
+  // Good seasons one after another are counted, a hard one ends the run, and the count is saved.
+  const s = B.newGame(land), here = s.y * L.W + s.x;
+  assert.equal(s.well, 0);
+  for (let k = 0; k < 4; k++) B.camp(s, land, here, B.reach(s, land), () => 0.5);
+  assert.ok(s.well >= 1 && s.well <= 4, "good seasons at the first camp are counted: " + s.well);
+  const kept = new Map();
+  globalThis.localStorage = { setItem: (k, v) => kept.set(k, v), getItem: (k) => kept.get(k) || null, removeItem: (k) => kept.delete(k) };
+  s.well = 7; B.save(s); assert.equal(B.load().well, 7);
+  delete globalThis.localStorage;
 });
 
 let failed = 0;

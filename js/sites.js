@@ -299,7 +299,17 @@ export function kitAt(year, lat, lon, place) {
   return has;
 }
 
+// The colours the band's figures are drawn in. Charcoal and red ochre from
+// the first season; yellow ochre and white clay as good seasons follow one
+// another. The link to how the band fares is the game's own.
+export const paintsOf = (well) => ["charcoal", "red"].concat(well >= 4 ? ["yellow"] : [], well >= 8 ? ["white"] : []);
+const PAINT_WORDS = { charcoal: "charcoal", red: "red ochre", yellow: "yellow ochre", white: "white clay" };
+
 GENERAL.push(
+  { at: "people", title: "How the people are drawn", prompt: "the people",
+    text: (spot) => { const now = paintsOf(spot.well || 0).map((p) => PAINT_WORDS[p]);
+      return "The game draws the people as plain figures in the flat colours of paint: charcoal, red ochre, yellow ochre and white clay. The colours are not skin, and they are not body paint. They are the pigments this land’s people have painted with for as long as there is any record. Pieces of red and yellow ochre, and ground haematite, lay with the stone tools in the lowest layers of two of the oldest shelters known. White came from clay: in Arnhem Land in recent times, men daubed themselves with white clay before a hunt to mask their scent. The game makes up no faces and no designs. It shows more of the colours when good seasons follow one another. Here, now: " + now.slice(0, -1).join(", ") + " and " + now[now.length - 1] + ". That link is the game’s own device, and says nothing of what any colour meant."; },
+    src: "Flood 1996, “Culture in Early Aboriginal Australia”, quoting Chaloupka 1993; the colours of the figures are the game’s own" },
   { at: "boomerang", title: "A hunting stick", prompt: "the curved sticks",
     text: "Curved sticks of hard wood, for throwing. The oldest boomerang found in this land came out of a peat bog at Wyrie Swamp in South Australia in 1973. It is about 10,000 years old, and the two pages read word its age differently. So the game puts hunting sticks at the camp from 10,000 years ago. Most of this land’s hunting sticks did not come back to the hand. They were thrown at game from kangaroos to parrots. One writer says the kind that returns was unknown in most of the Northern Territory, all of Tasmania and half of South Australia. In the game they lie by the spears and are not thrown.",
     src: "Boomerang and Australian Aboriginal artefacts, Wikipedia; where they lie is the game’s own" },

@@ -193,6 +193,10 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     The spear-thrower makes a spear fly further. The didgeridoo is shown
     and given no sound. Where fresh water holds fish, they lie in the
     shallows and a thrown spear can take one.
+26. **People in the colours of paint.** The band's figures are charcoal
+    and red ochre at first. Yellow ochre comes after four good seasons
+    running and white clay after eight, or after a generation that fared
+    well. A note at the fire says what the colours are and are not.
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
@@ -267,7 +271,9 @@ This is the rule for everything the game says about people, law and story.
   have published. Where it uses one, it names the nation and the source.
 - Every fact in the game traces to an entry in `SOURCES.md`. If a thing has
   no source, it does not go in.
-- People are drawn as plain dark figures. The game does not invent faces,
+- People are drawn as plain figures in the flat colours of paint
+  (charcoal, red ochre, yellow ochre, white clay), never as skin and never
+  with painted designs. The game does not invent faces,
   names or words for them.
 - Words: "Aboriginal people", "First Nations", "the Dreaming", and a
   nation's own name wherever one applies.

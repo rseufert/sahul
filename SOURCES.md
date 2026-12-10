@@ -2058,6 +2058,37 @@ Pages read on 10 December 2026:
 <https://en.wikipedia.org/wiki/Budj_Bim_heritage_areas>,
 <https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps>
 
+## How the people are drawn
+
+Changed on 10 December 2026 at Rick's direction. Until then every figure
+was a dark silhouette, while the animals were in colour, and that could be
+read as a statement about skin. Now each figure is one flat colour of
+paint: charcoal, red ochre, yellow ochre or white clay (`PIGMENTS` in
+`js/art.js`, `paintsOf` in `js/sites.js`).
+
+- **The pigments.** "Pieces of red and yellow ochre and ground haematite
+  were found with stone artefacts in the lowest layer of both Malakunanja
+  II and Nauwalabila I" (Flood 1996). White: "they used white pigment from
+  clay deposits found along the route", of Arnhem Land men who in recent
+  times daubed themselves before a hunt "to suppress their body odour"
+  (Chaloupka 1993, quoted in Flood 1996). Charcoal: the Kakadu rock art
+  pages, above.
+- **The game's own.** That figures are drawn in these colours at all. Which
+  figure has which. That charcoal and red come first, yellow after four
+  good seasons running and white after eight, or after a generation in
+  which the band did not shrink. No source ties any colour to how a band
+  fared, and the note at the fire says the link "says nothing of what any
+  colour meant".
+- **What it is not.** Not skin. Not body paint: the same passage says body
+  decoration for ritual "was usually carried out on ceremonial grounds,
+  away from habitation sites", and the game shows no ceremony. Not a copy
+  of any painted human figure: the shapes are the game's own stick-plain
+  figures, unchanged, and no painted figure of a person or an Ancestral
+  Being is used as a model.
+- **Not done: figures split in two colours.** Rick has seen figures split
+  down the middle. No source read so far shows where that is from or what
+  it marks, so it waits for one.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago

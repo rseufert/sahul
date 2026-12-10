@@ -1,6 +1,7 @@
 // The pictures: every plant, animal and person in the walk is a small
 // drawing made here, in code, and shown as a flat card that faces you.
-// People are plain dark figures on purpose. The game does not invent faces.
+// People are plain figures in the flat colours of paint (see PIGMENTS), on
+// purpose. The game does not invent faces, and puts no design on anyone.
 
 function rng(seed) {
   let s = seed >>> 0 || 1;
@@ -366,9 +367,12 @@ export function zygomaturus() {
   return pair(draw(false), draw(true));
 }
 
-export function person(pose, seed) {
+// The colours people are drawn in: the colours of paint, not of skin.
+export const PIGMENTS = { charcoal: "#2a1d16", red: "#8f2f1c", yellow: "#c79a34", white: "#e2dccd" };
+
+export function person(pose, seed, paint) {
   const r = rng(seed);
-  const c = ["#2e1c12", "#35211a", "#281810"][(r() * 3) | 0];
+  const c = PIGMENTS[paint] || PIGMENTS.charcoal;
   if (pose === "sit") {
     return sheet(20, 22, (g) => {
       blob(g, 9, 4, 2.8, 3, c);

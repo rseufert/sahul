@@ -5,7 +5,7 @@
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
-import { GENERAL, KIT, kitAt, beastsAt, plantsAt, livingAt } from "./sites.js";
+import { GENERAL, KIT, kitAt, paintsOf, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { about, coolAt, rainAt } from "./time.js";
 import { others } from "./others.js";
 import { airAt } from "./weather.js";
@@ -179,6 +179,7 @@ function read(land, state, site, record) {
     if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi") && about("wonambi", spot.year, spot.seed, true)) spot.living.beasts.push("wonambi");
   }
   spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
+  spot.well = state.well || 0;                    // good seasons one after another
   spot.kit = kitAt(state.year, spot.lat, spot.lon, { rain: spot.rain, sea: spot.sea && spot.shape === "shore" });   // made things, each from its own year
   return spot;
 }
@@ -466,10 +467,14 @@ export function createWalk(canvas, hud, sound, on) {
       s.userData.t = p / 10; sc.add(s); column.push(s);
     }
     let teller = [2.5, 1.5];              // someone sitting by the fire
+    let stander = [2.5, -1.5];            // and someone standing
+    const paints = paintsOf(spot.well);   // the colours of paint the figures are drawn in
     for (let p = 0; p < 6; p++) {
       const a = 0.6 + p * 0.95 + rand() * 0.3, d = 2.4 + rand() * 1.8, sit = p % 3 === 0;
       if (p === 3) teller = [Math.cos(a) * d, Math.sin(a) * d];      // across the fire from the shells
-      const s = new THREE.Sprite(card("person" + (sit ? "s" : "u") + p, () => Art.person(sit ? "sit" : "stand", p + 3)));
+      const paint = paints[(p + spot.seed % 5) % paints.length];
+      if (p === 1) stander = [Math.cos(a) * d, Math.sin(a) * d];
+      const s = new THREE.Sprite(card("person" + (sit ? "s" : "u") + p + paint, () => Art.person(sit ? "sit" : "stand", p + 3, paint)));
       const tall = sit ? 0.95 : 1.55 + rand() * 0.2;
       s.center.set(0.5, 0); s.scale.set(tall * (sit ? 0.9 : 0.35), tall, 1);
       s.position.set(Math.cos(a) * d, ground(Math.cos(a) * d, Math.sin(a) * d), Math.sin(a) * d);
@@ -837,6 +842,7 @@ export function createWalk(canvas, hud, sound, on) {
       for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
       if (note.at === "fire") made.where = () => [0, 0, 7];
       else if (note.at === "teller") made.where = () => [teller[0], teller[1], 2.6];
+      else if (note.at === "people") made.where = () => [stander[0], stander[1], 2];
       else if (note.at === "shells") made.where = () => [5, 3, 3.5];
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];

@@ -22,7 +22,7 @@ export const GROUPS = [
 
 // Where a note belongs, and a word on where to find it.
 const WHERE = {
-  teller: ["camp", "By any fire."], ochre: ["camp", "By any fire."], hands: ["camp", "At a camp the band has lived in."],
+  teller: ["camp", "By any fire."], people: ["camp", "By any fire."], ochre: ["camp", "By any fire."], hands: ["camp", "At a camp the band has lived in."],
   spears: ["camp", "By any fire."], boomerang: ["camp", "By the fire on the mainland, in the last 10,000 years."],
   axe: ["camp", "By the fire in the tropical north, in the last 32,000 years."], grindstone: ["camp", "By the fire in the dry inland, in the last 30,000 years."],
   didj: ["camp", "By the fire in Arnhem Land and Kakadu, in the last 1,000 years."], dugout: ["camp", "On a sea shore of the north, in the last 390 years."],
