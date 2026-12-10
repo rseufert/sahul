@@ -50,8 +50,8 @@ const CROW = { raven: "The east, the south and the centre.", torresian: "The nor
 export const CARDS = [
   // Told when the thing has happened: these come before the rest.
   { id: "burning", group: "country", title: "Burning country", when: (c) => !!(c.did && c.did.burnt),
-    text: "Peoples have their own words for burning country. Wikipedia gives two: gandyi ngurrawa in the Dharug language and djandak wi in the Djadjawurrung language. It says cultural burning was slowly brought to an end after colonists came from 1788, that an early result was the Black Thursday bushfires of February 1851, and that some Aboriginal groups have since brought it back. In the game a burn blackens the ground, and for a year new growth brings more game to that camp. That rule is the game\u2019s own.",
-    src: "Fire-stick farming, Wikipedia" },
+    text: "Peoples have their own words for burning country. The Dja Dja Wurrung people call theirs Djandak Wi, which their corporation gives as Country Fire. Wikipedia says cultural burning was slowly brought to an end after colonists came from 1788, that an early result was the Black Thursday bushfires of February 1851, and that some Aboriginal groups have since brought it back. In the game a burn blackens the ground, and for a year new growth brings more game to that camp. That rule is the game\u2019s own.",
+    src: "DJAARA (Dja Dja Wurrung Clans Aboriginal Corporation), “Dja Dja Wurrung re-establish Cultural burning to care for Country”, 2023; Fire-stick farming, Wikipedia" },
   { id: "generations", group: "time", title: "A generation at a time", when: (c) => !!c.gen,
     text: "The game runs from 45,000 years ago to about 250 years ago. At twenty-five years to a generation, which is the game\u2019s own round figure, that is some 1,800 generations. When the band is left for a generation the old die, children are born, and the country around the camp decides how many it can be. What no one living has walked goes into song. Every number in that is the game\u2019s own.",
     src: "The game\u2019s own reckoning; SOURCES.md says what each part leans on" },
@@ -153,7 +153,7 @@ export const CARDS = [
     src: "Warratyi and Nauwalabila I, Wikipedia; Flood 1996, \u201cCulture in Early Aboriginal Australia\u201d" },
   { id: "fire", group: "country", title: "Fire on the land", when: (c) => c.turns >= 10,
     text: "Fire-stick farming, or cool burning, is the name for the way Aboriginal people regularly burn country with fire. An archaeologist coined the term in 1969. How old the practice is, nobody agrees. Pollen from Lake George has been read as burning 120,000 years ago. A study of charcoal from more than 220 places found no clear rise in fire when people arrived. So that the band can burn country from the game\u2019s first season is the game\u2019s choice, not a finding.",
-    src: "Fire-stick farming, Wikipedia" },
+    src: "Mooney and others 2011, Quaternary Science Reviews 30, abstract; Australian Museum, contents of Australian Natural History 16(7), 1969; Fire-stick farming, Wikipedia" },
   { id: "rising", group: "country", title: "Land the sea takes", when: (c) => c.sea || c.drowned,
     text: "The shore of the game is not today\u2019s. About 21,000 years ago the sea stood lowest of all, 125 to 134 metres under today\u2019s. From about 16,500 years ago it rose fast. The plain to New Guinea went under about 8,000 years ago. For the plain to Tasmania the dates given run from about 14,000 to about 8,000, and a study of 2023 has about 12,000. Leave the band for a generation or a thousand years and the game\u2019s shore moves with it. The Dreaming, on the map, has more on what people may remember of the sea coming in.",
     src: "Lambeck and others 2014, PNAS 111; Hamacher and others 2023, Journal of Archaeological Science 159, abstract; Last Glacial Maximum, Bass Strait and Cape York Peninsula, Wikipedia" },

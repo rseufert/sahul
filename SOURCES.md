@@ -1885,9 +1885,26 @@ Added on 10 December 2026.
   limited by access to viable water sources". Same page.
 - **With people.** The name "comes from the Dharug language"; Watkin Tench
   wrote in 1789 that the dog was the people's only domestic animal and gave
-  the word; "They both hunt and sleep together." **Secondary:** "Dingo",
-  Wikipedia. <https://en.wikipedia.org/wiki/Dingo> The museum page says
-  nothing about dingoes and Aboriginal people.
+  the word. Tench, W., "A Narrative of the Expedition to Botany Bay",
+  chapter XI, Project Gutenberg text. "The only domestic animal they have
+  is the dog, which in their language is called Dingo" (read full text of
+  the chapter, 10 December 2026).
+  <https://www.gutenberg.org/files/3535/3535-h/3535-h.htm> The Gutenberg
+  text gives no year of printing; its introduction is dated 10 July 1788,
+  and the year 1789 still rests on Wikipedia. The language: Australian
+  National Dictionary Centre, Australian National University, "Borrowings
+  from Australian Aboriginal Languages", lists dingo, first recorded 1789,
+  among the words of that language. "The Dharuk language was spoken in the
+  area around Sydney" (read institution page, 10 December 2026).
+  <https://history.cass.anu.edu.au/centres/andc/borrowings-australian-aboriginal-languages>
+  **Differs:** the Centre spells the language Dharuk; the entry and the
+  game spell it Dharug. Spelling only.
+  "They both hunt and sleep together." **Secondary:** "Dingo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Dingo> Primary sought 10 December 2026:
+  the words are not in Tench's chapter; Wikipedia cites them to Pierotti
+  and Fogg 2017, "The First Domestication", a book with no open copy
+  found. The museum page says nothing about dingoes and Aboriginal people.
+  Also: "Dingo", Wikipedia, as above.
 - **Not read word for word:** that pups were taken and raised, and that
   dingoes were kept for warmth. A summary of the Wikipedia page says so, the
   text itself was not reached, and the game does not say it.
@@ -1906,19 +1923,68 @@ Added on 10 December 2026.
   Kosciuszko was glaciated, whereas in Tasmania glaciation was more
   widespread"; "Local ice caps existed in the highest mountains of the
   island of New Guinea", where it was "5 to 6 °C colder than at present".**
-  **Secondary:** "Last Glacial Period", Wikipedia.
+  The mainland and Tasmania: Geoscience Australia, "Australian Landforms
+  and their History". "During the last glaciation, ice covered about 25
+  square kilometres around Mount Kosciuszko." The same page says the ice
+  was more widespread in Tasmania, over much of its west (read institution
+  page, 10 December 2026).
+  <https://www.ga.gov.au/scientific-topics/national-location-information/landforms/australian-landforms-and-their-history>
+  Barrows, T. T., Stone, J. O., Fifield, L. K. and Cresswell, R. G. 2001,
+  "Late Pleistocene glaciation of the Kosciuszko Massif, Snowy Mountains,
+  Australia", Quaternary Research 55(2): 179-189,
+  doi:10.1006/qres.2001.2216. "Late Pleistocene glaciation of the
+  Australian mainland was restricted to a small area of the southeastern
+  highlands." (read abstract only, on the Australian National University
+  repository record, 10 December 2026).
+  <https://openresearch-repository.anu.edu.au/items/3f53e678-b858-47a9-ab46-4d49ba6284a9>
+  New Guinea: Löffler, E. 1980, "Neuester Stand der Quartärforschung in
+  Neuguinea", E&G Quaternary Science Journal 30: 109-124,
+  doi:10.3285/eg.30.1.09. "und rund 2000 km² waren von Eis bedeckt", that
+  is, about 2,000 square kilometres were covered by ice (read abstract
+  only, in German, 10 December 2026).
+  <https://egqsj.copernicus.org/articles/30/109/1980/>
+  **Differs:** for the cooling, the abstract gives two figures, 5.5 °C
+  and 10 °C, set beside a snowline 1,000 metres lower and a tree line
+  1,500 metres or more lower, and says the two kinds of evidence
+  disagree. Wikipedia's "5 to 6 °C" fits the first figure only. The game
+  states no figure for New Guinea. The two works Wikipedia cites for the
+  figure were not read: Löffler 1972 was not found online, and the United
+  States Geological Survey page (Professional Paper 1386-H) refused
+  automated reading.
+  Also: "Last Glacial Period", Wikipedia.
   <https://en.wikipedia.org/wiki/Last_Glacial_Period>
 - **The Kosciuszko ice "peaked about 20,000 years ago"; "There is some
   disagreement as to exactly how widespread Pleistocene glaciation was on
-  the main range".** **Secondary:** "Kosciuszko National Park", Wikipedia.
-  <https://en.wikipedia.org/wiki/Kosciuszko_National_Park>
+  the main range".** Barrows and others 2001, above. "The Early Kosciuszko
+  glaciation was the most extensive and the Late Kosciuszko advances were
+  progressively less extensive." (read abstract only, 10 December 2026).
+  **Differs** (the game's two notes now follow the abstract, changed 10 December 2026): the abstract puts the greatest ice before 59,300 ± 5,400
+  years ago (the Snowy River Advance). Three smaller advances followed,
+  at 32,000 ± 2,500, 19,100 ± 1,600 (the Blue Lake Advance) and 16,800 ±
+  1,400 years ago. So there was an advance about 19,000 years ago, but it
+  was not the peak, and the first and largest falls before the game
+  begins. The game says "at their peak about 20,000 years ago" and "at
+  their greatest about 20,000 years ago". The disagreement over how far
+  the ice spread is not in the abstract and stays **Secondary:**
+  "Kosciuszko National Park", Wikipedia, which cites Galloway 1963, not
+  found online. <https://en.wikipedia.org/wiki/Kosciuszko_National_Park>
 - **"shifting sand dunes covered half the continent".** "Last Glacial
   Maximum", Wikipedia, above.
 - **Dunes today: "north-south oriented", "static, held in position by
   vegetation", 3 metres high in the west of the Simpson Desert to about 30
   in the east.** **Secondary:** "Simpson Desert", Wikipedia.
   <https://en.wikipedia.org/wiki/Simpson_Desert> The page gives the dunes no
-  age.
+  age. Primary sought 10 December 2026: Wikipedia leaves these sentences
+  without a footnote; the nearest is Madigan 1936, Geographical Review
+  26(2), not open. The Queensland park pages refused automated reading.
+  The South Australian park page was read and says only "parallel red
+  sand ridges", with no direction, height or word on vegetation holding
+  them.
+  <https://www.parks.sa.gov.au/find-a-park/browse_by_region/flinders-ranges-outback/munga-thirri-simpson-desert-conservation-park-regional-reserve>
+  A search result, not a page read, has the Queensland park page giving
+  dunes of 30 to 40 metres running south-east to north-west and formed
+  about 80,000 years ago, which would differ from Wikipedia on both
+  height and direction. The maintainer should read that page by hand.
 - **The game's own:** the air at a place (`airAt` in `js/weather.js`) is a
   rough reckoning from latitude, height, distance from the sea and season.
   It is not a record of any place. Nine degrees are taken off until 16,000
@@ -1939,16 +2005,65 @@ Added on 10 December 2026.
   of biodiversity". It "had the long-term effect of turning dry forest into
   savanna", "increasing the populations of grass-eating animals such as
   kangaroos".** **Secondary:** "Fire-stick farming", Wikipedia, above.
+  The coining alone is confirmed in part: the Australian Museum's own
+  contents page for Australian Natural History 16(7), 1969, lists
+  "Fire-stick farming - Jones, Rhys, 1941-2001 - 224" (read institution
+  page, 10 December 2026; the article itself was not read).
+  <https://museum-publications.australian.museum/aus-nat-hist-1969-v16-iss7/>
+  Primary sought 10 December 2026 for the rest: the 2012 reprint of Jones
+  in Fire Ecology sent the reader to a sign-in page; Bird and others
+  2008, PNAS 105(39), doi:10.1073/pnas.0804757105, refused automated
+  reading at PNAS and at PubMed Central. Wikipedia cites the purposes to
+  three ABC News reports, and gives no source at all for the sentence on
+  savanna and kangaroos.
 - **Its age is disputed.** Pollen from Lake George read as burning "around
   120,000 years ago"; a 2010 study of charcoal from "more than 220 sites"
   found that people's arrival "did not result in significantly greater fire
   activity across the continent"; one writer held that it "had little
-  impact on the environment". Same page.
+  impact on the environment". The charcoal study: Mooney, S. D., Harrison,
+  S. P., Bartlein, P. J. and others 2011, "Late Quaternary fire regimes
+  of Australasia", Quaternary Science Reviews 30(1-2): 28-46,
+  doi:10.1016/j.quascirev.2010.10.010. "There is no distinct change in
+  fire regime corresponding to the arrival of humans in Australia at 50 ±
+  10 ka" (read abstract only, on the James Cook University repository
+  record, 10 December 2026). <https://researchonline.jcu.edu.au/15092/>
+  The abstract counts 223 charcoal records, which fits "more than 220".
+  **Differs:** the journal volume is dated 2011; "2010" is the year it
+  went online. The game gives the study no year.
+  The other two stay **Secondary:** "Fire-stick farming", Wikipedia.
+  Primary sought 10 December 2026: Singh and Geissler 1985, Philosophical
+  Transactions of the Royal Society B 311: 379-447,
+  doi:10.1098/rstb.1985.0156 (Lake George), refused automated reading;
+  Horton 1982, Mankind 13(3): 237-252 ("little impact"), is on Wiley,
+  which refuses automated reading.
 - **Words for it: "gandyi ngurrawa in the Dharug language" and "djandak wi
-  in the Djadjawurrung language".** Same page.
+  in the Djadjawurrung language".** The second: DJAARA (Dja Dja Wurrung
+  Clans Aboriginal Corporation), "Dja Dja Wurrung re-establish Cultural
+  burning to care for Country", 15 June 2023. "re-establishing the
+  practice of Djandak Wi (Country Fire) on Dja Dja Wurrung Country" (read
+  the corporation's own page, 10 December 2026).
+  <https://djadjawurrung.com.au/dja-dja-wurrung-re-establish-cultural-burning-to-care-for-country/>
+  **Differs** (the game now spells both as the corporation does, changed 10 December 2026): the corporation writes Dja Dja Wurrung, and Djandak Wi
+  with capitals; the entry and the game write Djadjawurrung and djandak
+  wi. Spelling only.
+  The first stays **Secondary:** "Fire-stick farming", Wikipedia. Primary
+  sought 10 December 2026: Wikipedia cites Dharug Ngurra and others 2025,
+  "Biyani Guwiyang Dharug Ngurrawa: healing fire on Dharug Country",
+  Ecosystems and People 21(1), doi:10.1080/26395916.2025.2495016, whose
+  publisher refused automated reading. A web search for the words "gandyi
+  ngurrawa" found no page at all, and that paper's own title uses
+  "guwiyang" where the entry has "gandyi". The game no longer states the
+  Dharug words (removed 10 December 2026) until a page that can be read
+  gives them.
 - **After 1788: "slowly eradicated"; "An early result of the disruption of
   cool burning was the devastating Black Thursday bushfires in February
-  1851"; "it has been reintroduced to some Aboriginal groups".** Same page.
+  1851"; "it has been reintroduced to some Aboriginal groups".**
+  **Secondary:** "Fire-stick farming", Wikipedia. That one group is
+  bringing it back is in the DJAARA page above. Primary sought 10
+  December 2026: the National Museum of Australia's page on the Black
+  Thursday fires refused automated reading; Wikipedia cites the link
+  between the fires and the end of burning to an ABC News report, and
+  the eradication to a BBC News report.
 - **Not on the pages read:** the season or weather in which burns were lit,
   that burning made travel easier, and any age for the practice in
   Australia. "Cultural burning", Wikipedia, was read and gives none of
@@ -1969,9 +2084,10 @@ Added on 10 December 2026.
 
 ## More named places, and whose Country each is today
 
-Added on 10 December 2026. Every page here is Wikipedia, so every fact in
-this section is **Secondary**. Each new place's note says what its page
-does not say.
+Added on 10 December 2026. Every page first read here was Wikipedia, so
+every fact in this section is **Secondary** unless its entry now names a
+primary that was read, with the date it was read. Each new place's note
+says what its page does not say.
 
 ### The line on whose Country a place is today
 
@@ -1995,17 +2111,68 @@ does not say.
   not re-read.
 - **Sources for the lines on places already in the game:**
   "The Wurundjeri Indigenous Australians inhabited the area for
-  approximately 40,000 years." "Keilor, Victoria", Wikipedia.
-  <https://en.wikipedia.org/wiki/Keilor,_Victoria>
+  approximately 40,000 years." **Secondary:** "Keilor, Victoria",
+  Wikipedia. <https://en.wikipedia.org/wiki/Keilor,_Victoria>
+  Primary sought 10 December 2026: two Brimbank City Council pages on the
+  Traditional Custodians were fetched, and both came through as menus
+  with the body cut off. A search result, not a page read, has the
+  council naming both the Wurundjeri and the Bunurong peoples as
+  Traditional Custodians, the north of the city Wurundjeri and the south
+  Bunurong. Keilor is in the north, but that should be read by hand.
+  <https://www.brimbank.vic.gov.au/node/346>
   "hold native title in trust for the Jaru, Gija (or Kija) and Malngin
-  people". "Purnululu National Park", Wikipedia.
+  people". "Purnululu National Park", Wikipedia. Primary: Department of
+  Biodiversity, Conservation and Attractions, Western Australia, "Purnululu
+  National Park", Explore Parks WA. "We recognise and acknowledge Gija and
+  Jaru people as the Traditional Owners of Purnululu National Park." (read
+  park authority page, 10 December 2026).
+  <https://exploreparks.dbca.wa.gov.au/park/purnululu-national-park>
+  **Differs** (the game's line now names Gija and Jaru as the park does and gives Malngin as Wikipedia's, changed 10 December 2026): the park authority names the Gija and Jaru people only.
+  It does not name the Malngin people, and says nothing of native title,
+  the corporation or joint management. Those stay **Secondary** on
+  Wikipedia; no native title determination was read.
   "Karlu Karlu is within country originally belonging to the Alyawarre
   people"; "the Kaytetye, Warumungu and Warlpiri people". "Karlu Karlu /
-  Devils Marbles Conservation Reserve", Wikipedia.
+  Devils Marbles Conservation Reserve", Wikipedia. Primary: Central Land
+  Council, "Devils Marbles handed back to traditional owners", media
+  release, 28 October 2008. "One of the most significant sacred sites for
+  Warumungu, Kaytetye, Warlpiri and Alyawarr people" (read the land
+  council's own page, 10 December 2026). <https://www.clc.org.au/?p=7862>
+  Also Macklin, J. and Snowdon, W., "Major NT landmark returned to
+  traditional owners", joint media release, 28 October 2008, which says
+  the site "is shared by the Warumungu, Kaytetye, Warlpiri and Alyawarra
+  people" (read government page, 10 December 2026).
+  <https://formerministers.dss.gov.au/14867/major-nt-landmark-returned-to-traditional-owners/>
+  **Differs** (the game now names the four together and spells Alyawarr as the land council does, changed 10 December 2026): neither primary says the country first belonged to one
+  people. Both name four peoples together, and the ministers' release
+  says the place is shared by them. The land council spells the fourth
+  Alyawarr and the release Alyawarra; the entry and the game have
+  Alyawarre. The Northern Territory park page and the joint management
+  plan refused automated reading.
   "The local Djaru (Jaru) Aboriginal people refer to the crater as
-  Kandimalal". "Wolfe Creek Crater", Wikipedia.
+  Kandimalal". "Wolfe Creek Crater", Wikipedia. Primary for the people:
+  Department of Biodiversity, Conservation and Attractions, Western
+  Australia, "Wolfe Creek Crater National Park", Explore Parks WA. "We
+  recognise and acknowledge Jaru people as the Traditional Owners of
+  Wolfe Creek Meteorite Crater National Park." (read park authority page,
+  10 December 2026).
+  <https://exploreparks.dbca.wa.gov.au/park/wolfe-creek-crater-national-park>
+  The park page spells the people Jaru, as the game does. It does not
+  give the name Kandimalal, which stays **Secondary** on Wikipedia.
+  **Differs** (the game now gives 880 metres and all three ages, changed 10 December 2026): on the crater itself the same page says it is 880 metres
+  across and was made around 300,000 years ago. The game's note has
+  875 metres and two ages from Wikipedia, less than 120,000 years and
+  about 150,000.
   "is the traditional land of the Paakantyi, Muthi Muthi, and Ngiyampaa
-  people". "Lake Mungo", Wikipedia.
+  people". "Lake Mungo", Wikipedia. Primary: NSW National Parks and
+  Wildlife Service, "Mungo National Park", Learn more. "Walk in the
+  footsteps of the Ngyiampaa, Mutthi Mutthi and Southern Paakantyi
+  Aboriginal people" (read park authority page, 10 December 2026).
+  <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mungo-national-park/learn-more>
+  **Differs:** spelling only. The park service writes Mutthi Mutthi, as
+  the game already does, where the Wikipedia quote has Muthi Muthi; it
+  writes Southern Paakantyi where the game has Paakantyi; and on this
+  page it writes Ngyiampaa where the game has Ngiyampaa.
   The rest restate what each place's own entry above already gives.
 
 ### The thirteen places
@@ -2018,33 +2185,102 @@ does not say.
   Wadjemup, "place across the water where the spirits are"; an Aboriginal
   prison "between 1838 and 1931" for "over 3,600" people; "an Indigenous
   Land Use Agreement between the state government and the Whadjuk people".
-  <https://en.wikipedia.org/wiki/Rottnest_Island>
+  **Secondary:** <https://en.wikipedia.org/wiki/Rottnest_Island>
+  Primary for the prison: Department of the Premier and Cabinet, Western
+  Australia, "The Wadjemup Project". "from 1838 to 1931, Rottnest Island
+  was used as a place of incarceration, segregation and forced labour"
+  (read government page, 10 December 2026).
+  <https://www.wa.gov.au/organisation/department-of-the-premier-and-cabinet/the-wadjemup-project>
+  The same page names the Wadjemup Aboriginal Burial Ground, and says the
+  government is working with the Whadjuk, Noongar and wider Aboriginal
+  communities. It spells Whadjuk as the game does.
+  **Differs** (the game now gives both counts and the deaths, changed 10 December 2026): that page says over 4,000 Aboriginal men and boys were
+  held, and that almost 400 died there. The entry and the game say more
+  than 3,600. A search result, not a page read, shows other Western
+  Australian government pages giving over 3,500 and 3,700, so the number
+  is not settled even among official pages.
+  Primary sought 10 December 2026 for the rest (the dune ridges, the
+  artefacts, the dates the sea cut it off, the meaning of Wadjemup, the
+  land use agreement): the Rottnest Island Authority's pages refused
+  automated reading, and the government page read does not give them.
 - **Koonalda Cave.** "Large doline 60m in diam. and 25m deep"; "total
   length of cave 1200m"; finger lines "dated as 20,000 years old"; used
   "22,000 years ago"; "abandoned 19,000 years ago"; "Aboriginal people had
   mined flint there"; "the local Mirning people, who consider the site to
   be sacred"; "a prohibited area" from 1968; vandals in December 2022.
-  <https://en.wikipedia.org/wiki/Koonalda_Cave>
+  **Secondary:** <https://en.wikipedia.org/wiki/Koonalda_Cave>
+  Primary sought 10 December 2026: the National Heritage listing is on
+  dcceew.gov.au, which refuses automated reading; a search found only
+  news reports of the 2022 damage and no page of a Mirning organisation
+  or of the South Australian government that could be read. One news
+  summary, not a page read, says Australian law does not recognise the
+  Mirning people as the cave's official custodians; the maintainer may
+  want that checked before the line "who hold the cave sacred" is leaned
+  on for whose Country it is.
 - **Koroitj (Tower Hill).** Main crater "3.2 kilometres (2.0 mi) by 2.4";
   "within 3,800 years either side of 36,800 years"; an older date of
   "c.25,000 BP"; the axe "found buried under volcanic ash near Tower Hill
   in 1947"; "minimum age constraint for human presence in Victoria";
   "evidence for the Gunditjmara oral histories"; "The Dhauwurdwurrung name
   for the volcano is Koroitj"; "The Koroitgundidj people long inhabited
-  this region". <https://en.wikipedia.org/wiki/Tower_Hill_(volcano)>
+  this region". **Secondary:**
+  <https://en.wikipedia.org/wiki/Tower_Hill_(volcano)>
+  Primary sought 10 December 2026: the dating is Matchan, E. L.,
+  Phillips, D., Jourdan, F. and Oostingh, K. 2020, "Early human
+  occupation of southeastern Australia: New insights from 40Ar/39Ar
+  dating of young volcanoes", Geology, doi:10.1130/G47166.1. Only the
+  first lines of its abstract could be read, on the University of
+  Melbourne's record, and they stop before the ages; the Geological
+  Society of America's release gave a 404.
+  <https://findanexpert.unimelb.edu.au/scholarlywork/1445747-early-human-occupation-of-southeastern-australia--new-insights-from-ar-40-ar-39-dating-of-young-volcanoes>
+  The park authority's page was read: Parks Victoria, "Tower Hill
+  Wildlife Reserve". "Tower Hill Wildlife Reserve is part of an Aboriginal
+  cultural landscape." (read park authority page, 10 December 2026).
+  <https://www.parks.vic.gov.au/places-to-see/parks/tower-hill-wildlife-reserve>
+  **Differs** (the game's line now says the people are Wikipedia's and that the park names none, changed 10 December 2026): Parks Victoria names no people at all for Tower Hill, and
+  speaks only of Traditional Owners, so the line "the country of the
+  Koroitgundidj people" has no primary behind it. The same page says the reserve was
+  formed by eruptions nearly 30,000 years ago, where the game follows the
+  2020 dating of about 36,800.
 - **Mount Kosciuszko.** "2,228 metres"; "formed by geologic uplift";
   "Eroded granite intrusions remain at the summit as large boulders";
   Ngarigo names for Mount Townsend that "all … mean bogong moth"; the
   proposed dual name and the disagreement over it.
-  <https://en.wikipedia.org/wiki/Mount_Kosciuszko> The ice is from
-  "Kosciuszko National Park", above.
+  **Secondary:** <https://en.wikipedia.org/wiki/Mount_Kosciuszko> The ice
+  is from "Kosciuszko National Park", above, and see the **Differs** line
+  there on when the ice was greatest.
+  Primary for the height: Geoscience Australia, "Highest mountains".
+  "Australia’s highest mountain on the mainland is Mount Kosciuszko, which
+  rises to 2,228 metres above sea level." (read institution page, 10
+  December 2026).
+  <https://www.ga.gov.au/scientific-topics/national-location-information/landforms/highest-mountains>
+  The same page lists Mount Townsend second, at 2,209 metres. It says
+  nothing of uplift, granite, the Ngarigo names or the dual name; no
+  primary was sought further for those.
 - **K'gari.** "123 km (76 mi) long"; "the largest sand island in the world
   at 1,840 km2"; dunes to "244 metres"; lakes "over 35,000 years"; "became
   an island 10,000–20,000 years ago due to rising seas"; "part of the
   traditional lands of the Butchulla people"; native title in 2014. The
   page also says people have lived there "from between 5,000 and 50,000
   years ago", which the game does not repeat as a date.
-  <https://en.wikipedia.org/wiki/K%27gari>
+  **Secondary:** <https://en.wikipedia.org/wiki/K%27gari>
+  Primary for the people, the native title, the name and the length:
+  Office of the Registrar of Indigenous Corporations, "Paradise
+  regained", 1 April 2015. "Fraser Island is the world’s largest sand
+  island" (read government page, 10 December 2026).
+  <https://www.oric.gov.au/spotlight/paradise-regained>
+  The same page gives its length as 123 kilometres and its greatest
+  width as 25. It says the Federal Court's determination of late 2014
+  recognised the Butchulla people's native title rights over the island,
+  as non-exclusive rights, and that K'gari means paradise. It spells the
+  people Butchulla, as the game does.
+  **Differs:** the Registrar's page says the determination acknowledges
+  that the Butchulla people have lived there for 5,000 years. The game
+  gives no such date, so nothing in the game is contradicted.
+  Primary sought 10 December 2026 for the rest (1,840 square kilometres,
+  244 metres, the age of the sand and the lakes, when it became an
+  island): the Queensland park pages, UNESCO and the Federal Court's
+  judgment page all refused automated reading.
 - **The Great Barrier Reef.** "over 2,900 individual reefs"; "2,300
   kilometres"; the living reef "about 9,000 years ago" or "6,000 to 8,000
   years old"; "sea level was 120 metres (390 ft) lower"; "limestone
@@ -2052,49 +2288,171 @@ does not say.
   "living in the area for at least 40,000 years"; "these 70 or so clan
   groups". The page does not say the platforms stood as dry hills or that
   people lived on them. That is the game's inference, and its note says
-  so. <https://en.wikipedia.org/wiki/Great_Barrier_Reef>
+  so. **Secondary:** <https://en.wikipedia.org/wiki/Great_Barrier_Reef>
+  Primary sought 10 December 2026: the Great Barrier Reef Marine Park
+  Authority's own pages did not answer (three tries, no data). Its
+  library record for "Reef Facts 4: Traditional Owners of the Great
+  Barrier Reef", 2011, was read and gives no count of groups.
+  <https://elibrary.gbrmpa.gov.au/entities/publication/f3081caf-ba67-41ef-9978-4473bf8327c5/full>
+  **Differs** (the game now gives both, changed 10 December 2026): that record says "evidence of their sea country
+  connections dates back over 60,000 years", where the entry and the game
+  say at least 40,000 years. The two do not clash, but the Authority's
+  own figure is the larger one. A search result, not a page read, has the
+  Authority counting about 70 Traditional Owner groups, which would agree
+  with the game.
 - **Nitmiluk.** "thirteen gorges, with rapids and falls"; "the local
   Jawoyn people, who are custodians of Nitmiluk National Park"; "place of
   the cicada dreaming"; the Jatbula Trail. No dates on the page.
-  <https://en.wikipedia.org/wiki/Nitmiluk_National_Park>
+  **Secondary:** <https://en.wikipedia.org/wiki/Nitmiluk_National_Park>
+  Primary for the people: Jawoyn Association, "Our Country". "Jawoyn
+  jointly manage Nitmiluk National Park with the Northern Territory
+  Government." (read the association's own page, 10 December 2026).
+  <https://jawoyn.org.au/country> Also Macklin, J., "20th anniversary of
+  Nitmiluk National Park hand back", media release, 12 September 2009,
+  which calls the Jawoyn people the park's traditional owners (read
+  government page, 10 December 2026).
+  <https://formerministers.dss.gov.au/14449/20th-anniversary-of-nitmiluk-national-park-hand-back/>
+  Both spell the people Jawoyn, as the game does. Neither gives the
+  number of gorges, the meaning of the name or the Jatbula Trail.
+  Primary sought 10 December 2026 for those: the Northern Territory park
+  page refused automated reading and the park's plan of management could
+  not be reached.
 - **Burringurrah (Mount Augustus).** "1,106 metres"; "approximately 858
   metres … above the surrounding plain"; "almost eight kilometres"; "more
   than twice the size of Uluru"; "about 900 million years ago"; "The local
   Wadjari people call it Burringurrah" (spelt Wajarri elsewhere on the
   page, and in the game); "a sacred site for thousands of years". The page
   tells the story of the name in one clause. The game does not.
+  **Secondary:**
   <https://en.wikipedia.org/wiki/Mount_Augustus_(Western_Australia)>
+  Primary for the people: Department of Biodiversity, Conservation and
+  Attractions, Western Australia, "Mount Augustus National Park", Explore
+  Parks WA. "We recognise and acknowledge Burringurrah people as the
+  Traditional Owners of Burringurrah / Mount Augustus National Park."
+  (read park authority page, 10 December 2026).
+  <https://exploreparks.dbca.wa.gov.au/park/mount-augustus-national-park>
+  The same page speaks of the Wajarri Traditional Owners' request that
+  visitors not walk the mount at night, and of ancient Aboriginal rock
+  engravings. It spells the people Wajarri, as the game does.
+  **Differs** (the game's line now names both, changed 10 December 2026): the park authority's acknowledgement names the Traditional
+  Owners as Burringurrah people, and uses Wajarri in a second place. The
+  game's line names the Wajarri only. The page gives none of the
+  heights, the length, the age of the rock or the comparison with Uluṟu;
+  it calls the mountain the biggest rock in the world. It does not say
+  "sacred". Those stay on Wikipedia.
 - **Kuk Swamp.** "about 1,550 metres"; drainage "beginning about 9,000
   years ago"; bananas and sugar cane "6,900 – 6,400 years ago"; "one of the
   earliest known sites for the development of agriculture"; "the Kawelka
   people, a Melpa-speaking tribe, lives in the Kuk Swamp area".
-  <https://en.wikipedia.org/wiki/Kuk_Swamp>
+  **Secondary:** <https://en.wikipedia.org/wiki/Kuk_Swamp>
+  Primary read for the place and height: Golson, J., Denham, T., Hughes,
+  P., Swadling, P. and Muke, J. (editors) 2017, "Ten Thousand Years of
+  Cultivation at Kuk Swamp in the Highlands of Papua New Guinea", Terra
+  Australis 46, ANU Press, doi:10.22459/TA46.07.2017. "Kuk is a
+  settlement at c. 1600 m altitude in the upper Wahgi Valley" (read the
+  publisher's page for the book, not its chapters, 10 December 2026).
+  <https://press.anu.edu.au/publications/series/terra-australis/ten-thousand-years-cultivation-kuk-swamp-highlands-papua-new>
+  **Differs** (the game now says 1,550 to 1,600, changed 10 December 2026): the book's page gives about 1,600 metres; the entry and
+  the game say about 1,550.
+  Primary sought 10 December 2026 for the dates, the crops and the
+  Kawelka people: the book's page does not give them and its chapters
+  were not read (they are open, and the maintainer could read chapters 11
+  to 13 by hand); UNESCO's World Heritage page refuses automated reading.
 - **Watarrka (Kings Canyon).** "over 100 m (330 ft) high"; "formed more
   than 400 million years ago"; "Luritja people have inhabited the area for
   at least 20,000 years", cited there to a tour operator's page; "the
   Luritja word for the local umbrella bush"; "Part of the gorge is an
   Aboriginal sacred site"; "visitors are not allowed to swim in it".
+  **Secondary:**
   <https://en.wikipedia.org/wiki/Kings_Canyon_(Northern_Territory)>
+  Primary for the people: Northern Territory Government, NT Place Names
+  Register, extract for Luritja Road. "Named after the Luritja people, the
+  traditional Aboriginal owners of the Watarrka National Park." (read
+  government register page, 10 December 2026).
+  <https://www.ntlis.nt.gov.au/placenames/view.jsp?id=6945>
+  Also McCarthy, M., Minister for Indigenous Australians, "Watarrka
+  National Park added to National Heritage List", media release, 13
+  November 2024. "Watarrka is in the traditional lands of Anangu
+  ngurraritja (Traditional Owners)" (read government page, 10 December
+  2026).
+  <https://ministers.pmc.gov.au/mccarthy/2024/watarrka-national-park-added-national-heritage-list>
+  **Differs** (the game's line now says "Today" and cites the register, changed 10 December 2026): the register calls the Luritja people the park's
+  traditional owners now, not only of later times, so the game's "In
+  later times" could be "Today". The minister's release names the
+  Traditional Owners as Anangu and does not use the word Luritja. A
+  search result, not a page read, has the park's joint management plan of
+  2018 and a Northern Territory release saying the park lies in the
+  traditional lands of the Martutjarra people; both of those pages, and
+  the park page, refused automated reading. The maintainer should settle
+  which name the line uses, from the joint management plan read by hand.
+  **Differs:** the minister's release says the Traditional Owners have
+  cared for this Country for tens of thousands of years, with no figure;
+  it gives 400 million years for patterns in the Mereenie Sandstone, not
+  for the valley. Nothing read gives the height of the walls, the meaning
+  of Watarrka or the rule against swimming.
 - **Madjedbebe.** "possibly by 65,000 ± 6,000 years ago and at least by
   50,000 years ago"; "questioned by some experts"; the 2020 termite study;
   ochre "from the lowest occupation levels"; art mostly "in the last 1500
   years"; public access "No"; "lands traditionally inhabited by the
   Mirarr"; "Mirarr people had always known about the existence of the
-  site". <https://en.wikipedia.org/wiki/Madjedbebe>
+  site". **Secondary:** <https://en.wikipedia.org/wiki/Madjedbebe>
+  Primary for who the Mirarr are: Gundjeihmi Aboriginal Corporation, "The
+  Mirarr". "The Mirarr are the Traditional Aboriginal Owners of lands in
+  the north of Australia's Northern Territory." (read the corporation's
+  own page, 10 December 2026). <https://www.mirarr.net/mirarr.html>
+  It spells the people Mirarr, as the game does. That page does not name
+  Madjedbebe, so that the shelter lies on Mirarr land still rests on
+  Wikipedia.
+  Primary sought 10 December 2026 for the rest: the dating is Clarkson
+  and others 2017, Nature 547, which the game's note already cites from
+  its abstract; nature.com refuses automated reading, so it was not read
+  again here. The corporation's page for the site gave a 404. A search
+  result, not a page read, points to a Mirarr brochure on Madjedbebe that
+  the maintainer could read by hand.
 - **Berrin (Mount Gambier).** "a maar complex"; "four maars"; "one of
   Australia's youngest volcanoes"; "from over 28,000 to less than 4,300";
   "a little before 6000 years ago"; "The Boandik (or Bungandidj) people
   occupied the area before the colonisation"; "the mountain itself was
   called Berrin"; Warwar, "crow country"; the dual names of February 2022.
   The page names an ancestral being and tells part of the story. The game
-  does neither. <https://en.wikipedia.org/wiki/Mount_Gambier_(volcano)>
+  does neither. **Secondary:**
+  <https://en.wikipedia.org/wiki/Mount_Gambier_(volcano)>
+  Primary sought 10 December 2026: three City of Mount Gambier pages on
+  reconciliation and dual naming were fetched and each came through
+  empty. A search result, not a page read, has the council adopting a
+  Dual Naming Policy in February 2022 and the six sites being formally
+  named in March 2023, with the language written Bunganditj and the
+  names approved by Burrandies Aboriginal Corporation. If so, the game's
+  "In 2022 its lakes were given names" may be a year early, and the
+  spelling Bunganditj differs from the game's Bungandidj. The maintainer
+  should read the council's dual naming page by hand.
+  <https://mountgambier.sa.gov.au/services/reconciliation/dual-naming>
 - **Nemangkawi (Puncak Jaya).** "4,884 m … the highest mountain peak of an
   island on Earth"; "0.165 ± 0.008 km² in 2024"; "~99% since ~1850";
   "expected to disappear by the beginning of the 2030s"; "free of ice" at
   the peak, with glaciers "on its slopes"; "Nemangkawi Ninggok", "Peak of
   the White Arrow", in "the indigenous Amungme peoples' language". The
   ice caps of the cold years are from "Last Glacial Period", above.
-  <https://en.wikipedia.org/wiki/Puncak_Jaya>
+  Primary for the ice and the height: Ibel, D., Mölg, T. and Sommer, C.
+  2025, "Brief communication: Tropical glaciers on Puncak Jaya (Irian
+  Jaya/West Papua, Indonesia) close to extinction", The Cryosphere 19:
+  6629-6637, doi:10.5194/tc-19-6629-2025. "In 2024, glacier area was
+  0.165 km2 ± 5 %." (read the paper's own page with its abstract, 10
+  December 2026). <https://tc.copernicus.org/articles/19/6629/2025/>
+  The same page gives the peak as 4,884 metres, and says the ice that is
+  left lies close to the tops of two other peaks of the range, Carstensz
+  Timur and Ngga Pulu.
+  **Differs** (the game now says "around 2030", changed 10 December 2026): three small things. The paper gives the area's error as 5
+  per cent, which comes to the same as Wikipedia's ± 0.008. It says the
+  loss since 1850 is more than 99 per cent, not about 99. And it says the
+  glaciers will very likely disappear around 2030, where Wikipedia has
+  the beginning of the 2030s and the game has "early in the 2030s".
+  The rest stays **Secondary:** the paper calls this the highest peak in
+  the region and does not say it is the highest on any island, does not
+  say in so many words that the summit is free of ice, and does not give
+  the Amungme name. Primary sought 10 December 2026: no page of an
+  Amungme organisation was found.
+  Also: <https://en.wikipedia.org/wiki/Puncak_Jaya>
 - **The game's own:** the four far shapes (Burringurrah, Kosciuszko,
   Watarrka, Nemangkawi) are plain outlines drawn for the game, not
   surveys. Snow is drawn on Kosciuszko when the game's air says so, and
