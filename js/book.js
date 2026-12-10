@@ -23,7 +23,8 @@ export const GROUPS = [
 // Where a note belongs, and a word on where to find it.
 const WHERE = {
   teller: ["camp", "By any fire."], ochre: ["camp", "By any fire."], hands: ["camp", "At a camp the band has lived in."],
-  spears: ["camp", "By any fire."], sky: ["country", "Look up on a clear night."],
+  spears: ["camp", "By any fire."], leavings: ["camp", "At a camp the band has lived in for two seasons or more."],
+  ktracks: ["food", "On foot where kangaroos live, some 30 paces from the fire."], etracks: ["food", "On foot where emus live, some 30 paces from the fire."], sky: ["country", "Look up on a clear night."],
   genyornis: ["gone", "Dry country of the mainland."], diprotodon: ["gone", "Plains and open woodland, away from the far north."],
   procoptodon: ["gone", "Dry country of the south-east."], thylacine: ["gone", "Anywhere in Sahul, now and then."],
   thylacoleo: ["gone", "The mainland, seldom."], zygomaturus: ["gone", "The shore of Lake Mungo."],
@@ -195,7 +196,7 @@ export function catalogue() {
       continue;
     }
     const [group, hint] = WHERE[note.at] || ["country", ""];
-    const [title, text, src] = words(note, { hands: { people: 24, seasons: 1, now: true }, other: { km: 50 }, burnt: 1, frost: true });
+    const [title, text, src] = words(note, { hands: { people: 24, seasons: 2, now: true }, other: { km: 50 }, burnt: 1, frost: true });
     out.push({ id: note.at, group, title, text, src, hint });
   }
   for (const p of PLACES) if (p.pic) {

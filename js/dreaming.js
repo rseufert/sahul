@@ -68,8 +68,9 @@ PLACES.push(
 
 // Places where ancient art is known. Where the people it belongs to, or a
 // park that works with them, show it to the public, `pic` names a likeness
-// drawn for the game in js/art.js, and `ahead` says plainly how far the
-// game's season is from the picture's age. No Ancestral Being and no human
+// drawn for the game in js/art.js. `from` is the year, in years ago, from
+// which the game has the picture on its rock, and `why` says where that
+// year comes from. Before it the rock stands bare. No Ancestral Being and no human
 // figure is drawn.
 PLACES.push(
   {
@@ -84,7 +85,7 @@ PLACES.push(
     today: "Today, cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples.",
     whose: "Cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples, through the Murujuga Aboriginal Corporation.",
     text: "More than a million engravings are cut into the rocks here, the thylacine among them. The engravers took away the outer few millimetres of the rock’s red-brown skin. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025. A 700-metre boardwalk at Nganjarli brings visitors to some of the engravings, and rangers of the corporation, who are Traditional Custodians, lead tours. The corporation asks visitors not to photograph or share pictures of engraved faces and human-like figures, so the game draws none. The picture is a thylacine drawn for the game from the description. It copies no one engraving.",
-    ahead: "The ages here are estimates, so the game cannot say whether any engraving was on these rocks in its own season.",
+    why: "The ages here are estimates, so the game cannot say whether any engraving was on these rocks in a given year, and it shows this one in every year.",
     src: "Burrup Peninsula, Wikipedia; Murujuga Aboriginal Corporation, murujuga.org.au"
   },
   {
@@ -92,13 +93,15 @@ PLACES.push(
     today: "Today, the country of Bininj/Mungguy, as Kakadu National Park names its people.",
     whose: "In Kakadu National Park. The park names the people of this country as Bininj/Mungguy.",
     text: "A rock outcrop whose painted galleries the park opens to walkers, and where rangers give talks. Near the main gallery is a painting of a thylacine. The park says the animal is believed to have died out on the mainland 2,000 to 3,000 years ago, and that the painting gives an idea of the age of some of this art. A review of 1996 counted some 60 thylacines in the early art of Arnhem Land and no certain dingo. The dingo is painted only in art of the last 4,000 to 3,000 years. Much of the art at Ubirr shows fish, turtles, goanna and other animals that are food, some in the X-ray style of the last 1,500 years. The park says that some paintings in Kakadu are up to 20,000 years old, that the act of painting generally matters more than the painting, and that some could only be painted by people with the right knowledge. Ubirr also has paintings that tell of creation, the Rainbow Serpent among them. The game draws none of those. The picture is a likeness drawn for the game, after a photograph that Dave Pape gave to the public domain.",
-    ahead: "The game shows it ahead of its time. Nothing dates this painting to the game’s own season.",
+    from: 10000,
+    why: "Nothing dates this painting itself. The game puts it at 10,000 years ago, by which time a review of 1996 has the early art of this country, thylacines among it, on the rock.",
     src: "Kakadu National Park, pages on rock art, Ubirr and the Ubirr walk; Ubirr, Wikipedia; Flood 1996, “Culture in Early Aboriginal Australia”",
     // A second picture at the same place: the paintings of food animals.
     extra: {
       key: "xray", name: "The X-ray paintings at Ubirr",
       text: "A painting in the X-ray style shows an animal with what is inside it: the backbone, the ribs and the organs, and in later work the muscle, the body fat and the nerve of the eye. The painter lays down the animal’s shape, often in white, then draws the inside in red or yellow ochre. An essay from the Metropolitan Museum puts the start of the style at about 4,000 years ago and says it is painted to this day. It says that some X-ray paintings are sacred images of ancestral beings, that others show the fish and game people ate, and that through them painters express their ties to the natural world and the world beyond it. A review of 1996 says the order of the paintings in this country follows the sea. The oldest show animals of dry inland country, from when the sea was low and this rock stood about 350 kilometres from the coast. The later ones are full of fish and saltwater crocodiles. Turtles pressed onto rock in beeswax, in a simple X-ray manner, were dated to about 4,000 radiocarbon years. Ubirr was a camp for the wet season. The park says most of its X-ray paintings are from the last 1,500 years and show the foods of the country round about: fish, waterfowl, mussels, wallabies, goanna, echidnas and yams. Another page lists barramundi, catfish, mullet, two kinds of turtle and a possum in the main gallery. Painters crushed pigment on a stone, mixed it with water, and used brushes of hair, reeds, feathers and chewed sticks. The park says the art shows animals that people still hunt. One reason a page gives for painting an animal is to make it plentiful and the hunt go well. The picture holds five likenesses drawn for the game, after photographs of paintings at Ubirr: three fish and two turtles with long necks. The game does not say which fish is which. It draws no wallaby, goanna, echidna or bird, for it found no photograph clear enough to draw one from, and it will not make one up.",
-      ahead: "The game shows them more than 40,000 years ahead of their time.",
+      from: 4000,
+      why: "The game puts the wall at 4,000 years ago, where the museum’s essay and the review of 1996 put the start of the X-ray manner. The park says most of what is at Ubirr is from the last 1,500 years.",
       src: "Wagelie 2002, “X-ray Style in Arnhem Land Rock Art”, Metropolitan Museum of Art; Kakadu National Park, pages on rock art and Ubirr; Ubirr and Kakadu National Park, Wikipedia; Flood 1996, “Culture in Early Aboriginal Australia”"
     }
   },
@@ -107,14 +110,16 @@ PLACES.push(
     today: "Today, Balanggarra Country.",
     whose: "On the Unghango clan estate in Balanggarra Country, in the north-east Kimberley. The Balanggarra Aboriginal Corporation worked with the researchers who dated it.",
     text: "The oldest painting known to be still on its rock in Australia: a kangaroo, about 17,300 years old. Mud wasps built nests under the paint and over it, and the nests were dated by radiocarbon. Cissy Gore-Birch, who chaired the corporation, said it matters that Indigenous knowledge and stories are not lost and go on being shared for generations to come. The page read does not say where the shelter is, so the diamond stands only for the north-east Kimberley. The picture is a likeness drawn for the game, after the photograph published with the study: an animal in outline, its body filled with strokes.",
-    ahead: "The game shows it some 28,000 years ahead of its time, and stands it on a rock in the open. The real one is in a rock shelter.",
+    from: 17300,
+    why: "That is its measured age. The game stands it on a rock in the open, and the real one is in a rock shelter.",
     src: "University of Western Australia, 23 February 2021, on Finch and others 2021, Nature Human Behaviour; Indigenous Australian art, Wikipedia"
   },
   {
     key: "elvina", name: "The emu at Elvina", lon: 151.264, lat: -33.644, art: true, inland: true, pic: "elvina",
     whose: "In Ku-ring-gai Chase National Park, near Sydney. The park is named for the Guringai people, long thought to be the traditional owners here. Wikipedia says more recent research suggests that was not so, and the game names no one for this place.",
     text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. The engravings of this country are put at around 5,000 years, and some perhaps 7,000. This emu lies in the same pose as the Emu in the sky, the dark shape in the Milky Way, and in autumn the Emu stands over it in the same way. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
-    ahead: "The game shows it some 40,000 years ahead of its time.",
+    from: 5000,
+    why: "That is the age given for the engravings of this country. This emu itself is not dated.",
     src: "Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
   }
 );
@@ -146,13 +151,26 @@ export function placeNear(i, km) {
 }
 
 // The note for a picture when it is met on foot, and its page in the field book.
-export function artNote(p) {
+// Is the picture on its rock in this year? One with no `from` is shown in
+// every year, and so is every picture when no year is asked about.
+export const made = (p, year) => !p.from || year === undefined || year <= p.from;
+
+// A line on when the picture is made, as the game has it.
+export function whenOf(p, year) {
+  const n = (v) => v.toLocaleString("en");
+  if (!p.from) return p.why;
+  if (year === undefined) return "In the game it is on its rock from " + n(p.from) + " years ago. " + p.why;
+  if (year > p.from) return "In the game’s year the rock is bare: this will be made " + n(year - p.from) + " years from now, " + n(p.from) + " years ago. " + p.why + " A likeness is on the Dreaming page.";
+  return "In the game’s year it is on its rock, made " + n(p.from) + " years ago as the game has it. " + p.why;
+}
+
+export function artNote(p, year) {
   const painted = p.pic === "ubirr" || p.pic === "kangaroo";
-  return { at: "rockart", title: p.name, prompt: painted ? "the painted rock" : "the engraved rock", text: p.text + " " + p.ahead, src: p.src };
+  return { at: "rockart", title: p.name, prompt: !made(p, year) ? "the bare rock" : painted ? "the painted rock" : "the engraved rock", text: p.text + " " + whenOf(p, year), src: p.src };
 }
 
 // The same for a place's second picture.
-export function extraNote(p) {
+export function extraNote(p, year) {
   const e = p.extra;
-  return { at: "rockart2", title: e.name, prompt: "the painted wall", text: e.text + " " + e.ahead, src: e.src };
+  return { at: "rockart2", title: e.name, prompt: made(e, year) ? "the painted wall" : "the bare wall", text: e.text + " " + whenOf(e, year), src: e.src };
 }

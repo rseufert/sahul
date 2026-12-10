@@ -179,6 +179,13 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     textbook is used only as a record of what was not yet known. A fourth
     paper is read and not used. `SOURCES.md` lists what was left out of
     each, and why.
+24. **Tracks to read, what a camp leaves, and art in its own year.** On
+    foot, a trail of kangaroo prints and one of emu prints lead off from
+    the fire. Look at a trail and the game reads it: which way the animals
+    went, about how far, and how the wind stands, and it marks the trail
+    on toward them. A camp the band has lived in gathers chips of stone,
+    burnt bone, shell and cold hearths. In deep time each ancient picture
+    comes onto its rock in its own year, and the rock is bare before.
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.

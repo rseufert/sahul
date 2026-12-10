@@ -407,6 +407,63 @@ export function ash() {
   return sheet(32, 32, (g) => { blob(g, 16, 16, 13, 12, "#3a3530"); blob(g, 16, 16, 8, 7, "#55504a"); });
 }
 
+// Footprints in soft ground, drawn as the animal leaves them and not as any
+// engraving. A kangaroo at a slow hop sets its two long hind feet down side
+// by side: each a long toe with a small one on its outer side.
+export function ktrack() {
+  return sheet(48, 48, (g) => {
+    const dark = "#43342a";
+    for (const s of [-1, 1]) {
+      const x = 24 + s * 7;
+      g.fillStyle = dark;
+      g.beginPath(); g.moveTo(x - 1.7, 39); g.quadraticCurveTo(x - 2.6, 22, x, 7); g.quadraticCurveTo(x + 2.6, 22, x + 1.7, 39); g.closePath(); g.fill();
+      line(g, x + s * 2.4, 31, x + s * 5, 20, 1.9, dark);
+      blob(g, x, 39, 2.8, 3.6, dark);
+    }
+  });
+}
+
+// An emu's foot: three toes, the middle one the longest.
+export function etrack() {
+  return sheet(48, 48, (g) => {
+    const dark = "#43342a";
+    line(g, 24, 35, 24, 9, 3.2, dark); line(g, 24, 35, 12, 17, 2.8, dark); line(g, 24, 35, 36, 17, 2.8, dark);
+    blob(g, 24, 36, 3.2, 3.2, dark);
+  });
+}
+
+// What a camp leaves on its ground: chips of stone, bits of bone, and the
+// black of a fire long cold.
+export function flakes() {
+  const r = rng(23), tones = ["#e9e4da", "#d2ccc0", "#bab3a5", "#8f8a80"];
+  return sheet(32, 32, (g) => {
+    for (let n = 0; n < 30; n++) {
+      const a = r() * 6.28, d = r() * 13, x = 16 + Math.cos(a) * d, y = 16 + Math.sin(a) * d, s = 0.9 + r() * 1.5, t = r() * 6.28;
+      g.fillStyle = tones[(r() * 4) | 0];
+      g.beginPath(); g.moveTo(x + Math.cos(t) * s, y + Math.sin(t) * s); g.lineTo(x + Math.cos(t + 2.2) * s, y + Math.sin(t + 2.2) * s);
+      g.lineTo(x + Math.cos(t + 4.1) * s * 0.8, y + Math.sin(t + 4.1) * s * 0.8); g.closePath(); g.fill();
+    }
+  });
+}
+
+export function bones() {
+  const r = rng(29);
+  return sheet(32, 32, (g) => {
+    for (let n = 0; n < 15; n++) {
+      const a = r() * 6.28, d = r() * 12, x = 16 + Math.cos(a) * d, y = 16 + Math.sin(a) * d, t = r() * 6.28, l = 1.5 + r() * 3;
+      line(g, x, y, x + Math.cos(t) * l, y + Math.sin(t) * l, 1.3, r() > 0.35 ? "#e3dccb" : "#3b332c");
+    }
+  });
+}
+
+export function coldash() {
+  const r = rng(31);
+  return sheet(32, 32, (g) => {
+    blob(g, 16, 16, 13, 11, "#2b2724"); blob(g, 18, 15, 7, 5, "#3a3531");
+    for (let n = 0; n < 9; n++) blob(g, 8 + r() * 16, 8 + r() * 16, 0.9, 0.9, "#15120f");
+  });
+}
+
 export function shells() {
   const r = rng(5);
   return sheet(32, 32, (g) => {
@@ -678,13 +735,14 @@ function face(g, rock, light, dark) {
   blob(g, 30, 15, 15, 5, light); blob(g, 68, 52, 17, 6, dark); blob(g, 20, 50, 9, 5, dark);
 }
 
-export function rockart(kind) {
+export function rockart(kind, bare) {
   const r = rng(kind.length * 131 + 7);
   // Ubirr: a thylacine in red ochre on a wall of pale sandstone.
   if (kind === "ubirr") return sheet(288, 192, (g) => {
     g.scale(3, 3);
     face(g, "#c9925c", "#d6a672", "#bb8350");
     blob(g, 50, 36, 34, 15, "#cf9a64");
+    if (bare) return;                     // the rock before the painter came
     const p = tiger(), red = "#8a2f1c";
     g.fillStyle = "#b76a44"; g.fill(p);
     g.save(); g.clip(p);
@@ -708,6 +766,7 @@ export function rockart(kind) {
   if (kind === "kangaroo") return sheet(288, 192, (g) => {
     g.scale(3, 3);
     face(g, "#d3b39b", "#dfc3ad", "#c5a48d");
+    if (bare) return;
     const ink = "#6a2b38", p = new Path2D();
     const at = [[84, 19], [79, 22.5], [73, 26], [69, 34], [59, 41], [58.5, 47], [51, 52.5], [63, 55], [63, 56.6], [45, 56.6], [42, 52],
       [38, 46], [30, 48.5], [8, 57], [8, 55], [29, 42], [39, 32], [53, 24], [64, 20], [70, 15], [69.6, 6.5], [72.8, 11.6], [75, 6], [77, 12.6], [81, 15.4]];
@@ -733,6 +792,7 @@ export function rockart(kind) {
     g.quadraticCurveTo(92, 88, 54, 90); g.quadraticCurveTo(10, 94, 5, 62); g.closePath(); g.fill();
     blob(g, 34, 26, 18, 8, "#bdae94"); blob(g, 64, 72, 16, 8, "#a69679"); blob(g, 20, 66, 8, 6, "#a69679");
     line(g, 8, 44, 40, 40, 0.5, "#93846a"); line(g, 40, 40, 60, 22, 0.5, "#93846a"); line(g, 52, 88, 66, 62, 0.5, "#93846a");
+    if (bare) return;
     const p = new Path2D();
     p.moveTo(16, 60); p.quadraticCurveTo(22, 44, 44, 44); p.quadraticCurveTo(54, 44, 60, 40);   // the back
     p.quadraticCurveTo(70, 34, 78, 26); p.lineTo(86, 25);                                         // the neck and beak
@@ -797,13 +857,14 @@ function xturtle(g, cx, cy, size, tilt, body, ink) {
 
 // The wall of X-ray paintings at Ubirr: three fish and two turtles, each
 // a likeness of a painting that is shown to the public there.
-export function xraywall() {
+export function xraywall(bare) {
   return sheet(480, 192, (g) => {
     g.scale(3, 3);
     g.fillStyle = "#7a4a3c";
     g.beginPath(); g.moveTo(2, 64); g.quadraticCurveTo(0, 22, 20, 9); g.quadraticCurveTo(80, -3, 140, 8);
     g.quadraticCurveTo(160, 20, 158, 64); g.closePath(); g.fill();
     blob(g, 40, 14, 22, 5, "#875646"); blob(g, 112, 54, 30, 7, "#6c4034"); blob(g, 22, 52, 12, 6, "#6c4034"); blob(g, 132, 20, 14, 6, "#845343");
+    if (bare) return;
     xfish(g, 46, 25, 56, -0.1, "#e6ddd0", "#7b2c2c", 0);
     xfish(g, 40, 49, 36, 0.1, "#d9a84a", "#8a2f1c", 1);
     xfish(g, 96, 44, 38, -0.05, "#dccbb4", "#9a3324", 2);

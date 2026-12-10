@@ -17,6 +17,7 @@ import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
 import * as Sky from "../js/sky.js";
+import * as D from "../js/dreaming.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -132,10 +133,10 @@ test("every marked place names a people and a source, and stands on land in the 
   // A picture is drawn only where the art is shown to the public, and each says how far it is from the game's season.
   const drawn = PLACES.filter((p) => p.pic);
   assert.deepEqual(drawn.map((p) => p.key).sort(), ["elvina", "kangaroo", "murujuga", "ubirr"]);
-  for (const p of drawn) assert.ok(p.art && typeof p.ahead === "string" && p.ahead.length > 20 && /drawn for the game/.test(p.text), p.key);
+  for (const p of drawn) assert.ok(p.art && typeof p.why === "string" && p.why.length > 20 && /drawn for the game/.test(p.text), p.key);
   assert.ok(!PLACES.find((p) => p.key === "gabarnmang").pic);
   const xray = PLACES.find((p) => p.key === "ubirr").extra;
-  assert.ok(xray && xray.key === "xray" && xray.src.length > 20 && xray.ahead.length > 20 && /drawn for the game/.test(xray.text));
+  assert.ok(xray && xray.key === "xray" && xray.src.length > 20 && xray.why.length > 20 && xray.from === 4000 && /drawn for the game/.test(xray.text));
   for (const p of PLACES) {
     assert.ok(p.whose && p.text && p.src, p.key);
     assert.equal(land.ocean[cellOf(p)], 0, p.key + " is not under the sea");
@@ -767,6 +768,29 @@ test("the four documents of December 2026: new cards are sourced, and what was s
   // Set aside in SOURCES.md, so never stated by the game: the Olary age, the 700-year thylacine.
   const said = all.map((p) => p.text).join(" ");
   for (const no of [/Olary/, /(^|[^\d,])700 years ago/, /Dreamtime/, /Aborigine\b/]) assert.ok(!no.test(said), String(no));
+});
+
+test("tracks to read, what a camp leaves, and each picture in its own year", () => {
+  const at = (k) => PLACES.find((p) => p.key === k), ubirr = at("ubirr"), roo = at("kangaroo");
+  // A picture is on its rock from its own year on, and the rock is bare before.
+  assert.ok(!D.made(ubirr, 45000) && !D.made(ubirr, 10001) && D.made(ubirr, 10000) && D.made(ubirr, 250));
+  assert.ok(!D.made(ubirr.extra, 4001) && D.made(ubirr.extra, 4000));
+  assert.ok(!D.made(roo, 17301) && D.made(roo, 17300) && !D.made(at("elvina"), 5001) && D.made(at("elvina"), 5000));
+  assert.ok(D.made(at("murujuga"), 45000), "estimates only: shown in every year");
+  for (const p of [ubirr, roo, at("elvina")]) assert.ok(D.made(p, undefined) && /from [\d,]+ years ago/.test(D.whenOf(p, undefined)), p.key);
+  const early = D.artNote(roo, 45000), late = D.artNote(roo, 5000);
+  assert.equal(early.prompt, "the bare rock"); assert.ok(/rock is bare/.test(early.text) && /27,700 years from now/.test(early.text) && /Dreaming page/.test(early.text));
+  assert.equal(late.prompt, "the painted rock"); assert.ok(/on its rock/.test(late.text) && !/bare/.test(late.text));
+  assert.equal(D.extraNote(ubirr, 9000).prompt, "the bare wall"); assert.equal(D.extraNote(ubirr, 3000).prompt, "the painted wall");
+  // The three new things to look at each have a page, and each says what is the game's own.
+  const all = K.catalogue();
+  for (const id of ["ktracks", "etracks", "leavings"]) {
+    const p = all.find((q) => q.id === id);
+    assert.ok(p && p.text.length > 150 && /game’s own/.test(p.src) && /Flood 1996/.test(p.src), id);
+  }
+  const leave = GENERAL.find((n) => n.at === "leavings");
+  assert.ok(!/Burnt bone/.test(leave.text({ hands: { seasons: 2 } })) && /Burnt bone/.test(leave.text({ hands: { seasons: 4 } })) && /older one/.test(leave.text({ hands: { seasons: 16 } })));
+  assert.ok(/not known/.test(GENERAL.find((n) => n.at === "ktracks").text));
 });
 
 let failed = 0;

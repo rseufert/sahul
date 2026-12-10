@@ -506,8 +506,8 @@ of any rock face.
   belongs to, or a park that works with them, open the art to visitors or
   have published it themselves. Each picture is a likeness drawn in code for
   the game (`js/art.js`), not a copy of a photograph. Each is given with its
-  place, its people, its age and its source, and with a plain line where
-  the game shows it ahead of its time. The game draws no Ancestral Beings
+  place, its people, its age and its source, and with a plain line on the
+  year from which the game has it on its rock. The game draws no Ancestral Beings
   and no human figures, nothing its custodians ask people not to share, and
   no made-up design in an Aboriginal style. Where a place is not open to
   visitors (Nawarla Gabarnmang), there are words and no picture.
@@ -666,8 +666,10 @@ of any rock face.
   shelters of Gariwerd: the park pages refused automated reading, and
   Wikipedia did not say what is painted where. Bunjil's Shelter shows an
   Ancestral Being and is left for Rick to decide.
-- **The game shows three of the four pictures ahead of their time.** Its
-  season is 45,000 years ago. Each picture's note says how far ahead it is.
+- **Each picture comes onto its rock in its own year.** Until 10 December
+  2026 the game showed them all from its first season with a line saying
+  so. Now see "Tracks to read, what a camp leaves, and art in its own
+  year", below.
 - **Nawarla Gabarnmang: Jawoyn country; the meaning of the name; charcoal
   from the lowest layer at 45,180 years, give or take 910; "at least 44,000
   years"; the painted slab with ash dated to 27,631 years, give or take 717;
@@ -1936,6 +1938,50 @@ statements are wrong beside the sources above: that people came "at least
 30,000 years ago", that the culture had changed little, that the art is
 secret. Its one dated claim, engraved circles in the Flinders Ranges "over
 35,000 years old", is the varnish dating set aside under Flood 1996.
+
+## Tracks to read, what a camp leaves, and art in its own year
+
+Three things built on 10 December 2026 from the documents above. Each
+note in the game says which part is a source's and which is the game's.
+
+- **Footprints on the ground.** A trail of kangaroo prints and one of emu
+  prints start some 30 metres from the fire and lead toward the animals.
+  They are drawn as an animal leaves them, not as any engraving: the
+  kangaroo's in pairs, each "a prominent large distal toe and a smaller
+  lateral toe on the exterior", the emu's with three toes (Flood 1996, as
+  she describes the real prints that engravings copy).
+- **That tracks tell kind, gait, speed and weight.** Flood 1996, reporting
+  McDonald 1983 and Clegg 1984 on tracks engraved in later times. The game
+  says the engravers knew tracks that closely, and that how the people of
+  its own season read tracks "is not known".
+- **Reading a trail: the game's own.** Looking at a trail gives the way the
+  animals went, roughly how far, and whether the wind carries your scent to
+  them, and lays more prints toward them. The distance bands and the wind
+  rule are the game's (the wind rule is the one the animals already used).
+  No engraved track is drawn anywhere: none is dated to the game's years,
+  and the one studied site is not open to the public.
+- **What a camp leaves: the game's own, on two facts.** Chips of stone
+  after two seasons at a place, burnt bone after four, more and a heap of
+  shell after eight where shellfish are eaten, a cold hearth after sixteen,
+  and one more for each generation lived there. The facts: nearly 10,000
+  stone pieces and about 30,000 of bone in one small pit at Warreen
+  (**Secondary:** "Warreen Cave", Wikipedia), and "more than 165
+  Pleistocene human occupation sites on record" (Flood 1996). The amounts
+  and the pace are invented and the note says so.
+- **The year each picture is made.**
+
+  | Picture | In the game from | Basis |
+  |---|---|---|
+  | Thylacine at Ubirr | 10,000 years ago | Not dated itself. Flood 1996 has the early art of Arnhem Land, with "some 60 depictions of thylacine", as "probably at least 12,000-10,000 bp". The park says some Kakadu paintings are up to 20,000 years old and that the thylacine died out there 2,000 to 3,000 years ago. The year is the game's choice inside those. |
+  | X-ray wall at Ubirr | 4,000 years ago | Wagelie 2002 (about 4,000 years); Flood 1996 ("between about 4000-3000 years ago and the present", beeswax turtles at 4,040 radiocarbon years). The park says most at Ubirr are of the last 1,500 years. |
+  | Kimberley kangaroo | 17,300 years ago | Its measured age (Finch and others 2021, above). |
+  | Emu at Elvina | 5,000 years ago | The age Wikipedia gives for the Sydney engravings. This engraving is not dated. |
+  | Thylacine at Murujuga | every year | Only estimates exist, so no year can be given. |
+
+  Before its year the rock is drawn bare and the note says how many years
+  off the picture is. The Dreaming page shows every likeness in every
+  year. A painting stays on its rock to the end of the game: the game does
+  not model fading or repainting.
 
 ## What is left out, and why
 

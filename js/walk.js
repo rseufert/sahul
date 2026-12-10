@@ -11,7 +11,7 @@ import { others } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
-import { placeNear, artNote, extraNote, todayOf } from "./dreaming.js";
+import { placeNear, artNote, extraNote, todayOf, made as artMade } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
 import * as Sky from "./sky.js";
 
@@ -130,6 +130,8 @@ function read(land, state, site, record) {
   spot.hands = record || null;          // the band's own record of this place
   const place = placeNear(i, 30);
   spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
+  spot.artMade = !!spot.art && artMade(spot.art, state.year);                          // is it on its rock yet?
+  spot.art2Made = !!(spot.art && spot.art.extra) && artMade(spot.art.extra, state.year);
   spot.today = todayOf(site, place);    // whose Country this named place is today, where a source says
   spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
@@ -663,6 +665,65 @@ export function createWalk(canvas, hud, sound, on) {
       }
     }
     flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
+    // What the camp leaves. The longer the band has lived here, the more
+    // lies on the ground: chips of stone, burnt bone, shell, cold hearths.
+    const lived = spot.hands ? spot.hands.seasons : 0;
+    if (lived >= 2) flat("flakes", Art.flakes, 3.6, -2.2, 2.2);
+    if (lived >= 4) flat("bones", Art.bones, -1.9, 2.7, 1.9);
+    if (lived >= 8) {
+      flat("flakes", Art.flakes, -5.2, -1.4, 2.6).rotation.y = 2;
+      if (spot.foods.has("mussels") || spot.foods.has("shore")) flat("shells", Art.shells, 6.4, -0.6, 2.2);
+    }
+    if (lived >= 16) flat("coldash", Art.coldash, 4.6, 5.6, 2.4);
+    for (let g = 0; g < (spot.hands ? spot.hands.old || 0 : 0); g++) flat("coldash", Art.coldash, -6 + g * 2.6, -6.5 - g, 2.6);
+    // Tracks: a line of footprints a little way from the fire, leading
+    // toward each herd a spear can take. Reading them is the game's own.
+    const trails = [];
+    const lay = (tr, tx, tz, count) => {
+      for (let k = 0; k < count && tr.prints.length < 110; k++) {
+        const ex = tx - tr.x, ez = tz - tr.z, d = Math.hypot(ex, ez);
+        if (d < 25) break;                       // it stops short of the animals
+        const ux = ex / d, uz = ez / d, side = tr.kind === "emu" ? (tr.n % 2 ? 0.16 : -0.16) : Math.sin(tr.n * 0.9) * 0.5;
+        const px = tr.x - uz * side, pz = tr.z + ux * side;
+        if (Math.abs(px) < HALF - 20 && Math.abs(pz) < HALF - 20 && ground(px, pz) > 0.15) {
+          flat(tr.key, tr.make, px, pz, tr.size).rotation.y = Math.atan2(-ux, -uz);
+          tr.prints.push([px, pz]);
+        }
+        tr.x += ux * tr.stride; tr.z += uz * tr.stride; tr.n++;
+      }
+    };
+    const trail = (kind, key, make, size, stride, count) => {
+      const lead = beasts.find((b) => b.kind === kind);
+      if (!lead) return;
+      const way = Math.atan2(lead.home[1], lead.home[0]);
+      for (let t = 0; t < 9; t++) {              // a dry place to begin, 30 metres or so from the fire
+        const a = way + (t % 2 ? 1 : -1) * Math.ceil(t / 2) * 0.35, d = 30 + t * 2, x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (ground(x, z) <= 0.3) continue;
+        const tr = { kind, key, make, size, stride, prints: [], n: 0, x, z, read: false };
+        lay(tr, lead.home[0], lead.home[1], count);
+        if (tr.prints.length > 3) trails.push(tr);
+        return;
+      }
+    };
+    trail("kangaroo", "ktrack", Art.ktrack, 1, 2, 12);
+    trail("emu", "etrack", Art.etrack, 0.6, 1.05, 18);
+    const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
+    const readTrail = (tr) => {
+      const name = tr.kind === "kangaroo" ? "kangaroos" : "emus", live = beasts.filter((b) => b.kind === tr.kind && !b.dead);
+      tr.read = true;
+      if (!live.length) return "These are the tracks of the " + name + " that were here. ";
+      let cx = 0, cz = 0;
+      for (const b of live) { cx += b.x / live.length; cz += b.z / live.length; }
+      lay(tr, cx, cz, 45);                       // the trail is marked on toward them
+      const ex = cx - me.x, ez = cz - me.z, d = Math.hypot(ex, ez) || 1;
+      let s = "You read the trail. The " + name + " went " + COMPASS[(Math.round(Math.atan2(ez, ex) / (Math.PI / 4)) + 8) % 8] + ". ";
+      s += d < 120 ? "The edges of the prints are sharp, so they are close: within " + Math.ceil(d / 20) * 20 + " paces. "
+        : d < 260 ? "The prints are fresh. They are some " + Math.round(d / 50) * 50 + " paces on. " : "The prints have begun to crumble. They are a long way on. ";
+      const scent = (ex * Math.cos(weather.toward) + ez * Math.sin(weather.toward)) / d;
+      if (weather.wind * 1.5 > 0.25) s += scent > 0.35 ? "The wind is at your back and will carry your scent to them. Come round. "
+        : scent < -0.35 ? "The wind is in your face, which is in your favour. " : "The wind is across the trail. ";
+      return s;
+    };
     // The band's hands, on a slab of rock by the camp.
     if (spot.hands) {
       const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97) + "-" + (spot.hands.old || 0), () => Art.handrock(spot.hands.people, spot.seed % 97, spot.hands.old || 0)));
@@ -673,12 +734,12 @@ export function createWalk(canvas, hud, sound, on) {
     // A likeness of the ancient picture that is shown at this place.
     let pictured = null, wall2 = null;
     if (spot.art) {
-      const key = "art-" + spot.art.pic, make = () => Art.rockart(spot.art.pic);
+      const bare = !spot.artMade, key = "art-" + spot.art.pic + (bare ? "-bare" : ""), make = () => Art.rockart(spot.art.pic, bare);
       const spots = [[11, -9], [-11, -9], [9, 11], [-12, 10]].sort((p, q) => ground(q[0], q[1]) - ground(p[0], p[1]));
       pictured = spots[0];
       if (spot.art.extra) {                       // a second, wider wall: the X-ray paintings
         wall2 = [spots[1][0] * 1.5, spots[1][1] * 1.5];
-        const wide = new THREE.Sprite(card("art-" + spot.art.extra.key, Art.xraywall));
+        const wide = new THREE.Sprite(card("art-" + spot.art.extra.key + (spot.art2Made ? "" : "-bare"), () => Art.xraywall(!spot.art2Made)));
         wide.center.set(0.5, 0); wide.scale.set(9.5, 3.8, 1);
         wide.position.set(wall2[0], ground(wall2[0], wall2[1]) - 0.1, wall2[1]); sc.add(wide); shadowOf(wide);
         lit.push([wide.material, 0.25]);
@@ -726,7 +787,7 @@ export function createWalk(canvas, hud, sound, on) {
         n.center.set(0.5, 0); n.scale.set(1.5, 0.75, 1); n.position.set(nest[0], ground(nest[0], nest[1]) - 0.05, nest[1]); sc.add(n);
       }
     }
-    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art)] : [], wall2 ? [extraNote(spot.art)] : []);
+    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art, spot.year)] : [], wall2 ? [extraNote(spot.art, spot.year)] : []);
     if (site && (site.big || []).includes("zygomaturus") && about("zygomaturus", spot.year, spot.seed, true)) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
@@ -734,6 +795,7 @@ export function createWalk(canvas, hud, sound, on) {
     for (const note of told) {
       const made = Object.assign({ seen: false, from: note }, note);
       if (note.at === "hands" && !spot.hands) continue;
+      if (note.at === "leavings" && lived < 2) continue;
       if ((note.at === "mussels" && !mussels) || (note.at === "nest" && !nest)) continue;
       if ((note.at === "crow" && !crows) || (note.at === "web" && !web) || (note.at === "shark" && !shark) || (note.at === "grassfire" && !blaze)) continue;
       for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
@@ -743,6 +805,17 @@ export function createWalk(canvas, hud, sound, on) {
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
       else if (note.at === "spears") made.where = () => [-3.2, -3.4, 2.4];
+      else if (note.at === "leavings") made.where = () => [3.6, -2.2, 2.2];
+      else if (note.at === "ktracks" || note.at === "etracks") {
+        const tr = trails.find((t) => t.kind === (note.at === "ktracks" ? "kangaroo" : "emu"));
+        if (!tr) continue;
+        made.where = () => {                     // the nearest print of the trail
+          let best = tr.prints[0], least = 1e9;
+          for (const p of tr.prints) { const d = Math.hypot(p[0] - me.x, p[1] - me.z); if (d < least) { least = d; best = p; } }
+          return [best[0], best[1], 5];
+        };
+        made.read = () => readTrail(tr);
+      }
       else if (note.at === "rockart") made.where = () => [pictured[0], pictured[1], 8];
       else if (note.at === "rockart2") made.where = () => [wall2[0], wall2[1], 10];
       else if (note.at === "mussels") { made.where = () => [mussels[0], mussels[1], 4]; made.gather = "mussels"; }
@@ -767,7 +840,7 @@ export function createWalk(canvas, hud, sound, on) {
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
-      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke,
+      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
       time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
@@ -979,7 +1052,8 @@ export function createWalk(canvas, hud, sound, on) {
     if (!hud.hunt) return;
     const h = w.hunt, n = h.spears;
     hud.hunt.textContent = (n === 1 ? "One spear" : n ? n + " spears" : "No spear") + " in hand."
-      + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "");
+      + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "")
+      + (w.trails.length && !w.trails.some((t) => t.read) ? " Tracks lead off from the fire." : "");
   }
 
   // Throw a spear the way you are looking, a little above the line of sight.
@@ -1248,6 +1322,8 @@ export function createWalk(canvas, hud, sound, on) {
     if (!note) return;
     open = note; note.seen = true;
     let more = "";
+    const lead = note.read ? note.read() : "";      // a trail is read afresh each time
+    if (lead) tally(world);
     if (note.gather && !note.gathered) {
       note.gathered = true; world.hunt.taken.push(note.gather);
       if (on) on.take(1);
@@ -1258,7 +1334,7 @@ export function createWalk(canvas, hud, sound, on) {
       on.seen(noteId(world.spot.site, note.from, world.spot), own ? [note.title, note.text, note.src] : null);
     }
     hud.noteTitle.textContent = note.title;
-    hud.noteText.textContent = note.text + more;
+    hud.noteText.textContent = lead + note.text + more;
     hud.noteSrc.textContent = "Source: " + note.src + ".";
     hud.note.hidden = false;
     count();

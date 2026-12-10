@@ -7,7 +7,7 @@ import { siteAt, LANDMARKS, wells } from "./sites.js";
 import * as Book from "./book.js";
 import * as Art from "./art.js";
 import { createSound } from "./sound.js";
-import { PLACES, placeNear, drowned, todayOf } from "./dreaming.js";
+import { PLACES, placeNear, drowned, todayOf, whenOf } from "./dreaming.js";
 import * as Others from "./others.js";
 import * as Time from "./time.js";
 
@@ -140,6 +140,7 @@ function dreaming() {
     }
     add("p", p.whose, "whose");
     add("p", p.text);
+    if (p.pic) add("p", whenOf(p, worldYear), "whose");
     const sea = drowned(land, p);
     if (sea && sea.seaToday && sea.dryInGame) add("p", "Where the sea lies here today, the game has dry land.", "whose");
     const came = p.sea && tide ? Time.seaWords(Land.fate(tide, Land.yOf(p.sea[1]) * Land.W + Land.xOf(p.sea[0])), worldYear) : "";
@@ -157,6 +158,7 @@ function dreaming() {
       item.appendChild(wall);
       add("p", "Likenesses drawn for the game. They are not copies, and the real ones are where their people keep them.", "whose");
       add("p", p.extra.text);
+      add("p", whenOf(p.extra, worldYear), "whose");
       add("p", "Source: " + p.extra.src + ".", "src");
     }
     const show = add("button", "Show on the map");

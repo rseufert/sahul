@@ -194,7 +194,19 @@ export const GENERAL = [
     src: "Common Ground, \u201cThe Dreaming\u201d" },
   { at: "genyornis", title: "Genyornis",
     text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is near its end when the game begins. The game thins it out from then and has it gone by 40,000 years ago. Its colours here are a guess.",
-    src: "Miller and others 2016, as reported by the University of Colorado; Flinders University 2024; Genyornis, Wikipedia" }
+    src: "Miller and others 2016, as reported by the University of Colorado; Flinders University 2024; Genyornis, Wikipedia" },
+  { at: "ktracks", title: "Kangaroo tracks", prompt: "the tracks",
+    text: "Prints in pairs, each a long toe with a small one on its outer side: kangaroos, at a slow hop. A track holds what passed, and how. A study of kangaroo tracks cut into rock in later times found them true enough to tell one kind of kangaroo from another, and from a line of them the animal’s gait, speed and weight. So the people who cut them knew tracks that closely. How the people of this season read tracks is not known. The game lets you read them: look at a trail and it tells you which way the animals went and how the wind stands, and marks the trail on toward them.",
+    src: "Flood 1996, “Culture in Early Aboriginal Australia”, reporting McDonald 1983 and Clegg 1984; the reading is the game’s own" },
+  { at: "etracks", title: "Emu tracks", prompt: "the tracks",
+    text: "Three toes, the middle one the longest, one foot after the other: emus, walking. Engravers of later times cut such tracks into rock, and in places a line of them runs to or from a nest of eggs. The game lets you read these as it does the kangaroo’s: look at the trail and it tells you which way the birds went and how the wind stands.",
+    src: "Flood 1996, “Culture in Early Aboriginal Australia”; the reading is the game’s own" },
+  { at: "leavings", title: "What the camp leaves", prompt: "what lies on the ground",
+    text: (spot) => { const n = spot.hands ? spot.hands.seasons : 2; return "Chips of stone lie where tools were made."
+      + (n >= 4 ? " Burnt bone lies by the hearth." : "") + (n >= 8 ? " There is more of both now, and where the band eats shellfish, a heap of shell." : "")
+      + (n >= 16 ? " Near the fire is the black of an older one." : "")
+      + " This is what lasts when a camp is left, and what a dig finds. One small pit in the cave now called Warreen held nearly 10,000 pieces of stone and about 30,000 of bone. A review of 1996 wrote of more than 165 ice-age camps on record. The longer the band lives at a place, the more the game leaves on its ground. What it leaves, and how fast, is the game’s own."; },
+    src: "Warreen Cave, Wikipedia; Flood 1996, “Culture in Early Aboriginal Australia”; the leavings are the game’s own" }
 ];
 
 GENERAL.push(
