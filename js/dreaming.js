@@ -77,16 +77,16 @@ PLACES.push(
     key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
     today: "Today, Jawoyn country.",
     whose: "Jawoyn country. The name is Jawoyn for the place of the hole in the rock.",
-    text: "People sheltered under this rock at least 44,000 years ago, about the time the game begins. A piece of painted rock that fell from its ceiling is about 28,000 years old: the oldest firmly dated rock painting in Australia. What the painting showed is not known.",
-    src: "David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
+    text: "People sheltered under this rock about 45,000 years ago, about the time the game begins. A small slab that fell from its ceiling carries part of a design in charcoal. Those who dug it up think it likely about 28,000 years old, though the layers bound it only to between 15,600 and 45,600, and they called it the oldest confirmed rock picture in Australia. A later study says it is not clearly a painted motif. What it showed is not known.",
+    src: "David and others 2011, Australian Archaeology 73, abstract; David and others 2013, Journal of Archaeological Science 40(5), abstract; David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
   },
   {
     key: "murujuga", name: "Murujuga", lon: 116.8, lat: -20.6, art: true, inland: true, pic: "murujuga",
     today: "Today, cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples.",
     whose: "Cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples, through the Murujuga Aboriginal Corporation.",
-    text: "More than a million engravings are cut into the rocks here, the thylacine among them. The engravers took away the outer few millimetres of the rock’s red-brown skin. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025. A 700-metre boardwalk at Nganjarli brings visitors to some of the engravings, and rangers of the corporation, who are Traditional Custodians, lead tours. The corporation asks visitors not to photograph or share pictures of engraved faces and human-like figures, so the game draws none. The picture is a thylacine drawn for the game from the description. It copies no one engraving.",
+    text: "More than a million engravings are cut into the rocks here, the thylacine among them. The engravers took away the outer few millimetres of the rock’s red-brown skin. The corporation says some are estimated to be more than 50,000 years old, and the state’s parks department says the art holds at least 47,000 years of human life. These are estimates and not measured dates. The place joined the World Heritage list in 2025. A 700-metre boardwalk at Nganjarli brings visitors to some of the engravings, and rangers of the corporation, who are Traditional Custodians, lead tours. The corporation asks visitors not to photograph or share pictures of engraved faces and human-like figures, so the game draws none. The picture is a thylacine drawn for the game from the description. It copies no one engraving.",
     why: "The ages here are estimates, so the game cannot say whether any engraving was on these rocks in a given year, and it shows this one in every year.",
-    src: "Burrup Peninsula, Wikipedia; Murujuga Aboriginal Corporation, murujuga.org.au"
+    src: "Department of Biodiversity, Conservation and Attractions, Western Australia, “Murujuga National Park”; Burrup Peninsula, Wikipedia; Murujuga Aboriginal Corporation, murujuga.org.au"
   },
   {
     key: "ubirr", name: "Ubirr", lon: 132.959, lat: -12.409, art: true, pic: "ubirr",
@@ -109,18 +109,18 @@ PLACES.push(
     key: "kangaroo", name: "The Kimberley kangaroo", lon: 126.78, lat: -15.16, art: true, pic: "kangaroo",
     today: "Today, Balanggarra Country.",
     whose: "On the Unghango clan estate in Balanggarra Country, in the north-east Kimberley. The Balanggarra Aboriginal Corporation worked with the researchers who dated it.",
-    text: "The oldest painting known to be still on its rock in Australia: a kangaroo, about 17,300 years old. Mud wasps built nests under the paint and over it, and the nests were dated by radiocarbon. Cissy Gore-Birch, who chaired the corporation, said it matters that Indigenous knowledge and stories are not lost and go on being shared for generations to come. The page read does not say where the shelter is, so the diamond stands only for the north-east Kimberley. The picture is a likeness drawn for the game, after the photograph published with the study: an animal in outline, its body filled with strokes.",
+    text: "The oldest painting known to be still on its rock in Australia: a kangaroo, about 17,300 years old. Mud wasps built nests under the paint and over it, and the nests were dated by radiocarbon. Cissy Gore-Birch, who chaired the corporation, said it matters that Indigenous knowledge and stories are not lost and go on being shared for generations to come. The Balanggarra Traditional Owners asked that the places of the paintings not be disclosed, so the diamond stands only for the north-east Kimberley. The picture is a likeness drawn for the game, after the photograph published with the study: an animal in outline, its body filled with strokes.",
     from: 17300,
     why: "That is its measured age. The game stands it on a rock in the open, and the real one is in a rock shelter.",
-    src: "University of Western Australia, 23 February 2021, on Finch and others 2021, Nature Human Behaviour; Indigenous Australian art, Wikipedia"
+    src: "Finch and others 2021, “Ages for Australia’s oldest rock paintings”, Nature Human Behaviour 5(3); University of Western Australia, 23 February 2021, a release on that paper"
   },
   {
     key: "elvina", name: "The emu at Elvina", lon: 151.264, lat: -33.644, art: true, inland: true, pic: "elvina",
-    whose: "In Ku-ring-gai Chase National Park, near Sydney. The park is named for the Guringai people, long thought to be the traditional owners here. Wikipedia says more recent research suggests that was not so, and the game names no one for this place.",
-    text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. The engravings of this country are put at around 5,000 years, and some perhaps 7,000. This emu lies in the same pose as the Emu in the sky, the dark shape in the Milky Way, and in autumn the Emu stands over it in the same way. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
+    whose: "In Ku-ring-gai Chase National Park, near Sydney. The park is named for the Guringai people, long thought to be the traditional owners here. A review by the Aboriginal Heritage Office in 2015 found the word was made up in 1892 and advised against its use, so the game names no one for this place.",
+    text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. Wikipedia puts the engravings of this country at around 5,000 years, and some perhaps 7,000. A council of Sydney says they are hard to date, and that many are more than 2,000 years old. An astronomer writes that this emu’s orientation on the ground mirrors that of the Emu in the sky, the dark shape in the Milky Way, when it stands above in autumn. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
     from: 5000,
     why: "Wikipedia gives the engravings of this country an age of up to 5,000 years. This emu itself is not dated, and the park says it is not known how old the art on this walk is.",
-    src: "Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
+    src: "Norris 2016, “Dawes Review 5: Australian Aboriginal Astronomy and Navigation”; Aboriginal Heritage Office, “Identifying Aboriginal Sites” and “Filling a Void”, 2015; Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
   }
 );
 

@@ -875,24 +875,79 @@ of any rock face.
   guidance says how: commission or license it from Aboriginal artists, with a written
   agreement, credit and payment. Creative Australia's protocols are the
   practical guide; its page was not readable by automated fetch.
-- **Dot painting on board began at Papunya in 1971.** **Secondary:**
-  "Papunya Tula", Wikipedia. <https://en.wikipedia.org/wiki/Papunya_Tula>
+- **Dot painting on board began at Papunya in 1971.** Papunya Tula Artists,
+  "History": "The Papunya Tula Art Movement began in 1971" (read
+  institution page, 10 December 2026).
+  <https://papunyatula.com.au/pages/history>
+  National Gallery of Victoria, "Papunya Tula": in 1971 people began to
+  "paint on any available materials, including hardboards and floor tiles"
+  (read institution page, 10 December 2026).
+  <https://www.ngv.vic.gov.au/explore/collection/conservation/caring-for-first-nations-collections/papunya-tula/>
+  The year and the boards are from those two pages. Neither uses the word
+  "dot", so that word still rests on: **Secondary:** "Papunya Tula",
+  Wikipedia. <https://en.wikipedia.org/wiki/Papunya_Tula>
+  Primary sought 10 December 2026: the National Museum of Australia's two
+  pages on Papunya refused automated reading (HTTP 403).
 - **The X-ray style goes back to 2000-1000 BCE; the oldest firmly dated rock
   painting is the fragment from Nawarla Gabarnmang at 28,000 years; the
   oldest painting still in place is a macropod in the Kimberley, about
-  17,300 years, dated in 2021.** **Secondary:** "Indigenous Australian art",
+  17,300 years, dated in 2021.** The macropod: Finch and others 2021,
+  *Nature Human Behaviour* 5(3): 310-318, cited in full in the next entry:
+  "one painting of a kangaroo is securely dated to between 17,500 and
+  17,100 years" (read full text, the accepted manuscript, 10 December
+  2026). Its middle value is 17,300 years, and the repository dates the
+  paper 22 February 2021. <https://hdl.handle.net/11343/355979>
+  The fragment: B. David, B. Barker, F. Petchey, J.-J. Delannoy, J.-M.
+  Geneste, C. Rowe, M. Eccleston, L. Lamb and R. Whear 2013, "A 28,000
+  year old excavated painted rock from Nawarla Gabarnmang, northern
+  Australia", *Journal of Archaeological Science* 40(5): 2493-2501,
+  doi:10.1016/j.jas.2012.08.015: "This represents the oldest confirmed
+  pictograph in Australia." (read abstract only, in the repository records
+  of James Cook University and the University of Waikato, 10 December
+  2026). <https://researchonline.jcu.edu.au/37163/>
+  **Differs** (the game's words now follow the abstract, changed 10 December 2026): the abstract does not say "firmly dated". It calls the find
+  part of a charcoal design, likely to be about 28,000 years old, on a
+  small slab fallen from the ceiling, and says its layers bound it only to
+  between 15,600 and 45,600 cal BP. Finch and others 2021 say of this
+  fragment, and of one other dug up elsewhere and put at about 40,000
+  years, that neither is unambiguously classed as a painted rock art
+  motif. The X-ray style: **Secondary:** "Indigenous Australian art",
   Wikipedia. <https://en.wikipedia.org/wiki/Indigenous_Australian_art>
+  Primary sought 10 December 2026: the Metropolitan Museum essay cited
+  below returned HTTP 429 to automated reading three times. The entry
+  below quotes it, from an earlier reading, for 2000 B.C. alone.
 - **The Kimberley kangaroo: on the Unghango clan estate in Balanggarra
   Country in the north-eastern Kimberley; dated by radiocarbon on mud wasp
   nests under and over the paint; the Balanggarra Aboriginal Corporation as
   partner; the words of its chair, Cissy Gore-Birch, given in paraphrase.**
-  **Secondary:** University of Western Australia news, 23 February 2021,
-  which gives the age as 17,000 years.
+  Damien Finch, Andrew Gleadow, Janet Hergt, Pauline Heaney, Helen Green,
+  Cecilia Myers, Peter Veth, Sam Harper, Sven Ouzman and Vladimir A.
+  Levchenko 2021, "Ages for Australia's oldest rock paintings", *Nature
+  Human Behaviour* 5(3): 310-318, doi:10.1038/s41562-020-01041-0: "c.
+  17,300-year-old painting of a kangaroo is the oldest in situ rock
+  painting radiometrically dated in Australia" (read full text, the
+  accepted manuscript in the University of Melbourne's repository, 10
+  December 2026). <https://hdl.handle.net/11343/355979>
+  The paper gives the age as between 17,500 and 17,100 years, with 17,300
+  the middle value, from radiocarbon dates on three wasp nests over the
+  painting and three under it. It puts its eight sites in the
+  north-eastern Kimberley. It thanks the Balanggarra Aboriginal
+  Corporation, its rangers and Traditional Owners for permission to work
+  on their Country, and says the corporation gave support in kind for the
+  fieldwork and issued research permits with the Kimberley Land Council.
+  It says the corporation reviewed a draft and agreed that the
+  images in the paper can be published. The paper thanks Augustine
+  Unghango and family but does not use the words "Unghango clan estate",
+  and it does not carry Cissy Gore-Birch's words. **Secondary:** for those
+  two, University of Western Australia news, 23 February 2021, a
+  university release on the paper, which gives the age as 17,000 years.
   <https://www.uwa.edu.au/news/article/2021/february/scientists-date-australias-oldest-rock-shelter-painting>
-  The study is Finch and others 2021, Nature Human Behaviour; it was not
-  read. The page does not say where the shelter is, so the game's diamond
-  is set at the coordinates of Drysdale River National Park only to stand
-  for the north-east Kimberley, and the page says so. The likeness is drawn
+  The release does not say where the shelter is. The paper says its
+  samples came from eight sites up to 16 km apart in Drysdale River
+  National Park, and that the Balanggarra Traditional Owners asked that
+  the places of the sites not be disclosed. So the game's diamond is set
+  at the coordinates of Drysdale River National Park only to stand for
+  the north-east Kimberley, and the page says so. The likeness is drawn
   after the photograph at the head of that news page: an animal in outline
   with its body filled by strokes. Which way the real animal faces, its
   size and the colour of its paint are not stated on the page read, and the
@@ -910,6 +965,9 @@ of any rock face.
   <https://kakadu.gov.au/things-do/activities/walks/ubirr-walk/>
   Coordinates: **Secondary:** "Ubirr", Wikipedia.
   <https://en.wikipedia.org/wiki/Ubirr>
+  Primary sought 10 December 2026: the park's rock art page gives no
+  coordinates, and a web search found no entry for Ubirr in the Northern
+  Territory Place Names Register.
   The park's pages read set no rule on pictures of the art. The likeness is
   drawn after "Ubirr rock art Jul2013 17.jpg" by Dave Pape, dedicated to the
   public domain, on Wikimedia Commons. The photograph is not used.
@@ -940,6 +998,9 @@ of any rock face.
   abundance and to ensure a successful hunt".** **Secondary:** "Kakadu
   National Park", Wikipedia, of rock art in general and not of the X-ray
   style alone. <https://en.wikipedia.org/wiki/Kakadu_National_Park>
+  Primary sought 10 December 2026, for the list of animals and for the
+  reason: the park's rock art page, read again, has neither; an older park
+  note on Ubirr held at agriculture.gov.au did not answer in three tries.
 - **What the sources read do not say about X-ray painting.** That it taught
   how to butcher, share out or cook an animal, or which parts are best to
   eat. That is often said, and the game does not say it.
@@ -961,9 +1022,17 @@ of any rock face.
   such image, and only draws after them. If the game is ever sold, this
   needs a second look.
 - **Murujuga: the engravings made by taking away the outer millimetres of
-  red-brown iron oxide; the thylacine among the subjects.** **Secondary:**
-  "Burrup Peninsula", Wikipedia.
-  <https://en.wikipedia.org/wiki/Burrup_Peninsula>
+  red-brown iron oxide; the thylacine among the subjects.** The thylacine:
+  Department of Biodiversity, Conservation and Attractions (Western
+  Australia), Explore Parks WA, "Murujuga National Park": "Check out the
+  engravings of Thylacines (Tasmanian tiger)." (read institution page, 10
+  December 2026). <https://exploreparks.dbca.wa.gov.au/park/murujuga>
+  How the engravings were made: **Secondary:** "Burrup Peninsula",
+  Wikipedia. <https://en.wikipedia.org/wiki/Burrup_Peninsula>
+  Primary sought 10 December 2026: the department's page and the Murujuga
+  Aboriginal Corporation's pages do not say how; UNESCO's page for the
+  listing refused automated reading (HTTP 403); the Commonwealth heritage
+  pages at dcceew.gov.au did not answer.
   **The 700-metre boardwalk at Nganjarli; tours led by rangers of the
   Murujuga Aboriginal Corporation, who are Traditional Custodians; the
   request not to photograph or share pictures of faces or humanoid figures;
@@ -977,7 +1046,27 @@ of any rock face.
   used.
 - **The emu at Elvina: the engraving in Ku-ring-gai Chase National Park "in
   the same pose and orientation as the Emu in the Sky"; the Guringai
-  people.** **Secondary:** "Australian Aboriginal astronomy", Wikipedia.
+  people.** Ray P. Norris 2016, "Dawes Review 5: Australian Aboriginal
+  Astronomy and Navigation", *Publications of the Astronomical Society of
+  Australia*, doi:10.1017/pasa.2016.25: "the orientation of the emu on the
+  ground mirrors that of the emu in the sky above it" (read full text of
+  the author's copy, arXiv:1607.02215, in its parts on the Emu and on the
+  Sydney engravings, 10 December 2026).
+  <https://arxiv.org/abs/1607.02215>
+  The review puts the engraving near the Elvina Track, calls the park once
+  home to the Guringai people, and says the place of the engraved legs is
+  like that of the Emu in the Sky. "The same pose" is Wikipedia's wording.
+  The review says the two line up at the time of year when emus are laying
+  their eggs. Ray P. Norris and Duane W. Hamacher 2009, "The Astronomy of
+  Aboriginal Australia", in D. Valls-Gabaud and A. Boksenberg (eds), *The
+  Role of Astronomy in Society and Culture*, Proceedings IAU Symposium
+  260, Cambridge University Press, pages 39-47,
+  doi:10.1017/S1743921311002122, says the same (read full text,
+  arXiv:0906.0155, 10 December 2026). <https://arxiv.org/abs/0906.0155>
+  The same two authors are more guarded in 2013, in "Australian
+  Aboriginal Astronomy: Overview", arXiv:1306.0971, read in full, where
+  the engraving is one "which may depict" the Emu. Also: "Australian
+  Aboriginal astronomy", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_Aboriginal_astronomy>
   **That the Emu stands over the engraving in this way in autumn; the place
   of the engraving; the tracing the likeness is drawn after.** Barnaby
@@ -987,8 +1076,26 @@ of any rock face.
   <https://commons.wikimedia.org/wiki/File:Emu_in_the_Sky_with_a_tracing_of_the_Rock_Engraving_superimposed.tif>
   **How Sydney engravings were made (holes with a pointed stone or shell,
   joined into a groove about 2 cm deep and wide); "around 5,000 years, with
-  some possibly as old as 7,000".** **Secondary:** "Sydney rock engravings",
-  Wikipedia. <https://en.wikipedia.org/wiki/Sydney_rock_engravings>
+  some possibly as old as 7,000".** The holes and the joining of them:
+  Aboriginal Heritage Office (of the councils of northern Sydney),
+  "Identifying Aboriginal Sites": "They were made by drilling a series of
+  holes in turn which were then connected to form a line." (read
+  institution page, 10 December 2026).
+  <https://www.aboriginalheritage.org/sites/identification/>
+  Woollahra Municipal Council, "Pictures in stone": the outlines were
+  probably made by "hitting the rock surface with sharp stones to make
+  small holes", and in some the holes were joined into a groove by rubbing
+  with a stone (read institution page, 10 December 2026).
+  <https://www.woollahra.nsw.gov.au/Community/Our-Community/Aboriginal-and-Torres-Strait-Islander-Peoples/Aboriginal-Heritage/pictures-in-stone>
+  **Differs** (the game now gives both, changed 10 December 2026): on the age. The council's page says most engravings around
+  Sydney are hard to date, and estimates that most are over 200 years old
+  and many more than 2,000. No primary page read gives 5,000 or 7,000
+  years. The shell, the 2 cm and the ages of 5,000 and 7,000 years still
+  rest on: **Secondary:** "Sydney rock engravings", Wikipedia.
+  <https://en.wikipedia.org/wiki/Sydney_rock_engravings>
+  Primary sought 10 December 2026 for those three: neither page above nor
+  Norris 2016 gives them, and a web search found no museum or park page
+  that does.
   **The Aboriginal Heritage walk; "Please don't touch or interfere with the
   artworks"; "It's not known how old some of this art is."** NSW National
   Parks and Wildlife Service.
@@ -999,8 +1106,19 @@ of any rock face.
   name from the Guringai Aboriginal people who were long thought to be the
   traditional owners" and that "more contemporary research suggests that
   this was not the case". The game now says so and names no one for the
-  place. **Secondary:** "Ku-ring-gai Chase National Park", Wikipedia.
+  place. The research: Aboriginal Heritage Office, "Filling a Void:
+  history of word 'Guringai'", the office's page on its review of 2015,
+  which calls the word "a term created by Fraser in 1892 to define a
+  super-tribe" (read institution page, 10 December 2026). It finds that
+  early Europeans recorded no widely understood name for the language or
+  people of the area, says the use of Guringai in any spelling is not
+  warranted, and advises clan names for local areas.
+  <https://www.aboriginalheritage.org/history/filling-a-void-history-of-word-guringai/>
+  That the park takes its name from the word: **Secondary:** "Ku-ring-gai
+  Chase National Park", Wikipedia.
   <https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park>
+  Primary sought 10 December 2026: the office's page does not speak of
+  the park's name.
 - **Not drawn, for want of a source read.** Carnarvon Gorge and the
   shelters of Gariwerd: the park pages refused automated reading, and
   Wikipedia did not say what is painted where. Bunjil's Shelter shows an
@@ -1013,24 +1131,92 @@ of any rock face.
   from the lowest layer at 45,180 years, give or take 910; "at least 44,000
   years"; the painted slab with ash dated to 27,631 years, give or take 717;
   worn hematite crayons from Malakunanja II (Madjedbebe) and Nauwalabila 1
-  in layers 45,000 to 60,000 years old.** **Secondary:** "Gabarnmung",
-  Wikipedia, citing David and others 2011, *Australian Archaeology* 73, and
-  David and others 2013, *Journal of Archaeological Science* 40(5),
-  doi:10.1016/j.jas.2012.08.015. <https://en.wikipedia.org/wiki/Gabarnmung>
+  in layers 45,000 to 60,000 years old.** Jawoyn country and the oldest
+  date: B. David, J.-M. Geneste, R. Whear, J.-J. Delannoy, M. Katherine,
+  B. Gunn, C. Clarkson, H. Plisson, P. Lee, F. Petchey, C. Rowe, B.
+  Barker, L. Lamb, W. Miller, S. Hoerlé, D. James, É. Boche, K. Aplin, I.
+  McNiven, T. Richards, A. Fairbairn and J. Matthews 2011, "Nawarla
+  Gabarnmang, a 45,180±910 cal BP site in Jawoyn Country, southwest
+  Arnhem Land plateau", *Australian Archaeology* 73: 73-77. Its dates are
+  on "individual pieces of charcoal reliably associated with stone
+  artefacts" (read abstract only, in James Cook University's repository
+  record, whose own title has "Gabarmang" and "Southeast", 10 December
+  2026). The abstract gives a run of dates reaching back to 45,180±910
+  cal BP and does not say which layer the oldest is from.
+  <https://researchonline.jcu.edu.au/37170/>
+  The slab: David and others 2013, *Journal of Archaeological Science*
+  40(5): 2493-2501, doi:10.1016/j.jas.2012.08.015, cited in full under the
+  X-ray style above: part of a charcoal design "likely to be c. 28,000
+  years old", on a small slab fallen from the ceiling of the shelter in
+  Jawoyn country (read abstract only, 10 December 2026).
+  <https://researchonline.jcu.edu.au/37163/>
+  **Differs:** the abstract gives no ash and no 27,631±717. It bounds the
+  design by its layers only to between 15,600 and 45,600 cal BP, and it
+  speaks of a design in charcoal. A later chapter by the same team says
+  the site "was first occupied around 50,000 years ago": B. David, J.-J.
+  Delannoy, R. Gunn and others 2017, "Dating painted Panel E1 at Nawarla
+  Gabarnmang, central-western Arnhem Land plateau", chapter 11 of *The
+  Archaeology of Rock Art in Western Arnhem Land, Australia*, Terra
+  Australis 47, ANU Press (read most of the full text, 10 December 2026).
+  <https://press-files.anu.edu.au/downloads/press/n3991/html/ch11.xhtml>
+  The meaning of the name, "at least 44,000 years", the ash and its date,
+  and the crayons still rest on: **Secondary:** "Gabarnmung", Wikipedia.
+  <https://en.wikipedia.org/wiki/Gabarnmung>
+  Primary sought 10 December 2026: none of the three texts above gives
+  them in the parts read; the publishers' pages for the two papers
+  refused automated reading (HTTP 403), and so did a university copy of
+  the 2011 paper (HTTP 405).
 - **Ochre "crayons" in the lowest levels at Madjedbebe.** Clarkson and
   others in *The Conversation*, 2017 (above).
 - **Murujuga: over a million engravings; the thylacine among them; the five
   groups and the Murujuga Aboriginal Corporation; "generally estimated" at
-  40,000 to 50,000 years; World Heritage, July 2025.** **Secondary:**
-  "Burrup Peninsula", Wikipedia. No dating method is given there, so the
-  game calls the age an estimate. That the sea is about 90 kilometres away
-  in the game is worked out from the heights.
+  40,000 to 50,000 years; World Heritage, July 2025.** Department of
+  Biodiversity, Conservation and Attractions (Western Australia), Explore
+  Parks WA, "Murujuga National Park": "With an estimated one to two
+  million images," (read institution page, 10 December 2026). The page
+  names engravings of thylacines, names the Ngarluma, Yindjibarndi,
+  Yaburara, Mardudhunera and Wong-Goo-Tt-Oo peoples, says the Murujuga
+  Aboriginal Corporation stands for those five groups and owns the park,
+  and says the Murujuga Cultural Landscape was put on the World Heritage
+  List in July 2025. <https://exploreparks.dbca.wa.gov.au/park/murujuga>
+  Murujuga Aboriginal Corporation, "About the Murujuga Cultural
+  Landscape": "Some of the petroglyphs are estimated to be more than
+  50,000 years old" (read institution page, 10 December 2026). Its
+  "Summary" page says the World Heritage Committee decided to inscribe
+  Murujuga in July 2025.
+  <https://murujuga.org.au/world-heritage/about-the-murujuga-cultural-landscape/>
+  <https://murujuga.org.au/world-heritage/summary/>
+  **Differs** (the game now gives the corporation's and the department's figures, changed 10 December 2026): on the age. The corporation says more than 50,000 years for
+  some engravings, and the department says the art holds at least 47,000
+  years of human life. Neither gives 40,000 to 50,000, which is
+  Wikipedia's. On the number, the department says one to two million and
+  the corporation up to 2 million, where the entry has over a million.
+  Neither page gives a dating method, so the game still calls the age an
+  estimate. That the sea is about 90 kilometres away in the game is worked
+  out from the heights. Also: "Burrup Peninsula", Wikipedia.
   <https://en.wikipedia.org/wiki/Murujuga>
 - **The emu in the dark lanes of the Milky Way: the head is the Coalsack
   beside the Southern Cross, the body and legs follow the dark rift towards
-  Scorpius; Gugurmin as the Wiradjuri name.** **Secondary:** "Australian
-  Aboriginal astronomy", Wikipedia.
+  Scorpius; Gugurmin as the Wiradjuri name.** The head and the body: Ray
+  P. Norris and Duane W. Hamacher 2009, "The Astronomy of Aboriginal
+  Australia", in D. Valls-Gabaud and A. Boksenberg (eds), *The Role of
+  Astronomy in Society and Culture*, Proceedings IAU Symposium 260,
+  Cambridge University Press, pages 39-47,
+  doi:10.1017/S1743921311002122: "The emu's body stretches down to the
+  left towards Scorpius, dominating the southern Milky Way." (read full
+  text, arXiv:0906.0155, 10 December 2026). The paper says the Coalsack, a
+  dark cloud close to the Southern Cross, is to many groups the head of
+  the Emu. It names the body and not the legs. Norris 2016, cited under
+  the emu at Elvina above, has the Coalsack as the head and the body lying
+  along the Milky Way. <https://arxiv.org/abs/0906.0155>
+  Gugurmin: **Secondary:** "Australian Aboriginal astronomy", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_Aboriginal_astronomy>
+  Primary sought 10 December 2026: the likely primary is Trevor M. Leaman
+  and Duane W. Hamacher 2019, "Baiami and the emu chase", *Journal of
+  Astronomical History and Heritage* 22(2): 225-237, found by search and
+  not read; the Australian Space Agency's page on the name did not answer,
+  and a University of Melbourne article refused automated reading (HTTP
+  403). Neither paper by Norris gives the name.
 - **Kamilaroi and Euahlayi sky knowledge: the dark spaces of the Milky Way
   matter more than the stars; the Emu in the sky is Gawarrgay in Kamilaroi;
   it first shows in the evening in April and May, seeming to run, when emus
@@ -1077,7 +1263,11 @@ of any rock face.
   Baldwin Spencer's Recordings of Australian Aboriginal Singing", *Memoirs
   of the National Museum of Victoria* 24: 7-36, read in full from a copy
   Rick supplied on 10 December 2026. Gillen's first name is from "The
-  Dreaming", Wikipedia. Because of the 1899 cylinders, the game says "among
+  Dreaming", Wikipedia. The Australian Dictionary of Biography heads its
+  entry "Francis James Gillen (1855–1912)" (read the page's title only,
+  as the body did not load for automated reading, 10 December 2026).
+  <https://adb.anu.edu.au/biography/gillen-francis-james-6383>
+  Because of the 1899 cylinders, the game says "among
   the oldest" and not "the oldest".
   <https://doi.org/10.24199/j.mmv.1959.24.01>
 - **Why the game plays none of it.** The paper writes out melodies from the
