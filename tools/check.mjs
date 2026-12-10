@@ -751,6 +751,24 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   }
 });
 
+test("the four documents of December 2026: new cards are sourced, and what was set aside stays out", () => {
+  const all = K.catalogue(), page = (id) => all.find((p) => p.id === id);
+  for (const id of ["card/trackstone", "card/howlong", "card/paintstone", "card/ochre1"]) {
+    const p = page(id); assert.ok(p && p.text.length > 200, id); assert.ok(/Flood 1996/.test(p.src), id + " names its source");
+  }
+  assert.ok(/233 engraved kangaroo tracks/.test(page("card/trackstone").text) && /draws none/.test(page("card/trackstone").text));
+  assert.ok(/1938/.test(page("card/howlong").text) && /165/.test(page("card/howlong").text));
+  assert.ok(/seven to ten days/.test(page("card/crossing").text) && /70 kilometres/.test(page("card/crossing").text) && /90 kilometres/.test(page("card/crossing").text));
+  assert.ok(/300,000 and 950,000/.test(page("card/after").text) && /Dudgeon/.test(page("card/after").src));
+  assert.ok(/22 pierced cone shells/.test(page("card/shellfar").text));
+  // Each card can come up in a game.
+  const ctx = { turns: 20, foods: new Set(["game"]), did: {} };
+  for (const id of ["trackstone", "howlong", "paintstone", "ochre1"]) assert.equal(K.CARDS.find((c) => c.id === id).when(ctx), true, id);
+  // Set aside in SOURCES.md, so never stated by the game: the Olary age, the 700-year thylacine.
+  const said = all.map((p) => p.text).join(" ");
+  for (const no of [/Olary/, /(^|[^\d,])700 years ago/, /Dreamtime/, /Aborigine\b/]) assert.ok(!no.test(said), String(no));
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }

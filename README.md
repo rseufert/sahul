@@ -170,6 +170,15 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     in the Gulf of Carpentaria is the hollow the heights hold, and its note
     says so. Each is labelled as computed, and `SOURCES.md` sets the game's
     years beside the published ones.
+23. **Four more documents read.** A 1996 review of the archaeology (Flood)
+    gives four new field-book cards: tracks cut in stone, how the count of
+    years grew, paint on a fallen stone, and a kilogram of red ochre. It
+    also adds to the crossing, the axe, the hands, Koonalda, Warreen,
+    Madjedbebe, Huon, Torres Strait, Thylacoleo and the Ubirr paintings. A
+    2014 chapter gives numbers for 1788 and for later gatherings. A 1938
+    textbook is used only as a record of what was not yet known. A fourth
+    paper is read and not used. `SOURCES.md` lists what was left out of
+    each, and why.
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.

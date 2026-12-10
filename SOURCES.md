@@ -1738,6 +1738,205 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   note at the place says all of this. Before this date the note wrongly
   said the map did not draw the lake.
 
+## Four documents read on 10 December 2026
+
+Four documents were supplied as PDFs. Each was read, and every line the
+game takes from one was checked against the document's own text. What was
+left out of each, and why, is listed with it.
+
+### Flood 1996 (used most)
+
+Josephine Flood, "Culture in Early Aboriginal Australia", *Cambridge
+Archaeological Journal* 6(1), 1996, pp. 3-36.
+<https://doi.org/10.1017/S095977430000158X> A review by an archaeologist,
+read in full. Its radiocarbon dates are uncalibrated, as its own notes
+say, so the game says "radiocarbon years" or "about". It is thirty years
+old: where later work in this file differs, the later work stands and the
+game says "a review of 1996".
+
+- **The crossing.** Sahul "always separated from Asia by a substantial
+  water gap", a trough "at least 70 km wide"; the first people "may have
+  used rafts of bamboo"; a bamboo raft "with two woven mats as a sail",
+  built in Indonesia, was easy to steer and made "four or five knots"; in a
+  computer model rafts "without sails" launched from Timor in the monsoon
+  nearly all reached Australia, "most within seven to ten days". Card
+  "Across the sea". The card keeps Wikipedia's 90 kilometres beside it.
+- **More than 165 ice-age sites on record; most radiocarbon dated between
+  10,000 and 40,000; luminescence dates of 53,000 and 60,000 bracketing the
+  oldest tools at Nauwalabila I, matching Malakunanja II; critics who "now
+  concede the likelihood of at least 50,000 years".** Cards "How long, as
+  it was told" and "A kilogram of red"; the Madjedbebe note (more than
+  1,500 artefacts and a grindstone in the lowest layer of Malakunanja II).
+  That Malakunanja II is Madjedbebe is from Clarkson and others 2017,
+  above.
+- **Ochre "showing clear signs of use" in almost all of the oldest sites;
+  at Nauwalabila I a piece of haematite that "weighed one kilogram and had
+  ground facets and striations", brought from "some considerable distance
+  away"; used on bodies, artefacts or rock walls, "or possibly all
+  three".** Card "A kilogram of red".
+- **Carpenter's Gap, Kimberley: red pigment on one rough face of a piece of
+  limestone, "definitely not an ochre palette or grindstone", seemingly
+  fallen from the ceiling; charcoal in its layer 39,700 +/- 1,000
+  radiocarbon years; "the oldest evidence of pigmented art yet found in
+  Australia" in 1996; seeds, paperbark and wood shavings preserved "even in
+  the lowest levels".** Card "Paint on a fallen stone". Wikipedia has no
+  page for the shelter (looked for on this date), so the game gives it no
+  ring on the map and names no people for it.
+- **Mandu Mandu Creek: "a whole shell necklace of 22 perforated Conus shell
+  beads" in a layer of 32,000 radiocarbon years.** Card "Shell far from
+  the sea", which already had the beads from other sources.
+- **Waisted axes on the Huon terraces, about 45,000 years, with wear from a
+  "cane or vine binding"; a small ground-edge axe "both waisted and
+  grooved" from a 32,000-year context in Sandy Creek Shelter 1 near Laura;
+  ice-age ground-edge axes "found only in tropical Australia".** Card "The
+  axe" and the Huon note. The Huon note keeps Wikipedia's 40,000 beside
+  the review's 45,000. The Warratyi find, in the same card, was made after
+  1996 and is why the card says "in 1996".
+- **Hand stencils as marks of "a person's relationship to a place", in the
+  reading of Forge 1991 and Rosenfeld 1993, which the review likens to
+  signing a visitors' book; Wargata Mina (once Judds Cavern), Tasmania: 23
+  hand stencils in red ochre at the last reach of daylight, "both adult and
+  children's hands", under stalactites dated to about 12,000 years.** The
+  "Hands" note. This is the game's first source for children's hands on a
+  wall. Not used: the dates of about 10,700 and 9,240 radiocarbon years
+  on blood said to be in the paint, because the review says not everyone
+  accepts that it is blood; the meaning it gives for the cave's name; and
+  its guess at ceremony in the cave.
+- **Koonalda: a design of "74 diagonal incised lines in a row below 37
+  parallel finger markings", which the review says "can hardly be a
+  coincidence"; flint mined "between about 15,000 and 22,000 bp"; finger
+  flutings in "some 60 caves over a distance of 3000 km" of the south
+  coast.** The Koonalda note, beside Wikipedia's dates.
+- **Tasmania: about 50 caves used in the ice age; wallaby hunters in the
+  highlands "from at least 35,000 bp till the end of the Ice Age", when
+  rainforest covered the south-west.** The Warreen note.
+- **Arnhem Land painting: the earliest shows animals of dry inland country,
+  when the plateau "lay about 350 km inland"; the later style is
+  "dominated by fish and estuarine crocodiles"; "some 60 depictions of
+  thylacine" in the early art and "no definite pictures of the dingo",
+  which appears in art of "the last 4000-3000 years"; beeswax figures of
+  turtles in a simple X-ray manner dated 4,040 +/- 80 and 3,820 +/- 70
+  radiocarbon years; pictures of Thylacoleo in the earliest art "highly
+  plausible, but unproven".** The Ubirr notes and the Thylacoleo note.
+  The park's "last 1,500 years" for most X-ray paintings at Ubirr, and the
+  Metropolitan Museum's 4,000 years for the style, stay beside it.
+- **Engraved tracks: the earliest figurative motifs are "animal and bird
+  tracks"; at Sturts Meadows 233 engraved macropod tracks are "a scaled
+  reproduction of actual macropod footprints", telling red kangaroo or
+  euro from grey, and in trails the animal's "gait, speed and weight"
+  (McDonald 1983); carbonate over the varnish there dated 10,250 and
+  10,410 radiocarbon years (Dragovich 1986); Clegg's view that an engraved
+  track carries what a real track carries.** Card "Tracks cut in stone".
+  The game does not say the engravings were made to teach hunting: the
+  review does not say so.
+- **The land bridge to New Guinea "severed between 8500 and 8000 bp".** The
+  Torres note. Beside it: Wikipedia's 12,000 and 8,000, the 2014 chapter's
+  9,000, and the game's own sea, which parts them 6,100 years ago on
+  heights that are too shallow (see the section above).
+- **"More than 100,000 rock art sites in Australia"; most "belong to the
+  last few hundred or at most the last few thousand years"; what is older
+  has lasted through "fortunate preservation conditions".** The Dreaming
+  page, under what the game draws.
+
+Read in Flood 1996 and not used:
+
+- **The Olary engravings at 40,000 years.** The review calls them the
+  oldest dated rock art in Australia, on Nobbs and Dorn's dating of rock
+  varnish. **Secondary:** Wikipedia's "Panaramitee Style" says "Modern
+  dating techniques have not supported these claims" of great age, and
+  puts the style in "the first half of the Holocene epoch".
+  <https://en.wikipedia.org/wiki/Panaramitee_Style> The two do not agree,
+  no page read settles it, and the game gives no age for those engravings.
+- **A cremation at Lake Mungo at 25,000 years and a burial at 30,000.**
+  Bowler and others 2003, above, put both at about 40,000.
+- **The thylacine on the mainland until 700 years ago.** A personal
+  communication, against the 3,600 to 3,200 years in the deep-time section.
+- **People in Australia 125,000 or 140,000 years ago, from pollen and
+  charcoal at Lake George and in a sea core.** The review reports the
+  claims and the scientists who rejected them. The burning card already
+  says the Lake George reading is argued.
+- **The painted human figures of Arnhem Land and the Kimberley, their
+  dress, and figures part human and part animal.** The game draws no
+  human figures.
+- **What Wardaman people say of marks they make on rock, what Walbiri
+  designs mean, and guesses at initiation and other ceremony from cave
+  marks and stencilled hands with missing fingers.** Belief and ceremony:
+  not the game's to tell.
+- **That Tasmanian culture went backward in isolation.** A judgement on a
+  people, argued over then and since. Not repeated.
+- **The shapes of ancient skulls, and the graves at Lake Nitchie and
+  Roonka.** The game shows no burials.
+
+### Dudgeon, Wright, Paradies, Garvey and Walker 2014
+
+"Aboriginal Social, Cultural and Historical Contexts", chapter 1 of
+*Working Together: Aboriginal and Torres Strait Islander Mental Health and
+Wellbeing Principles and Practice*, second edition, edited by Dudgeon,
+Milroy and Walker, pp. 3-24.
+<https://thekids.org.au/globalassets/media/documents/aboriginal-health/working-together-second-edition/wt-part-1-chapt-1-final.pdf>
+Read in full. It describes recent and living societies, so the game uses
+it only for the time of its last card and for later times, and says so.
+
+- **"between 300,000 to 950,000 Aboriginal people living in Australia when
+  the British arrived in 1788"; "approximately 260 distinct language groups
+  and 500 dialects".** Card "What came of it", beside Wikipedia's 600
+  nations and 250 languages.
+- **Family groups "would come together for social, ceremonial and trade
+  purposes"; "up to 500 people gathered at the one time".** Card "When
+  there is enough", as a record of later times.
+- **"approximately 270 islands in the Torres Strait"; a land bridge "between
+  80,000 and 9,000 years ago"; Islanders "were, and continue to be,
+  gardeners, fishers and hunters", and "expert sailors and navigators" by
+  the stars.** The Torres note. Wikipedia counts 274 islands.
+
+Read and not used: **people here "between 50,000 and 120,000 years"**
+(the upper figure is the pollen claim Flood 1996 shows was not accepted);
+its account of kinship, sharing, who gathered which food, and belief
+(true of recent times, and the game does not carry such things back
+45,000 years); the words of Helen Milroy and Bill Neidjie (theirs, and the
+game does not borrow them); and its history since 1788, which is outside
+the game's years apart from the one line on the last card.
+
+### Elkin 1938 (two sentences used)
+
+A. P. Elkin, *The Australian Aborigines: How to Understand Them*, Angus &
+Robertson, Sydney. <https://archive.org/details/in.ernet.dli.2015.500648>
+The scan's title page reads 1930. Its preface speaks of "the past one
+hundred and fifty years", and Open Library gives 1938 for the first
+edition, which is the year used here. The scan is 330 page images with no
+text. The title pages, contents, and chapters 1 and 2 were read by
+machine text recognition, so quotes below may carry a misread letter.
+Chapters 3 to 12 were not read.
+
+- **"We do not know, even approximately, when the Aborigines came to
+  Australia"; "we do not know whether the Aborigines have been in
+  Australia one or many thousands of years"; Professor J. W. Gregory's
+  "somewhat surprising conclusion" of "about four hundred years" in
+  Victoria.** Card "How long, as it was told" and the About page, as a
+  record of what was not known in 1938.
+- **"We do not know in what sort of craft the Aborigines crossed these
+  waters".** Card "Across the sea".
+- **About 300,000 people in 1788.** Card "What came of it", beside the
+  2014 chapter's range.
+
+Not used: everything else. The book sorts people into races and ranks
+them, measures skulls, and judges languages and ways of life in words no
+one should repeat. Its account of tools, huts and movement is of the
+1920s and 1930s. Its contents page lists chapters on initiation, sacred
+objects and the making of healers, written from what men told an
+anthropologist in confidence. Those chapters were left unread on purpose.
+
+### Gogoi 2014 (not used)
+
+Beauty R. Gogoi, "Aboriginal Art and Culture of Australia", *International
+Journal of Advanced Research in Social Sciences & Humanities* 2(1), 2014,
+pp. 1-5. Read in full. Nothing in the game rests on it. It is a short
+summary of other summaries, in terms this game avoids, and several of its
+statements are wrong beside the sources above: that people came "at least
+30,000 years ago", that the culture had changed little, that the art is
+secret. Its one dated claim, engraved circles in the Flinders Ranges "over
+35,000 years old", is the varnish dating set aside under Flood 1996.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
