@@ -63,7 +63,11 @@ PLACES.push(
   }
 );
 
-// Places where the art itself can be seen today. The game draws none of it.
+// Places where ancient art is known. Where the people it belongs to, or a
+// park that works with them, show it to the public, `pic` names a likeness
+// drawn for the game in js/art.js, and `ahead` says plainly how far the
+// game's season is from the picture's age. No Ancestral Being and no human
+// figure is drawn.
 PLACES.push(
   {
     key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
@@ -72,10 +76,32 @@ PLACES.push(
     src: "David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
   },
   {
-    key: "murujuga", name: "Murujuga", lon: 116.8, lat: -20.6, art: true, inland: true,
+    key: "murujuga", name: "Murujuga", lon: 116.8, lat: -20.6, art: true, inland: true, pic: "murujuga",
     whose: "Cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples, through the Murujuga Aboriginal Corporation.",
-    text: "More than a million engravings are cut into the rocks here, the thylacine among them. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025.",
-    src: "Burrup Peninsula, Wikipedia"
+    text: "More than a million engravings are cut into the rocks here, the thylacine among them. The engravers took away the outer few millimetres of the rock’s red-brown skin. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025. A 700-metre boardwalk at Nganjarli brings visitors to some of the engravings, and rangers of the corporation, who are Traditional Custodians, lead tours. The corporation asks visitors not to photograph or share pictures of engraved faces and human-like figures, so the game draws none. The picture is a thylacine drawn for the game from the description. It copies no one engraving.",
+    ahead: "The ages here are estimates, so the game cannot say whether any engraving was on these rocks in its own season.",
+    src: "Burrup Peninsula, Wikipedia; Murujuga Aboriginal Corporation, murujuga.org.au"
+  },
+  {
+    key: "ubirr", name: "Ubirr", lon: 132.959, lat: -12.409, art: true, pic: "ubirr",
+    whose: "In Kakadu National Park. The park names the people of this country as Bininj/Mungguy.",
+    text: "A rock outcrop whose painted galleries the park opens to walkers, and where rangers give talks. Near the main gallery is a painting of a thylacine. The park says the animal is believed to have died out on the mainland 2,000 to 3,000 years ago, and that the painting gives an idea of the age of some of this art. Much of the art at Ubirr shows fish, turtles, goanna and other animals that are food, some in the X-ray style of the last 1,500 years. The park says that some paintings in Kakadu are up to 20,000 years old, that the act of painting generally matters more than the painting, and that some could only be painted by people with the right knowledge. Ubirr also has paintings that tell of creation, the Rainbow Serpent among them. The game draws none of those. The picture is a likeness drawn for the game, after a photograph that Dave Pape gave to the public domain.",
+    ahead: "The game shows it ahead of its time. Nothing dates this painting to the game’s own season.",
+    src: "Kakadu National Park, pages on rock art, Ubirr and the Ubirr walk; Ubirr, Wikipedia"
+  },
+  {
+    key: "kangaroo", name: "The Kimberley kangaroo", lon: 126.78, lat: -15.16, art: true, pic: "kangaroo",
+    whose: "On the Unghango clan estate in Balanggarra Country, in the north-east Kimberley. The Balanggarra Aboriginal Corporation worked with the researchers who dated it.",
+    text: "The oldest painting known to be still on its rock in Australia: a kangaroo, about 17,300 years old. Mud wasps built nests under the paint and over it, and the nests were dated by radiocarbon. Cissy Gore-Birch, who chaired the corporation, said it matters that Indigenous knowledge and stories are not lost and go on being shared for generations to come. The page read does not say where the shelter is, so the diamond stands only for the north-east Kimberley. The picture is a likeness drawn for the game, after the photograph published with the study: an animal in outline, its body filled with strokes.",
+    ahead: "The game shows it some 28,000 years ahead of its time, and stands it on a rock in the open. The real one is in a rock shelter.",
+    src: "University of Western Australia, 23 February 2021, on Finch and others 2021, Nature Human Behaviour; Indigenous Australian art, Wikipedia"
+  },
+  {
+    key: "elvina", name: "The emu at Elvina", lon: 151.264, lat: -33.644, art: true, inland: true, pic: "elvina",
+    whose: "In Ku-ring-gai Chase National Park, near Sydney. The pages read name the Guringai people.",
+    text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. The engravings of this country are put at around 5,000 years, and some perhaps 7,000. This emu lies in the same pose as the Emu in the sky, the dark shape in the Milky Way, and in autumn the Emu stands over it in the same way. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
+    ahead: "The game shows it some 40,000 years ahead of its time.",
+    src: "Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
   }
 );
 
@@ -98,4 +124,10 @@ export function placeNear(i, km) {
     if (d <= least && y < H) { best = p; least = d; }
   }
   return best;
+}
+
+// The note for a picture when it is met on foot, and its page in the field book.
+export function artNote(p) {
+  const painted = p.pic === "ubirr" || p.pic === "kangaroo";
+  return { at: "rockart", title: p.name, prompt: painted ? "the painted rock" : "the engraved rock", text: p.text + " " + p.ahead, src: p.src };
 }

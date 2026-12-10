@@ -8,6 +8,7 @@ import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
+import { placeNear, artNote } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
@@ -123,6 +124,8 @@ function read(land, state, site, record) {
     seed: (i * 2654435761) >>> 0 };
   spot.lon = lonOf(state.x);
   spot.hands = record || null;          // the band's own record of this place
+  const place = placeNear(i, 30);
+  spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
   spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
   spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site);
@@ -615,6 +618,19 @@ export function createWalk(canvas, hud, sound, on) {
       slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
       lit.push([slab.material, 0.55]);
     }
+    // A likeness of the ancient picture that is shown at this place.
+    let pictured = null;
+    if (spot.art) {
+      const key = "art-" + spot.art.pic, make = () => Art.rockart(spot.art.pic);
+      pictured = [[11, -9], [-11, -9], [9, 11], [-12, 10]].reduce((best, at) => (ground(at[0], at[1]) > ground(best[0], best[1]) ? at : best));
+      if (spot.art.pic === "elvina") flat(key, make, pictured[0], pictured[1], 7);
+      else {
+        const wall = new THREE.Sprite(card(key, make));
+        wall.center.set(0.5, 0); wall.scale.set(5.1, 3.4, 1);
+        wall.position.set(pictured[0], ground(pictured[0], pictured[1]) - 0.1, pictured[1]); sc.add(wall); shadowOf(wall);
+        lit.push([wall.material, 0.3]);
+      }
+    }
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
     rack.center.set(0.5, 0); rack.scale.set(0.95, 2.2, 1);
@@ -639,7 +655,7 @@ export function createWalk(canvas, hud, sound, on) {
         n.center.set(0.5, 0); n.scale.set(1.5, 0.75, 1); n.position.set(nest[0], ground(nest[0], nest[1]) - 0.05, nest[1]); sc.add(n);
       }
     }
-    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
+    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art)] : []);
     if (site && (site.big || []).includes("zygomaturus")) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
@@ -656,6 +672,7 @@ export function createWalk(canvas, hud, sound, on) {
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
       else if (note.at === "spears") made.where = () => [-3.2, -3.4, 2.4];
+      else if (note.at === "rockart") made.where = () => [pictured[0], pictured[1], 8];
       else if (note.at === "mussels") { made.where = () => [mussels[0], mussels[1], 4]; made.gather = "mussels"; }
       else if (note.at === "nest") { made.where = () => [nest[0], nest[1], 4]; made.gather = "emu eggs"; }
       else if (note.at === "crow") made.where = () => [crows.birds[0].position.x, crows.birds[0].position.z, 26];
@@ -1131,7 +1148,7 @@ export function createWalk(canvas, hud, sound, on) {
     if (open && open !== note) close();
     hud.prompt.hidden = !note || !!open;
     hud.look.hidden = !note || !!open;
-    if (note && !open) hud.prompt.textContent = "Look: " + note.title.toLowerCase();
+    if (note && !open) hud.prompt.textContent = "Look: " + (note.prompt || note.title.toLowerCase());
     w.near = note;
     renderer.render(w.scene, camera);
   }

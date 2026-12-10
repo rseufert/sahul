@@ -622,3 +622,95 @@ export function mussels() {
     }
   });
 }
+
+// Likenesses of ancient pictures that are shown to the public where they
+// stand. Each is drawn here for the game. None is a copy of a photograph,
+// and none shows an Ancestral Being or a human figure. `js/dreaming.js`
+// says whose each one is and where the real one can be seen.
+
+// A thylacine in side view, head to the left.
+function tiger() {
+  const p = new Path2D();
+  const at = [[16, 33], [24, 28.2], [26.6, 25.4], [28.6, 28], [33, 28.4], [48, 27], [63, 29], [84, 33.6], [84, 34.6], [65, 34.4],
+    [64.6, 38], [66.6, 43], [64.6, 48], [61.4, 48], [62, 43.2], [58, 38.6], [40, 39.2], [38.6, 48], [35.4, 48], [35.2, 39.4],
+    [31, 37.4], [22, 36.6], [25.6, 34.4]];
+  p.moveTo(at[0][0], at[0][1]);
+  for (const [x, y] of at.slice(1)) p.lineTo(x, y);
+  p.closePath();
+  return p;
+}
+
+function face(g, rock, light, dark) {
+  g.fillStyle = rock;
+  g.beginPath(); g.moveTo(3, 64); g.quadraticCurveTo(0, 20, 22, 8); g.quadraticCurveTo(50, -2, 78, 9);
+  g.quadraticCurveTo(97, 22, 93, 64); g.closePath(); g.fill();
+  blob(g, 30, 15, 15, 5, light); blob(g, 68, 52, 17, 6, dark); blob(g, 20, 50, 9, 5, dark);
+}
+
+export function rockart(kind) {
+  const r = rng(kind.length * 131 + 7);
+  // Ubirr: a thylacine in red ochre on a wall of pale sandstone.
+  if (kind === "ubirr") return sheet(288, 192, (g) => {
+    g.scale(3, 3);
+    face(g, "#c9925c", "#d6a672", "#bb8350");
+    blob(g, 50, 36, 34, 15, "#cf9a64");
+    const p = tiger(), red = "#8a2f1c";
+    g.fillStyle = "#b76a44"; g.fill(p);
+    g.save(); g.clip(p);
+    for (let x = 40; x <= 66; x += 3.2) line(g, x, 24, x + 0.8, 42, 1, red);
+    g.restore();
+    g.strokeStyle = red; g.lineWidth = 1.1; g.lineJoin = "round"; g.stroke(p);
+  });
+  // Murujuga: a thylacine pecked through the dark skin of the rock.
+  if (kind === "murujuga") return sheet(288, 192, (g) => {
+    g.scale(3, 3);
+    face(g, "#6b3a2a", "#7a4532", "#5d3124");
+    const p = tiger();
+    g.fillStyle = "#a9805f"; g.fill(p);
+    for (let n = 0; n < 900; n++) {
+      const x = 14 + r() * 72, y = 23 + r() * 27;
+      if (g.isPointInPath(p, x * 3, y * 3)) blob(g, x, y, 0.55, 0.55, r() < 0.5 ? "#d2b392" : "#bf9a78");
+    }
+    for (let x = 42; x <= 64; x += 3.6) line(g, x, 29.5, x + 0.5, 34, 0.9, "#6b3a2a");
+  });
+  // The Kimberley: a kangaroo in outline, its body filled with strokes.
+  if (kind === "kangaroo") return sheet(288, 192, (g) => {
+    g.scale(3, 3);
+    face(g, "#d3b39b", "#dfc3ad", "#c5a48d");
+    const ink = "#6a2b38", p = new Path2D();
+    const at = [[84, 19], [79, 22.5], [73, 26], [69, 34], [59, 41], [58.5, 47], [51, 52.5], [63, 55], [63, 56.6], [45, 56.6], [42, 52],
+      [38, 46], [30, 48.5], [8, 57], [8, 55], [29, 42], [39, 32], [53, 24], [64, 20], [70, 15], [69.6, 6.5], [72.8, 11.6], [75, 6], [77, 12.6], [81, 15.4]];
+    p.moveTo(at[0][0], at[0][1]);
+    for (const [x, y] of at.slice(1)) p.lineTo(x, y);
+    p.closePath();
+    g.fillStyle = "#d9bca6"; g.fill(p);
+    g.save(); g.clip(p);
+    for (let n = 0; n < 150; n++) {
+      const x = 8 + r() * 74, y = 8 + r() * 50, a = -0.5 + (r() - 0.5) * 1.1, l = 3 + r() * 5;
+      line(g, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l, 0.55, ink);
+    }
+    g.restore();
+    g.strokeStyle = ink; g.lineWidth = 1; g.lineJoin = "round"; g.stroke(p);
+    line(g, 68.5, 31, 74, 37.5, 0.9, ink); line(g, 74, 37.5, 76.4, 36.4, 0.9, ink);   // the small arm
+    g.beginPath(); g.moveTo(58.5, 47); g.quadraticCurveTo(50, 38, 41, 36); g.stroke();   // the line of the thigh
+  });
+  // Elvina, near Sydney: an emu cut as a groove into a flat sheet of sandstone.
+  return sheet(192, 192, (g) => {
+    g.scale(2, 2);
+    g.fillStyle = "#b3a388";
+    g.beginPath(); g.moveTo(6, 30); g.quadraticCurveTo(30, 4, 70, 10); g.quadraticCurveTo(94, 20, 90, 58);
+    g.quadraticCurveTo(92, 88, 54, 90); g.quadraticCurveTo(10, 94, 5, 62); g.closePath(); g.fill();
+    blob(g, 34, 26, 18, 8, "#bdae94"); blob(g, 64, 72, 16, 8, "#a69679"); blob(g, 20, 66, 8, 6, "#a69679");
+    line(g, 8, 44, 40, 40, 0.5, "#93846a"); line(g, 40, 40, 60, 22, 0.5, "#93846a"); line(g, 52, 88, 66, 62, 0.5, "#93846a");
+    const p = new Path2D();
+    p.moveTo(16, 60); p.quadraticCurveTo(22, 44, 44, 44); p.quadraticCurveTo(54, 44, 60, 40);   // the back
+    p.quadraticCurveTo(70, 34, 78, 26); p.lineTo(86, 25);                                         // the neck and beak
+    p.lineTo(80, 29); p.quadraticCurveTo(72, 40, 62, 48); p.quadraticCurveTo(46, 60, 16, 60);   // the breast and belly
+    for (const [wide, colour] of [[2.6, "#8c7d63"], [1.3, "#6f614b"]]) {
+      g.strokeStyle = colour; g.lineWidth = wide; g.lineJoin = "round"; g.lineCap = "round"; g.stroke(p);
+      line(g, 30, 60, 18, 74, wide, colour);                                   // the leg, trailing
+      for (const [x, y] of [[12, 76], [15, 80], [20, 80]]) line(g, 18, 74, x, y, wide, colour);
+      g.beginPath(); g.arc(26, 54, 1.6, 0, Math.PI * 2); g.stroke();
+    }
+  });
+}

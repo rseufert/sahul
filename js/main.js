@@ -5,6 +5,7 @@ import * as Band from "./band.js";
 import { createMap } from "./map.js";
 import { siteAt, LANDMARKS, wells } from "./sites.js";
 import * as Book from "./book.js";
+import * as Art from "./art.js";
 import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned } from "./dreaming.js";
 
@@ -90,6 +91,13 @@ function dreaming() {
       item.appendChild(e); return e;
     };
     add("h3", p.name);
+    if (p.pic) {
+      const pic = Art.rockart(p.pic);
+      pic.className = "pic"; pic.setAttribute("role", "img");
+      pic.setAttribute("aria-label", "A likeness of " + p.name + ", drawn for the game");
+      item.appendChild(pic);
+      add("p", "A likeness drawn for the game. It is not a copy, and the real one is where its people keep it.", "whose");
+    }
     add("p", p.whose, "whose");
     add("p", p.text);
     const sea = drowned(land, p);

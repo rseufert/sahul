@@ -124,8 +124,13 @@ test("the band cannot walk on water or across the sea", () => {
 });
 
 test("every marked place names a people and a source, and stands on land in the game", () => {
-  assert.equal(PLACES.length, 10);
-  assert.equal(PLACES.filter((p) => p.art).length, 2);
+  assert.equal(PLACES.length, 13);
+  assert.equal(PLACES.filter((p) => p.art).length, 5);
+  // A picture is drawn only where the art is shown to the public, and each says how far it is from the game's season.
+  const drawn = PLACES.filter((p) => p.pic);
+  assert.deepEqual(drawn.map((p) => p.key).sort(), ["elvina", "kangaroo", "murujuga", "ubirr"]);
+  for (const p of drawn) assert.ok(p.art && typeof p.ahead === "string" && p.ahead.length > 20 && /drawn for the game/.test(p.text), p.key);
+  assert.ok(!PLACES.find((p) => p.key === "gabarnmang").pic);
   for (const p of PLACES) {
     assert.ok(p.whose && p.text && p.src, p.key);
     assert.equal(land.ocean[cellOf(p)], 0, p.key + " is not under the sea");

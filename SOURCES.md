@@ -288,7 +288,18 @@ papers themselves were not read.
 
 ## Art, ochre and the sky
 
-- **Why the game imitates no Aboriginal art and draws no Ancestral Beings.**
+- **The rule for pictures (set by Rick Seufert, 10 December 2026).** The
+  game depicts ancient art that is already shown to the public, so that it
+  is seen and remembered. It draws a picture only where the people the art
+  belongs to, or a park that works with them, open the art to visitors or
+  have published it themselves. Each picture is a likeness drawn in code for
+  the game (`js/art.js`), not a copy of a photograph. Each is given with its
+  place, its people, its age and its source, and with a plain line where
+  the game shows it ahead of its time. The game draws no Ancestral Beings
+  and no human figures, nothing its custodians ask people not to share, and
+  no made-up design in an Aboriginal style. Where a place is not open to
+  visitors (Nawarla Gabarnmang), there are words and no picture.
+- **What the guidance says, and where the game stands against it.**
   Designs, symbols, stories and sacred material are Indigenous Cultural and
   Intellectual Property. The guidance is to collaborate with traditional
   owners and seek their free, prior and informed consent for any use, to
@@ -297,16 +308,20 @@ papers themselves were not read.
   consultation, interpretation, cultural integrity, secrecy and privacy,
   attribution, benefit sharing, maintaining First Nations culture, and
   recognition and protection. This is guidance, not law: "Australian law
-  currently does not specifically protect ICIP". The game has no such
-  consent, so it uses none of it. Arts Law Centre of Australia, "Indigenous
-  Cultural and Intellectual Property (ICIP)", reviewed 2024.
+  currently does not specifically protect ICIP". The game has not asked the
+  owners of the pictures it draws. It keeps to what they show in public,
+  credits them, leaves secret and sacred material out, and says on its
+  Dreaming page that a picture will be changed or taken down if they ask.
+  That falls short of the guidance, and this file says so. Arts Law Centre
+  of Australia, "Indigenous Cultural and Intellectual Property (ICIP)",
+  reviewed 2024.
   <https://www.artslaw.com.au/information-sheet/indigenous-cultural-intellectual-property-icip-aitb/>
 - **The harm of imitation.** Indigenous Art Code, "Fake Art Harms Culture":
   work in an Indigenous style with no connection to a community
   misappropriates culture and takes income from Aboriginal artists.
   <https://indigenousartcode.org/fake-art-harms-culture/>
-- **If the game is ever to carry Aboriginal art,** the same guidance says
-  how: commission or license it from Aboriginal artists, with a written
+- **If the game is ever to carry new Aboriginal art or music,** the same
+  guidance says how: commission or license it from Aboriginal artists, with a written
   agreement, credit and payment. Creative Australia's protocols are the
   practical guide; its page was not readable by automated fetch.
 - **Dot painting on board began at Papunya in 1971.** **Secondary:**
@@ -315,9 +330,84 @@ papers themselves were not read.
   painting is the fragment from Nawarla Gabarnmang at 28,000 years; the
   oldest painting still in place is a macropod in the Kimberley, about
   17,300 years, dated in 2021.** **Secondary:** "Indigenous Australian art",
-  Wikipedia. The pages that name the Kimberley site and its custodians
-  could not be read, so the game marks no place for it.
-  <https://en.wikipedia.org/wiki/Indigenous_Australian_art>
+  Wikipedia. <https://en.wikipedia.org/wiki/Indigenous_Australian_art>
+- **The Kimberley kangaroo: on the Unghango clan estate in Balanggarra
+  Country in the north-eastern Kimberley; dated by radiocarbon on mud wasp
+  nests under and over the paint; the Balanggarra Aboriginal Corporation as
+  partner; the words of its chair, Cissy Gore-Birch, given in paraphrase.**
+  **Secondary:** University of Western Australia news, 23 February 2021,
+  which gives the age as 17,000 years.
+  <https://www.uwa.edu.au/news/article/2021/february/scientists-date-australias-oldest-rock-shelter-painting>
+  The study is Finch and others 2021, Nature Human Behaviour; it was not
+  read. The page does not say where the shelter is, so the game's diamond
+  is set at the coordinates of Drysdale River National Park only to stand
+  for the north-east Kimberley, and the page says so. The likeness is drawn
+  after the photograph at the head of that news page: an animal in outline
+  with its body filled by strokes. Which way the real animal faces, its
+  size and the colour of its paint are not stated on the page read, and the
+  drawing is the game's own in those.
+- **Ubirr: open to walkers, with ranger talks; a thylacine painted near the
+  main gallery; the animal "believed to have become extinct on the mainland
+  2,000-3,000 years ago"; fish, turtles, goanna and other food animals;
+  X-ray paintings of the last 1,500 years; some paintings in Kakadu up to
+  20,000 years old; the act of painting mattering more than the painting;
+  some paintings only for people with the right knowledge; Bininj/Mungguy;
+  paintings that tell of creation, the Rainbow Serpent among them.** Kakadu
+  National Park (Parks Australia).
+  <https://kakadu.gov.au/things-do/activities/rock-art/>
+  <https://kakadu.gov.au/things-do/activities/rock-art/ubirr/>
+  <https://kakadu.gov.au/things-do/activities/walks/ubirr-walk/>
+  Coordinates: **Secondary:** "Ubirr", Wikipedia.
+  <https://en.wikipedia.org/wiki/Ubirr>
+  The park's pages read set no rule on pictures of the art. The likeness is
+  drawn after "Ubirr rock art Jul2013 17.jpg" by Dave Pape, dedicated to the
+  public domain, on Wikimedia Commons. The photograph is not used.
+  <https://commons.wikimedia.org/wiki/File:Ubirr_rock_art_Jul2013_17.jpg>
+- **What the game does not draw at Ubirr.** The paintings of creation that
+  the park names (Mabuyu, the Narmarrkan Sisters, the Rainbow Serpent), the
+  X-ray fish, and the paintings of people.
+- **Murujuga: the engravings made by taking away the outer millimetres of
+  red-brown iron oxide; the thylacine among the subjects.** **Secondary:**
+  "Burrup Peninsula", Wikipedia.
+  <https://en.wikipedia.org/wiki/Burrup_Peninsula>
+  **The 700-metre boardwalk at Nganjarli; tours led by rangers of the
+  Murujuga Aboriginal Corporation, who are Traditional Custodians; the
+  request not to photograph or share pictures of faces or humanoid figures;
+  some sites closed under Aboriginal lore and custom.** Murujuga Aboriginal
+  Corporation. <https://murujuga.org.au/our-land/national-park/>
+  <https://murujuga.org.au/rock-art-tours-and-cultural-training/>
+  The corporation spells the place Nganjarli; Wikipedia has Ngajarli. The
+  game's thylacine there is drawn from the description alone and copies no
+  one engraving. A photograph of a Murujuga engraving on Wikimedia Commons
+  carries a note that it is culturally restricted; it was not opened or
+  used.
+- **The emu at Elvina: the engraving in Ku-ring-gai Chase National Park "in
+  the same pose and orientation as the Emu in the Sky"; the Guringai
+  people.** **Secondary:** "Australian Aboriginal astronomy", Wikipedia.
+  <https://en.wikipedia.org/wiki/Australian_Aboriginal_astronomy>
+  **That the Emu stands over the engraving in this way in autumn; the place
+  of the engraving; the tracing the likeness is drawn after.** Barnaby
+  Norris and Ray Norris, 2006, on Wikimedia Commons, licensed CC BY-SA 4.0.
+  The game redraws the outline and uses neither the photograph nor the
+  tracing itself.
+  <https://commons.wikimedia.org/wiki/File:Emu_in_the_Sky_with_a_tracing_of_the_Rock_Engraving_superimposed.tif>
+  **How Sydney engravings were made (holes with a pointed stone or shell,
+  joined into a groove about 2 cm deep and wide); "around 5,000 years, with
+  some possibly as old as 7,000".** **Secondary:** "Sydney rock engravings",
+  Wikipedia. <https://en.wikipedia.org/wiki/Sydney_rock_engravings>
+  **The Aboriginal Heritage walk; "Please don't touch or interfere with the
+  artworks"; "It's not known how old some of this art is."** NSW National
+  Parks and Wildlife Service.
+  <https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk>
+  The Sydney engravings also include Ancestral figures, Baiame and
+  Daramulan among them. The game draws neither. The name Guringai is given
+  as the pages read give it; they do not say whether it is disputed.
+- **Not drawn, for want of a source read.** Carnarvon Gorge and the
+  shelters of Gariwerd: the park pages refused automated reading, and
+  Wikipedia did not say what is painted where. Bunjil's Shelter shows an
+  Ancestral Being and is left for Rick to decide.
+- **The game shows three of the four pictures ahead of their time.** Its
+  season is 45,000 years ago. Each picture's note says how far ahead it is.
 - **Nawarla Gabarnmang: Jawoyn country; the meaning of the name; charcoal
   from the lowest layer at 45,180 years, give or take 910; "at least 44,000
   years"; the painted slab with ash dated to 27,631 years, give or take 717;

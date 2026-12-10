@@ -139,6 +139,7 @@ dialog h3 { margin: 1.1rem 0 0.35rem; font-size: 1rem; font-weight: normal; colo
 #told article, .told article { border-top: 1px solid var(--edge); padding: 0.2rem 0 0.9rem; }
 #told .whose, .told .whose { color: var(--dim); font-size: 0.92rem; margin-bottom: 0.45rem; }
 #told .src, .told .src { color: var(--dim); font-size: 0.85rem; font-style: italic; }
+.told canvas.pic { position: static; display: block; width: min(100%, 26rem); height: auto; margin: 0.3rem 0 0.4rem; image-rendering: pixelated; }
 #told button, .told button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
 dialog form { position: sticky; bottom: -1.1rem; background: #1a1410; padding: 0.6rem 0 0.2rem; }
 #record-chart { position: static; width: 100%; height: auto; display: block; margin: 0.4rem 0; image-rendering: auto; }

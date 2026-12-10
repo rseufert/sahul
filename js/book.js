@@ -6,6 +6,7 @@
 // SOURCES.md.
 
 import { SITES, GENERAL } from "./sites.js";
+import { PLACES, artNote } from "./dreaming.js";
 
 export const GROUPS = [
   ["places", "Places"],
@@ -122,6 +123,7 @@ export const CARDS = [
 // The page id of a note in the walk.
 export function noteId(site, note, spot) {
   if (site && site.notes.includes(note)) return site.key + "/" + note.at;
+  if (note.at === "rockart") return "art/" + spot.art.key;
   return note.at === "crow" ? "crow/" + spot.living.crow : note.at;
 }
 
@@ -147,6 +149,10 @@ export function catalogue() {
     const [group, hint] = WHERE[note.at] || ["country", ""];
     const [title, text, src] = words(note, { hands: { people: 24, seasons: 1, now: true } });
     out.push({ id: note.at, group, title, text, src, hint });
+  }
+  for (const p of PLACES) if (p.pic) {
+    const n = artNote(p);
+    out.push({ id: "art/" + p.key, group: "places", title: n.title, text: n.text, src: n.src, hint: "On foot at its diamond on the map." });
   }
   for (const c of CARDS) out.push({ id: "card/" + c.id, group: c.group, title: c.title, text: c.text, src: c.src, hint: "Told after a season, when it fits." });
   return out;
