@@ -14,7 +14,7 @@ import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plants
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
-import { weatherAt, wetness, moonAt } from "../js/weather.js";
+import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
 
 const here = new URL("..", import.meta.url);
@@ -596,6 +596,46 @@ test("a generation: the old die, children are born, the hands pile up, and the b
   e.year = 270; e.turns = (45000 - 270) * 4;
   const r4 = B.generation(e, now250(), luck, { seasons: 4 });
   assert.ok(e.over && e.ended === 1 && e.year === T.ENDS && /The game stops here/.test(r4.told.join(" ")));
+});
+
+test("the dingo, the cold and burning: each keeps to its years, its country and its season", () => {
+  // The dingo: the mainland, from 4,000 years ago, and never Tasmania.
+  let seen = 0;
+  for (let k = 0; k < 400; k++) {
+    const seed = (k * 2654435761) >>> 0;
+    assert.ok(!livingAt(500, -30, 145, seed, { year: 4025 }).beasts.includes("dingo"));
+    assert.ok(!livingAt(900, -42, 146.5, seed, { year: 1000 }).beasts.includes("dingo"), "never Tasmania");
+    assert.ok(!livingAt(500, -30, 145, seed, {}).beasts.includes("dingo"), "not without a year");
+    if (livingAt(500, -30, 145, seed, { year: 4000 }).beasts.includes("dingo")) seen++;
+  }
+  assert.ok(seen > 100 && seen < 300, String(seen));
+  // The cold: nine degrees to 16,000 years ago, none from 10,000.
+  assert.equal(T.coolAt(45000), 9); assert.equal(T.coolAt(16000), 9); assert.equal(T.coolAt(10000), 0); assert.equal(T.coolAt(250), 0);
+  assert.ok(T.coolAt(13000) > 0 && T.coolAt(13000) < 9);
+  const mungo = airAt(-33.7, 60, 2, 600), darwin = airAt(-12.4, 30, 2, 5), high = airAt(-36.4, 2000, 2, 120);
+  assert.ok(mungo.dawn > 0 && mungo.dawn - 9 <= 0, "frost by the lake in a cold-years winter, none in later times");
+  assert.ok(darwin.dawn - 9 > 5, "no frost in the far north");
+  assert.ok(high.day <= 1, "snow on the high country in winter even now");
+  assert.ok(airAt(-36.4, 2000, 0, 120).day > 1 && airAt(-36.4, 2000, 0, 120).day - 9 <= 1, "and all year in the cold years");
+  // Burning: grass and woodland, outside the wet time of year, and not again until it has grown back.
+  let n = 11;
+  const luck = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
+  const s = B.newGame(land, luck), cell = () => s.y * L.W + s.x;
+  const spot = (lon, lat) => { s.x = L.xOf(lon); s.y = L.yOf(lat); return land.rain[cell()]; };
+  assert.ok(spot(134, -25) < 250); s.season = 2; assert.equal(B.canBurn(s, land), false, "desert does not carry a fire");
+  const rain = spot(147.5, -34.5);
+  assert.ok(rain >= 250 && rain <= 1600, String(rain));
+  s.season = 2; assert.equal(B.canBurn(s, land), false, "not in the wet of the southern winter");
+  s.season = 0; assert.equal(B.canBurn(s, land), true);
+  s.log = [cell(), 24, 1];
+  assert.ok(/burns the country/.test(B.burn(s, land).join(" ")));
+  assert.equal(s.did.burnt, 1); assert.equal(B.canBurn(s, land), false); assert.equal(B.green(s, cell()), 0);
+  const told = B.camp(s, land, cell(), B.reach(s, land), luck).join(" ");
+  assert.equal(B.green(s, cell()), 1); assert.ok(/New growth on the ground the band burnt/.test(told), told);
+  for (let k = 0; k < 4; k++) B.camp(s, land, cell(), B.reach(s, land), luck);
+  assert.equal(B.green(s, cell()), 0, "a year, and no more");
+  const pages = K.catalogue();
+  for (const id of ["dingo", "othersmoke", "burnt", "cold", "card/burning"]) assert.ok(pages.some((p) => p.id === id && p.text.length > 80 && p.src), id);
 });
 
 function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.sea, w)); }

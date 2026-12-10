@@ -6,7 +6,9 @@ import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
-import { about } from "./time.js";
+import { about, coolAt, rainAt } from "./time.js";
+import { others } from "./others.js";
+import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
 import { placeNear, artNote, extraNote } from "./dreaming.js";
@@ -130,6 +132,20 @@ function read(land, state, site, record) {
   spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
   spot.year = state.year;               // the big animals thin out and go, as the years pass
+  // The cold of the early years: frost, snow on high country, and bare dunes in the dry.
+  spot.cool = coolAt(state.year);
+  const air = airAt(spot.lat, land.heights[i], season, land.coastKm[i]);
+  spot.snow = air.day - spot.cool <= 1; spot.frost = !spot.snow && air.dawn - spot.cool <= 0;
+  spot.dunes = rainAt(state.year) < 0.8 && spot.rain < 190;
+  // Another band near enough for its smoke to be seen.
+  spot.other = null;
+  for (const o of others(land)) {
+    const d = Math.hypot(o.x - state.x, o.y - state.y);
+    if (d >= 1 && d <= 6 && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * 0.926) * 10) };
+  }
+  // Country the band has burnt: 1 while it is black, 2 while it is green with new growth.
+  const lit = state.burnt ? state.burnt[i] : undefined, since = lit === undefined ? 99 : state.turns - lit;
+  spot.burnt = since < 1 ? 1 : since <= 4 ? 2 : 0;
   spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site, spot.year);
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   // A named lake shore, while the lake holds water.
@@ -208,6 +224,7 @@ export function createWalk(canvas, hud, sound, on) {
     const sc = new THREE.Scene();
     const rand = rng(spot.seed), fb = noise(spot.seed % 9973), dune = spot.site && spot.site.dune;
     const [dx, dz] = spot.toward;
+    const sand = spot.dunes && spot.shape === "plain";
     const amp = clamp(spot.relief / 25, 2.5, 60);
     const south = spot.lat < -11;                  // the animals drawn are the mainland's
 
@@ -227,6 +244,7 @@ export function createWalk(canvas, hud, sound, on) {
         h = 0.5 + 0.25 * fb(x / 120, z / 120);
         h = lerp(h, -0.3, smooth(1 - Math.hypot(x - 150, z + 60) / 240));
       }
+      if (sand) h += 11 * Math.pow(0.5 + 0.5 * Math.sin(x / 30 + z / 170 + 1.6 * fb(x / 320, z / 320)), 4);   // ridges running north and south
       return h;
     };
     const base = raw(0, 0);
@@ -249,6 +267,10 @@ export function createWalk(canvas, hud, sound, on) {
       if (spot.shape === "pan") c = [232, 224, 206];
       else if (h < 0.9) c = h < 0 ? [150, 150, 124] : [214, 198, 160];           // bed and beach
       else if (dune && h > base + 4) c = [228, 214, 182];
+      else if (sand && h > base + 2.4) c = [228, 160, 100];
+      if (spot.burnt === 1 && h > 0.9 && Math.hypot(x, z) > 9 && fb(x / 38 + 3, z / 38 - 2) > -0.6) c = [52, 44, 38];      // this noise runs about -0.9 to -0.1: most of the ground, in patches
+      else if (spot.burnt === 2 && h > 0.9) c = [c[0] * 0.72, Math.min(255, c[1] * 1.1 + 16), c[2] * 0.66];
+      if (spot.snow && h > 0.3) c = [232, 236, 240];
       const v = 1 + 0.1 * fb(x / 14, z / 14) + 0.1 * fb(x / 70 + 4, z / 70 - 9);
       const q = colour(c[0] * v, c[1] * v, c[2] * v);
       col[o] = q.r; col[o + 1] = q.g; col[o + 2] = q.b;
@@ -394,6 +416,7 @@ export function createWalk(canvas, hud, sound, on) {
           if (kind === "reeds" ? (h > 0.35 || h < -0.5) : h < 0.6) continue;
           if (Math.hypot(x, z) < 14) continue;
           if (dune && kind !== "grass" && kind !== "shrub" && h > base + 8) continue;
+          if (sand && h > base + 2.4) continue;               // the ridges are bare
           const tall = lerp(lo, hi, rand());
           q4.setFromAxisAngle(up, rand() * 3.1416);
           m4.compose(new THREE.Vector3(x, h - 0.05, z), q4, new THREE.Vector3(tall * wide, tall, tall * wide));
@@ -462,6 +485,14 @@ export function createWalk(canvas, hud, sound, on) {
           heading: rand() * 6.283, speed: 0, t: rand() * 4, f: 0, shy: 28, walk: 1.4, run: 9, wade: 0.3, hop: 0, roam: 70, sink: 0.4 }, opts));
       }
     };
+    // Another band's smoke, far off in the way it lies.
+    const farSmoke = [];
+    if (spot.other) {
+      for (let p = 0; p < 7; p++) {
+        const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.02, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+        s.userData.t = p / 7; sc.add(s); farSmoke.push(s);
+      }
+    }
     const dry = (tries) => {                    // a spot on dry ground, away from camp
       for (let t = 0; t < tries; t++) {
         const a = rand() * 6.283, d = 110 + rand() * 260, x = Math.cos(a) * d, z = Math.sin(a) * d;
@@ -494,8 +525,11 @@ export function createWalk(canvas, hud, sound, on) {
       lacemonitor: [() => Art.goanna("#3c3a34", "#c8c0a0"), 1, [1.9, 0.48], { shy: 16, walk: 0.7, run: 5 }],
       saltie: [() => Art.crocodile("salt"), 2, [4.4, 1.04], { shy: 16, walk: 0.25, run: 2.4, wade: -9, roam: 6, swims: true, sink: 0.72 }],
       freshie: [() => Art.crocodile("fresh"), 3, [2.4, 0.56], { shy: 20, walk: 0.3, run: 3, wade: -9, roam: 6, swims: true, sink: 0.36 }],
-      quinkana: [() => Art.crocodile("land"), 1, [3, 0.7], { shy: 0, walk: 0.5, run: 0.5, roam: 40 }]
+      quinkana: [() => Art.crocodile("land"), 1, [3, 0.7], { shy: 0, walk: 0.5, run: 0.5, roam: 40 }],
+      dingo: [Art.dingo, 2, [1.5, 0.9], { shy: 34, walk: 1.5, run: 10 }]
     };
+    // And one dingo that keeps to the camp.
+    if (spot.living.beasts.includes("dingo")) herd("campdingo", Art.dingo, 1, [1.5, 0.9], [7, -6], { shy: 0, walk: 0.7, run: 0.7, roam: 9 });
     const hot = spot.season === 0 || spot.season === 3;
     for (const kind of spot.living.beasts) {
       const [make, count, size, opts] = SMALL[kind];
@@ -704,6 +738,10 @@ export function createWalk(canvas, hud, sound, on) {
       else if (note.at === "web") made.where = () => [web[0], web[1], 6];
       else if (note.at === "shark") made.where = () => [shark.sprite.visible ? shark.sprite.position.x : 9999, shark.sprite.position.z, 120];
       else if (note.at === "grassfire") made.where = () => [blaze.at[0], blaze.at[1], 80];
+      else if (note.at === "othersmoke") { if (!spot.other) continue; made.where = () => [spot.other.toward[0] * 60, spot.other.toward[1] * 60, 45]; }
+      else if (note.at === "burnt") { if (!spot.burnt) continue; made.where = () => [22, 16, 16]; }
+      else if (note.at === "cold") { if (!spot.cool) continue; made.near = (x, z) => Math.hypot(x, z) > 30; }
+      else if (note.at === "dingo") { const b = beasts.find((c) => c.kind === "campdingo"); if (!b) continue; made.where = () => [b.x, b.z, 12]; }
       else if (note.at === "sky") made.near = () => eye.up;
       else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
       else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
@@ -716,7 +754,8 @@ export function createWalk(canvas, hud, sound, on) {
     }
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
-      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze,
+      weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke,
+      frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
       time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
   }
@@ -1136,6 +1175,15 @@ export function createWalk(canvas, hud, sound, on) {
       p.scale.setScalar(3.5 + t * 17);
       p.material.opacity = 0.34 * (1 - t) * smooth(t * 10) * (w.rain ? 0.4 : 1);
     }
+    for (const p of w.farSmoke) {         // another band's fire, on the skyline
+      p.userData.t = (p.userData.t + dt / 60) % 1;
+      const t = p.userData.t, [ox, oz] = w.spot.other.toward, lean = t * (20 + blow * 80);
+      p.position.set(ox * 330 + wdx * lean, w.base + 6 + t * 110, oz * 330 + wdz * lean);
+      p.scale.setScalar(10 + t * 34);
+      p.material.opacity = 0.62 * (1 - t) * smooth(t * 10) * (w.rain ? 0.3 : 1);
+    }
+    // Frost: pale ground from before first light until the sun is well up.
+    if (w.frostMat) w.frostMat.emissive.setScalar(0.15 * (w.time < 0.3 ? 1 : w.time < 0.4 ? (0.4 - w.time) * 10 : w.time > 0.9 ? 0.6 : 0));
     if (w.shark) {                       // along the beach and back, up for a while and then under
       const k = w.shark, [tx, tz] = w.spot.toward, a = w.clock * 0.028 + k.phase;
       const px = k.x - tz * 150 * Math.sin(a) + tx * 9 * Math.sin(a * 2.7), pz = k.z + tx * 150 * Math.sin(a) + tz * 9 * Math.sin(a * 2.7);
@@ -1206,6 +1254,9 @@ export function createWalk(canvas, hud, sound, on) {
     const w = world;
     let s = w.spot.words.charAt(0).toUpperCase() + w.spot.words.slice(1) + ", " + SEASONS[w.spot.season] + ".";
     if (w.spot.site) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
+    if (w.spot.snow) s += " Snow on the ground."; else if (w.spot.frost) s += " Frost at first light.";
+    if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
+    if (w.spot.other) s += " Smoke of another band, " + w.spot.other.km + " kilometres off.";
     if (w.notes.length) s += " " + w.notes.filter((n) => n.seen).length + " of " + w.notes.length + " things looked at.";
     hud.where.textContent = s;
   }

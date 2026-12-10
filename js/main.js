@@ -41,6 +41,7 @@ function refresh() {
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0, sea: !!land.ocean[i] }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
   map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin }));
+  map.burnt = Object.keys(state.burnt || {}).map((k) => ({ x: k % Land.W, y: (k / Land.W) | 0, age: state.turns - state.burnt[k] })).filter((p) => p.age <= 4);
   map.sites = LANDMARKS.map((s) => ({ x: Land.xOf(s.lon), y: Land.yOf(s.lat), found: !!state.book[s.key + "/fire"] }));
   map.picked = -1;
   map.compose();
@@ -61,6 +62,7 @@ function label() {
   const there = map.picked >= 0 && map.picked !== here ? " there" : " here";
   $("gen").textContent = "A generation" + there; $("age").textContent = "A thousand years" + there;
   $("gen").disabled = $("age").disabled = state.over;
+  $("burn").hidden = there === " there" || !Band.canBurn(state, land);
   $("walk-in").disabled = false;
 }
 
@@ -86,6 +88,7 @@ function place(hover) {
         + (worn ? " The band has been here a while, and food near the camp is harder to find." : "");
     }
   }
+  if (Band.green(state, i)) words += " New growth on ground the band burnt brings more game here.";
   if (i === here && state.meat) words += " What was brought in on foot will help in the coming season.";
   // Another band near this place, and what is between the two.
   const other = Others.otherNear(state, land, x, y);
@@ -478,6 +481,7 @@ async function pass(gens) {
   if (busy || state.over) return;
   busy = true;
   for (const id of ["go", "gen", "age", "walk-in"]) $(id).disabled = true;
+  $("burn").hidden = true;
   $("card").hidden = true;
   const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
   // The walk to another place is a season, as always.
@@ -588,6 +592,15 @@ async function start() {
 
   $("go").addEventListener("click", go);
   $("gen").addEventListener("click", () => pass(1));
+  $("burn").addEventListener("click", () => {
+    if (busy) return;
+    const told = Band.burn(state, land);
+    if (!told.length) return;
+    $("tell").textContent = told.join(" ");
+    tellCard();
+    Band.save(state);
+    refresh();
+  });
   $("age").addEventListener("click", () => pass(40));
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);

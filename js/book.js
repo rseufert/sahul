@@ -33,6 +33,8 @@ const WHERE = {
   saltie: ["living", "Sea shores and main rivers of the north."], freshie: ["living", "Smaller fresh water of the north."],
   web: ["living", "Wooded country, near the camp."], shark: ["living", "A sea beach in the south."],
   grassfire: ["living", "The northern grass country, in the dry months."],
+  dingo: ["living", "By the fire on the mainland, in the last 4,000 years."], othersmoke: ["people", "On foot, camped near another band."],
+  burnt: ["country", "On foot, where the band has burnt the country."], cold: ["country", "On foot, away from the camp, before 10,000 years ago."],
   kangaroo: ["food", "Most of the mainland."], emu: ["food", "Most of the mainland."],
   nest: ["food", "The mainland, in winter."], mussels: ["food", "The shallows of fresh water in the east and south."]
 };
@@ -43,6 +45,9 @@ const CROW = { raven: "The east, the south and the centre.", torresian: "The nor
 //     lean, dry, sea, mainland, camps (how many places lived in), people }
 export const CARDS = [
   // Told when the thing has happened: these come before the rest.
+  { id: "burning", group: "country", title: "Burning country", when: (c) => !!(c.did && c.did.burnt),
+    text: "Peoples have their own words for burning country. Wikipedia gives two: gandyi ngurrawa in the Dharug language and djandak wi in the Djadjawurrung language. It says cultural burning was slowly brought to an end after colonists came from 1788, that an early result was the Black Thursday bushfires of February 1851, and that some Aboriginal groups have since brought it back. In the game a burn blackens the ground, and for a year new growth brings more game to that camp. That rule is the game\u2019s own.",
+    src: "Fire-stick farming, Wikipedia" },
   { id: "generations", group: "time", title: "A generation at a time", when: (c) => !!c.gen,
     text: "The game runs from 45,000 years ago to about 250 years ago. At twenty-five years to a generation, which is the game\u2019s own round figure, that is some 1,800 generations. When the band is left for a generation the old die, children are born, and the country around the camp decides how many it can be. What no one living has walked goes into song. Every number in that is the game\u2019s own.",
     src: "The game\u2019s own reckoning; SOURCES.md says what each part leans on" },
@@ -80,7 +85,7 @@ export const CARDS = [
     text: "The ear-bones of fish lie in old fireplaces at Lake Mungo. Those that have been dated are about 19,000 years old. One reading is that fish came into the lake with floods and were trapped as it shrank, sluggish for want of air and easy to take, and that people came for them then. How they caught them is not known.",
     src: "Lake Mungo, Wikipedia" },
   { id: "nothrower", group: "camp", title: "What the band does not carry", when: (c) => c.turns >= 2,
-    text: "Some things known across this land in later times are not in the game, because their record is too young. The spear-thrower came into use about 5,000 years ago. The oldest boomerang found is about 10,000 years old. The oldest dingo bones are about 3,300. So the band hunts with spears thrown by hand, and without dogs.",
+    text: "Some things known across this land in later times are not in the game, because their record is too young. The spear-thrower came into use about 5,000 years ago. The oldest boomerang found is about 10,000 years old. The oldest dingo bones are about 3,300. So the band hunts with spears thrown by hand. A dingo is at the camp only in the game\u2019s last 4,000 years, and the game gives it no part in the hunt.",
     src: "Woomera (spear-thrower), Spear-thrower, Boomerang and Dingo, Wikipedia" },
   { id: "eggs", group: "food", title: "Emu eggs", when: (c) => c.foods.has("eggs"),
     text: "Emus breed in May and June. The male then sits on the eggs for about eight weeks, hardly eating or drinking, and loses a good deal of his weight. That makes eggs a winter food. Emu eggs were among what people left in the Warratyi shelter in the Flinders Ranges, which was first used about 49,000 years ago.",
@@ -137,7 +142,7 @@ export const CARDS = [
     text: "Wikipedia calls the Warratyi shelter, first used about 49,000 years ago, the earliest evidence in Australia of stone-axe technology, though it gives no date for the axe itself. At Nauwalabila, a shelter in Kakadu, pieces of axes lie all through the deposit back to 30,000 years ago. The game puts no axe in anyone\u2019s hand, since it shows no one at work.",
     src: "Warratyi and Nauwalabila I, Wikipedia" },
   { id: "fire", group: "country", title: "Fire on the land", when: (c) => c.turns >= 10,
-    text: "Fire-stick farming, or cool burning, is the name for the way Aboriginal people regularly burn country with fire. An archaeologist coined the term in 1969. How old the practice is, nobody agrees. Pollen from Lake George has been read as burning 120,000 years ago. A study of charcoal from more than 220 places found no clear rise in fire when people arrived. So the band in the game lights a cooking fire and nothing more.",
+    text: "Fire-stick farming, or cool burning, is the name for the way Aboriginal people regularly burn country with fire. An archaeologist coined the term in 1969. How old the practice is, nobody agrees. Pollen from Lake George has been read as burning 120,000 years ago. A study of charcoal from more than 220 places found no clear rise in fire when people arrived. So that the band can burn country from the game\u2019s first season is the game\u2019s choice, not a finding.",
     src: "Fire-stick farming, Wikipedia" },
   { id: "rising", group: "country", title: "Land the sea takes", when: (c) => c.sea || c.drowned,
     text: "The shore of the game is not today\u2019s. About 21,000 years ago the sea stood lowest of all, 125 to 134 metres under today\u2019s. From about 16,500 years ago it rose fast. The plain to Tasmania and the plain to New Guinea both went under about 8,000 years ago. Leave the band for a generation or a thousand years and the game\u2019s shore moves with it. The Dreaming, on the map, has more on what people may remember of the sea coming in.",
@@ -178,7 +183,7 @@ export function catalogue() {
       continue;
     }
     const [group, hint] = WHERE[note.at] || ["country", ""];
-    const [title, text, src] = words(note, { hands: { people: 24, seasons: 1, now: true } });
+    const [title, text, src] = words(note, { hands: { people: 24, seasons: 1, now: true }, other: { km: 50 }, burnt: 1, frost: true });
     out.push({ id: note.at, group, title, text, src, hint });
   }
   for (const p of PLACES) if (p.pic) {

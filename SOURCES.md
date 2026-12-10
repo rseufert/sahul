@@ -262,8 +262,8 @@ holds the lines below. Read on 10 December 2026.
   thylacine.
 - **The dingo.** "The dingo reached Australia about 4,000 years ago."
   **Secondary:** "Prehistory of Australia", Wikipedia. The oldest dated
-  bones, about 3,300 years, are under "What is left out". The game tells
-  this and draws no dingo.
+  bones, about 3,300 years, are under "The dingo, the cold, burning and
+  far smoke" below. The game draws the dingo from 4,000 years ago.
 - **The chronicle** (`CHRONICLE` in `js/time.js`). Twelve dated entries,
   each told once when the years pass it, each with its source on the card.
   They draw on the entries above and on ones already in this file: the
@@ -1333,6 +1333,108 @@ The game's own: which card is shown when, and that there is one a season.
   tools or to the dingo. Those turn up in popular accounts, and the game
   does not repeat them.
 
+## The dingo, the cold, burning and far smoke
+
+Added on 10 December 2026.
+
+### The dingo
+
+- **Introduced "probably by Asian seafarers, about 4,000 years ago"; "the
+  earliest undisputed archaeological finding of the Dingo in Australia has
+  been dated to 3,250 years ago"; DNA studies "suggest that Dingoes may have
+  been in Australia for longer"; "never reached Tasmania".** Australian
+  Museum, "Dingo". <https://australian.museum/learn/animals/mammals/dingo/>
+- **Looks.** "a relatively broad head and erect ears"; "The 'standard' coat
+  colour is ginger with white feet"; "the tail is quite bushy"; shoulder
+  height 440 to 620 millimetres. Same page. The drawing follows these.
+- **Habits.** "Dingoes rarely bark. They howl, particularly at night"; "a
+  solitary hunter but will form larger packs when hunting bigger game";
+  "woodland and grassland areas that extend to the edge of forests"; "only
+  limited by access to viable water sources". Same page.
+- **With people.** The name "comes from the Dharug language"; Watkin Tench
+  wrote in 1789 that the dog was the people's only domestic animal and gave
+  the word; "They both hunt and sleep together." **Secondary:** "Dingo",
+  Wikipedia. <https://en.wikipedia.org/wiki/Dingo> The museum page says
+  nothing about dingoes and Aboriginal people.
+- **Not read word for word:** that pups were taken and raised, and that
+  dingoes were kept for warmth. A summary of the Wikipedia page says so, the
+  text itself was not reached, and the game does not say it.
+- **The game's own:** a dingo is drawn at about half the camps on the
+  mainland where the year's rain is under 1,500 millimetres, from 4,000
+  years ago, with one by the fire and two further off. That one keeps to
+  the fire is a guess from "hunt and sleep together". It has no part in the
+  hunt and cannot be speared. No dingo is drawn in New Guinea or Tasmania.
+  The game plays no howl.
+
+### The cold on foot
+
+- **At least 9 °C cooler in the interior, 45,000 to 16,000 years ago.**
+  Miller, Magee and Jull 1997, above.
+- **"In mainland Australia only a very small area in the vicinity of Mount
+  Kosciuszko was glaciated, whereas in Tasmania glaciation was more
+  widespread"; "Local ice caps existed in the highest mountains of the
+  island of New Guinea", where it was "5 to 6 °C colder than at present".**
+  **Secondary:** "Last Glacial Period", Wikipedia.
+  <https://en.wikipedia.org/wiki/Last_Glacial_Period>
+- **The Kosciuszko ice "peaked about 20,000 years ago"; "There is some
+  disagreement as to exactly how widespread Pleistocene glaciation was on
+  the main range".** **Secondary:** "Kosciuszko National Park", Wikipedia.
+  <https://en.wikipedia.org/wiki/Kosciuszko_National_Park>
+- **"shifting sand dunes covered half the continent".** "Last Glacial
+  Maximum", Wikipedia, above.
+- **Dunes today: "north-south oriented", "static, held in position by
+  vegetation", 3 metres high in the west of the Simpson Desert to about 30
+  in the east.** **Secondary:** "Simpson Desert", Wikipedia.
+  <https://en.wikipedia.org/wiki/Simpson_Desert> The page gives the dunes no
+  age.
+- **The game's own:** the air at a place (`airAt` in `js/weather.js`) is a
+  rough reckoning from latitude, height, distance from the sea and season.
+  It is not a record of any place. Nine degrees are taken off until 16,000
+  years ago, easing to none by 10,000; the easing is invented. Frost is
+  drawn when first light falls to freezing, and snow when the day's mean
+  falls to 1 °C. Bare sand ridges about 11 metres high, running north and
+  south, are drawn on plains with under 190 millimetres of the game's rain
+  while that rain is under four-fifths of today's, which is from about
+  27,000 to about 12,000 years ago. Where and when dunes really moved was
+  not read. No glacier or ice cap is drawn.
+
+### Burning country
+
+- **"Fire-stick farming, also known as cool burning, is a cultural burning
+  practice"; coined "by Australian archaeologist Rhys Jones in 1969".
+  Purposes: "to facilitate hunting, to change the composition of plant and
+  animal species in an area", "weed control, hazard reduction, and increase
+  of biodiversity". It "had the long-term effect of turning dry forest into
+  savanna", "increasing the populations of grass-eating animals such as
+  kangaroos".** **Secondary:** "Fire-stick farming", Wikipedia, above.
+- **Its age is disputed.** Pollen from Lake George read as burning "around
+  120,000 years ago"; a 2010 study of charcoal from "more than 220 sites"
+  found that people's arrival "did not result in significantly greater fire
+  activity across the continent"; one writer held that it "had little
+  impact on the environment". Same page.
+- **Words for it: "gandyi ngurrawa in the Dharug language" and "djandak wi
+  in the Djadjawurrung language".** Same page.
+- **After 1788: "slowly eradicated"; "An early result of the disruption of
+  cool burning was the devastating Black Thursday bushfires in February
+  1851"; "it has been reintroduced to some Aboriginal groups".** Same page.
+- **Not on the pages read:** the season or weather in which burns were lit,
+  that burning made travel easier, and any age for the practice in
+  Australia. "Cultural burning", Wikipedia, was read and gives none of
+  these. <https://en.wikipedia.org/wiki/Cultural_burning>
+- **The game's own:** that the band can burn from the first season; that it
+  can burn only where the year's rain is between 250 and 1,600 millimetres,
+  only outside the wetter half of the year, and not again for two years;
+  that the ground is black for a season and green for a year; and that new
+  growth adds to the season's food at that camp. The sources say burning
+  helped hunting and raised the numbers of grass-eaters over a long time.
+  They give no figure and no one-year effect.
+
+### Smoke of other bands
+
+- The far smoke on foot marks another band within about 55 kilometres. The
+  placing of the bands is the game's own (see "Other bands, kin, shell and
+  ochre"). No person, camp or shelter of another band is drawn.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
@@ -1344,10 +1446,14 @@ The game's own: which card is shown when, and that there is one a season.
 - **Other megafauna.** Zygomaturus and Genyornis are drawn. Zygomaturus has
   a dated find at these lakes some 12,000 years after the game begins, so
   the animal was here throughout. Genyornis is inside its dated record.
-- **Dogs.** There is no dingo at the camp. The oldest dingo bones in
-  Australia, from the Madura Caves, are dated to between 3,348 and 3,081
-  years ago. **Secondary:** "Dingo", Wikipedia.
-  <https://en.wikipedia.org/wiki/Dingo>
+- **Dogs before 4,000 years ago.** There is no dingo at the camp until
+  then. The oldest dingo bones in Australia, from the Madura Caves, are
+  dated to between 3,348 and 3,081 years ago. **Secondary:** "Dingo",
+  Wikipedia. <https://en.wikipedia.org/wiki/Dingo>
+- **Glaciers.** None is drawn. See the section before this one.
+- **How plants changed.** Trees and grass on foot follow the game's rain,
+  which thins towards the coldest years. No pollen record was read for any
+  place, so no claim is made about which plants grew where.
 - **Dreaming stories.** The game tells none and invents none. See "The
   Dreaming" above for what it does say and where each line comes from.
 - **What the nations at Lake Mungo tell.** The Paakantyi, Mutthi Mutthi and

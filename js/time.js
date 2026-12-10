@@ -36,6 +36,12 @@ function along(line, year) {
 
 export const seaAt = (year) => Math.round(along(SEA, year));
 export const rainAt = (year) => Math.round(along(RAIN, year) * 50) / 50;
+// How many degrees colder the air is than in later times: at least 9 from
+// 45,000 to 16,000 years ago (Miller, Magee and Jull 1997, for the dry
+// interior). The easing to nothing by 10,000 is the game's own.
+export const coolAt = (year) => (year >= 16000 ? 9 : year <= 10000 ? 0 : Math.round(9 * (year - 10000) / 6000));
+export const DINGO = 4000;        // years ago: the dingo is on the mainland from now
+
 // The Willandra Lakes: full of deep fresh water until 19,000 years ago.
 export const lakesAt = (year) => year > 19000;
 
@@ -100,7 +106,7 @@ export const CHRONICLE = [
     text: "Wikipedia says the sea settled near where it is today about 6,500 years ago, and that between 8,000 and 6,000 years ago thousands of islands were made around the coast. New ways of living grew up on the new coasts. In western Victoria, traps for fish and eels with channels up to three kilometres long were in use from about 6,500 years ago.",
     src: "Prehistory of Australia, Wikipedia" },
   { year: 4000, id: "dingo", title: "The dingo, and the last thylacines of the mainland",
-    text: "Wikipedia says the dingo reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. The thylacine died out on the mainland and in New Guinea between about 3,600 and 3,200 years ago, and the Tasmanian devil with it. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s. The game draws no dingo.",
+    text: "Wikipedia says the dingo reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. The thylacine died out on the mainland and in New Guinea between about 3,600 and 3,200 years ago, and the Tasmanian devil with it. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s.",
     src: "Prehistory of Australia, Thylacine and Dingo, Wikipedia" }
 ];
 

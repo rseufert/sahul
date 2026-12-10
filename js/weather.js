@@ -11,6 +11,17 @@ function rng(seed) {
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
 
+// The air at a place in a season, in degrees Celsius, as it is in later
+// times: the mean of the day, and first light. It is the game's own rough
+// reckoning from how far south a place is, how high, how far inland and the
+// time of year. It is not a record of any place.
+export function airAt(lat, high, season, coastKm) {
+  const south = Math.max(0, -lat - 12), year = 28 - 0.55 * south - Math.max(0, high) * 0.0065;
+  const swing = Math.min(8, 1 + 0.24 * south) * [1, 0, -1, 0][season];
+  const day = year + swing;
+  return { day, dawn: day - (coastKm > 150 ? 7 : 5) };
+}
+
 // How wet a season is at a place, 0 to 1. Seasons run summer, autumn,
 // winter, spring. Rain is the year's, in millimetres.
 export function wetness(rain, lat, season) {

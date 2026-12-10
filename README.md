@@ -143,8 +143,17 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     through published figures; what happens to the band is the game's own
     rule, and both are labelled so.
 
-Not built yet: people's use of fire, colder air and changing plants on
-foot, a dingo, and other bands seen on foot.
+20. **Burning, the cold, the dingo and far smoke.** The band can burn the
+    country around its camp outside the wet time of year: the ground is
+    black, then green, and new growth brings more game for a year. On foot
+    the cold of the early years shows as frost at first light, snow on
+    high country, and bare ridges of sand in dry country in the coldest
+    years. A dingo is by the fire on the mainland from 4,000 years ago.
+    Camped near another band, its smoke stands on the skyline. What is
+    sourced and what is the game's own is set out in `SOURCES.md`.
+
+Not built yet: glaciers, plants that change by anything but the game's
+rain, and the people of other bands seen on foot.
 
 Dated things the game tells, each in `SOURCES.md`:
 

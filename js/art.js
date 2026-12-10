@@ -314,6 +314,26 @@ export function thylacine() {
   return pair(draw(false), draw(true));
 }
 
+// A dingo: ginger with white feet, ears up, a bushy tail.
+export function dingo() {
+  const draw = (step) => sheet(40, 24, (g) => {
+    const c = "#c8853e", d = "#a86a2c", pale = "#efe6d2";
+    line(g, 3, 9, 11, 12, 3.4, c);                             // bushy tail
+    line(g, 2.5, 8.5, 4, 9.5, 2.6, pale);                      // its pale tip
+    blob(g, 19, 12, 9, 4.2, c);                                // body
+    blob(g, 20, 14.5, 6, 2, pale);                             // pale underneath
+    blob(g, 30.5, 8.5, 3.9, 3.3, c);                           // broad head
+    line(g, 32, 9.6, 37, 10.4, 2, c);                          // tapered muzzle
+    line(g, 36.5, 10.2, 37.2, 10.3, 1.2, "#2a1c12");           // nose
+    line(g, 28.6, 6, 28, 2.4, 1.8, d); line(g, 31, 5.6, 31.6, 2.2, 1.8, d);   // ears up
+    const a = step ? 2 : 0;
+    line(g, 13, 15, 12 - a, 21, 1.8, d); line(g, 16, 15, 17 + a, 21, 1.8, d);
+    line(g, 24, 15, 23 + a, 21, 1.8, d); line(g, 27, 15, 28 - a, 21, 1.8, d);
+    for (const x of [12 - a, 17 + a, 23 + a, 28 - a]) line(g, x, 21, x, 22.5, 1.9, pale);   // white feet
+  });
+  return pair(draw(false), draw(true));
+}
+
 // Thylacoleo: a heavy meat-eater, deep in the chest and thick in the forelimb.
 export function thylacoleo() {
   const draw = (step) => sheet(46, 26, (g) => {

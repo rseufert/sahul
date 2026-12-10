@@ -85,6 +85,7 @@ export function createMap(canvas, land, state, onPick) {
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
   let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
+  let burnt = [];                            // country the band has burnt, as cells: { x, y, age } in seasons
   let sites = [];                            // landmarks, as cells: { x, y, found }
   let tracks = [];                           // its walks from camp to camp, as line ends
   let pulse = 0;
@@ -233,6 +234,12 @@ export function createMap(canvas, land, state, onPick) {
       g.fillRect(sx(x + ((h * 13) % 1)) - long / 2, sy(y + ((h * 29) % 1)), long, thick);
     }
     g.globalAlpha = 1;
+
+    // Burnt country: black at first, then green with new growth.
+    for (const p of burnt) {
+      g.fillStyle = p.age < 1 ? "rgba(30, 22, 18, 0.72)" : "rgba(126, 182, 84, 0.6)";
+      g.fillRect(sx(p.x - 1), sy(p.y - 1), sx(p.x + 2) - sx(p.x - 1), sy(p.y + 2) - sy(p.y - 1));
+    }
 
     // The band's tracks, camp to camp: faint, in the red of the hands.
     if (tracks.length) {
@@ -420,6 +427,7 @@ export function createMap(canvas, land, state, onPick) {
       }
     },
     set others(list) { others = list; },
+    set burnt(list) { burnt = list; },
     // The world has changed: a new land, painted afresh.
     set land(next) { land = next; paint(); },
     get coast() { return coast; },

@@ -223,6 +223,26 @@ export function pathTo(found, target) {
 
 export const nextSeason = (state) => (state.season + 1) % 4;
 
+// Burning country. The band can burn the grass and woodland around its camp
+// outside the wet time of year, and not again until it has grown back. For
+// a year after, new growth brings more game to that camp. Both rules are
+// the game's own: see SOURCES.md for what is known of the practice.
+export function canBurn(state, land) {
+  if (state.over) return false;
+  const i = state.y * W + state.x, r = land.rain[i], lit = state.burnt ? state.burnt[i] : undefined;
+  return r >= 250 && r <= 1600 && share(latOf(state.y), state.season) < 0.5 && (lit === undefined || state.turns - lit > 8);
+}
+export function burn(state, land) {
+  if (!canBurn(state, land)) return [];
+  if (!state.burnt) state.burnt = {};
+  state.burnt[state.y * W + state.x] = state.turns;
+  if (!state.did) state.did = {};
+  state.did.burnt = 1;
+  return ["The band burns the country around the camp. The ground is black. In the game, new growth will bring more game here for a year."];
+}
+// 1 where a burn of the last year has come up green.
+export const green = (state, cell) => { const lit = state.burnt ? state.burnt[cell] : undefined; return lit !== undefined && state.turns - lit >= 1 && state.turns - lit <= 4 ? 1 : 0; };
+
 // Spend the coming season at a cell. Returns the words for what happened.
 export function camp(state, land, target, found, random = Math.random) {
   if (state.over) return [];
@@ -269,13 +289,15 @@ export function camp(state, land, target, found, random = Math.random) {
   // what was brought in from the hunt on foot last season.
   const food = foodAt(land, state.x, state.y, state.season), long = stayed(state, at);
   const worn = Math.min(3, Math.max(0, long - 1)), fed = Math.min(2, state.meat || 0);
-  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed;      // two bands on one water
+  const grown = green(state, at);
+  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown;      // two bands on one water
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
   state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0, guest: guest ? 1 : 0 };
   let hard = 0;
   if (guest) told.push("Two bands are on one water, and there is less for each.");
+  if (grown) told.push("New growth on the ground the band burnt has brought grass-eaters to it.");
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
@@ -388,7 +410,7 @@ export function generation(state, land, random = Math.random, was) {
   if (state.over) return out;
   const told = out.told, before = state.people, season = state.season;
   fold(state);
-  state.turns += GEN; state.year -= GEN / 4; state.meat = 0;
+  state.turns += GEN; state.year -= GEN / 4; state.meat = 0; state.burnt = {};
   let x = state.x, y = state.y;
   const from = y * W + x, dry = (i) => !land.ocean[i] && land.kind[i] !== LAKE;
   const km = (i) => Math.round(Math.hypot(i % W - x, ((i / W) | 0) - y) * CELL_KM / 10) * 10;
@@ -715,7 +737,8 @@ export function save(state) {
     meat: state.meat || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died,
     kin: state.kin || {}, shell: state.shell, ochre: state.ochre, did: state.did || {},
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
-    past: state.past, ended: state.ended ? 1 : 0 })); }
+    past: state.past, ended: state.ended ? 1 : 0,
+    burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -771,7 +794,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -788,6 +811,10 @@ export function load() {
       ? { seasons: t.seasons, good: t.good, dry: t.dry, lean: t.lean, most: t.most, least: t.least }
       : { seasons: 0, good: 0, dry: 0, lean: 0, most: state.people, least: state.people };
     if (d.ended === 1) state.ended = 1;
+    state.burnt = {};
+    if (Array.isArray(d.burnt) && d.burnt.length % 2 === 0 && d.burnt.length <= 400) {
+      for (let k = 0; k < d.burnt.length; k += 2) if (cellOk(d.burnt[k]) && whole(d.burnt[k + 1], 0, 1e7)) state.burnt[d.burnt[k]] = d.burnt[k + 1];
+    }
     state.shell = whole(d.shell, 0, W * H - 1) ? d.shell : -1;
     state.ochre = d.ochre === 0 ? 0 : 1;
     const c = census(state);

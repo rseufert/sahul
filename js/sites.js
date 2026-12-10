@@ -2,7 +2,7 @@
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
 import { W, latOf, lonOf, xOf, yOf } from "./land.js";
-import { about } from "./time.js";
+import { about, DINGO } from "./time.js";
 
 export const SITES = [
   {
@@ -285,6 +285,9 @@ export function livingAt(rain, lat, lon, seed, place) {
   // Mostly Queensland, in woodland beside fresh water.
   if (fresh && lon > 138 && lat > -29.5 && lat < -15 && rain > 400 && rain < 1600 && seed % 3 === 2 && about("quinkana", at.year, seed)) beasts.push("quinkana");
 
+  // The dingo: most of the mainland, in woodland and grass up to the edge of forest. Never Tasmania.
+  if (mainland && at.year !== undefined && at.year <= DINGO && rain < 1500 && seed % 2 === 0) beasts.push("dingo");
+
   let crow = null;
   if (mainland) {
     crow = rain < 300 && lon < 141 ? "little"                       // the dry west and centre
@@ -328,3 +331,22 @@ export function siteAt(x, y) {
   }
   return null;
 }
+
+GENERAL.push(
+  { at: "dingo", title: "Dingo",
+    text: "A dingo: ginger with white feet, ears up, a bushy tail, up to 62 centimetres at the shoulder. The Australian Museum says dingoes were brought here about 4,000 years ago, probably by seafarers from Asia, and never reached Tasmania; the oldest find nobody disputes is 3,250 years old. They rarely bark. They howl, mostly at night. A dingo hunts alone and joins a pack for bigger game. An officer wrote in 1789 that the dog was the only domestic animal of the people at Sydney, and gave their word for it: dingo, from the Dharug language. Wikipedia says dingoes and people hunt and sleep together. Its colours here follow the museum; the one by the fire is the game\u2019s guess at that.",
+    src: "Australian Museum, \u201cDingo\u201d; Dingo, Wikipedia" },
+  { at: "othersmoke", title: "Smoke of another band",
+    text: (spot) => "Smoke from another band\u2019s fire" + (spot.other ? ", about " + spot.other.km + " kilometres off" : "") + ". The game puts other bands at lasting water and gives them no names, because no one knows who camped where in these years. It draws no one there. The band is near enough that the two will meet this season.",
+    src: "The placing of the bands is the game\u2019s own; Band society, Wikipedia" },
+  { at: "burnt", title: "Burnt country",
+    text: (spot) => (spot.burnt === 1 ? "The band has burnt this country, and the ground is black." : "The country the band burnt has come up in new growth.")
+      + " Burning of this kind has been called fire-stick farming since an archaeologist coined the term in 1969, and cool burning and cultural burning since. Wikipedia gives its purposes as to help hunting, to change which plants and animals live in a place, to keep down weeds and to lessen the danger of big fires. Over a long time it turned dry forest into savanna and raised the numbers of grass-eaters such as kangaroos. How old the practice is, nobody agrees, so that the band can burn from the game\u2019s first season is the game\u2019s choice. So is what a burn does in the game.",
+    src: "Fire-stick farming, Wikipedia" },
+  { at: "cold", title: "The cold",
+    text: (spot) => "Emu eggshell from the dry interior shows the air there was at least 9 degrees cooler, on average, between 45,000 and 16,000 years ago than it has been since. "
+      + (spot.snow ? "The snow here is the game\u2019s own rough reckoning of that. " : spot.frost ? "Frost at first light here is the game\u2019s own rough reckoning of that. " : "")
+      + (spot.dunes ? "Wikipedia says shifting sand dunes covered half the continent in the coldest years, and the bare ridges here are the game\u2019s mark for them. " : "")
+      + "On the mainland only a very small area near Mount Kosciuszko held glaciers, at their peak about 20,000 years ago. In Tasmania the ice was more widespread, and the highest mountains of New Guinea had ice caps. The game draws no glacier.",
+    src: "Miller, Magee and Jull 1997; Last Glacial Period, Last Glacial Maximum and Kosciuszko National Park, Wikipedia" }
+);
