@@ -16,7 +16,7 @@ export const ENDS = 250;          // years ago: the game stops when ships come f
 //   5,000: about 3 metres below (Past sea level, Wikipedia).
 //   2,500 on: as today (Lambeck 2014).
 const SEA = [[45000, -65], [31000, -82], [29000, -122], [21000, -134], [16500, -120], [14500, -104],
-  [14000, -84], [8200, -20], [6500, -5], [5000, -3], [2500, 0], [0, 0]];
+  [14000, -84], [8200, -20], [6700, -4], [4200, -1], [2500, 0], [0, 0]];
 
 // How much rain falls, against the game's own pattern at the start. The
 // sources say the land grew drier into the coldest years and wetter after;
@@ -98,8 +98,8 @@ export const CHRONICLE = [
     text: "Mud from the sea floor off the south-west keeps a record of the land beside it. In it, the spores of a fungus that grows on the dung of large plant-eating animals fall away between 45,000 and 43,100 years ago. The people who read it say that rules out a change of climate and points to people. It is one record from one region, and others call the cause contentious.",
     src: "van der Kaars and others 2017, Nature Communications 8, abstract; Cohen and others 2011, abstract" },
   { year: 40000, id: "gone", title: "The big animals are gone",
-    text: "Wikipedia says this land lost more than nine in ten of its largest animals between about 50,000 and 40,000 years ago. One study put it at about 46,000 years ago for all of them at once, and that was disputed. When Genyornis went is called an open question. In the game they have thinned out since its start and are gone from now on, but for two: Zygomaturus, which a bone by the Willandra Lakes puts as late as 33,000 years ago, and the thylacine.",
-    src: "Thylacine and Australian megafauna, Wikipedia; Westaway, Olley and Grün 2017" },
+    text: "A study of 2010 says this land had lost more than nine in ten of its larger animals by about 40,000 years ago. Another put it at about 46,000 years ago for all of them at once, and that was disputed. The study of its eggshell puts the end of Genyornis near 47,000. In the game they have thinned out since its start and are gone from now on, but for two: Zygomaturus, which a bone by the Willandra Lakes puts as late as 33,000 years ago, and the thylacine.",
+    src: "Prideaux and others 2010, PNAS 107(51), abstract; Roberts and others 2001, Science 292, abstract; Wroe and others 2013, PNAS 110(22); Thylacine and Australian megafauna, Wikipedia; Westaway, Olley and Grün 2017" },
   { year: 36900, id: "budjbim", title: "Budj Bim erupts",
     text: "In the south-east a volcano pours out lava. Rock from the eruption is dated to 36,900 years ago, give or take 3,100. Budj Bim is a Gunditjmara Ancestral Being, and Gunditjmara people say their story is bound up with the eruption. The Dreaming, on the map, has what they and the people who dated it have said.",
     src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope" },
@@ -116,8 +116,8 @@ export const CHRONICLE = [
     text: "About 20,000 years ago people crossed wet clay near Lake Mungo and left their footprints in it. The Dreaming, on the map, has what has been said of them.",
     src: "Australian Museum, “Mungo footprint mould”" },
   { year: 19000, id: "lakesdry", title: "The Willandra Lakes dry",
-    text: "The Willandra Lakes held deep, fairly fresh water between 50,000 and 19,000 years ago, and then, through years of rising and falling, they dried. Wikipedia’s page on Lake Mungo says the creek that fed them stopped running about 14,000 years ago, and that the lake has been dry for some 20,000 years. In the game the lakes are dry from now on. About now, too, the world begins to warm and the sea to rise.",
-    src: "Willandra Lakes Region, Lake Mungo and Prehistory of Australia, Wikipedia" },
+    text: "The Willandra Lakes held deep, fairly fresh water between 50,000 and 19,000 years ago, and then, through years of rising and falling, they dried. A study of 2015 found Lake Mungo still filling and drying by turns about 21,800 years ago, and dry since about 14,000, when the creek that fed the lakes stopped running. In the game the lakes are dry from now on, which is early by that study. About now, too, the world begins to warm and the sea to rise.",
+    src: "Fitzsimmons and others 2015, PLOS ONE 10(6); Willandra Lakes Region, Lake Mungo and Prehistory of Australia, Wikipedia" },
   { year: 14500, id: "pulse", title: "The sea comes in",
     text: "From about 16,500 to 8,200 years ago the sea rises about 12 metres in every thousand years. It is fastest from 14,500 to 14,000 years ago, at 40 millimetres a year or more: four metres in a hundred years. On flat country the shore moves a long way in one lifetime. The Dreaming, on the map, has what two researchers say people may remember of it.",
     src: "Lambeck and others 2014, PNAS 111, abstract; Nunn and Reid 2015" },
@@ -128,8 +128,8 @@ export const CHRONICLE = [
     text: "In the highlands of New Guinea people dig ditches to drain a swamp for gardens, at the place now called Kuk. By 6,900 to 6,400 years ago they are growing bananas and sugar cane there. Wikipedia calls it one of the earliest places known for the beginning of farming. The game\u2019s band plants nothing.",
     src: "Kuk Swamp, Wikipedia" },
   { year: 8000, id: "cut", title: "Tasmania and New Guinea are cut off",
-    text: "Wikipedia says the sea flooded the plain to Tasmania about 8,000 years ago, after reaching in from the west from about 11,800, and that Torres Strait was last flooded about 8,000 years ago. Another of its pages has Tasmania cut off some 14,000 years ago. It says the people of Tasmania were isolated from the mainland from then. In the game each plain goes under when the game’s sea reaches the game’s heights, which may be earlier or later than this.",
-    src: "Bass Strait, Cape York Peninsula and Prehistory of Australia, Wikipedia" },
+    text: "The dates given for the plain to Tasmania going under differ. A study of 2023 estimates that the land bridge was finally under water about 11,960 years ago. Wikipedia says about 8,000 years ago on one page, after the sea reached in from the west from about 11,800, and some 14,000 on another. It says Torres Strait was last flooded about 8,000 years ago, and that the people of Tasmania were isolated from the mainland from then. In the game each plain goes under when the game’s sea reaches the game’s heights, which may be earlier or later than this.",
+    src: "Hamacher and others 2023, Journal of Archaeological Science 159, abstract; Bass Strait, Cape York Peninsula and Prehistory of Australia, Wikipedia" },
   { year: 6500, id: "settles", title: "The sea settles",
     text: "Wikipedia says the sea settled near where it is today about 6,500 years ago, and that between 8,000 and 6,000 years ago thousands of islands were made around the coast. New ways of living grew up on the new coasts. In western Victoria, traps for fish and eels with channels up to three kilometres long were in use from about 6,500 years ago.",
     src: "Prehistory of Australia, Wikipedia" },
@@ -137,8 +137,8 @@ export const CHRONICLE = [
     text: "Records show the spear-thrower in use in Australia from about 5,000 years ago. It works as a longer arm, and a spear leaves it with more speed and force. From now the band on the mainland throws with one, and its spears fly further. How much further is the game’s guess.",
     src: "Woomera (spear-thrower) and Spear-thrower, Wikipedia" },
   { year: 4000, id: "dingo", title: "The dingo, and the last thylacines of the mainland",
-    text: "Wikipedia says the dingo reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. The thylacine died out on the mainland and in New Guinea between about 3,600 and 3,200 years ago, and the Tasmanian devil with it. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s.",
-    src: "Prehistory of Australia, Thylacine and Dingo, Wikipedia" },
+    text: "The dingo is said to have reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. A study of 2018 estimates that the thylacine and the Tasmanian devil both died out on the mainland about 3,200 years ago. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s.",
+    src: "Australian Museum, “Dingo”; White and others 2018, Biology Letters 14(1), abstract; Prowse and others 2014, Ecology 95(3), abstract; Department of Natural Resources and Environment Tasmania, “Tasmanian Tiger”; Thylacine and Dingo, Wikipedia" },
   { year: 1000, id: "didj", title: "The didgeridoo",
     text: "In the far north a branch hollowed by termites is cut and cleaned and played. Its age is not agreed: the page read says at least 1,000 years in one place and less than 1,000 in another, from the dating of rock paintings. The game shows one at camps in Arnhem Land and Kakadu from now, and gives it no sound.",
     src: "Didgeridoo, Wikipedia" },

@@ -4,7 +4,6 @@ Every fact the game states about people, places and animals is listed here
 with where it comes from. If a thing has no entry, it does not go in the
 game. Entries marked **secondary** rest on an encyclopedia or a news piece
 and should be replaced by the primary work when someone has read it.
-
 ## The land
 
 - **Heights and depths.** Terrarium terrain tiles from the AWS Open Data
@@ -22,6 +21,13 @@ and should be replaced by the primary work when someone has read it.
   2012, *Nature* 491; both as cited in Kuijjer and others (preprint,
   University of Southampton) and Williams and others 2018, *Quaternary
   Science Reviews* 182: 144.
+  Sought directly 10 December 2026: the abstract of Grant and others 2012
+  ("Rapid coupling between ice volume and polar temperature over the past
+  150,000 years", <https://doi.org/10.1038/nature11593>, read in the Europe
+  PMC record for PubMed 23151478) gives no level for 50,000 years ago.
+  Siddall and others 2008 (<https://doi.org/10.1029/2007RG000226>) could
+  not be read: two repository copies refused automated reading (403). So
+  the figures above still rest on the two citing papers.
 - **Lake Carpentaria and the land bridges.** Not drawn by hand. They follow
   from the heights and the sea level: a hollow on the shelf that the lowered
   sea cannot reach is drawn as a lake, filled to its rim. That is the most
@@ -44,37 +50,126 @@ and should be replaced by the primary work when someone has read it.
   Bowler, Johnston, Olley, Prescott, Roberts, Shawcross and Spooner 2003,
   "New ages for human occupation and climatic change at Lake Mungo,
   Australia", *Nature* 421: 837–840. <https://doi.org/10.1038/nature01383>
-- **Most occupation between 45,000 and 42,000 years ago.** University of
-  Adelaide news release on the same paper, 2003.
+  "Stratigraphic evidence indicates fluctuations between lake-full and
+  drier conditions from 50 to 40 kyr ago" (read abstract, in the Europe PMC
+  record for PubMed 12594511, 10 December 2026). The abstract also gives
+  the burials as 40 thousand years old, give or take 2, people present by
+  50 to 46 thousand years ago, and sustained aridity between 40 and 30
+  thousand years ago. It rests on 25 optical ages.
+- **Most occupation between 45,000 and 42,000 years ago.** **Secondary:**
+  University of Adelaide news release on the same paper, 2003.
   <https://www.adelaide.edu.au/news/news472.html> Not used in the game's
   text. The game begins at the start of that span.
+  Primary sought 10 December 2026: the abstract of Bowler and others 2003
+  does not say when most occupation was, the full text was not readable,
+  and the release's address now opens a news index, not the release.
 - **When the game is set, and how early people were here.** The game begins
   45,000 years ago. It first began at 42,000; the date was moved back on
   10 December 2026 so that it sits inside the firm record for people at
   this lake (50,000 to 46,000 years, above) and inside the dated record of
   Genyornis. Older claims are reported on the About page and not built on:
-  - Madjedbebe, on the country of the Mirarr people: "Human occupation of
-    northern Australia by 65,000 years ago", Clarkson and others 2017,
-    *Nature* 547: 306-310, doi:10.1038/nature22968, as described by its
-    authors in *The Conversation*, 19 July 2017.
+  - Madjedbebe, on the country of the Mirarr people: Clarkson, Jacobs,
+    Marwick, Fullagar, Wallis, Smith, Roberts and others 2017, "Human
+    occupation of northern Australia by 65,000 years ago", *Nature* 547:
+    306-310. <https://doi.org/10.1038/nature22968> "Human occupation began
+    around 65,000 years ago" (read abstract, in the Europe PMC record for
+    PubMed 28726833, 10 December 2026). The abstract names grinding stones
+    and ground ochres among the finds and gives no uncertainty.
+    Also: the authors in *The Conversation*, 19 July 2017.
     <https://theconversation.com/buried-tools-and-pigments-tell-a-new-history-of-humans-in-australia-for-65-000-years-81021>
-  - **Secondary:** that the 65,000 date has been questioned (O'Connell and
-    others 2018 among them), that about 50,000 years has been widely
-    accepted since the 1990s, and the uncertainty of about 6,000 years:
-    "Madjedbebe", Wikipedia. <https://en.wikipedia.org/wiki/Madjedbebe>
-  - **Secondary:** Thorne and others 1999 dating one of the Mungo burials to
-    62,000 years, give or take 6,000, and the 2003 agreement on about
-    40,000: "Lake Mungo remains", Wikipedia.
+  - That the 65,000 date has been questioned, and its uncertainty of about
+    6,000 years: O'Connell, Allen, Williams, Williams, Turney, Spooner,
+    Kamminga, Brown and Cooper 2018, "When did Homo sapiens first reach
+    Southeast Asia and Sahul?", *Proceedings of the National Academy of
+    Sciences* 115 (34): 8482-8490. <https://doi.org/10.1073/pnas.1808385115>
+    "We find that an age estimate of >50 ka for this site is unlikely to be
+    valid." (read full text, all but its last pages, at
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744/>, 10 December 2026).
+    The paper gives the published age as 65.0 thousand years with
+    uncertainties of 3.7 and 5.7 thousand; the game's 6,000 is the larger,
+    rounded. It argues the deposit was disturbed, most of all by termites.
+    Also: "Madjedbebe", Wikipedia. <https://en.wikipedia.org/wiki/Madjedbebe>
+  - **Secondary:** that about 50,000 years has been widely accepted since
+    the 1990s: "Madjedbebe", Wikipedia.
+    <https://en.wikipedia.org/wiki/Madjedbebe>
+    Primary sought 10 December 2026: Wikipedia's sentence has no footnote
+    for this; O'Connell and others 2018 put first arrival at "around 48–50
+    ka" but do not say since when that has been accepted.
+  - Thorne and others 1999 dating one of the Mungo burials to 62,000 years,
+    give or take 6,000: Thorne, Grün, Mortimer, Spooner, Simpson,
+    McCulloch, Taylor and Curnoe 1999, "Australia's oldest human remains:
+    age of the Lake Mungo 3 skeleton", *Journal of Human Evolution* 36 (6):
+    591-612. <https://doi.org/10.1006/jhev.1999.0305> "yielding
+    62,000+/-6000 years" (read abstract only, in the Europe PMC record for
+    PubMed 10330330, 10 December 2026). The 2003 agreement on about 40,000:
+    Bowler and others 2003, above, "both burials occurred at 40 +/- 2 kyr
+    ago" (read abstract only, same day).
+    Also: "Lake Mungo remains", Wikipedia.
     <https://en.wikipedia.org/wiki/Lake_Mungo_remains>
 - **About 15 metres deep and about 200 square kilometres; the dune (lunette)
   on the eastern side; fireplaces along the old shoreline; freshwater
   mussels, fish, emus and marsupials eaten; fish ear-bones (otoliths) in the
-  hearths.** **Secondary:** "Lake Mungo", Wikipedia.
-  <https://en.wikipedia.org/wiki/Lake_Mungo>
+  hearths.** This entry now rests on four things:
+  - The lunette on the eastern side, the fireplaces, and fish and
+    marsupials eaten: Stern 2015, "The Archaeology of the Willandra: Its
+    empirical structure and narrative potential", chapter 13 in McGrath and
+    Jebb (editors), *Long History, Deep Time: Deepening Histories of
+    Place*, ANU Press. <https://doi.org/10.22459/LHDT.05.2015>
+    <https://press-files.anu.edu.au/downloads/press/p319821/html/ch13.xhtml>
+    "50 per cent of the features recorded in the study area are hearths"
+    (read full text, 10 December 2026). The study area is the central part
+    of the Mungo lunette. The chapter puts each lake's lunette on its
+    eastern margin, and tells of hearths that hold only fish bones, of
+    bones of medium and large macropods, and of the cooking of a bettong
+    and of an emu egg.
+  - Fireplaces on the shoreline dune, and fish ear-bones with them:
+    Fitzsimmons, Stern, Murray-Wallace, Truscott and Pop 2015, "The Mungo
+    Mega-Lake Event, Semi-Arid Australia: Non-Linear Descent into the Last
+    Ice Age, Implications for Human Behaviour", *PLOS ONE* 10 (6):
+    e0127008. <https://doi.org/10.1371/journal.pone.0127008> "clusters of
+    burned and fragmented animal bones and fish otoliths" (read full text,
+    all but its last pages, at
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC4470511/>, 10 December 2026).
+    It calls the dune a shoreline lunette and tells of baked sediment
+    hearths on it.
+  - Fish ear-bones from hearths, about 19,000 years old: Long, Stern,
+    Williams, Kinsley, Wood, Sporcic, Smith, Fallon, Kokkonen, Moffat and
+    one more 2014, "Fish otolith geochemistry, environmental conditions and
+    human occupation at Lake Mungo, Australia", *Quaternary Science
+    Reviews* 88: 82-95. <https://doi.org/10.1016/j.quascirev.2014.01.012>
+    "from hearths directly associated with human activity" (read abstract
+    only, at
+    <https://openresearch-repository.anu.edu.au/items/9ee7de16-a576-46cb-933b-f95aeeb28851>,
+    10 December 2026; volume and pages are from Wikipedia's footnote). The
+    abstract dates them to within 240 years of 19,350 years ago, and
+    suggests the drying lake drew people to take fish made sluggish by want
+    of oxygen in saltier water.
+  - **Secondary:** the depth of about 15 metres, the area of about 200
+    square kilometres, and freshwater mussels and emus among the foods:
+    "Lake Mungo", Wikipedia. <https://en.wikipedia.org/wiki/Lake_Mungo>
+    Primary sought 10 December 2026: Wikipedia takes depth and area from
+    visitmungo.com.au, which now redirects to the NSW National Parks page
+    for the park, and that page gives neither; no paper read gives them.
+    For the foods Wikipedia cites a paper on grazing in reserves (Mills and
+    others 2020), not read. Stern 2015 has an emu egg cooked, not emus
+    eaten, and mentions shell tools but no mussels as food.
 - **Lunettes on the eastern shores of the lakes; clean quartz sand laid down
   while the lakes were full and deep, wind-blown clay heaped on the lunettes
-  as they dried.** **Secondary:** "Willandra Lakes Region", Wikipedia.
+  as they dried.** Stern 2015, chapter 13 in *Long History, Deep Time*, ANU
+  Press, cited in full in the entry above.
+  <https://press-files.anu.edu.au/downloads/press/p319821/html/ch13.xhtml>
+  "the lenses of quartz sand reflecting high lake levels" (read full text,
+  10 December 2026). The chapter puts each lake's lunette on its eastern
+  margin. Its sand and clay are those of the Mungo lunette: quartz sand
+  from high lake levels, and pelletal clays blown up from the lake floor
+  when levels were low. That the same holds for every lake in the chain
+  still rests on the page below.
+  Also: "Willandra Lakes Region", Wikipedia.
   <https://en.wikipedia.org/wiki/Willandra_Lakes_Region>
+  Primary sought 10 December 2026 for the whole chain: Wikipedia copies the
+  NSW State Heritage Register entry for Willandra Lakes, which refused
+  automated reading (403), as did UNESCO's page; the Australian
+  Government's World Heritage page did not answer.
 - **Zygomaturus trilobus: wombat-like, the size of a very large bull; a
   specimen from the Willandra Lakes that died about 33,000 years ago; people
   and megafauna together for at least 17,000 years.** **Secondary:**
@@ -82,6 +177,13 @@ and should be replaced by the primary work when someone has read it.
   least 17,000 years", *The Conversation*, 11 January 2017, reporting
   Westaway, Olley and Grün 2017 in *Quaternary Science Reviews*.
   <https://theconversation.com/aboriginal-australians-co-existed-with-the-megafauna-for-at-least-17-000-years-70589>
+  Primary sought 10 December 2026: Westaway, Olley and Grün 2017, "At least
+  17,000 years of coexistence: Modern humans and megafauna at the Willandra
+  Lakes, South-Eastern Australia", *Quaternary Science Reviews* 157:
+  206-211, <https://doi.org/10.1016/j.quascirev.2016.11.031>. The
+  publisher's page refused automated reading (403), and the Crossref and
+  Semantic Scholar records carry no abstract. Title and pages confirmed
+  from the Crossref record only.
 - **Whose country it is.** The NSW National Parks and Wildlife Service names
   "the Ngyiampaa, Mutthi Mutthi and Southern Paakantyi people", and on its
   joint management page "the Barkindji, Mutthi Mutthi and Ngyiampaa", and
@@ -128,6 +230,20 @@ papers themselves were not read.
 - **At the Last Glacial Maximum, about 21,000 years ago, the sea was about
   125 metres lower than today.** **Secondary:** "Last Glacial Maximum",
   Wikipedia. <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
+  Lambeck, Rouby, Purcell, Sun and Sambridge 2014, "Sea level and global
+  ice volumes from the Last Glacial Maximum to the Holocene", *Proceedings
+  of the National Academy of Sciences* 111 (43): 15296-15303.
+  <https://doi.org/10.1073/pnas.1411762111> "a slow fall to −134 m from 29
+  to 21 ka BP" (read abstract, and searched the full text, at
+  <https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/>, 10 December 2026).
+  **Differs:** the paper gives 134 metres below today's at 21,000 years
+  ago, for the world as a whole, not 125. The date agrees.
+  Primary sought 10 December 2026 for the 125: Wikipedia rests it on a US
+  Geological Survey page (its fact sheet refused automated reading, 403)
+  and on Fairbanks 1989 in *Nature* (not read), and gives 125 metres for
+  the Bonaparte Gulf from Yokoyama and others 2001, *Palaeogeography,
+  Palaeoclimatology, Palaeoecology* 165: 281, whose abstract in the ANU
+  repository is cut short before any figure in metres.
 - **What popular summaries add that the game does not repeat.** That the
   sea was over 100 metres lower at 45,000 years ago: that figure belongs to
   the glacial maximum, some 24,000 years later, and the game's 65 metres
@@ -142,7 +258,6 @@ papers themselves were not read.
   note at Lake Callabonna. From its first season on, the game's rain thins
   and its big animals go: see "Deep time" below for what that rests on.
   The air is drawn no colder.
-
 ## Deep time: the sea, the rain, the lakes and the animals by year
 
 The game runs from 45,000 years ago to about 250 years ago. `js/time.js`
@@ -162,22 +277,45 @@ holds the lines below. Read on 10 December 2026.
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/>
 - **The game's line for the sea**, in metres against today's: 45,000 years
   ago −65; 31,000 −82; 29,000 −122; 21,000 −134; 16,500 −120; 14,500 −104;
-  14,000 −84; 8,200 −20; 6,500 −5; 5,000 −3; 2,500 and after, 0. Straight
+  14,000 −84; 8,200 −20; 6,700 −4; 4,200 −1; 2,500 and after, 0. Straight
   between each. From the paper: the 40-metre fall, −134 at 21,000, the 12
   metres a thousand years from 16,500 to 8,200, the 20 metres or more in
   the 500 years from 14,500, and today's level from 2,500. **The game's
   own:** everything before 31,000 (the reading between 60 and 90 metres set
   out under "The land"), the level of −120 at 16,500 (the abstract gives no
-  figure for the first of the rise), and the levels at 8,200 and 6,500,
-  which follow from the average rate. "sea levels 5000 years ago were
+  figure for the first of the rise), and the level at 8,200, which follows
+  from the average rate. The levels at 6,700 and 4,200 were changed on 10
+  December 2026 to the paper's own, set out below; until then the line had
+  −5 at 6,500 and −3 at 5,000. "sea levels 5000 years ago were
   around 3m lower than present day": **Secondary:** "Past sea level",
   Wikipedia, which also says "about 130 metres" for the lowest stand and
   that sea levels have been "comparatively stable over the past 6,500
   years". <https://en.wikipedia.org/wiki/Past_sea_level>
+  Primary for the last 6,700 years: Lambeck and others 2014, as above,
+  Discussion and Conclusions: "The total global rise for the past 6.7 ka
+  was ∼4 m", about 3 metres of it between 6,700 and 4,200 years ago (read
+  full text, 10 December 2026).
+  **Differs** (the game's line now follows the paper): the paper gives no figure at 5,000 years ago. Its figures
+  put the sea about 4 metres below today's at 6,700 years ago and about 1
+  metre below at 4,200, so somewhere near 2 metres below at 5,000, not 3,
+  and nearer 4 than 5 at 6,500. Its lowest stand is 134 metres, not "about
+  130". Primary sought 10 December 2026 for the Wikipedia sentence itself:
+  it cites Blanchon 2011 in the *Encyclopedia of Modern Coral Reefs*
+  (Springer), a book behind a paywall, not read.
 - **Two figures for the lowest sea.** 134 metres is the paper's figure for
   the world. "In the Bonaparte Gulf of northwestern Australia, sea levels
   were about 125 metres lower than present": **Secondary:** "Last Glacial
   Maximum", Wikipedia. The game draws 134 and tells both.
+  Primary sought 10 December 2026: Wikipedia cites Yokoyama, De Deckker,
+  Lambeck, Johnston and Fifield 2001, "Sea-level at the Last Glacial
+  Maximum: evidence from northwestern Australia to constrain ice volumes
+  for oxygen isotope stage 2", *Palaeogeography, Palaeoclimatology,
+  Palaeoecology* 165(3–4): 281–297, doi:10.1016/S0031-0182(00)00164-4.
+  The publisher's page refused automated reading and the university
+  repository shows only the first lines of the abstract, with the full
+  text closed. The abstract of the companion paper (Yokoyama and others
+  2000, *Nature* 406: 713–716, read at Europe PMC) gives no depth in
+  metres. The figure of 125 stays on Wikipedia's word.
 - **When the plains go under.** "sea levels rose and flooded the Bassian
   Plain to form Bass Strait at around 8,000 years ago"; "forming a westward
   embayment from 11,800 BP to 8700 BP"; "the basin rim was completely
@@ -189,11 +327,35 @@ holds the lines below. Read on 10 December 2026.
   **Secondary:** "Prehistory of Australia", Wikipedia. The pages disagree,
   and the game says so. **In the game** nothing is set by hand: with its
   heights of 5 arc-minutes and its line for the sea, Tasmania is cut off
-  between 8,500 and 8,250 years ago and New Guinea between 6,250 and 6,000. That is
+  between 8,500 and 8,250 years ago and New Guinea about 6,700 years ago. That is
   the game's model, not a date.
   <https://en.wikipedia.org/wiki/Bass_Strait>
   <https://en.wikipedia.org/wiki/Cape_York_Peninsula>
   <https://en.wikipedia.org/wiki/Prehistory_of_Australia>
+  One primary was read for the plain to Tasmania: Hamacher, Nunn,
+  Gantevoort, Taylor, Lehman, Law and Miles 2023, "The archaeology of
+  orality: Dating Tasmanian Aboriginal oral traditions to the Late
+  Pleistocene", *Journal of Archaeological Science* 159: 105819,
+  doi:10.1016/j.jas.2023.105819: "we estimate the Bassian Land Bridge was
+  finally submerged approximately 11,960 years Before Present (BP)." (read
+  abstract only, university repository record, 10 December 2026).
+  <https://research.usc.edu.au/esploro/outputs/journalArticle/The-Archaeology-of-Orality-Dating-Tasmanian/99741797602621>
+  **Differs:** this is a third date for the cutting off of Tasmania, about
+  12,000 years ago, against Wikipedia's 8,000 and 14,000. It is for the
+  last dry crossing, from the depths of the sea floor; Wikipedia's 8,000
+  is for the whole rim of the basin going under.
+  Primary sought 10 December 2026 for the Wikipedia lines themselves. The
+  embayment and "about 8000 BP" cite Blom and Alsop 1988, "Carbonate mud
+  sedimentation on a temperate shelf: Bass Basin, southeastern Australia",
+  *Sedimentary Geology* 60: 269–280, doi:10.1016/0037-0738(88)90124-8: no
+  open copy or abstract found. The Torres Strait line cites a book
+  (Mittermeier and others 2002, *Wilderness: Earth's last wild places*);
+  a review of the Gulf of Carpentaria (Sloss and others 2018, university
+  repository copy) came as a file the reader could not open. "Some 14,000
+  years ago" cites Veth and O'Connor 2013 in *The Cambridge History of
+  Australia*, volume 1, a book behind a paywall. The National Museum of
+  Australia's page on the separation of Tasmania refused automated
+  reading. None of these was read.
 - **Colder and drier.** "About 30,000 years ago, sea levels began to
   fall"; "temperatures in the south-east of the continent dropped by as
   much as 9 degrees Celsius"; "the interior of Australia became more
@@ -217,6 +379,57 @@ holds the lines below. Read on 10 December 2026.
   26,000 and 20,000 years ago" and says there are "no agreed dates".
   **Secondary:** "Last Glacial Maximum", Wikipedia.
   <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
+  Primary sought 10 December 2026. The "Prehistory of Australia" lines
+  cite books that are not open to read: Veth and O'Connor 2013, "The past
+  50,000 years: an archaeological view", in *The Cambridge History of
+  Australia*, volume 1 (pages 29–38); Flood 2019, *The Original
+  Australians* (the line on territorial boundaries); and Ward 2010, *The
+  Flooded Earth*. They stay on Wikipedia's word, the 9 degrees in the
+  south-east, the islands, the traps and the coastal societies among
+  them. Four lines of the two pages were checked against papers read on
+  10 December 2026:
+  - *The sea begins to fall about 30,000 years ago.* Lambeck and others
+    2014, as above, full text: "followed by a rapid fall during 31–29 ka".
+  - *Warming and rising from about 19,000.* Yokoyama, Lambeck, De Deckker,
+    Johnston and Fifield 2000, "Timing of the Last Glacial Maximum from
+    observed sea-level minima", *Nature* 406(6797): 713–716,
+    doi:10.1038/35021035: "terminated the Last Glacial Maximum at 19,000
+    +/- 250 years" (read abstract only, Europe PMC). **Differs:** Lambeck
+    and others 2014 put it earlier: the ice begins to go at about 21,000
+    to 20,000 years ago, with a first rise of 10 to 15 metres before
+    18,000.
+  - *The dates of the maximum.* Clark, Dyke, Shakun, Carlson, Clark,
+    Wohlfarth, Mitrovica, Hostetler and McCabe 2009, "The Last Glacial
+    Maximum", *Science* 325(5941): 710–714, doi:10.1126/science.1172873:
+    "Nearly all ice sheets were at their LGM positions from 26.5 ka to 19
+    to 20 ka" (read abstract only, Europe PMC). Wikipedia's own footnote
+    for "26,000 and 20,000" is a paper on a climate model.
+  - *Forest lost in the south-west.* Sniderman, Hellstrom, Woodhead,
+    Drysdale, Bajo, Archer and Hatcher 2019, "Vegetation and Climate
+    Change in Southwestern Australia During the Last Glacial Maximum",
+    *Geophysical Research Letters* 46(3): 1709–1720,
+    doi:10.1029/2018GL080832: "at ~28 ka forest cover was essentially
+    eliminated", with trees coming back from about 17,500 (read abstract
+    only, in the Semantic Scholar index; the publisher's page refused).
+  - *The Flinders Ranges stayed humid.* Treble, Baker, Ayliffe, Cohen,
+    Hellstrom, Gagan, Frisia, Drysdale, Griffiths and Borsato 2017,
+    "Hydroclimate of the Last Glacial Maximum and deglaciation in southern
+    Australia's arid margin interpreted from speleothem records (23–15
+    ka)", *Climate of the Past* 13: 667–687, doi:10.5194/cp-13-667-2017:
+    "the Flinders Ranges were relatively wet during the LGM and early
+    deglaciation" (read abstract, publisher's page).
+    <https://cp.copernicus.org/articles/13/667/2017/>
+  Not read: Wikipedia's sources for the dry interior (Fitzsimmons and
+  others 2013, *Quaternary Science Reviews* 74: 78–96), North Stradbroke
+  Island (Petherick, Moss and McGowan 2017, *Quaternary International*
+  432: 1–12) and Kangaroo Island (Forbes and others 2010,
+  *Palaeogeography, Palaeoclimatology, Palaeoecology* 291: 319–327). All
+  three are with one publisher, whose pages refused automated reading,
+  and the open index tried holds no abstract for them. No primary
+  can be named for "shifting sand dunes covered half the continent",
+  "cooler and almost everywhere drier", the open woodland in the east,
+  "up to 90%" or "no agreed dates": the page gives those sentences no
+  footnote.
 - **The game's line for the rain is its own.** The rain everywhere is
   scaled against the game's pattern at the start: 1 at 45,000 years ago,
   0.86 at 30,000, 0.62 at 21,000, 0.7 at 16,500, and 1 from 10,000 on. No
@@ -236,6 +449,28 @@ holds the lines below. Read on 10 December 2026.
   different dates for the drying. **In the game** the four lakes are lakes
   until 19,000 years ago and dry ground after. The rising and falling, and
   the mega-lake, are not shown.
+  Primary for the creek and the mega-lake: Fitzsimmons, Stern,
+  Murray-Wallace, Truscott and Pop 2015, "The Mungo Mega-Lake Event,
+  Semi-Arid Australia: Non-Linear Descent into the Last Ice Age,
+  Implications for Human Behaviour", *PLOS ONE* 10(6): e0127008,
+  doi:10.1371/journal.pone.0127008: "This regime persisted until ca. 14 ka
+  when the major inflow channel, the Willandra Creek" stopped flowing,
+  and the lakes have stayed dry since; the creek is an old channel of the
+  Lachlan River. The mega-lake is put at 24,000 years ago, with a mean age
+  of 23,700 give or take 1,000, which is Wikipedia's 22,700 to 24,700; it
+  stood up to 5 metres above the usual full lake (read full text,
+  10 December 2026).
+  <https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127008>
+  **Differs:** the paper has the lakes dry only since about 14,000 years
+  ago, and still filling and drying by turns around 21,800 (give or take
+  3,400). That does not fit "dry for approximately 20,000 years", which
+  has no footnote on Wikipedia's page.
+  Primary sought 10 December 2026 for "between 50,000 and 19,000 years
+  ago" and the "fluctuating water levels": Wikipedia takes both from the
+  New South Wales State Heritage Register, "Willandra Lakes", item H01010.
+  That page and UNESCO's page for the Willandra Lakes Region refused
+  automated reading, and the Australian Government's World Heritage page
+  did not answer. Not read; those two lines stay **Secondary**.
 - **The big animals by year.** "Australia lost more than 90% of its
   megafauna around 50–40,000 years ago"; the thylacine "became extinct on
   mainland Australia and New Guinea approximately 3,600–3,200 years ago",
@@ -252,6 +487,74 @@ holds the lines below. Read on 10 December 2026.
   people "appear to have rapidly eliminated the megafauna of Tasmania
   about 41,000 years ago". **Secondary:** "Australian megafauna",
   Wikipedia. <https://en.wikipedia.org/wiki/Thylacine>
+  <https://en.wikipedia.org/wiki/Australian_megafauna>
+  The primaries behind these lines, each read on 10 December 2026:
+  - *Nine in ten.* Prideaux, Gully, Couzens, Ayliffe, Jankowski, Jacobs,
+    Roberts, Hellstrom, Gagan and Hatcher 2010, "Timing and dynamics of
+    Late Pleistocene mammal extinctions in southwestern Australia", *PNAS*
+    107(51): 22157–22162, doi:10.1073/pnas.1011073107: "Australia lost
+    >90% of its larger species by around 40 thousand years (ka) ago" (read
+    abstract, Europe PMC). **Differs:** the paper says "by around" 40,000
+    years ago, not "around 50–40,000", and "larger species", not
+    megafauna.
+  - *The thylacine on the mainland.* White, Saltré, Bradshaw and Austin
+    2018, "High-quality fossil dates support a synchronous, Late Holocene
+    extinction of devils and thylacines in mainland Australia", *Biology
+    Letters* 14(1): 20170642, doi:10.1098/rsbl.2017.0642: "estimating that
+    the mainland devil and thylacine extinctions occurred between 3179 and
+    3227 years BP." (read abstract only, Europe PMC; the full text at PMC
+    asked for a browser check). **Differs:** the paper's estimate is about
+    3,200 years ago for the mainland, with the youngest fossil dates about
+    3,500; the abstract gives no range of 3,600 to 3,200 and no date for
+    New Guinea. Primary sought for New Guinea: none found.
+  - *Why.* Prowse, Johnson, Bradshaw and Brook 2014, "An ecological regime
+    shift resulting from disrupted predator–prey interactions in Holocene
+    Australia", *Ecology* 95(3): 693–702, doi:10.1890/13-0746.1: "This
+    approach identified human intensification as the most probable cause"
+    (read abstract only, Europe PMC). The abstract glosses intensification
+    as "population growth and technological advances", names climate
+    change, "particularly increased ENSO variability", as working with it,
+    and says the extinctions "have been widely attributed" to the dingo.
+    It does not itself call the dingo a contributing factor.
+  - *Tasmania.* Department of Natural Resources and Environment Tasmania,
+    "Tasmanian Tiger": "The last known thylacine died in Hobart Zoo on 7th
+    September, 1936." (read institution page). The same page says the
+    dingo "may have contributed" to the loss from the mainland and New
+    Guinea.
+    <https://nre.tas.gov.au/wildlife-management/fauna-of-tasmania/mammals/carnivorous-marsupials-and-bandicoots/tasmanian-tiger>
+  - *46,000 years ago.* Roberts, Flannery, Ayliffe, Yoshida, Olley,
+    Prideaux, Laslett, Baynes, Smith, Jones and Smith 2001, "New ages for
+    the last Australian megafauna: continent-wide extinction about 46,000
+    years ago", *Science* 292(5523): 1888–1892,
+    doi:10.1126/science.1060264: "infer extinction across the continent
+    around 46,400 years ago" (read abstract only, Europe PMC).
+  - *Disputed.* Wroe, Field, Archer, Grayson, Price, Louys, Faith, Webb,
+    Davidson and Mooney 2013, "Climate change frames debate over the
+    extinction of megafauna in Sahul (Pleistocene Australia-New Guinea)",
+    *PNAS* 110(22): 8777–8781, doi:10.1073/pnas.1302698110: "as many as 50
+    of the 88 known extinct megafaunal taxa are absent from fossil
+    records" after the ice age before the last; firm evidence of overlap
+    with people for only about 8 to 14 kinds (read full text, PMC).
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC3670326/>
+  - *Genyornis at 40,000.* **Differs:** Wikipedia's source for "gone
+    extinct 40,000 years ago" is a news report (ABC News, 31 May 2010).
+    Miller and others 2016, under "Genyornis" below, puts the end at about
+    47,000 years ago and finds no shell clearly younger than 50,000, give
+    or take 5,000. "Still an open question" has no footnote on the page.
+  - *Zygomaturus.* Westaway, Olley and Grün 2017, "At least 17,000 years
+    of coexistence: Modern humans and megafauna at the Willandra Lakes,
+    South-Eastern Australia", *Quaternary Science Reviews* 157: 206–211,
+    doi:10.1016/j.quascirev.2016.11.031. Primary sought 10 December 2026:
+    the publisher's page refused automated reading and no open copy or
+    abstract was found. Not read; the date stays on Wikipedia's word.
+  - *Tasmania at 41,000.* Turney, Flannery, Roberts, Reid, Fifield,
+    Higham, Jacobs, Kemp, Colhoun, Kalin and Ogle 2008, "Late-surviving
+    megafauna in Tasmania, Australia, implicate human involvement in their
+    extinction", *PNAS* 105(34): 12150–12153,
+    doi:10.1073/pnas.0801360105: "some Tasmanian megafauna survived until
+    at least 41 ka" (read abstract only, Europe PMC). The abstract calls
+    its results consistent with extinction by people, most probably by
+    hunting; "rapidly eliminated" is Wikipedia's wording.
 - **The game's rule for the animals is its own.** Genyornis, Diprotodon,
   Procoptodon, Thylacoleo, Wonambi and Quinkana turn up in fewer and fewer
   places from the start and in none from 40,000 years ago; Zygomaturus at
@@ -261,7 +564,11 @@ holds the lines below. Read on 10 December 2026.
   not used, since the game claims no big animal for Tasmania but the
   thylacine.
 - **The dingo.** "The dingo reached Australia about 4,000 years ago."
-  **Secondary:** "Prehistory of Australia", Wikipedia. The oldest dated
+  Australian Museum, "Dingo": "introduced to Australia, probably by Asian
+  seafarers, about 4,000 years ago" (read institution page, 10 December
+  2026). <https://australian.museum/learn/animals/mammals/dingo/>
+  Also: "Prehistory of Australia", Wikipedia, where the sentence has no
+  footnote of its own. The oldest dated
   bones, about 3,300 years, are under "The dingo, the cold, burning and
   far smoke" below. The game draws the dingo from 4,000 years ago.
 - **The chronicle** (`CHRONICLE` in `js/time.js`). Thirteen dated entries,
@@ -305,9 +612,24 @@ holds the lines below. Read on 10 December 2026.
   giant Australian bird points to humans", 28 January 2016, reporting
   Miller and others 2016, "Human predation contributed to the extinction of
   the Australian megafaunal bird Genyornis newtoni ~47 ka", *Nature
-  Communications* 7:10496, doi:10.1038/ncomms10496. The paper itself sits
-  behind a sign-in for automated reading and was not read.
+  Communications* 7:10496, doi:10.1038/ncomms10496.
   <https://www.colorado.edu/asmagazine/2016/01/28/ancient-extinction-giant-bird-points-humans>
+  The paper itself, on nature.com, refuses automated reading; its open
+  copy at Europe PMC was read instead. Miller, Magee, Smith, Spooner,
+  Baynes, Lehman, Fogel, Johnston, Williams, Clark, Florian, Holst and
+  DeVogel 2016, as titled above: "Dating by three methods restricts their
+  occurrence to between 53.9 and 43.4 ka, and likely before 47 ka." (read
+  full text, Europe PMC copy PMC4740177, 10 December 2026). The paper also
+  has the burnt shell at more than 200 sites and the fires as "presumably
+  made to cook the eggs".
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4740177/fullTextXML>
+  **Differs:** the paper's window for scorched shell ends at 43,400 years
+  ago, not about 44,000, and it adds "likely before 47 ka": burnt shell is
+  "unlikely to be younger than 47.5 ka". For all Genyornis shell, from
+  nearly 2,000 places, it says none is clearly younger than 50,000 years,
+  give or take 5,000; 45,000 is the young end of that, not the figure. And
+  it is firmer than "likely" on the cause: it concludes that natural
+  wildfire could not have made the burn patterns.
 - **The skull from Lake Callabonna, found in 2019: a tall upper jaw shaped
   like a goose's, a wide gape, a casque on the head, kin to waterfowl; about
   230 kilograms.** Flinders University, "'Giga-goose' shows its face",
@@ -316,14 +638,32 @@ holds the lines below. Read on 10 December 2026.
   <https://news.flinders.edu.au/blog/2024/06/04/giga-goose-shows-its-face/>
 - **More than two metres tall; the eggshell is Genyornis and not a giant
   malleefowl (argued in 2016, settled by proteins in 2022); remains from
-  South Australia and New South Wales.** **Secondary:** "Genyornis",
-  Wikipedia. <https://en.wikipedia.org/wiki/Genyornis>
+  South Australia and New South Wales.** Height and finds: Australian
+  Museum, "Genyornis newtoni": "Genyornis was over two metres tall and
+  would have weighed from 220-240 kilograms."; it lists fossils from Lake
+  Callabonna, Baldina Creek, Mount Gambier, Salt Creek and Naracoorte
+  Caves in South Australia and from Wellington Caves and Cuddie Springs in
+  New South Wales (read institution page, 10 December 2026).
+  <https://australian.museum/learn/australia-over-time/extinct-animals/genyornis-newtoni/>
+  The eggshell: Demarchi, Stiller, Grealy, Mackie, Deng, Gilbert, Clarke,
+  Legendre, Boano, Sicheritz-Pontén, Magee, Zhang, Bunce, Collins and
+  Miller 2022, "Ancient proteins resolve controversy over the identity of
+  Genyornis eggshell", *PNAS* 119(43): e2109326119,
+  doi:10.1073/pnas.2109326119. The eggs are those of the wider group that
+  holds Genyornis "and not of the megapode (Megapodiidae, crown
+  Galliformes)" (read full text, first 100,000 characters, Europe PMC copy
+  PMC9995833, 10 December 2026). It names the challenge it answers as
+  Grellet-Tinner, Spooner and Worthy 2016, *Quaternary Science Reviews*
+  133: 147–164, which gave the shell to "an extinct large megapode such as
+  Progura". Primary sought 10 December 2026 for the 2016 paper itself: no
+  open copy found, not read.
+  <https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9995833/fullTextXML>
+  Also: "Genyornis", Wikipedia. <https://en.wikipedia.org/wiki/Genyornis>
 - **The game's choice.** The game is set 45,000 years ago, inside the dated
   range of the scorched eggshell and at the end of the unscorched record.
   Where it turns up (Lake Callabonna always, and about one
   place in three of the dry country) is the game's rule, not a finding. No
   find is claimed at Lake Mungo. Its colours are a guess.
-
 ## The Dreaming
 
 - **What the Dreaming is; the word and its translation; Jukurrpa (Warlpiri)
@@ -497,7 +837,6 @@ of any rock face.
   <https://en.wikipedia.org/wiki/Wilpena_Pound>
 - **Not told.** No story of any of these places is told. Mount Augustus
   (Burringurrah) was read and left out for now.
-
 ## Art, ochre and the sky
 
 - **The rule for pictures (set by Rick Seufert, 10 December 2026).** The
@@ -750,7 +1089,6 @@ of any rock face.
   of the song titles. It has no didjeridu, sticks or boomerangs either:
   nothing dates any of them to the game's season. The paper is of 1959 and
   uses words for people that the game does not repeat.
-
 ## Hands and the record
 
 - **The oldest dated hand stencils: at least 67,800 years, in a cave on Muna
@@ -960,7 +1298,6 @@ of any rock face.
   years ago. Megalania is left out: its youngest dated remains are about
   50,000 years old. The Tasmanian devil is left out for now: the page read
   did not say where it stood on the mainland this early.
-
 ## Reptiles, birds, a spider, a shark and a grass fire
 
 Checked 10 December 2026. Most of these are living animals, and nothing read
@@ -1100,7 +1437,6 @@ animal in today's range, and each note on foot says so.
   says it lasted to at least 50,000 years ago and calls its later dates
   uncertain. Both stop short of the game's season on what was read. No crow
   is drawn in Tasmania or New Guinea, since no page read covers them.
-
 ## Food, hunting, landmarks and the field book
 
 Almost everything in this section is from Wikipedia, read on 2026-12-10, so
@@ -1339,7 +1675,6 @@ The game's own: which card is shown when, and that there is one a season.
   not name Cape York as the source, and does not tie the spread to new stone
   tools or to the dingo. Those turn up in popular accounts, and the game
   does not repeat them.
-
 ## The dingo, the cold, burning and far smoke
 
 Added on 10 December 2026.
@@ -1579,7 +1914,6 @@ does not say.
 - **Read and not used:** Kutikina Cave (no ages on its page, and it lies
   within Warreen's ring); Carnarvon Gorge (no dates and no people named);
   the Ivane Valley (no page).
-
 ## The sky of each year, the sea's arrival, and the lake in the gulf
 
 Added on 10 December 2026. Rick asked what else could safely be worked
@@ -1739,7 +2073,6 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   the real lake was likely deeper and wider and was reached sooner. The
   note at the place says all of this. Before this date the note wrongly
   said the map did not draw the lake.
-
 ## Four documents read on 10 December 2026
 
 Four documents were supplied as PDFs. Each was read, and every line the
@@ -1938,7 +2271,6 @@ statements are wrong beside the sources above: that people came "at least
 30,000 years ago", that the culture had changed little, that the art is
 secret. Its one dated claim, engraved circles in the Flinders Ranges "over
 35,000 years old", is the varnish dating set aside under Flood 1996.
-
 ## Tracks to read, what a camp leaves, and art in its own year
 
 Three things built on 10 December 2026 from the documents above. Each
@@ -2057,7 +2389,6 @@ Pages read on 10 December 2026:
 <https://en.wikipedia.org/wiki/Fish_hook>,
 <https://en.wikipedia.org/wiki/Budj_Bim_heritage_areas>,
 <https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps>
-
 ## How the people are drawn
 
 Changed on 10 December 2026 at Rick's direction. Until then every figure

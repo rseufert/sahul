@@ -712,7 +712,7 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   const year = (lon, lat, reach) => { const f = L.fate(tide, cell(lon, lat), reach); return f ? [f.what, T.seaComes(f.level)] : null; };
   const tas = year(146.5, -42), png = year(143, -6);
   assert.ok(tas[0] === "island" && tas[1] > 8000 && tas[1] < 9000, String(tas));
-  assert.ok(png[0] === "island" && png[1] >= 6000 && png[1] <= 6250, String(png));
+  assert.ok(png[0] === "island" && png[1] >= 6500 && png[1] <= 7000, String(png));
   // The land is cut off in that year and not before.
   for (const [lon, lat, when] of [[146.5, -42, tas[1]], [143, -6, png[1]]]) {
     assert.ok(tide.bridge[cell(lon, lat)] >= T.seaAt(when + 100) && tide.bridge[cell(lon, lat)] < T.seaAt(when));
