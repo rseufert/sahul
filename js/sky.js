@@ -29,18 +29,19 @@ export const apart = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) /
 export const decOf = (v) => Math.asin(Math.max(-1, Math.min(1, v[2]))) / RAD;
 const raOf = (v) => Math.atan2(v[1], v[0]);
 
-// The Southern Cross and the two Pointers, from each star's page on
-// Wikipedia: where it is now, its drift across the sky in thousandths of an
+// The Southern Cross and the two Pointers, from SIMBAD (CDS, Strasbourg),
+// read 10 December 2026: where it is now, its drift across the sky in thousandths of an
 // arcsecond a year, its parallax, its speed away from us in kilometres a
 // second, and how bright it looks. Alpha Centauri is two stars: its drift is
-// the mean of the two, and its speed is the page's figure for the pair.
+// the mean of the two; its parallax and its speed for the pair are from its
+// page on Wikipedia, as are all six magnitudes.
 export const STARS = [
-  { key: "acrux", ra: hms(12, 26, 35.9), dec: dms(63, 5, 56.7), pmRa: -35.83, pmDec: -14.86, plx: 10.13, rv: 19.2, mag: 0.76 },
-  { key: "mimosa", ra: hms(12, 47, 43.27), dec: dms(59, 41, 19.6), pmRa: -42.97, pmDec: -16.18, plx: 11.71, rv: 15.6, mag: 1.25 },
-  { key: "gacrux", ra: hms(12, 31, 9.96), dec: dms(57, 6, 47.6), pmRa: 28.23, pmDec: -265.08, plx: 36.83, rv: 20.6, mag: 1.64 },
-  { key: "delta", ra: hms(12, 15, 8.72), dec: dms(58, 44, 56.1), pmRa: -35.81, pmDec: -10.36, plx: 9.45, rv: 22.2, mag: 2.8 },
+  { key: "acrux", ra: hms(12, 26, 35.9), dec: dms(63, 5, 56.7), pmRa: -35.83, pmDec: -14.86, plx: 10.13, rv: 11.9, mag: 0.76 },
+  { key: "mimosa", ra: hms(12, 47, 43.27), dec: dms(59, 41, 19.6), pmRa: -42.97, pmDec: -16.18, plx: 11.71, rv: 10.3, mag: 1.25 },
+  { key: "gacrux", ra: hms(12, 31, 9.96), dec: dms(57, 6, 47.6), pmRa: 28.23, pmDec: -265.08, plx: 36.83, rv: 21, mag: 1.64 },
+  { key: "delta", ra: hms(12, 15, 8.72), dec: dms(58, 44, 56.1), pmRa: -36.951, pmDec: -11.296, plx: 7.1681, rv: 22.2, mag: 2.8 },
   { key: "alpha", ra: hms(14, 39, 36.49), dec: dms(60, 50, 2.4), pmRa: -3646.82, pmDec: 638.33, plx: 750.81, rv: -22.4, mag: -0.27 },
-  { key: "beta", ra: hms(14, 3, 49.41), dec: dms(60, 22, 22.9), pmRa: -33.27, pmDec: -23.16, plx: 9.04, rv: 9.59, mag: 0.61 }
+  { key: "beta", ra: hms(14, 3, 49.41), dec: dms(60, 22, 22.9), pmRa: -33.27, pmDec: -23.16, plx: 8.32, rv: 2.52, mag: 0.61 }
 ];
 const star = (key) => STARS.find((s) => s.key === key);
 
@@ -73,7 +74,7 @@ const G_POLE = unit(hms(12, 51.4), 27.13 * RAD), G_HEART = (() => {
 // A point of the Milky Way: `along` its band from the centre, `off` to one side, in radians.
 export const galactic = (along, off) => [0, 1, 2].map((k) => Math.cos(off) * (Math.cos(along) * G_HEART[k] + Math.sin(along) * G_SIDE[k]) + Math.sin(off) * G_POLE[k]);
 // The Coalsack, the dark patch by the Cross: where it lies along the band.
-export const COALSACK = (() => { const v = unit(hms(12, 50), dms(62, 30)); return [Math.atan2(dot(v, G_SIDE), dot(v, G_HEART)), Math.asin(dot(v, G_POLE))]; })();
+export const COALSACK = (() => { const v = unit(hms(12, 31, 19), dms(63, 44, 36)); return [Math.atan2(dot(v, G_SIDE), dot(v, G_HEART)), Math.asin(dot(v, G_POLE))]; })();
 
 // Where the Sun stands among the stars in the middle of each season
 // (summer, autumn, winter, spring, as the south has them), and the turn of

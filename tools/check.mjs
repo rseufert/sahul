@@ -802,7 +802,7 @@ test("made things come in their own year and their own country, and fishing is s
   assert.ok(!kitAt(5001, ...mungo, {}).has("thrower") && kitAt(5000, ...mungo, {}).has("thrower"));
   for (const far of [tas, png]) assert.ok(!kitAt(300, ...far, {}).has("boomerang") && !kitAt(300, ...far, {}).has("thrower"), "not Tasmania, not New Guinea");
   assert.ok(!kitAt(1001, ...kakadu, {}).has("didj") && kitAt(1000, ...kakadu, {}).has("didj") && !kitAt(300, ...mungo, {}).has("didj"));
-  assert.ok(!kitAt(391, ...kakadu, { sea: true }).has("dugout") && kitAt(390, ...kakadu, { sea: true }).has("dugout") && !kitAt(300, ...kakadu, { sea: false }).has("dugout"));
+  assert.ok(!kitAt(301, ...kakadu, { sea: true }).has("dugout") && kitAt(300, ...kakadu, { sea: true }).has("dugout") && !kitAt(290, ...kakadu, { sea: false }).has("dugout"));
   const all = K.catalogue();
   for (const id of [...Object.keys(KIT).filter((k) => k !== "thrower"), "fishing"]) {
     const p = all.find((q) => q.id === id);

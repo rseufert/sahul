@@ -119,7 +119,7 @@ PLACES.push(
     whose: "In Ku-ring-gai Chase National Park, near Sydney. The park is named for the Guringai people, long thought to be the traditional owners here. Wikipedia says more recent research suggests that was not so, and the game names no one for this place.",
     text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. The engravings of this country are put at around 5,000 years, and some perhaps 7,000. This emu lies in the same pose as the Emu in the sky, the dark shape in the Milky Way, and in autumn the Emu stands over it in the same way. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
     from: 5000,
-    why: "That is the age given for the engravings of this country. This emu itself is not dated.",
+    why: "Wikipedia gives the engravings of this country an age of up to 5,000 years. This emu itself is not dated, and the park says it is not known how old the art on this walk is.",
     src: "Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
   }
 );

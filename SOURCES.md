@@ -1922,6 +1922,8 @@ people cannot. Everything in this section is a sum the game does
 (`js/sky.js`, `tides` and `fate` in `js/land.js`, `seaComes` in
 `js/time.js`) from figures on pages read. Every page is Wikipedia, so every
 figure is **Secondary**. Nothing here says what anyone saw, thought or did.
+Primaries were sought on 10 December 2026. Where one was read, the entry
+below names it and says which figures it carries; the rest are unchanged.
 
 ### The sky of each year
 
@@ -1933,6 +1935,17 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   "Milankovitch cycles", Wikipedia: the tilt "varies between 22.1° and
   24.5°, over a cycle of about 41,000 years".
   <https://en.wikipedia.org/wiki/Milankovitch_cycles>
+  Primary for the period, the tilt today and its range: NASA Science
+  Editorial Team (2020, updated 2024), "Milankovitch (Orbital) Cycles and
+  Their Role in Earth's Climate", NASA,
+  <https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/>:
+  "The cycle of axial precession spans about 25,771.5 years." The page
+  also has the axis "currently tilted 23.4 degrees", a tilt that has
+  varied "between 22.1 and 24.5 degrees" over the last million years, and
+  a tilt cycle of "about 41,000 years" (read institution page, 10
+  December 2026). So 25,772 years, 23.4 degrees, 22.1 to 24.5 degrees and
+  41,000 years are no longer **Secondary**. "Approximately 26,000 years"
+  is Wikipedia's rounding; NASA's page does not use it.
 - **The game's own.** It turns the axis at one steady rate, 25,772 years to
   a turn, with the tilt held at 23.44 degrees. The real rate and tilt both
   vary, so the sum is rough, and rougher further back: at 45,000 years the
@@ -1948,9 +1961,45 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   straight line. "Proper motion", Wikipedia, says only that "such
   constellations change shape, albeit very slowly"; the sizes of the
   changes are the game's sums.
+  Primary for the six stars: SIMBAD, the star database of the Centre de
+  Données astronomiques de Strasbourg, read through its Sesame name
+  resolver at <https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/S?alf%20Cru>
+  (and the same address ending bet%20Cru, gam%20Cru, del%20Cru,
+  bet%20Cen, alf%20Cen%20A and alf%20Cen%20B; read as data records, 10
+  December 2026). For drift and parallax SIMBAD cites van Leeuwen, F.
+  (2007), "Validation of the new Hipparcos reduction", Astronomy and
+  Astrophysics 474, 653 (2007A&A...474..653V). SUPPORTED, to the last
+  figure: the places of all six; the drifts of Acrux (-35.83, -14.86
+  thousandths of an arcsecond a year), Mimosa (-42.97, -16.18), Gacrux
+  (28.23, -265.08) and Beta Centauri (-33.27, -23.16); the drifts of
+  Alpha Centauri A (-3679.25, 473.67) and B (-3614.39, 802.98), whose
+  mean is the game's -3646.82, 638.33; the parallaxes of Acrux (10.13),
+  Mimosa (11.71) and Gacrux (36.83); Delta Crucis's speed (22.2). Those
+  figures are no longer **Secondary**.
+  **Differs** (the game now uses SIMBAD's figures for all but Alpha
+  Centauri's parallax and speed, which stay Wikipedia's; changed 10
+  December 2026, and "game" below means the game before that): SIMBAD now gives Delta Crucis a drift of -36.951, -11.296
+  and a parallax of 7.1681 (from Gaia DR3), where the game has -35.81,
+  -10.36 and 9.45; Beta Centauri a parallax of 8.32 (game 9.04) and a
+  speed of 2.52 km/s (game 9.59); Alpha Centauri a parallax of 742.12
+  (game 750.81) and speeds of -15.25 km/s for A and -22.586 for B (game
+  -22.4 for the pair); Acrux a speed of 11.90 km/s (game 19.2), Mimosa
+  10.30 (game 15.6), Gacrux 21.00 (game 20.6). The records read gave no
+  brightness, so the magnitudes are still **Secondary**. Wikipedia's
+  "about 6.1 arcmin each century" and "around 22.4 km/s" were not found
+  in a primary.
 - **The Milky Way.** Its pole and centre from "Galactic coordinate system",
   Wikipedia (12h 51.4m, +27.13°; 17h 45.6m, −28.94°). The Coalsack from
   "Coalsack Nebula", Wikipedia (12h 50m, −62° 30′; 7° by 5°).
+  Primary for the Coalsack: SIMBAD (Centre de Données astronomiques de
+  Strasbourg), record "NAME Coalsack Nebula", a dark nebula, read through
+  <https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/S?Coalsack%20Nebula>
+  (data record, 10 December 2026). **Differs** (the game now uses SIMBAD's place, changed 10 December 2026): SIMBAD puts it at 12h 31m
+  19s, −63° 44′ 36″, about two and a half degrees from Wikipedia's
+  place, and gives no size. The patch is some degrees across, so both
+  places lie inside it. The pole
+  and centre of the Milky Way are still **Secondary**: no primary was
+  sought for them on 10 December 2026.
 - **Checks against the pages.** The sums give today's Cross 30 degrees from
   the pole and six degrees long, with the Milky Way's centre highest on
   winter evenings. Two thousand years ago they put the Cross 41 degrees
@@ -1959,9 +2008,12 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   Alpha Centauri nearest the Sun 27,800 years from now at 0.96 parsecs: its
   page says 0.90 parsecs "By about 26,700 CE", or "in 27,000 AD". The game's
   sum is about a tenth off that, which is a fair measure of its roughness.
+  The Mimosa and Alpha Centauri lines are still **Secondary**. No primary
+  was sought for them on 10 December 2026.
 - **One disagreement, left unsaid in the game.** The "Crux" page says the
   Cross will reach "up to 67° south declination". The game's sum has it
-  pass about 74 degrees south. The game states neither.
+  pass about 74 degrees south. The game states neither. Still
+  **Secondary**. No primary was sought on 10 December 2026.
 - **What the note on foot says for 45,000 years ago**, all computed: the
   Cross 27 degrees from the pole (30 today); its long bar 9 degrees (6
   today), because Gacrux drifts a quarter of an arcsecond a year; Alpha
@@ -1996,10 +2048,14 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   heights make the middle of the Gulf of Carpentaria 37 metres deep.
   "Gulf of Carpentaria", Wikipedia: "The general depth is between 55 and 66
   metres ... with a maximum depth of 69 metres".
-  <https://en.wikipedia.org/wiki/Gulf_of_Carpentaria> The tiles the heights
-  come from say 37 at that spot, so this is the data and not the game's
-  resampling. The game's sea therefore likely arrives later than the real
-  sea did. The About page says so.
+  <https://en.wikipedia.org/wiki/Gulf_of_Carpentaria> Primary: Chivas and
+  others 2001 (cited in full under "The lake in the gulf", below) call
+  the gulf a sea of "maximum depth 70 m" (read abstract only, 10 December
+  2026). **Differs:** 70 metres, not 69; the abstract has no "general
+  depth", so "between 55 and 66 metres" is still **Secondary**. The tiles
+  the heights come from say 37 at that spot, so this is the data and not
+  the game's resampling. The game's sea therefore likely arrives later
+  than the real sea did. The About page says so.
 - **The game's years beside the published ones.**
 
   | Place | The game | Published, and where |
@@ -2017,6 +2073,22 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   | The Tiwi Islands cut off | no year given | "an estimated 8,200 to 9,650 years ago" ("Tiwi Islands") |
   | Hinchinbrook Island | never parted in these heights | parted only "at times of high sea-level such as the present" |
 
+  Every published year in this table that names a Wikipedia page is still
+  **Secondary**. Primary sought 10 December 2026: for Wadjemup, two pages
+  of the Rottnest Island Authority refused automated reading; for the
+  years of Nunn and Reid (2016, Australian Geographer 47), the
+  publisher's page refused automated reading; for Bass Strait, the paper
+  found (Adeleye and others 2024, Science Advances 10, eadp6579, abstract
+  read at Europe PMC) dates people on the Tasmanian peninsula to about
+  41,600 years ago and gives no year for the sea's return, and a
+  University of Melbourne release on the drowning of the land bridge
+  refused automated reading; for Torres Strait, searches found only news
+  and Wikipedia. One primary bears on the table: Chivas and others 2001
+  (under "The lake in the gulf", below) give the sea's last return to
+  the Gulf of Carpentaria as about 9,700 radiocarbon years ago. No
+  primary was sought for King Island, the Aru Islands, Kangaroo Island
+  or the Tiwi Islands.
+
 ### Islands of later times, as hills
 
 - **King Island.** "originally part of a land bridge linking Tasmania with
@@ -2026,15 +2098,30 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   permanently inhabited"; "uninhabited at the time of European discovery".
   The page's two dates do not sit easily together, and the note gives both.
   <https://en.wikipedia.org/wiki/King_Island_(Tasmania)>
+  Still **Secondary**. Primary sought 10 December 2026: one search found
+  only a hobby site for the skeleton and its age; no paper or government
+  page was read.
 - **Flinders Island**, in the note for the Bassian Plain: "first inhabited
   at least 35,000 years ago"; "A population remained until about 4,500
   years ago". The page's cause for that end is not repeated.
   <https://en.wikipedia.org/wiki/Flinders_Island>
+  Primary: Sim, R. (1998), "The archaeology of isolation? Prehistoric
+  occupation in the Furneaux Group of Islands, Bass Strait, Tasmania",
+  PhD thesis, Australian National University, doi:10.25911/5d7783717a054,
+  <https://openresearch-repository.anu.edu.au/items/45bf8da7-6572-44b6-a417-6b724c6b4326>:
+  "people were on Flinders Island until about 4,500 BP but absent in more
+  recent times" (read abstract only, 10 December 2026). So the 4,500
+  years is no longer **Secondary**.
+  **Differs** (the game's note now gives both, changed 10 December 2026): the abstract does not give 35,000 years. It has people in
+  the Furneaux islands "from at least 23,000 years ago", and in another
+  sentence has the stranded people living on "until about 4,000 or so
+  years ago". The 35,000 still rests on Wikipedia alone.
 - **The Aru Islands.** "connected to Australia and New Guinea by land when
   sea levels were lower during the ice ages"; Wallace visited in 1857.
   <https://en.wikipedia.org/wiki/Aru_Islands_Regency> "Sahul Shelf",
   Wikipedia: "The Arafura Shelf formed a land bridge between Australia, New
   Guinea, and the Aru Islands". <https://en.wikipedia.org/wiki/Sahul_Shelf>
+  Still **Secondary**. No primary was sought on 10 December 2026.
 - **The islands of Torres Strait.** The strait "was previously part of a
   land bridge known as the Arafura Plain"; "Many of the western Torres
   Strait Islands are the remaining peaks of this land bridge"; submerged
@@ -2044,6 +2131,11 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   for at least 2,500 years and possibly much longer".
   <https://en.wikipedia.org/wiki/Torres_Strait> No line on whose Country:
   the parts read do not put it in words the game could use.
+  Still **Secondary**, except the depth: Chivas and others 2001 (under
+  "The lake in the gulf", below; abstract read 10 December 2026) have
+  Torres Strait "currently 12 m deep", inside Wikipedia's 7 to 15.
+  Primary sought 10 December 2026 for the year the bridge drowned:
+  searches found only news and Wikipedia.
 - **Hinchinbrook Island.** "only separated from the mainland at times of
   high sea-level such as the present"; "The channel is the valley of the
   Herbert River flooded following the last glacial period"; "Hinchinbrook
@@ -2051,6 +2143,8 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   people". The line reads "In later times", by the rule above. What the
   page says befell them after 1788 is not in the note.
   <https://en.wikipedia.org/wiki/Hinchinbrook_Island>
+  Still **Secondary**. Primary sought 10 December 2026: the Queensland
+  parks page on the island's culture refused automated reading.
 - **Read and not used.** "Kangaroo Island" (people there "as long ago as
   16,000 years", gone from the record after it became an island, perhaps
   "as recently as 2000 years ago"): the island is already a place on the
@@ -2064,6 +2158,21 @@ figure is **Secondary**. Nothing here says what anyone saw, thought or did.
   what is now the Gulf". "Cape York Peninsula", Wikipedia: "an enormous
   freshwater lake (Lake Carpentaria)". Neither gives a size or a date for
   its end.
+  Primary: Chivas, A. R. and 17 others (2001), "Sea-level and
+  environmental changes since the last interglacial in the Gulf of
+  Carpentaria, Australia: an overview", Quaternary International,
+  doi:10.1016/S1040-6182(01)00029-5: the lake, before the sea's last
+  return, had "a surface area approaching 600 km×300 km and a depth of
+  about 15 m" (read abstract only, on the publications page of the U.S.
+  Geological Survey,
+  <https://www.usgs.gov/publications/sea-level-and-environmental-changes-last-interglacial-gulf-carpentaria-australia>,
+  10 December 2026). The abstract also gives the sill to the west as 53
+  metres below today's sea, Torres Strait as 12 metres deep, and the
+  sea's last return at about 9,700 radiocarbon years ago. So the lake in
+  the gulf is no longer **Secondary**. The abstract does not say
+  "18,000 years ago" and does not say whether the water was fresh.
+  **Differs:** Wikipedia gave no size or end; the primary gives both, and
+  the game's note at the gulf now gives the size (changed 10 December 2026).
 - **The game's own.** The map draws the hollows the heights hold in the
   middle of the gulf: about 8,700 square kilometres, a metre or two deep,
   with a rim 37 metres under today's sea, which the game's sea tops about
@@ -2299,7 +2408,12 @@ note in the game says which part is a source's and which is the game's.
   stone pieces and about 30,000 of bone in one small pit at Warreen
   (**Secondary:** "Warreen Cave", Wikipedia), and "more than 165
   Pleistocene human occupation sites on record" (Flood 1996). The amounts
-  and the pace are invented and the note says so.
+  and the pace are invented and the note says so. Primary sought 10
+  December 2026: the page gives the two counts no footnote; its main
+  source is Allen, J. (ed.) 1996, Report of the Southern Forests
+  Archaeological Project, volume 1, and the one copy found (ResearchGate)
+  refused automated reading. An Australian Government report on
+  Aboriginal heritage in the Tasmanian Wilderness did not answer.
 - **The year each picture is made.**
 
   | Picture | In the game from | Basis |
@@ -2307,7 +2421,7 @@ note in the game says which part is a source's and which is the game's.
   | Thylacine at Ubirr | 10,000 years ago | Not dated itself. Flood 1996 has the early art of Arnhem Land, with "some 60 depictions of thylacine", as "probably at least 12,000-10,000 bp". The park says some Kakadu paintings are up to 20,000 years old and that the thylacine died out there 2,000 to 3,000 years ago. The year is the game's choice inside those. |
   | X-ray wall at Ubirr | 4,000 years ago | Wagelie 2002 (about 4,000 years); Flood 1996 ("between about 4000-3000 years ago and the present", beeswax turtles at 4,040 radiocarbon years). The park says most at Ubirr are of the last 1,500 years. |
   | Kimberley kangaroo | 17,300 years ago | Its measured age (Finch and others 2021, above). |
-  | Emu at Elvina | 5,000 years ago | The age Wikipedia gives for the Sydney engravings. This engraving is not dated. |
+  | Emu at Elvina | 5,000 years ago | **Secondary:** The age Wikipedia gives for the Sydney engravings. This engraving is not dated. Primary sought 10 December 2026: no primary read gives 5,000 years. NSW National Parks and Wildlife Service, "Aboriginal Heritage walk", <https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk>: "It's not known how old some of this art is". Wheeler, H. (updated 2019), "Rock engraving of an echidna", Australian Museum, <https://australian.museum/learn/collections/natural-science/australian-archaeology/indigenous-rock-engraving-of-an-echidna/>, says of one Sydney engraving that it is hard to date and "was made in the last few thousand years" (both read as institution pages, 10 December 2026). |
   | Thylacine at Murujuga | every year | Only estimates exist, so no year can be given. |
 
   Before its year the rock is drawn bare and the note says how many years
@@ -2325,11 +2439,11 @@ with no carving, paint or pattern, because the game makes up no design.
 | Thing | From (years ago) | Where in the game | Basis |
 |---|---|---|---|
 | Ground-edge axe | 32,000 | The tropical north of Australia | Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
-| Grinding stone | 30,000 | The dry inland | **Secondary:** Cuddie Springs, "Australian Aboriginal artefacts", Wikipedia (entry above) |
-| Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ |
-| Spear-thrower | 5,000 | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004 |
-| Didgeridoo | 1,000 | Arnhem Land and Kakadu | **Secondary:** "Didgeridoo", Wikipedia. The page says "at least 1,000 years ago" in its lead and "less than 1,000 years" in its history, and "no consensus on the exact age". The note says so |
-| Dugout canoe | 390 | Sea shores of the north | **Secondary:** "Aboriginal dugout canoe", Wikipedia: "from around 1640", brought by trepang fishers from Makassar |
+| Grinding stone | 30,000 | The dry inland | Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
+| Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ. Primary sought 10 December 2026: the paper is Luebbers, R. A. (1975), "Ancient boomerangs discovered in South Australia", Nature 253 (5486), 39, doi:10.1038/253039a0 (citation confirmed at Crossref), but Nature's page asks for a sign-in and no abstract is held elsewhere; the National Museum of Australia page that Wikipedia cites ("Earliest evidence of the boomerang in Australia") refused automated reading. No age was read in a primary |
+| Spear-thrower | 5,000 (the later of two accounts; the notes give both since 10 December 2026) | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004. Primary: Hayward, J. A. (2017), "The agency of artefacts: Socio-ideological functionality and the long-necked spearthrowers of Mirarr Country, northern Australia", chapter 4 in David, B., Taçon, P. S. C., Delannoy, J.-J. and Geneste, J.-M. (eds), The Archaeology of Rock Art in Western Arnhem Land, Australia, Terra Australis 47, ANU Press, <https://press-files.anu.edu.au/downloads/press/n3991/html/ch04.xhtml>: "By Lewis’s estimate, approximately 6000 years ago the first unambiguous spearthrower types are seen." (read full text, 10 December 2026). **Differs:** the primary gives about 6,000 years, not 5,000, and gives it as Lewis's (1988) estimate from the rock paintings of Arnhem Land, not as a dated find; it also says the paintings suggest such implements were first used some time after the end of the ice age. No primary read gives 5,000 |
+| Didgeridoo | 1,000 | Arnhem Land and Kakadu | **Secondary:** "Didgeridoo", Wikipedia. The page says "at least 1,000 years ago" in its lead and "less than 1,000 years" in its history, and "no consensus on the exact age". The note says so. Primary sought 10 December 2026: the lead's figure has no footnote; the history's cites Neuenfeldt, K. (ed.) 1997, The Didjeridu: From Arnhemland to Internet, pages 89-98, a book not open to reading online. The two chapters read of Terra Australis 47 (ANU Press 2017, on the rock art of western Arnhem Land) do not mention the instrument |
+| Dugout canoe | 300 (changed from 390 on 10 December 2026: the 1700s of the book read, not Wikipedia's 1640) | Sea shores of the north | **Secondary:** "Aboriginal dugout canoe", Wikipedia: "from around 1640", brought by trepang fishers from Makassar. Primary (the book the page cites for 1640): Clark, M. and May, S. K. (2013), "Understanding the Macassans: A regional approach", chapter 1 in Clark and May (eds), Macassan History and Heritage: Journeys, Encounters and Influences, ANU Press, <https://press-files.anu.edu.au/downloads/press/p241301/html/ch01.xhtml>: Macknight "initially placed the origins of the Macassan trepang industry between 1650 and 1750 AD" (read full text of chapter 1 only, 10 December 2026). **Differs:** chapter 1 does not give 1640 and does not date the dugout. It lists canoes among the things the Macassans brought, says the fishery "dates back to at least the 1700s", and reports Macknight's later view that it was not in full swing until the 1780s, with possible visits from the 1750s. It also reports a painting of a prau made before 1664. The other chapters were not read. Also, Western Australian Museum, "Crossing the Ocean", <http://museum.wa.gov.au/explore/online-exhibitions/travellerstraders/crossing-ocean/>: "It is highly likely that the Northern Territory dug-out form is based on the Indonesian examples" (read institution page, 10 December 2026; no date given) |
 
 - **What each note says beyond its date.** Boomerang: "most hunting sticks
   used by Aboriginal groups in Australia were non-returning"; used "from
@@ -2344,7 +2458,17 @@ with no carving, paint or pattern, because the game makes up no design.
   have been stronger, faster, and more efficient than previous types of
   bark canoes"; used for "hunting dugongs and sea turtles"; bark canoes
   shaped "by a combination of heating with fire and soaking with water",
-  ends "fastened with plant-fibre string".
+  ends "fastened with plant-fibre string". All of these lines are still
+  **Secondary** (the Wikipedia pages named in the table). Primary sought
+  10 December 2026: the National Museum of Australia's boomerang page
+  refused automated reading; no primary was found for the spear-thrower
+  or didgeridoo lines; the Australian National Maritime Museum's canoe
+  records refused automated reading. Read for the bark canoe: Wheeler,
+  H., "Bark canoe from New South Wales", Australian Museum,
+  <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/indigenous-bark-canoe-from-new-south-wales/>:
+  "The bark was softened with fire and folded and tied at both ends with
+  plant-fibre string." (read institution page, 10 December 2026). It
+  supports the fire and the string, and says nothing of soaking.
 - **The game's own.** Where each thing lies at the camp. That Tasmania and
   New Guinea get no boomerang or spear-thrower (the sources speak of
   Australia; the sea had cut Tasmania off before either date). That a
@@ -2364,19 +2488,83 @@ with no carving, paint or pattern, because the game makes up no design.
   ear-bones (entry above); Jerimalai on Timor, "evidence for advanced
   fishing technique by inhabitants of Timor 42,000 years ago", "the oldest
   evidence of fishing far from the shore", a shell hook "between 16,000
-  and 23,000 years old" (**Secondary:** "Jerimalai", Wikipedia); the
+  and 23,000 years old". O'Connor, S., Ono, R. and Clarkson, C. (2011),
+  "Pelagic Fishing at 42,000 Years Before the Present and the Maritime
+  Skills of Modern Humans", Science 334 (6059), 1117-1121,
+  doi:10.1126/science.1207703: "pelagic and other fish species dating to
+  42,000 years before the present"; the abstract also names tuna, says
+  the people "were fishing in the deep sea", and calls the site's hook
+  the earliest sure sign of hook-making in the world (read abstract only,
+  at Europe PMC and the ANU repository, 10 December 2026; the publisher's
+  page refused automated reading). The abstract does not use the words
+  "oldest evidence of fishing far from the shore", and gives the hook no
+  age. The hook's age: O'Connor, S. and others (2017), "Fishing in life
+  and death: Pleistocene fish-hooks from a burial context on Alor Island,
+  Indonesia", Antiquity 91 (360), 1451-1468, doi:10.15184/aqy.2017.186:
+  "in a deposit context dated to between c. 23000 and 16000 cal BP" (read
+  full text, 10 December 2026). Also: "Jerimalai", Wikipedia. The
   oldest known hooks, from Sakitari Cave on Okinawa, "between 22,380 and
   22,770 years old" (**Secondary:** "Fish hook", Wikipedia, which says
-  nothing of Australian hooks); in later times men "would throw spears to
+  nothing of Australian hooks). That they are the oldest: Fujita, M. and
+  others (2016), "Advanced maritime adaptation in the western Pacific
+  coastal region extends back to 35,000-30,000 years before present",
+  PNAS 113 (40), 11184-11189, doi:10.1073/pnas.1607857113: "the world's
+  oldest fishhooks" (read abstract only, at Europe PMC, 10 December
+  2026). The abstract gives the hooks no age, so "22,380 and 22,770"
+  still rests on Wikipedia. Primary sought 10 December 2026: the full
+  text at PNAS, PMC and Europe PMC refused automated reading or failed.
+  O'Connor and others 2017 (above, full text) say only that the Okinawa
+  hook lay in a layer "bracketed by AMS dates of c. 23000 cal BP and
+  20000 cal BP". In later times men "would throw spears to
   catch fish from the canoe, whereas women would use hooks and lines"
-  ("Australian Aboriginal artefacts", Wikipedia). Sea fishing is not built.
+  ("Australian Aboriginal artefacts", Wikipedia, which gives the line no
+  footnote). Wheeler, H., "Bark canoe from New South Wales", Australian
+  Museum,
+  <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/indigenous-bark-canoe-from-new-south-wales/>:
+  "women sat and used hooks and lines; men stood to throw spears" (read
+  institution page, 10 December 2026; it speaks of New South Wales).
+  Sea fishing is not built.
 - **Eel traps at Budj Bim.** "one of five eel trap systems at Lake Condah
   has been carbon dated to 6,600 years old"; channels "up to 8,000 years
   old"; eels "harvested with woven traps and often smoked in hollows of
   the manna gum" (**Secondary:** "Budj Bim heritage areas", Wikipedia). A
   field-book card from 6,600 years ago in that country. Not drawn.
+  The 6,600 years, the traps and the smoking: Australian National
+  Maritime Museum, "An Australian Stonehenge?",
+  <https://www.sea.museum/first-nations/an-australian-stonehenge>, where
+  Ian McNiven says charcoal from "one of the fish traps found it was
+  6,600 years old"; the page also has funnel-shaped baskets set between
+  ponds, and eels smoked in hollows of the manna gum (read institution
+  page, 10 December 2026). ANSTO (2019), "Research supported World
+  Heritage Listing for Aboriginal site",
+  <https://www.ansto.gov.au/news/research-supported-world-heritage-listing-for-aboriginal-site>:
+  "a 6,600 year old channel feature placed the site amongst the oldest
+  known fish traps in the world" (read institution page, a news item by
+  the government laboratory that did the dating, 10 December 2026). The
+  paper behind both is McNiven, I. J., Crouch, J., Richards, T., Dolby,
+  N. and Jacobsen, G. (2012), "Dating Aboriginal stone-walled fishtraps
+  at Lake Condah, southeast Australia", Journal of Archaeological
+  Science 39 (2), 268-286, doi:10.1016/j.jas.2011.09.007. Primary sought
+  10 December 2026: its citation was confirmed at OpenAlex and Semantic
+  Scholar, but the publisher's page and the university's refused automated
+  reading and no open abstract was found. The UNESCO listing (list 1577)
+  refused automated reading, and the Australian Government's National
+  Heritage page did not answer. "One of five" trap systems was not found
+  in any primary read.
+  **Differs** (the card now says it is the researcher's inference from lake
+  levels, changed 10 December 2026): "up to 8,000 years old" is not a
+  measured age of the channels. Wikipedia's source for it is McNiven, I. J. (2017), "The
+  detective work behind the Budj Bim eel traps World Heritage bid", The
+  Conversation (the researcher's own article on a news site, so still
+  **Secondary**), which says "some traps could have operated 8,000 years
+  ago", from a study of old lake levels, and that one channel "was built
+  at least 6,600 years ago".
 - **Brewarrina.** The page read gives the fish traps no age ("difficult to
-  assign an original date"), so the game still gives none.
+  assign an original date"), so the game still gives none. Primary
+  sought 10 December 2026: the New South Wales State Heritage Register
+  entry (item 5051305) returned an error and the Australian Government's
+  National Heritage page did not answer, so the page read is still
+  Wikipedia.
 
 Pages read on 10 December 2026:
 <https://en.wikipedia.org/wiki/Boomerang>,

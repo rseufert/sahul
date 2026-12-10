@@ -134,17 +134,17 @@ export const CHRONICLE = [
     text: "Wikipedia says the sea settled near where it is today about 6,500 years ago, and that between 8,000 and 6,000 years ago thousands of islands were made around the coast. New ways of living grew up on the new coasts. In western Victoria, traps for fish and eels with channels up to three kilometres long were in use from about 6,500 years ago.",
     src: "Prehistory of Australia, Wikipedia" },
   { year: 5000, id: "thrower", title: "The spear-thrower",
-    text: "Records show the spear-thrower in use in Australia from about 5,000 years ago. It works as a longer arm, and a spear leaves it with more speed and force. From now the band on the mainland throws with one, and its spears fly further. How much further is the game’s guess.",
-    src: "Woomera (spear-thrower) and Spear-thrower, Wikipedia" },
+    text: "The spear-thrower is put at about 5,000 years ago by one account, and at about 6,000 by an estimate from the rock paintings of Arnhem Land. Neither is a dated find, and the game takes the later. It works as a longer arm, and a spear leaves it with more speed and force. From now the band on the mainland throws with one, and its spears fly further. How much further is the game’s guess.",
+    src: "Hayward 2017, in Terra Australis 47, ANU Press, reporting Lewis 1988; Woomera (spear-thrower) and Spear-thrower, Wikipedia" },
   { year: 4000, id: "dingo", title: "The dingo, and the last thylacines of the mainland",
     text: "The dingo is said to have reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. A study of 2018 estimates that the thylacine and the Tasmanian devil both died out on the mainland about 3,200 years ago. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s.",
     src: "Australian Museum, “Dingo”; White and others 2018, Biology Letters 14(1), abstract; Prowse and others 2014, Ecology 95(3), abstract; Department of Natural Resources and Environment Tasmania, “Tasmanian Tiger”; Thylacine and Dingo, Wikipedia" },
   { year: 1000, id: "didj", title: "The didgeridoo",
     text: "In the far north a branch hollowed by termites is cut and cleaned and played. Its age is not agreed: the page read says at least 1,000 years in one place and less than 1,000 in another, from the dating of rock paintings. The game shows one at camps in Arnhem Land and Kakadu from now, and gives it no sound.",
     src: "Didgeridoo, Wikipedia" },
-  { year: 390, id: "dugout", title: "Dugout canoes on the northern coasts",
-    text: "From around 1640, the page read says, people of the northern coasts began to use canoes cut from a single log, brought by fishers of sea cucumber from Makassar. People hunted dugong and sea turtle from them.",
-    src: "Aboriginal dugout canoe and Australian Aboriginal artefacts, Wikipedia" }
+  { year: 300, id: "dugout", title: "Dugout canoes on the northern coasts",
+    text: "People of the northern coasts began to use canoes cut from a single log, brought by fishers of sea cucumber from Makassar. Wikipedia says from around 1640. The book it cites, in the chapter read, has the fishery from at least the 1700s, and one historian put its start between 1650 and 1750. The game takes the 1700s. People hunted dugong and sea turtle from the canoes.",
+    src: "Clark and May 2013, Macassan History and Heritage, ANU Press, chapter 1; Aboriginal dugout canoe and Australian Aboriginal artefacts, Wikipedia" }
 ];
 
 // The entries passed in going from one year to a later one.
