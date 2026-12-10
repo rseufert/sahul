@@ -102,7 +102,7 @@ export const CHRONICLE = [
     src: "Prideaux and others 2010, PNAS 107(51), abstract; Roberts and others 2001, Science 292, abstract; Wroe and others 2013, PNAS 110(22); Thylacine and Australian megafauna, Wikipedia; Westaway, Olley and Grün 2017" },
   { year: 36900, id: "budjbim", title: "Budj Bim erupts",
     text: "In the south-east a volcano pours out lava. Rock from the eruption is dated to 36,900 years ago, give or take 3,100. Budj Bim is a Gunditjmara Ancestral Being, and Gunditjmara people say their story is bound up with the eruption. The Dreaming, on the map, has what they and the people who dated it have said.",
-    src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope" },
+    src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, Geology 48(4): 390-394, abstract" },
   { year: 35000, id: "south", title: "People in the far south, and beads of shell",
     text: "The oldest place people are known to have lived in Tasmania is a cave now called Warreen, at 35,000 years ago. People are thought to have walked there across the plain that joins it to the mainland while the sea is low. Shell beads were made in this land from about this time, too.",
     src: "Warreen Cave and Bass Strait, Wikipedia; Balme and O’Connor 2017, abstract" },

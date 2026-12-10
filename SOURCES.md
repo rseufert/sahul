@@ -687,6 +687,31 @@ holds the lines below. Read on 10 December 2026.
   essay 1953; Common Ground gives 1956. The game's page says only "the essay
   named below".
   <https://en.wikipedia.org/wiki/The_Dreaming>
+  The 1896 printing, read 10 December 2026: Gillen, F. J. 1896, "Notes
+  on Some Manners and Customs of the Aborigines of the McDonnell Ranges
+  Belonging to the Arunta Tribe", in Spencer, B. (ed.), *Report on the
+  Work of the Horn Scientific Expedition to Central Australia*, Part IV,
+  Anthropology, Dulau, London, and Melville, Mullen and Slade, Melbourne,
+  pages 161-186. On page 185, of the people's ancestors in the distant
+  past: "which really means in the dream-times" (read full text of the
+  Internet Archive's scan, as machine-read text, 10 December 2026).
+  <https://archive.org/details/reportonworkofho04horn>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the report prints the word with a hyphen, dream-times, not
+  as two words. It stands in Gillen's own paper, in the part Spencer
+  edited. On page 177 the scan's text spells the Arrernte word
+  Alchurringa and glosses it as long ago; the spelling Alcheringa is not
+  in that paper as read. The report cannot itself show that this was the
+  first time in print.
+  That the translation was disputed: Green, J. 2012, "The Altyerre Story:
+  'Suffering Badly by Translation'", *The Australian Journal of
+  Anthropology* 23(2): 158-178, doi:10.1111/j.1757-6547.2012.00179.x. The
+  abstract says that putting Alcheringa into English as dream-times
+  "sparked a debate" (read abstract only, from the publisher's
+  record at Crossref, 10 December 2026; it names neither Strehlow nor
+  Stanner). <https://api.crossref.org/works/10.1111/j.1757-6547.2012.00179.x>
+  Primary sought 10 December 2026 for Strehlow's answer and Stanner's
+  date: Carl Strehlow's own volumes and Stanner's essay were not found in
+  a copy open to reading. Those two stay on Dean and Wikipedia.
 - **"Dreaming" as a mistranslation of an Arrernte phrase better put as
   originating from eternity (citing T. G. H. Strehlow 1978); that Aboriginal
   people in many areas prefer "the Law".** Eugene Stockton, "The Dreaming in
@@ -711,6 +736,26 @@ holds the lines below. Read on 10 December 2026.
   dating method for the age. The game's position is the page's, 26.967
   degrees south and 117.650 east.
   <https://en.wikipedia.org/wiki/Wilgie_Mia>
+  Primaries read 10 December 2026 for three of those facts. Whose place
+  it is: Yamatji Marlpa Aboriginal Corporation, "Weld Range National
+  Heritage Listing": "The Wajarri Yamatji people are the Traditional
+  Owners of the Weld Range and its famous ochre mine, Wilgie Mia." The
+  page says people have mined ochre there for thousands of years and
+  gives no figure (read institution page).
+  <https://www.ymac.org.au/case-studies/weld-range-national-heritage-listing/>
+  Where it is: the same corporation's notice of 25 February 2011, "Weld
+  Range added to the National Heritage List", puts the range about sixty
+  kilometres north-west of Cue (read institution page).
+  <https://www.ymac.org.au/weld-range-added-to-the-national-heritage-list/>
+  The listing: Western Australia's inHerit heritage database, "Wilgie
+  Mia", gives National Heritage List, registered 24 February 2011 (read
+  institution page).
+  <https://inherit.dplh.wa.gov.au/Public/Inventory/Details/fe406b18-6e70-46dd-abc5-589b6d16d695>
+  Primary sought 10 December 2026 for the rest: none of those pages says
+  largest and deepest, gives 27,000 to 40,000 years, or tells of the
+  ochre; the Australian Government's National Heritage page for the place
+  refuses automated reading. Those three stay on Wikipedia, and the
+  ochre's telling rests on Joan Martin, next.
 - **Joan Martin's telling: taught by her Uncle Tom, her mother and her Aunty
   Eva; "Wilgi Mia" at Cue, with Widi country next to Cue and going east; the
   red ochre as the blood of the red kangaroo; people coming from Queensland
@@ -744,11 +789,18 @@ holds the lines below. Read on 10 December 2026.
   <https://www.budjbim.com.au/about-us/our-culture/>
   <https://www.budjbim.com.au/about-us/world-heritage/>
 - **The eruption dated to 36,900 years, give or take 3,100; the "if" about
-  the story.** **Secondary:** AuScope, "Uncovering a new layer of history in
-  southwest Victoria", 4 May 2020, reporting Matchan, Phillips, Jourdan and
-  Oostingh 2020, "Early human occupation of southeastern Australia: New
-  insights from 40Ar/39Ar dating of young volcanoes", *Geology* 48(4):
-  390-394, doi:10.1130/G47166.1. The journal page refused automated reading.
+  the story.** Matchan, E. L., Phillips, D., Jourdan, F. and Oostingh, K.
+  2020, "Early human occupation of southeastern Australia: New insights
+  from 40Ar/39Ar dating of young volcanoes", *Geology* 48(4): 390-394,
+  doi:10.1130/G47166.1. The abstract gives the Budj Bim eruption age as
+  "36.9 ± 3.1 ka (95% confidence interval)", and Tower Hill's as 36.8 ±
+  3.8 ka. It says that if oral traditions about Budj Bim or its lava
+  landforms reflect volcanic activity, they could be read as some of the
+  oldest in existence (read abstract only, from the publisher's record at
+  Crossref, 10 December 2026; the journal page refused automated
+  reading). <https://api.crossref.org/works/10.1130/G47166.1>
+  Also: AuScope, "Uncovering a new layer of history in southwest
+  Victoria", 4 May 2020, a release on the paper.
   <https://auscope.org.au/posts/uncovering-history-in-southwest-victoria>
 - **The Mungo footprints, about 20,000 years old, and Leanne Mitchell's
   words.** Australian Museum, "Mungo footprint mould", quoting the 2018
@@ -770,6 +822,19 @@ holds the lines below. Read on 10 December 2026.
   Tale Told Accurately for 10,000 Years", *Scientific American*, 26 January
   2015, reporting Nunn and Reid's early results.
   <https://www.scientificamerican.com/article/ancient-sea-rise-tale-told-accurately-for-10-000-years/>
+  Primary sought 10 December 2026: the place-by-place ages are in the
+  body of Nunn and Reid 2016 (above), of which only the abstract is open,
+  and of Nunn, P. 2016, "Australian Aboriginal traditions about coastal
+  change reconciled with postglacial sea-level history: a first
+  synthesis", *Environment and History* 22(3): 393-420,
+  doi:10.3197/096734016X14661540219311. That paper's abstract, on the
+  University of the Sunshine Coast's repository, names "Kangaroo Island,
+  South Australia" and Bathurst and Melville Islands among its six
+  places, and gives 7,500 to 13,400 years for all six together. It gives
+  no age for each place and does not name the peoples. The repository
+  holds an open copy of the accepted paper, but the reading tool could
+  not turn the PDF into text. A person could read it there.
+  <https://research.usc.edu.au/esploro/outputs/journalArticle/Australian-Aboriginal-traditions-about-coastal-change/99449365002621>
 - **A caution.** Some of the coastal accounts reached print through
   outsiders who wrote them down, not through the nations themselves. The
   game repeats one or two sentences of each, as the studies give them, and
@@ -792,7 +857,41 @@ of any rock face.
   **348 m high; perimeter 9.4 km; ownership returned on 26 October 1985;
   shared decision-making; Aṉangu do not climb it; the chain removed in
   2019; people in the area more than 10,000 years ago; coordinates.**
-  **Secondary:** "Uluru", Wikipedia. <https://en.wikipedia.org/wiki/Uluru>
+  Height and perimeter: Parks Australia, Uluṟu-Kata Tjuṯa National Park,
+  "Uluṟu": "It stands 348 metres high and has a circumference of 9.4 km."
+  (read institution page, 10 December 2026). The park's management plan
+  gives "about 340 metres above the surrounding plain" and the same 9.4
+  kilometres (Director of National Parks, *Uluru-Kata Tjuta National Park
+  Management Plan 2010-2020*, "Natural values", read in part).
+  <https://uluru.gov.au/discover/highlights/uluru/>
+  <https://www.legislation.gov.au/F2010L00057/asmade/2010-01-08/text/original/epub/OEBPS/document_1/document_1.html>
+  The return of ownership: the park's "History" page: "On 26 October
+  1985, the Governor-General of Australia returned the title deeds to the
+  park to Aṉangu" (read institution page, 10 December 2026).
+  <https://uluru.gov.au/discover/history/>
+  Shared decision-making: the park's "Joint management" page says a board
+  of management makes the major decisions, and that eight of its twelve
+  members are Aboriginal members nominated by Traditional Owners (read
+  institution page, 10 December 2026).
+  <https://uluru.gov.au/about/joint-management/>
+  The climb: the park's "Uluṟu climb closure" page: "The Uluṟu climb
+  closed permanently from 26 October 2019." It says that climbing was not
+  generally permitted under Tjukurpa, and that signs asked visitors on
+  behalf of Aṉangu not to climb. It does not say in so many words that
+  Aṉangu do not climb, and it does not say the chain was taken down (read
+  institution page, 10 December 2026).
+  <https://uluru.gov.au/discover/history/uluru-climb-closure/>
+  **Differs** (the game's words now follow this, changed 10 December 2026): on how long people have been here, the park's "History"
+  page says Aboriginal people have lived in the area around Uluṟu and Kata
+  Tjuṯa for at least 30,000 years, not more than 10,000. Its "Amazing
+  facts" page says more than 30,000 years for Central Australia.
+  <https://uluru.gov.au/discover/highlights/amazing-facts/>
+  **Secondary:** for the chain removed in 2019 and the coordinates,
+  "Uluru", Wikipedia. Primary sought 10 December 2026: the park's pages on
+  the climb, history and culture, and its 2010 plan, do not mention the
+  chain coming down; news sites report it but are not primary. No primary
+  was sought for the coordinates.
+  Also: "Uluru", Wikipedia. <https://en.wikipedia.org/wiki/Uluru>
   That the rock stood in the game's season much as it does now is the
   game's inference from those dates.
 - **How Aṉangu ask Uluṟu and Kata Tjuṯa to be pictured.** The park's
@@ -807,8 +906,30 @@ of any rock face.
   <https://uluru.gov.au/things-do/activities/photography/>
   <https://uluru.gov.au/discover/culture/respecting-culture>
 - **Kata Tjuṯa: 36 domes; conglomerate; Mount Olga 1,066 m above sea level;
-  25 km west of Uluṟu; the name means "many heads".** **Secondary:** "Kata
-  Tjuta", Wikipedia. <https://en.wikipedia.org/wiki/Kata_Tjuta>
+  25 km west of Uluṟu; the name means "many heads".** Director of National
+  Parks, *Uluru-Kata Tjuta National Park Management Plan 2010-2020*,
+  "Natural values": "Kata Tjuta comprises 36 rock domes of varying sizes
+  made from a sedimentary rock called conglomerate." It gives the highest
+  dome as about 500 metres above the plain, or 1,066 metres above sea
+  level, and does not name it (read in part, on the Federal Register of
+  Legislation, 10 December 2026).
+  <https://www.legislation.gov.au/F2010L00057/asmade/2010-01-08/text/original/epub/OEBPS/document_1/document_1.html>
+  The name: Parks Australia, Uluṟu-Kata Tjuṯa National Park, "Kata
+  Tjuṯa": "‘Kata Tjuṯa’ is a Pitjantjatjara term that means ‘many heads’."
+  The page also has the 36 domes, and gives their height as up to 546
+  metres above the plain (read institution page, 10 December 2026).
+  <https://uluru.gov.au/discover/highlights/kata-tjuta/>
+  That the mountain is registered as Kata Tjuta / Mount Olga: Northern
+  Territory Place Names Register, extract 15673, which puts it at 25.3009
+  degrees south and 130.7373 east (read institution page, 10 December
+  2026). <https://www.ntlis.nt.gov.au/placenames/print_extract.jsp?id=15673>
+  **Secondary:** for 25 km west of Uluṟu, "Kata Tjuta", Wikipedia. Primary
+  sought 10 December 2026: the park's pages and the part of the 2010 plan
+  read give no distance; the Australian Government's heritage page for the
+  park refuses automated reading. The register's position for Mount Olga
+  is about 30 km from the game's point for Uluṟu, so 25 km may be measured
+  from edge to edge. The maintainer should check.
+  Also: "Kata Tjuta", Wikipedia. <https://en.wikipedia.org/wiki/Kata_Tjuta>
 - **Karlu Karlu: granite boulders; the name "translates as 'round
   boulders'"; shaped by weathering; some split by thermal stress; most of
   the reserve a Registered Sacred Site; handed back in October 2008 and
@@ -817,23 +938,131 @@ of any rock face.
   visitors."** **Secondary:** "Karlu Karlu / Devils Marbles Conservation
   Reserve", Wikipedia. The page gives no age for the boulders' shapes.
   <https://en.wikipedia.org/wiki/Karlu_Karlu_/_Devils_Marbles_Conservation_Reserve>
+  Primaries read 10 December 2026 for the handing back and the peoples.
+  Central Land Council, "Devils Marbles handed back to traditional
+  owners", media release, 28 October 2008: the title was handed over "at
+  a ceremony at the site, 100 km south of Tennant Creek today (Tuesday 28
+  October 2008)." It calls the place one of the most significant sacred
+  sites for Warumungu, Kaytetye, Warlpiri and Alyawarr people, and says
+  the land trust would lease it to the Northern Territory Government for
+  99 years so that it stays a park under joint management (read
+  institution page). <https://www.clc.org.au/?p=7862>
+  The Australian Government's release of the same day, "Major NT landmark
+  returned to Traditional Owners", says the site is "shared by the
+  Warumungu, Kaytetye, Warlpiri and Alyawarra people." (read institution
+  page).
+  <https://formerministers.dss.gov.au/14867/major-nt-landmark-returned-to-traditional-owners/>
+  The name: Northern Territory Place Names Register, extracts 12336 and
+  23548, which call Karlu Karlu the local indigenous name for the feature
+  and the area, and give no translation (read institution pages).
+  <https://www.ntlis.nt.gov.au/placenames/print_extract.jsp?id=12336>
+  Primary sought 10 December 2026 for the rest (granite and how it
+  weathered and split, "round boulders", the Registered Sacred Site, and
+  the quoted line about stories): the Northern Territory Government's
+  park page, its news page and its 2009 joint management plan all
+  refused automated reading. Those stay on Wikipedia.
 - **The Bungle Bungle Range: up to 578 m; a plateau of Devonian sandstone
   eroded over 20 million years; formation "not yet completely understood";
   banding from cyanobacteria and iron oxide; the Bungle Bungles Aboriginal
   Corporation holding native title for the Jaru, Gija (or Kija) and Malngin
-  people.** **Secondary:** "Purnululu National Park", Wikipedia.
+  people.** The rock and its wearing down: IUCN World Heritage Outlook,
+  "Purnululu National Park": "Devonian-age quartz sandstone eroded over a
+  period of 20 million years". It gives the towers as rising 250 metres
+  above the grasslands around them (read institution page, 10 December
+  2026). <https://worldheritageoutlook.iucn.org/node/1123>
+  The banding: Western Australia's Department of Biodiversity,
+  Conservation and Attractions, "Purnululu National Park World Heritage
+  Area", which puts the grey bands down to cyanobacteria and says: "The
+  orange bands are oxidised iron compounds that have dried out too
+  quickly for the cyanobacteria to grow." (read institution page,
+  10 December 2026). <https://dbca.wa.gov.au/node/394>
+  Native title: Kimberley Land Council, "'28 Years in the Making':
+  Traditional Owners Celebrate Recognition of Rights On-Country at
+  Purnululu National Park", 2 June 2023, which records "the establishment
+  of the Bungle Bungles Aboriginal Corporation to look after the native
+  title rights" and gives the holders' language identities as Kija, Jaru
+  and Malgnin, in that spelling (read institution page, 10 December
+  2026). The department's own magazine has "Jaru, Gija and Malngin".
+  <https://www.klc.org.au/newsroom/2023/6/2/28-years-in-the-making-traditional-owners-celebrate-recognition-of-rights-on-country-at-purnululu-national-park>
+  <https://www.dbca.wa.gov.au/landscope/spring-2023/purnululu-national-park>
+  **Differs** (the game's words now follow this, changed 10 December 2026): the game's note adds that the park is run together with
+  its traditional owners. The Kimberley Land Council's page on the park
+  says Traditional Owners are pushing to develop a joint management plan
+  with the State Government, so one was not yet in place when that page
+  was written. <https://www.klc.org.au/whl-project/purnululu>
+  **Secondary:** for up to 578 m, for the plateau, and for formation "not
+  yet completely understood", "Purnululu National Park", Wikipedia.
+  Primary sought 10 December 2026: the pages above and the park's own
+  pages give no 578 and no such doubt; UNESCO's pages and the Federal
+  Court's judgment refuse automated reading.
+  Also: "Purnululu National Park", Wikipedia.
   <https://en.wikipedia.org/wiki/Purnululu_National_Park>
 - **Kandimalal (Wolfe Creek Crater): 875 m across; 60 m from rim to floor;
   a meteorite of about 15 m; "less than 120,000 years old" in the text and
   about 150,000 in the page's summary box; named by the Djaru (Jaru)
   people; "multiple Dreaming stories about the formation of the crater".**
-  **Secondary:** "Wolfe Creek Crater", Wikipedia.
+  The name and the stories: Western Australia's Department of
+  Biodiversity, Conservation and Attractions, Explore Parks WA, "Wolfe
+  Creek Crater": "The crater is known as “Kandimalal” in the Jaru
+  language." The page says Jaru Elders refer to several stories relating
+  to the crater, and the park's page names Jaru people as its Traditional
+  Owners (read institution pages, 10 December 2026).
+  <https://exploreparks.dbca.wa.gov.au/site/wolfe-creek-crater>
+  <https://exploreparks.dbca.wa.gov.au/park/wolfe-creek-crater-national-park>
+  The age: Barrows, T. T., Magee, J., Miller, G. and Fifield, L. K. 2019,
+  "The age of Wolfe Creek meteorite crater (Kandimalal), Western
+  Australia", *Meteoritics & Planetary Science* 54(11): 2686-2697,
+  doi:10.1111/maps.13378: "the most likely age of the crater is 120 ± 9
+  ka" (read abstract only, from the publisher's record at Crossref,
+  10 December 2026). <https://api.crossref.org/works/10.1111/maps.13378>
+  **Differs** (the game's words now follow this, changed 10 December 2026): on the age, the paper's abstract gives a most likely age
+  of 120,000 years, give or take 9,000, with 137,000 as the most its
+  buried-sand dates allow. It does not say less than 120,000, and it does
+  not give 150,000. The park's own page says around 300,000 years ago. By
+  any of these the crater was there when the game begins.
+  **Differs:** on the width, the park's page says the crater is 880
+  metres across, not 875. The University of Wollongong's release on the
+  paper gives an average of 892 metres. The game's note, as read late on
+  10 December 2026, already says about 880.
+  **Secondary:** for the meteorite of about 15 m, University of
+  Wollongong, "New study reveals secrets of Wolfe Creek Crater", 2019, a
+  release on the paper, which says "about 15 metres in diameter". For 875
+  m and for 60 m from rim to floor, "Wolfe Creek Crater", Wikipedia.
+  Primary sought 10 December 2026: the abstract and the park's pages give
+  no depth and no size for the meteorite; the full paper was not tried at
+  its publisher, Wiley, which is reported to refuse automated reading,
+  and three university repository records for it refused.
+  <https://www.uow.edu.au/media/2019/new-study-reveals-secrets-of-wolfe-creek-crater.php>
+  Also: "Wolfe Creek Crater", Wikipedia.
   <https://en.wikipedia.org/wiki/Wolfe_Creek_Crater>
 - **Ikara (Wilpena Pound): Rawnsley Quartzite and Bonney Sandstone of the
   Ediacaran Period; a synclinal basin, not a volcano; St Mary Peak 1,171 m;
   Ikara meaning "meeting place" in Adnyamathanha; co-managed with
   Adnyamathanha people; some ask walkers to stop short of the peak.**
-  **Secondary:** "Wilpena Pound", Wikipedia.
+  The name, the peak and the park's running: National Parks and Wildlife
+  Service South Australia, "Ikara-Flinders Ranges National Park": "Today,
+  the Adnyamathanha people translate the word Wilpena as Ikara meaning
+  'meeting place'." The page gives St Mary Peak as 1171 m above sea
+  level, says the park is co-managed by a board of Adnyamathanha and
+  departmental representatives, and says the Adnyamathanha people would
+  prefer that visitors do not climb to the summit of the peak. It says
+  the higher walls of the pound are quartzite (read institution page,
+  10 December 2026).
+  <https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park>
+  **Differs** (the game's words now follow this, changed 10 December 2026): in one small way. The park's page puts the request about
+  the peak as the preference of the Adnyamathanha people, not of some of
+  them, and does not itself call the peak sacred. The page calls the
+  pound a remnant valley floor of an old mountain range, and does not
+  use the word syncline.
+  **Secondary:** for Rawnsley Quartzite and Bonney Sandstone, the
+  Ediacaran Period, the synclinal basin, and not a volcano, "Wilpena
+  Pound", Wikipedia. Primary sought 10 December 2026: the park's page
+  and South Australia's pages on the Flinders Ranges World Heritage
+  nomination do not name the rock units or the fold; the state's
+  geological catalogue and a university thesis record refused automated
+  reading, and the park's management plan is a PDF the reading tool
+  could not turn into text.
+  Also: "Wilpena Pound", Wikipedia.
   <https://en.wikipedia.org/wiki/Wilpena_Pound>
 - **Not told.** No story of any of these places is told. Mount Augustus
   (Burringurrah) was read and left out for now.

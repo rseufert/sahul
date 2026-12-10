@@ -19,7 +19,7 @@ export const PLACES = [
     today: "Today, the Country of the Gunditjmara people.",
     whose: "Country of the Gunditjmara people.",
     text: "Budj Bim is a Gunditjmara Ancestral Being, and the volcano that the lava here flowed from. Gunditjmara people say their story is bound up with its eruption. Rock from that eruption has been dated to 36,900 years ago, give or take 3,100, some thousands of years after the game begins. The people who dated it say that if the story recalls the eruption, it could be among the oldest still told. On the lava, Gunditjmara people built channels and traps for eels at least 6,600 years ago.",
-    src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope"
+    src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, Geology 48(4): 390-394, abstract"
   },
   {
     key: "uluru", name: "Uluṟu", lon: 131.04, lat: -25.34,
@@ -62,7 +62,7 @@ PLACES.push(
     today: "Today, a place of great meaning to the Wajarri Yamatji people and their neighbours.",
     whose: "A place of great meaning to the Wajarri Yamatji people and their neighbours. The account here is from Joan Martin (Yaarna), a Widi woman.",
     text: "A hill of red ochre in the Weld Range, near Cue: the largest and deepest old Aboriginal ochre mine in Australia. The page read says it has been worked for 27,000 to 40,000 years, and does not say how that is known, so it may not have been opened when the game begins. Joan Martin, who was taught the old stories by her mother, her uncle and her aunt, says of it: “The red ochre is the blood of that red kangaroo.” She says people came from Queensland for it. She tells more in her book, and some she chooses not to tell.",
-    src: "Joan Martin (Yaarna): A Widi Woman, as told to Bruce Shaw, Aboriginal Studies Press 2011, chapter 6; Wilgie Mia, Wikipedia"
+    src: "Joan Martin (Yaarna): A Widi Woman, as told to Bruce Shaw, Aboriginal Studies Press 2011, chapter 6; Yamatji Marlpa Aboriginal Corporation, “Weld Range National Heritage Listing”; Wilgie Mia, Wikipedia"
   }
 );
 
