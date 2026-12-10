@@ -139,9 +139,162 @@ papers themselves were not read.
   most megafauna across the continent collapsed at 45,000 to 43,000: the
   two records are regional.
 - **What the game does with this.** It tells it on the About page and in a
-  note at Lake Callabonna. It does not yet model it: the rain and weather
-  follow today's pattern, the air is no colder, and the animals do not
-  thin out. That belongs to the deep-time layer.
+  note at Lake Callabonna. From its first season on, the game's rain thins
+  and its big animals go: see "Deep time" below for what that rests on.
+  The air is drawn no colder.
+
+## Deep time: the sea, the rain, the lakes and the animals by year
+
+The game runs from 45,000 years ago to about 250 years ago. `js/time.js`
+holds the lines below. Read on 10 December 2026.
+
+- **The sea from 35,000 years ago.** "A rapid final fall in global sea
+  level of ∼40 m in <2,000 y at the onset of the glacial maximum ∼30,000 y
+  before present"; "a slow fall to −134 m from 29 to 21 ka BP"; "the main
+  phase of deglaciation occurred from ∼16.5 ka BP to ∼8.2 ka BP at an
+  average rate of rise of 12 m⋅ka−1", fastest "at 14.5–14.0 ka BP at ≥40
+  mm⋅y−1 (MWP-1A)"; "a progressive decrease in the rate of rise from 8.2
+  ka to ∼2.5 ka BP"; after that "ocean volumes remained nearly constant".
+  Lambeck, Rouby, Purcell, Sun and Sambridge 2014, "Sea level and global
+  ice volumes from the Last Glacial Maximum to the Holocene", *PNAS*
+  111(43): 15296–15303. The abstract and significance statement only. The
+  paper covers the past 35,000 years.
+  <https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/>
+- **The game's line for the sea**, in metres against today's: 45,000 years
+  ago −65; 31,000 −82; 29,000 −122; 21,000 −134; 16,500 −120; 14,500 −104;
+  14,000 −84; 8,200 −20; 6,500 −5; 5,000 −3; 2,500 and after, 0. Straight
+  between each. From the paper: the 40-metre fall, −134 at 21,000, the 12
+  metres a thousand years from 16,500 to 8,200, the 20 metres or more in
+  the 500 years from 14,500, and today's level from 2,500. **The game's
+  own:** everything before 31,000 (the reading between 60 and 90 metres set
+  out under "The land"), the level of −120 at 16,500 (the abstract gives no
+  figure for the first of the rise), and the levels at 8,200 and 6,500,
+  which follow from the average rate. "sea levels 5000 years ago were
+  around 3m lower than present day": **Secondary:** "Past sea level",
+  Wikipedia, which also says "about 130 metres" for the lowest stand and
+  that sea levels have been "comparatively stable over the past 6,500
+  years". <https://en.wikipedia.org/wiki/Past_sea_level>
+- **Two figures for the lowest sea.** 134 metres is the paper's figure for
+  the world. "In the Bonaparte Gulf of northwestern Australia, sea levels
+  were about 125 metres lower than present": **Secondary:** "Last Glacial
+  Maximum", Wikipedia. The game draws 134 and tells both.
+- **When the plains go under.** "sea levels rose and flooded the Bassian
+  Plain to form Bass Strait at around 8,000 years ago"; "forming a westward
+  embayment from 11,800 BP to 8700 BP"; "the basin rim was completely
+  flooded by about 8000 BP". **Secondary:** "Bass Strait", Wikipedia.
+  "until the shallow Torres Strait was last flooded around 8,000 years
+  ago": **Secondary:** "Cape York Peninsula", Wikipedia. "Tasmania became
+  separated from the mainland some 14,000 years ago", and Aboriginal
+  Tasmanians "were isolated from the mainland from about 14,000 years ago":
+  **Secondary:** "Prehistory of Australia", Wikipedia. The pages disagree,
+  and the game says so. **In the game** nothing is set by hand: with its
+  heights of 5 arc-minutes and its line for the sea, Tasmania is cut off
+  between 8,500 and 8,250 years ago and New Guinea between 6,250 and 6,000. That is
+  the game's model, not a date.
+  <https://en.wikipedia.org/wiki/Bass_Strait>
+  <https://en.wikipedia.org/wiki/Cape_York_Peninsula>
+  <https://en.wikipedia.org/wiki/Prehistory_of_Australia>
+- **Colder and drier.** "About 30,000 years ago, sea levels began to
+  fall"; "temperatures in the south-east of the continent dropped by as
+  much as 9 degrees Celsius"; "the interior of Australia became more
+  arid";
+  "About 19,000 years ago temperatures and sea levels began to rise";
+  "Sea levels stabilised at around their current level about 6,500 years
+  ago"; "between 8,000 and 6,000 years ago thousands of islands in the
+  Torres Strait and around the coast of Australia were formed"; fish and
+  eel traps with "channels up to three kilometres long" in western
+  Victoria "from about 6,500 years ago"; "New coastal societies emerged";
+  the flooding "might have led to greater emphasis on territorial
+  boundaries". **Secondary:** "Prehistory of Australia", Wikipedia.
+  At the glacial maximum climates were "cooler and almost everywhere
+  drier"; "In Australia, shifting sand dunes covered half the continent";
+  "Interior Australia saw widespread aridity, evidenced by extensive dune
+  activity and falling lake levels"; eastern forest gave way to "open
+  woodland"; "In southwestern Western Australia, forests disappeared";
+  North Stradbroke Island, the Flinders Ranges and Kangaroo Island stayed
+  humid; in extreme cases, southern Australia among them, "rainfall could
+  have been diminished by up to 90%". The page dates the maximum "between
+  26,000 and 20,000 years ago" and says there are "no agreed dates".
+  **Secondary:** "Last Glacial Maximum", Wikipedia.
+  <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
+- **The game's line for the rain is its own.** The rain everywhere is
+  scaled against the game's pattern at the start: 1 at 45,000 years ago,
+  0.86 at 30,000, 0.62 at 21,000, 0.7 at 16,500, and 1 from 10,000 on. No
+  source read gives a figure for the whole land, and the same page says
+  some places stayed humid, which the game does not show. The game's start
+  is itself today's pattern, though the same page says country that is now
+  desert was wetter 60,000 to 40,000 years ago. The air is drawn no colder
+  and the plants on foot do not change.
+- **The Willandra Lakes.** "the lakes were full of deep relatively fresh
+  water between 50,000 and 19,000 years ago", then came "periods of
+  fluctuating water levels, before the lakes finally dried up".
+  **Secondary:** "Willandra Lakes Region", Wikipedia. "Lake Mungo has been
+  dry for approximately 20,000 years"; "Around 14,000 years ago, the
+  Willandra Creek ... ceased to flow", which "resulted in the lakes
+  permanently drying out"; and a "mega-lake" between 22,700 and 24,700
+  years ago. **Secondary:** "Lake Mungo", Wikipedia, which gives three
+  different dates for the drying. **In the game** the four lakes are lakes
+  until 19,000 years ago and dry ground after. The rising and falling, and
+  the mega-lake, are not shown.
+- **The big animals by year.** "Australia lost more than 90% of its
+  megafauna around 50–40,000 years ago"; the thylacine "became extinct on
+  mainland Australia and New Guinea approximately 3,600–3,200 years ago",
+  its estimated extinction "around 3,200 years ago, synchronous with that
+  of Tasmanian devil"; dingoes were "a contributing factor" and "larger
+  factors were the intense human population growth, technological
+  advances, and the abrupt change in the climate"; "it survived into the
+  1930s on the island of Tasmania". **Secondary:** "Thylacine", Wikipedia.
+  One study had all mainland megafauna gone "approximately 46,000 years
+  ago", and "these results were subsequently disputed"; Genyornis "is
+  believed to have gone extinct 40,000 years ago", and when it vanished
+  "is still an open question"; "A surprisingly late date of 33-37 kya is
+  known for a Zygomaturus specimen from the Willandra Lakes Region";
+  people "appear to have rapidly eliminated the megafauna of Tasmania
+  about 41,000 years ago". **Secondary:** "Australian megafauna",
+  Wikipedia. <https://en.wikipedia.org/wiki/Thylacine>
+- **The game's rule for the animals is its own.** Genyornis, Diprotodon,
+  Procoptodon, Thylacoleo, Wonambi and Quinkana turn up in fewer and fewer
+  places from the start and in none from 40,000 years ago; Zygomaturus at
+  Lake Mungo until 33,000; the thylacine on the mainland and in New Guinea
+  until 3,200, and in Tasmania to the end. One date for six kinds is a
+  convenience: no source read dates each. The Tasmanian date of 41,000 is
+  not used, since the game claims no big animal for Tasmania but the
+  thylacine.
+- **The dingo.** "The dingo reached Australia about 4,000 years ago."
+  **Secondary:** "Prehistory of Australia", Wikipedia. The oldest dated
+  bones, about 3,300 years, are under "What is left out". The game tells
+  this and draws no dingo.
+- **The chronicle** (`CHRONICLE` in `js/time.js`). Twelve dated entries,
+  each told once when the years pass it, each with its source on the card.
+  They draw on the entries above and on ones already in this file: the
+  south-western core (van der Kaars 2017), Budj Bim (Matchan 2020 by way of
+  AuScope), Warreen Cave, the shell beads (Balme and O'Connor 2017), the
+  Mungo footprints (Australian Museum) and the accounts of the sea (Nunn
+  and Reid 2015). "Four metres in a hundred years" is the paper's 40
+  millimetres a year multiplied out.
+- **A generation is the game's own.** Twenty-five years is a round figure
+  chosen for the game. So is everything a generation does: that a band
+  stays in the country within about 55 kilometres of its camp; that such
+  country keeps 40 people where there is water in every season and plenty
+  to eat, 30 or 20 where there is less, and 14 where water fails in one
+  season; that the band moves a third of the way there or less each
+  generation; that where water fails in two seasons or more the band walks
+  to the nearest water that lasts within about 420 kilometres and a third
+  of its people die; that a band whose camp the sea covers moves to the
+  nearest dry ground and loses no one; and that the band knows the country
+  around its camp and keeps the rest only as long as someone who walked it
+  lives. Nothing read for the game says where people went in the dry
+  years or what it cost them, and the game's cards say so.
+- **The end.** The game stops at 250 years ago, a round figure for 1788.
+  Its last card is "What came of it", sourced under "Food, hunting,
+  landmarks and the field book". "The peoples of this land are here still"
+  rests on the joint management of Mungo National Park and the other
+  present-day sources in this file.
+- **Not read.** Wikipedia's "Torres Strait" gave no date for the flooding
+  in the part read. "Lake Carpentaria" redirects to "Cape York Peninsula".
+  "Holocene climatic optimum" says only "significantly wetter conditions in
+  Africa, Australia and Japan", with no date for Australia, and is not
+  used. Refuges for people in the dry years are not on any page read.
 
 ## Genyornis
 

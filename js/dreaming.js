@@ -11,13 +11,13 @@ export const PLACES = [
   {
     key: "mungo", name: "Lake Mungo", lon: 143.1, lat: -33.72,
     whose: "Country of the Paakantyi, Mutthi Mutthi and Ngiyampaa peoples.",
-    text: "About 20,000 years ago, long after this season, people crossed wet clay near these lakes and left their footprints in it. Of those footprints Leanne Mitchell, a Paakantji woman, says: “It shows we have always been here.” She says their Dreaming began here, in this land, and that the scientists are only now catching up.",
+    text: "About 20,000 years ago, long after the game begins, people crossed wet clay near these lakes and left their footprints in it. Of those footprints Leanne Mitchell, a Paakantji woman, says: “It shows we have always been here.” She says their Dreaming began here, in this land, and that the scientists are only now catching up.",
     src: "Australian Museum, “Mungo footprint mould”, quoting the 2018 film No Distance Between Us"
   },
   {
     key: "budjbim", name: "Budj Bim", lon: 141.93, lat: -38.06,
     whose: "Country of the Gunditjmara people.",
-    text: "Budj Bim is a Gunditjmara Ancestral Being, and the volcano that the lava here flowed from. Gunditjmara people say their story is bound up with its eruption. Rock from that eruption has been dated to 36,900 years ago, give or take 3,100, which is some thousands of years after this season. The people who dated it say that if the story recalls the eruption, it could be among the oldest still told. On the lava, Gunditjmara people built channels and traps for eels at least 6,600 years ago.",
+    text: "Budj Bim is a Gunditjmara Ancestral Being, and the volcano that the lava here flowed from. Gunditjmara people say their story is bound up with its eruption. Rock from that eruption has been dated to 36,900 years ago, give or take 3,100, some thousands of years after the game begins. The people who dated it say that if the story recalls the eruption, it could be among the oldest still told. On the lava, Gunditjmara people built channels and traps for eels at least 6,600 years ago.",
     src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope"
   },
   {
@@ -58,7 +58,7 @@ PLACES.push(
   {
     key: "wilgiemia", name: "Wilgie Mia", lon: 117.65, lat: -26.967,
     whose: "A place of great meaning to the Wajarri Yamatji people and their neighbours. The account here is from Joan Martin (Yaarna), a Widi woman.",
-    text: "A hill of red ochre in the Weld Range, near Cue: the largest and deepest old Aboriginal ochre mine in Australia. The page read says it has been worked for 27,000 to 40,000 years, and does not say how that is known, so it may not have been opened in this season. Joan Martin, who was taught the old stories by her mother, her uncle and her aunt, says of it: “The red ochre is the blood of that red kangaroo.” She says people came from Queensland for it. She tells more in her book, and some she chooses not to tell.",
+    text: "A hill of red ochre in the Weld Range, near Cue: the largest and deepest old Aboriginal ochre mine in Australia. The page read says it has been worked for 27,000 to 40,000 years, and does not say how that is known, so it may not have been opened when the game begins. Joan Martin, who was taught the old stories by her mother, her uncle and her aunt, says of it: “The red ochre is the blood of that red kangaroo.” She says people came from Queensland for it. She tells more in her book, and some she chooses not to tell.",
     src: "Joan Martin (Yaarna): A Widi Woman, as told to Bruce Shaw, Aboriginal Studies Press 2011, chapter 6; Wilgie Mia, Wikipedia"
   }
 );
@@ -72,7 +72,7 @@ PLACES.push(
   {
     key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
     whose: "Jawoyn country. The name is Jawoyn for the place of the hole in the rock.",
-    text: "People sheltered under this rock at least 44,000 years ago, about the time of this season. A piece of painted rock that fell from its ceiling is about 28,000 years old: the oldest firmly dated rock painting in Australia. What the painting showed is not known.",
+    text: "People sheltered under this rock at least 44,000 years ago, about the time the game begins. A piece of painted rock that fell from its ceiling is about 28,000 years old: the oldest firmly dated rock painting in Australia. What the painting showed is not known.",
     src: "David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
   },
   {

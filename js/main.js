@@ -9,12 +9,25 @@ import * as Art from "./art.js";
 import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned } from "./dreaming.js";
 import * as Others from "./others.js";
+import * as Time from "./time.js";
 
-const SEA = -65;                    // metres: see SOURCES.md
 const $ = (id) => document.getElementById(id);
 const game = $("game");
 
 let land, state, map, found, lived = new Map(), walk = null, last = 0;
+let heights, world, busy = false;
+
+// The land as it is in a year: worked out again only when the sea, the rain
+// or the old lakes have changed.
+function setWorld(year) {
+  const w = Time.worldAt(year);
+  if (world && w.key === world.key) return false;
+  world = w;
+  land = wells(Land.build(heights, w.sea, w));
+  if (map) { map.land = land; dreaming(); }
+  return true;
+}
+const years = (n) => n.toLocaleString("en") + (n === 1 ? " year" : " years");
 
 const seasonOf = (turn) => {
   const w = Band.whenTurn(state, turn);
@@ -25,7 +38,7 @@ function refresh() {
   found = Band.reach(state, land);
   map.found = found;
   lived = Band.stays(state);
-  map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0 }));
+  map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0, sea: !!land.ocean[i] }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
   map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin }));
   map.sites = LANDMARKS.map((s) => ({ x: Land.xOf(s.lon), y: Land.yOf(s.lat), found: !!state.book[s.key + "/fire"] }));
@@ -45,6 +58,9 @@ function label() {
   if (state.over) go.textContent = "Begin again";
   else if (map.picked >= 0 && map.picked !== here) go.textContent = "Camp there for the " + season;
   else go.textContent = "Stay here for the " + season;
+  const there = map.picked >= 0 && map.picked !== here ? " there" : " here";
+  $("gen").textContent = "A generation" + there; $("age").textContent = "A thousand years" + there;
+  $("gen").disabled = $("age").disabled = state.over;
   $("walk-in").disabled = false;
 }
 
@@ -54,9 +70,10 @@ function place(hover) {
   let words = (i === here ? "The camp. " : "") + map.words(i);
   const st = lived.get(i);
   if (st) {
-    const n = st.seasons === 1 ? "one season" : st.seasons + " seasons";
+    const n = st.seasons === 1 ? "one season" : st.seasons.toLocaleString("en") + " seasons" + (st.seasons >= 100 ? ", about " + years(Math.round(st.seasons / 4)) : "");
     words += i === here ? " The band has lived here for " + n + "."
-      : " The band lived here for " + n + ", last in " + seasonOf(st.last) + ", when it was " + st.people + " people.";
+      : " The band lived here for " + n + ", last in " + seasonOf(st.last) + ", when it was " + st.people + " people."
+        + (land.ocean[i] ? " It is under the sea now." : "");
   }
   const x = i % Land.W, y = (i / Land.W) | 0, next = Band.nextSeason(state);
   if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
@@ -95,6 +112,7 @@ function place(hover) {
 
 // The Dreaming page: the marked places, each with who said what and where.
 function dreaming() {
+  for (const old of document.querySelectorAll("#told article, #told-art article")) old.remove();
   for (const p of PLACES) {
     const list = $(p.art ? "told-art" : "told");
     const item = document.createElement("article");
@@ -147,11 +165,14 @@ function dreaming() {
 function record() {
   const c = Band.census(state), n = c.people.length;
   const count = (k, one, many) => (k === 1 ? "one " + one : k + " " + many);
-  $("record-sum").textContent = "The record covers " + count(c.seasons, "season", "seasons") + ". The band is " + c.now
+  $("record-sum").textContent = "The record covers " + (c.years >= 25 ? years(c.years) : count(c.seasons, "season", "seasons")) + ". The band is " + c.now
     + " people now. The most it has been is " + c.most + " and the fewest " + c.least + ". "
-    + (c.born === 1 ? "One child has been born" : c.born + " children have been born") + " and "
-    + (c.died === 1 ? "one person has died" : c.died + " people have died") + ". "
-    + ((t) => t.charAt(0).toUpperCase() + t.slice(1))(count(c.good, "season was good", "seasons were good")) + ", " + count(c.lean, "was lean", "were lean") + " and " + count(c.dry, "was dry", "were dry") + ".";
+    + (c.born === 1 ? "One child has been born" : c.born.toLocaleString("en") + " children have been born") + " and "
+    + (c.died === 1 ? "one person has died" : c.died.toLocaleString("en") + " people have died") + ". "
+    + (c.seasons < 1 ? "" : (c.years >= 25 ? "Of the seasons the band was led through one by one, " : "")
+      + ((t) => (c.years >= 25 ? t : t.charAt(0).toUpperCase() + t.slice(1)))(count(c.good, "season was good", "seasons were good")) + ", " + count(c.lean, "was lean", "were lean") + " and " + count(c.dry, "was dry", "were dry") + ".");
+  deepChart(c);
+  $("record-chart").hidden = $("record-chart-key").hidden = n < 2;
 
   const cv = $("record-chart"), g = cv.getContext("2d"), w = cv.width, h = cv.height;
   g.clearRect(0, 0, w, h);
@@ -166,7 +187,7 @@ function record() {
   g.stroke();
   for (let k = 1; k < n; k++) {
     const m = state.log[k * 3 + 2];
-    if (m === 1) continue;
+    if (m === 1 || m === 3) continue;
     g.fillStyle = m ? "#e6dcc6" : "#b2452c";
     g.beginPath(); g.arc(px(k), py(c.people[k]), 3, 0, Math.PI * 2); g.fill();
   }
@@ -264,10 +285,10 @@ function record() {
   const rows = [...lived.entries()].sort((a, b) => b[1].last - a[1].last).slice(0, 60);
   for (const [i, st] of rows) {
     const tr = document.createElement("tr"), near = placeNear(i, 30);
-    let name = Land.describe(land, i);
+    let name = land.ocean[i] ? "under the sea now" : Land.describe(land, i);
     name = (near ? "Near " + near.name + ": " : "") + (near ? name : name.charAt(0).toUpperCase() + name.slice(1));
     const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
-    cell(name); cell(String(st.seasons)); cell(seasonOf(st.last)); cell(String(st.people));
+    cell(name); cell(st.seasons.toLocaleString("en")); cell(seasonOf(st.last)); cell(String(st.people));
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
     show.addEventListener("click", () => { $("record").close(); map.goTo(i % Land.W, (i / Land.W) | 0, 7); $("view").textContent = "The band"; });
@@ -275,6 +296,51 @@ function record() {
     body.appendChild(tr);
   }
   $("record").showModal();
+}
+
+// Deep time: the sea over the whole of the game, and the band over the
+// generations it has been left to itself.
+function deepChart(c) {
+  const cv = $("record-deep"), g = cv.getContext("2d"), w = cv.width, h = cv.height;
+  g.clearRect(0, 0, w, h);
+  const span = Band.BEGINS - Time.ENDS, px = (year) => 40 + (w - 84) * (Band.BEGINS - year) / span;
+  const sy = (m) => 14 + (h - 40) * (-m) / 140, py = (p) => h - 26 - (h - 40) * p / 50;
+  g.font = "12px Georgia, serif"; g.lineWidth = 1;
+  g.strokeStyle = "rgba(243, 233, 214, 0.25)"; g.fillStyle = "#c9bda6"; g.textAlign = "center";
+  for (let year = 45000; year >= 5000; year -= 10000) {
+    g.beginPath(); g.moveTo(px(year), 10); g.lineTo(px(year), h - 22); g.stroke();
+    g.fillText(year.toLocaleString("en"), px(year), h - 6);
+  }
+  g.textAlign = "right"; g.fillStyle = "#7fb6cf";
+  for (const m of [0, -65, -134]) g.fillText(m ? m + " m" : "today", 36, sy(m) + 4);
+  g.textAlign = "left"; g.fillStyle = "#ffb347";
+  for (const p of [0, 25, 50]) g.fillText(String(p), w - 40, py(p) + 4);
+  // The sea.
+  g.strokeStyle = "#7fb6cf"; g.lineWidth = 2; g.beginPath();
+  for (let year = Band.BEGINS; year >= Time.ENDS; year -= 250) { if (year === Band.BEGINS) g.moveTo(px(year), sy(Time.seaAt(year))); else g.lineTo(px(year), sy(Time.seaAt(year))); }
+  g.stroke();
+  // The band: where the record begins, each generation, and now.
+  // Over a long record, the mean of each 250 years, so the line can be read.
+  const pts = [[Band.BEGINS, 24]], bin = c.deep.length > 400 ? 250 : 25;
+  let sum = 0, num = 0, slot = -1;
+  for (let k = 0; k + 1 < c.deep.length; k += 2) {
+    const year = Band.BEGINS - c.deep[k] / 4, at = Math.floor(year / bin);
+    if (at !== slot && num) { pts.push([(slot + 0.5) * bin, sum / num]); sum = 0; num = 0; }
+    slot = at; sum += c.deep[k + 1]; num += 1;
+  }
+  if (num) pts.push([(slot + 0.5) * bin, sum / num]);
+  pts.push([state.year, state.people]);
+  g.strokeStyle = "#ffb347"; g.lineWidth = 2; g.beginPath();
+  pts.forEach(([year, p], k) => { if (k) g.lineTo(px(year), py(p)); else g.moveTo(px(year), py(p)); });
+  g.stroke();
+  g.strokeStyle = "#f3e9d6"; g.lineWidth = 1; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(px(state.year), 10); g.lineTo(px(state.year), h - 22); g.stroke(); g.setLineDash([]);
+  const next = Time.CHRONICLE.find((e) => e.year < state.year);
+  $("record-deep-key").textContent = "It is " + years(state.year) + " ago, at the dashed line. The blue line is the sea against today\u2019s, in metres: now "
+    + (land.sea < 0 ? -land.sea + " metres lower." : "as it is today.") + " The orange line is the number of people in the band. "
+    + (world.rain < 1 ? "The rain is about " + Math.round(world.rain * 100) + " parts in a hundred of what the game began with. " : "")
+    + (world.lakes ? "" : "The Willandra Lakes are dry. ")
+    + "The sea\u2019s line runs through the few figures the sources give, and between them it is the game\u2019s own.";
 }
 
 // The field book: every page found so far, by group, and what is left.
@@ -324,15 +390,19 @@ function context() {
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
     mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0,
-    did: state.did || {} };
+    did: state.did || {}, year: state.year, ended: !!state.ended, gen: !!last.years };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
 // known and fits. It goes into the field book as it is shown.
-function tellCard() {
+function tellCard(event) {
   const site = siteAt(state.x, state.y);
   let card = null;
-  if (site && site.mark && !state.book[site.key + "/fire"]) {
+  if (event) card = { id: "time/" + event.id, title: years(event.year) + " ago: " + event.title, text: event.text, src: event.src };
+  else if (state.ended && !state.book["card/after"]) {
+    const c = Book.CARDS.find((k) => k.id === "after");
+    card = { id: "card/after", title: c.title, text: c.text, src: c.src };
+  } else if (site && site.mark && !state.book[site.key + "/fire"]) {
     const n = site.notes[0];
     card = { id: site.key + "/fire", title: n.title, text: n.text, src: n.src };
   } else if (!state.over) {
@@ -362,7 +432,12 @@ function onPick(kind, i) {
 }
 
 function begin(fresh) {
-  if (fresh) { Band.forget(); Object.assign(state, Band.newGame(land)); state.last = null; }
+  if (fresh) {
+    setWorld(Band.BEGINS);
+    Band.forget();
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, Band.newGame(land)); state.last = null;
+  }
   $("card").hidden = true;
   refresh();
   map.toBand(9);
@@ -372,20 +447,84 @@ function begin(fresh) {
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
       + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
-      + "A wisp of smoke on the map is another band. Rings mark places with a record of their own.";
+      + "A wisp of smoke on the map is another band. Rings mark places with a record of their own. "
+      + "Or leave the band at a place for a generation, or for a thousand years, and the world changes around it.";
   } else $("tell").textContent = "The band is where you left it.";
 }
 
 function go() {
+  if (busy) return;
   if (state.over) { begin(true); return; }
   const here = state.y * Land.W + state.x;
   const target = map.picked >= 0 ? map.picked : here;
+  const from = state.year;
   const told = Band.camp(state, land, target, found);
+  const events = Time.passed(from, state.year);
+  if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
   $("tell").textContent = told.join(" ");
   lived = Band.stays(state);
-  tellCard();
+  for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
+  tellCard(events[0]);
   Band.save(state);
   refresh();
+  keepInView();
+}
+
+const seaWords = () => (land.sea < 0 ? -land.sea + " metres below today\u2019s" : "where it is today");
+
+// Leave the band where it is, or at the place chosen, for a number of
+// generations. Time stops early when something happens that should be seen.
+async function pass(gens) {
+  if (busy || state.over) return;
+  busy = true;
+  for (const id of ["go", "gen", "age", "walk-in"]) $(id).disabled = true;
+  $("card").hidden = true;
+  const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
+  // The walk to another place is a season, as always.
+  if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
+  const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
+  let born = 0, died = 0, done = 0, event = null, lastTold = [];
+  while (done < gens && !state.over) {
+    const from = state.year, was = { seasons: Band.country(land, state.x, state.y).seasons };
+    const changed = setWorld(Math.max(Time.ENDS, from - Band.GEN / 4));
+    const r = Band.generation(state, land, Math.random, was);
+    born += r.born; died += r.died; done += 1; lastTold = r.told;
+    const events = Time.passed(from, state.year);
+    for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
+    event = events[0] || null;
+    if (changed && gens > 1) {
+      // Show the world as it changes.
+      $("when").textContent = Band.when(state);
+      map.found = Band.reach(state, land); map.compose(); map.draw(performance.now());
+      await new Promise((ok) => setTimeout(ok, 0));
+    }
+    if (r.stop || event) break;
+  }
+  if (done === 1) told.push(...lastTold);
+  else if (done > 1) {
+    told.push(years(year0 - state.year).replace(/^./, (c) => c.toUpperCase()) + " pass.");
+    // What the last of those generations had to say, less its own count.
+    const closing = /^The game stops here|^Too few are left/;
+    told.push(...lastTold.filter((line) => !/^Twenty-five years pass|^In that time /.test(line) && !closing.test(line)));
+    told.push("In that time " + born.toLocaleString("en") + " children have been born and " + died.toLocaleString("en") + " people have died. The band is " + state.people + " people.");
+    told.push(...lastTold.filter((line) => closing.test(line)));
+  }
+  if (done && land.sea !== sea0) {
+    const now = state.y * Land.W + state.x, d = Math.round((land.coastKm[now] - coast0) / 10) * 10;
+    const by = Math.abs(land.sea - sea0);
+    told.push("The sea stands " + (by === 1 ? "a metre " : by + " metres ") + (land.sea > sea0 ? "higher" : "lower") + " than it did, " + seaWords()
+      + (Math.abs(d) >= 20 && !lastTold.some((l) => /walked about|moved to dry ground/.test(l)) ? ", and its shore is about " + Math.abs(d) + " kilometres " + (d < 0 ? "nearer the camp." : "farther from the camp.") : "."));
+  }
+  $("tell").textContent = told.join(" ");
+  lived = Band.stays(state);
+  tellCard(event);
+  Band.save(state);
+  busy = false;
+  refresh();
+  keepInView();
+}
+
+function keepInView() {
   // Keep the band on the screen.
   const v = map.view, c = $("map");
   const cw = c.width / v.scale, ch = c.height / v.scale;
@@ -418,7 +557,7 @@ async function walkIn() {
   game.dataset.mode = "walk";
   const st = lived.get(state.y * Land.W + state.x);
   walk.enter(land, state, siteAt(state.x, state.y),
-    st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns } : null);
+    st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns, old: Math.min(3, Math.floor(st.seasons / Band.GEN)) } : null);
 }
 
 function walkOut() {
@@ -438,15 +577,18 @@ function frame(now, manual) {
 }
 
 async function start() {
-  const heights = await Land.loadHeights("data/elevation.png");
-  land = wells(Land.build(heights, SEA));
-  state = Band.load() || Band.newGame(land);
+  heights = await Land.loadHeights("data/elevation.png");
+  const saved = Band.load();
+  setWorld(saved ? saved.year : Band.BEGINS);
+  state = saved || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
   game.dataset.mode = "map";
   dreaming();
   begin(false);
 
   $("go").addEventListener("click", go);
+  $("gen").addEventListener("click", () => pass(1));
+  $("age").addEventListener("click", () => pass(40));
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);
   $("walk-sound").addEventListener("click", () => { sound.start(); sound.muted = !sound.muted; soundWords(); });
@@ -473,7 +615,10 @@ async function start() {
 
   // For tests: the parts, and a way to run time by hand.
   window.Sahul = {
-    land, state, map, Band, Land,
+    state, map, Band, Land, Time, pass, setWorld,
+    get land() { return land; },
+    get world() { return world; },
+    get busy() { return busy; },
     get walk() { return walk; },
     go, walkIn, walkOut, begin, openDreaming, record, book, Book, PLACES, sound,
     get lived() { return lived; },

@@ -7,8 +7,10 @@
 
 import { SITES, GENERAL } from "./sites.js";
 import { PLACES, artNote, extraNote } from "./dreaming.js";
+import { CHRONICLE } from "./time.js";
 
 export const GROUPS = [
+  ["time", "Deep time"],
   ["places", "Places"],
   ["gone", "Animals now gone"],
   ["living", "Animals living today"],
@@ -41,8 +43,17 @@ const CROW = { raven: "The east, the south and the centre.", torresian: "The nor
 //     lean, dry, sea, mainland, camps (how many places lived in), people }
 export const CARDS = [
   // Told when the thing has happened: these come before the rest.
+  { id: "generations", group: "time", title: "A generation at a time", when: (c) => !!c.gen,
+    text: "The game runs from 45,000 years ago to about 250 years ago. At twenty-five years to a generation, which is the game\u2019s own round figure, that is some 1,800 generations. When the band is left for a generation the old die, children are born, and the country around the camp decides how many it can be. What no one living has walked goes into song. Every number in that is the game\u2019s own.",
+    src: "The game\u2019s own reckoning; SOURCES.md says what each part leans on" },
+  { id: "seacame", group: "time", title: "Land lost to the sea", when: (c) => !!(c.did && c.did.sea),
+    text: "The sea has come over a place where the band lived. From about 16,500 to 8,200 years ago the sea rose about 12 metres in every thousand years. Wikipedia says the flooding and the loss of land, as coastlines drew back, might have led people to put more weight on the bounds of their country. The band\u2019s hand stays on the map where the camp was.",
+    src: "Lambeck and others 2014, PNAS 111, abstract; Prehistory of Australia, Wikipedia" },
+  { id: "waterfailed", group: "time", title: "When the water failed", when: (c) => !!(c.did && c.did.failed),
+    text: "Towards the coldest years the inland dried. Wikipedia says the interior saw widespread aridity, with dunes on the move and lake levels falling. In the game, a band left where the water fails walks to the nearest water that lasts, and a third of its people do not live to see it. That rule is the game\u2019s own: nothing read for the game says where people went, or at what cost.",
+    src: "Last Glacial Maximum, Wikipedia" },
   { id: "others", group: "people", title: "Other bands", when: (c) => !!(c.did && c.did.met),
-    text: "The land is not empty. The game puts other bands at lasting water, here and there, and gives them no names. No one knows who camped where in this season, and the nations of today cannot be read back 45,000 years. A band in the game keeps to its water all year, which no real band did. What is known of bands comes from later times: as a rule they are of 30 to 50 people at most, families move between them, and they split and regroup with the seasons.",
+    text: "The land is not empty. The game puts other bands at lasting water, here and there, and gives them no names. No one knows who camped where in these years, and the nations of today cannot be read back 45,000 years. A band in the game keeps to its water all year, which no real band did. What is known of bands comes from later times: as a rule they are of 30 to 50 people at most, families move between them, and they split and regroup with the seasons.",
     src: "Band society, Wikipedia; the placing of the bands is the game\u2019s own" },
   { id: "enough", group: "people", title: "When there is enough", when: (c) => !!(c.did && c.did.kin),
     text: "In the Western Desert in recent times, people lived most of the year in small groups and came together in larger ones only when the country allowed it. After heavy rain they could meet visitors and neighbouring groups, and stay together longer while food was plentiful. Groups intermarried, which made the ties between them stronger. In the east, the bunya pines of the Bunya Mountains bore heavily every three or four years, and those harvests drew what were evidently the largest gatherings in Australia, where marriages were arranged and disputes settled. The last known was in 1902. These are records of the last two centuries. The game takes it that bands of this time also met when there was enough, and it makes a tie of kin that way.",
@@ -51,10 +62,10 @@ export const CARDS = [
     text: "In the Western Desert, an anthropologist writes, people in drought rely on their ties with other groups and families to keep access to country where some rain has fallen. Families and groups across that desert hold rights of mutual access and reciprocity, and marriage plays a part in who may use which places. That is a record of recent times, from one part of the land. In the game, kin take the band in once and are then owed a gift before they will again. The counting is the game\u2019s own.",
     src: "Dousset, Australian Aboriginal Kinship, part one; the rule is the game\u2019s own" },
   { id: "shellfar", group: "people", title: "Shell far from the sea", when: (c) => !!(c.did && c.did.shell),
-    text: "Shell has been carried far from the sea in this land for a very long time. Beads of tusk shell about 30,000 years old were found at Riwi in the Kimberley, which was then 500 kilometres from the coast. Cone shell beads about 32,000 years old come from Mandu Mandu Creek in the west. Two archaeologists write that beads found so far inland were either traded or exchanged down the line, from one group to the next. Shell beads were made here from about 35,000 years ago. That is some 10,000 years after this season, so the game has shell passing between bands ahead of the oldest finds.",
+    text: "Shell has been carried far from the sea in this land for a very long time. Beads of tusk shell about 30,000 years old were found at Riwi in the Kimberley, which was then 500 kilometres from the coast. Cone shell beads about 32,000 years old come from Mandu Mandu Creek in the west. Two archaeologists write that beads found so far inland were either traded or exchanged down the line, from one group to the next. Shell beads were made here from about 35,000 years ago. That is some 10,000 years after the game begins, so at first the game has shell passing between bands ahead of the oldest finds.",
     src: "Western Australian Museum, \u201cGuwan\u201d; Balme and O\u2019Connor 2017, abstract" },
   { id: "ochrefar", group: "people", title: "Ochre from far off", when: (c) => !!(c.did && c.did.ochre),
-    text: "About 5,000 years after this season, ochre was used at a burial beside Lake Mungo. It had come from a place several hundred kilometres away. Whether it was fetched or passed from hand to hand is not known. In later times red ochre and other goods moved along routes that joined group to group, and changed hands between one person and another or at meeting places by waterholes and rivers. The game has ochre pass from band to band.",
+    text: "About 5,000 years after the game begins, ochre was used at a burial beside Lake Mungo. It had come from a place several hundred kilometres away. Whether it was fetched or passed from hand to hand is not known. In later times red ochre and other goods moved along routes that joined group to group, and changed hands between one person and another or at meeting places by waterholes and rivers. The game has ochre pass from band to band.",
     src: "Lake Mungo remains, Wikipedia; Queensland Museum, \u201cAustralia had ancient trade routes too\u201d" },
   { id: "crossing", group: "people", title: "Across the sea", when: (c) => c.turns >= 1,
     text: "To reach this land at all, people had to cross the sea. The islands between Asia and Sahul stand in deep-water straits that never dried. It is believed people came by land through New Guinea, or island to island by way of Timor to the north-west. With the sea at its lowest, the strait they faced on that second way was about 90 kilometres wide. The pages the game has read do not say what they crossed in.",
@@ -75,7 +86,7 @@ export const CARDS = [
     text: "Emus breed in May and June. The male then sits on the eggs for about eight weeks, hardly eating or drinking, and loses a good deal of his weight. That makes eggs a winter food. Emu eggs were among what people left in the Warratyi shelter in the Flinders Ranges, which was first used about 49,000 years ago.",
     src: "Emu and Warratyi, Wikipedia" },
   { id: "emusky", group: "country", title: "The Emu in the sky", when: (c) => c.mainland && c.turns >= 3 && (c.season === 1 || c.season === 2),
-    text: "Kamilaroi and Euahlayi people, of what is now northern New South Wales, read a season in the sky. An Emu lies in the dark lanes of the Milky Way. When it first shows in the evening, in April and May, it seems to run. That is when emus are breeding, and the time to begin gathering their eggs. In June and July it sits as the male bird sits on the nest, and eggs are still gathered. By August it can look like eggs: a sign that they are hatching and should be left. The owners of this knowledge shared it in a guide for schools. Nothing says how old it is, and the game does not claim it for this season.",
+    text: "Kamilaroi and Euahlayi people, of what is now northern New South Wales, read a season in the sky. An Emu lies in the dark lanes of the Milky Way. When it first shows in the evening, in April and May, it seems to run. That is when emus are breeding, and the time to begin gathering their eggs. In June and July it sits as the male bird sits on the nest, and eggs are still gathered. By August it can look like eggs: a sign that they are hatching and should be left. The owners of this knowledge shared it in a guide for schools. Nothing says how old it is, and the game does not claim it for the time the game begins.",
     src: "Star Stories of the Dreaming, Macquarie University 2014, with stories by Robert Fuller made available by their Kamilaroi and Euahlayi owners" },
   { id: "mussels", group: "food", title: "Mussels", when: (c) => c.foods.has("mussels"),
     text: "The floodplain mussel lives in still fresh water across the east and south, and can live more than twenty years. It is food, though the flesh is tough. Freshwater mussels are among what people at Lake Mungo are thought to have eaten, and they made tools of the shells: three shell tools there are 30,000 to 40,000 years old, and a fourth may be older.",
@@ -90,13 +101,13 @@ export const CARDS = [
     text: "A band is a small group of kin, and the largest are usually put at no more than 30 to 50 people. Families can leave to join other bands, and a band may split up for part of the year and come together again. Power in a band is mostly shared. The best hunters are known for it, but that does not put them in charge. Wikipedia names the Pitjantjatjara and the Aboriginal Tasmanians among its examples.",
     src: "Band society, Wikipedia" },
   { id: "roots", group: "food", title: "Murnong", when: (c) => c.foods.has("roots"),
-    text: "Murnong, the yam daisy, grows across the south. Its sweet root is replaced each year. In the south-east, women dug it with a digging stick, carried it in a dillybag, and roasted it in an earth oven, and leaving part of the root in the ground made more plants grow. This is recorded from recent centuries, and nothing the game has read dates it to this season. Cattle, sheep and goats brought it close to dying out.",
+    text: "Murnong, the yam daisy, grows across the south. Its sweet root is replaced each year. In the south-east, women dug it with a digging stick, carried it in a dillybag, and roasted it in an earth oven, and leaving part of the root in the ground made more plants grow. This is recorded from recent centuries, and nothing the game has read dates it to the time the game begins. Cattle, sheep and goats brought it close to dying out.",
     src: "Microseris walteri, Wikipedia" },
   { id: "shore", group: "food", title: "The lost shore", when: (c) => c.foods.has("shore"),
-    text: "Whatever people ate along the coast in this season, the proof of it is under the sea. The shore the band stands on lies about 65 metres below today’s, and the heaps of shell that mark old coastal camps elsewhere cannot have lasted here. The page the game read on shell middens gives no date for any in Australia. So the food of the sea shore in the game is a guess.",
+    text: "Whatever people ate along the coast while the sea was low, the proof of it is under the sea. When the game begins the shore lies about 65 metres below today’s, and the heaps of shell that mark old coastal camps elsewhere cannot have lasted here. The page the game read on shell middens gives no date for any in Australia. So the food of the sea shore in the game is a guess.",
     src: "Midden, Wikipedia; see the land, in SOURCES.md" },
   { id: "grinding", group: "food", title: "Seed and stone", when: (c) => c.mainland && c.rain < 450 && c.lat < -20 && (c.season === 0 || c.season === 1),
-    text: "In summer and autumn the native millet of the inland sets seed. In later times it was a staple, gathered and ground to flour. But the oldest grinding stones known in this land are about 30,000 years old, at Cuddie Springs, and those at Lake Mungo are 25,000 to 14,000. That is long after this season, so the band does not grind seed in the game.",
+    text: "In summer and autumn the native millet of the inland sets seed. In later times it was a staple, gathered and ground to flour. But the oldest grinding stones known in this land are about 30,000 years old, at Cuddie Springs, and those at Lake Mungo are 25,000 to 14,000. That is long after the game begins, so the band does not grind seed in the game.",
     src: "Panicum decompositum, Australian Aboriginal artefacts and Lake Mungo, Wikipedia" },
   { id: "tracks", group: "people", title: "The dotted lines", when: (c) => c.camps >= 3,
     text: "The dotted lines on the map are the band\u2019s own record of its walks from camp to camp. They are not songlines. A songline, or dreaming track, is the path of an Ancestral creator-being across the land or the sky. It is held in song cycles, stories, dance and art, and a single one can cross the lands of several language groups. The game draws none.",
@@ -108,7 +119,7 @@ export const CARDS = [
     text: "The air is colder than it will be in your time. Emu eggshell from the dry inland shows it was at least 9 degrees cooler there, on average, between 45,000 and 16,000 years ago. The cold is still deepening, and will be at its worst about 21,000 years ago.",
     src: "Miller, Magee and Jull 1997, Nature 385: 241; Last Glacial Maximum, Wikipedia" },
   { id: "dryheart", group: "country", title: "The dry heart", when: (c) => !c.good && c.lon > 130 && c.lon < 142 && c.lat < -22 && c.lat > -33,
-    text: "The lowest ground in the land lies out here: the bed of Kati Thanda, as the lake also called Lake Eyre is named in the Arabana language, about 15 metres below the sea. It is mostly in the traditional lands of the Arabana people, with the Dieri to its east and the Kuyani at its southern end. In your time it is most often empty, and filled right up only three times between 1860 and 2025. The inland is already drying in this season. The game\u2019s map shows no water near it at all, so no ring marks it.",
+    text: "The lowest ground in the land lies out here: the bed of Kati Thanda, as the lake also called Lake Eyre is named in the Arabana language, about 15 metres below the sea. It is mostly in the traditional lands of the Arabana people, with the Dieri to its east and the Kuyani at its southern end. In your time it is most often empty, and filled right up only three times between 1860 and 2025. The inland is already drying when the game begins. The game\u2019s map shows no water near it at all, so no ring marks it.",
     src: "Kati Thanda\u2013Lake Eyre, Wikipedia; Cohen and others 2011" },
   { id: "noone", group: "people", title: "No one yet", when: (c) => c.lat < -40.6,
     text: "By the dates so far, nobody has lived here yet. People are thought to have first crossed the plain to Tasmania about 40,000 years ago, and the oldest place they are known to have lived on the island, Warreen Cave, is 35,000 years old. The game lets your band come 5,000 years early.",
@@ -128,14 +139,14 @@ export const CARDS = [
   { id: "fire", group: "country", title: "Fire on the land", when: (c) => c.turns >= 10,
     text: "Fire-stick farming, or cool burning, is the name for the way Aboriginal people regularly burn country with fire. An archaeologist coined the term in 1969. How old the practice is, nobody agrees. Pollen from Lake George has been read as burning 120,000 years ago. A study of charcoal from more than 220 places found no clear rise in fire when people arrived. So the band in the game lights a cooking fire and nothing more.",
     src: "Fire-stick farming, Wikipedia" },
-  { id: "rising", group: "country", title: "Land the sea will take", when: (c) => c.sea || c.drowned,
-    text: "This is country the sea will cover. About 21,000 years ago the sea will stand lowest of all, some 125 metres under today\u2019s. Then it will rise. The plain to Tasmania and the plain to New Guinea will both go under about 8,000 years ago. The Dreaming, on the map, has more on what people may remember of that.",
-    src: "Last Glacial Maximum, Bass Strait and Cape York Peninsula, Wikipedia" },
+  { id: "rising", group: "country", title: "Land the sea takes", when: (c) => c.sea || c.drowned,
+    text: "The shore of the game is not today\u2019s. About 21,000 years ago the sea stood lowest of all, 125 to 134 metres under today\u2019s. From about 16,500 years ago it rose fast. The plain to Tasmania and the plain to New Guinea both went under about 8,000 years ago. Leave the band for a generation or a thousand years and the game\u2019s shore moves with it. The Dreaming, on the map, has more on what people may remember of the sea coming in.",
+    src: "Lambeck and others 2014, PNAS 111, abstract; Last Glacial Maximum, Bass Strait and Cape York Peninsula, Wikipedia" },
   { id: "song", group: "people", title: "Song", when: (c) => c.turns >= 6,
-    text: "Nothing is left of the songs of this season, and the game plays none. Among the oldest recordings of Aboriginal singing are wax cylinders made in March and April 1901 at Stevenson’s Creek and Charlotte Waters, in the centre, by Baldwin Spencer and Francis Gillen. Of 36 cylinders, 8 broke on the way south. In 1912 Spencer recorded again in the north. Alice Moyle, who studied the cylinders in 1957, heard singing that nearly always begins on its highest note and falls to its lowest. It is kept in time with sticks, with boomerangs struck together and with clapping, and in the north with a wooden trumpet, now called the didjeridu. She thought the trumpet a later comer than the sticks. Nothing dates any of it to this season. The songs belong to the peoples who sang them, and some are for ceremony.",
+    text: "Nothing is left of the songs of these years, and the game plays none. Among the oldest recordings of Aboriginal singing are wax cylinders made in March and April 1901 at Stevenson’s Creek and Charlotte Waters, in the centre, by Baldwin Spencer and Francis Gillen. Of 36 cylinders, 8 broke on the way south. In 1912 Spencer recorded again in the north. Alice Moyle, who studied the cylinders in 1957, heard singing that nearly always begins on its highest note and falls to its lowest. It is kept in time with sticks, with boomerangs struck together and with clapping, and in the north with a wooden trumpet, now called the didjeridu. She thought the trumpet a later comer than the sticks. Nothing dates any of it to the years of the game. The songs belong to the peoples who sang them, and some are for ceremony.",
     src: "Moyle 1959, Memoirs of the National Museum of Victoria 24: 7–36" },
-  { id: "after", group: "people", title: "What came of it", when: (c) => c.turns >= 12,
-    text: "Some 45,000 years after this season, when ships came from Britain, the people of this land were about 600 nations and spoke about 250 languages. Wikipedia says that in the 150 years that followed, nine in ten of them died, of brought-in disease and in fighting with the colonists.",
+  { id: "after", group: "people", title: "What came of it", when: (c) => !!c.ended,
+    text: "Some 45,000 years after the game begins, when ships came from Britain, the people of this land were about 600 nations and spoke about 250 languages. Wikipedia says that in the 150 years that followed, nine in ten of them died, of brought-in disease and in fighting with the colonists.",
     src: "History of Indigenous Australians, Wikipedia" }
 ];
 
@@ -178,6 +189,8 @@ export function catalogue() {
       out.push({ id: "art/" + p.extra.key, group: "food", title: e.title, text: e.text, src: e.src, hint: "On foot at " + p.name + ", by the painted wall." });
     }
   }
+  for (const e of CHRONICLE) out.push({ id: "time/" + e.id, group: "time", title: e.year.toLocaleString("en") + " years ago: " + e.title, text: e.text, src: e.src,
+    hint: "Told when the years reach it. Leave the band for a generation or a thousand years." });
   for (const c of CARDS) out.push({ id: "card/" + c.id, group: c.group, title: c.title, text: c.text, src: c.src, hint: "Told after a season, when it fits." });
   return out;
 }

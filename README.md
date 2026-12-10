@@ -126,12 +126,27 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     from the sea passes inland and red ochre passes to the coast. Five
     sourced cards go with it. The rules and the placing of the bands are
     the game's own and are labelled so.
+19. **Deep time.** The band can be left at a place for a generation of
+    twenty-five years, or for a thousand years, and the game runs from
+    45,000 years ago to about 250. The world changes as the years pass
+    (`js/time.js`): the sea falls to 134 metres under today's at 21,000
+    years ago and rises again, the rain thins towards the coldest years and
+    comes back, the Willandra Lakes dry at 19,000, and the plains to
+    Tasmania and New Guinea go under when the game's sea reaches the game's
+    heights. The big animals thin out and are gone by their dates. In a
+    generation the old die, children are born, and the country around the
+    camp decides how many the band can be. If its water fails the band
+    walks to water that lasts, at a cost. If the sea comes over the camp it
+    moves, and its hand stays on the map. Twelve dated events are told as
+    the years reach them, each with its source, and the record has a chart
+    of the sea and the band over the whole of it. The sea's line runs
+    through published figures; what happens to the band is the game's own
+    rule, and both are labelled so.
 
-Not built yet: time on the scale of generations, the climate changing, the
-sea rising, people's use of fire,
-trade.
+Not built yet: people's use of fire, colder air and changing plants on
+foot, a dingo, and other bands seen on foot.
 
-Dated things the later layers can hang on, each already in `SOURCES.md`:
+Dated things the game tells, each in `SOURCES.md`:
 
 | Years ago | What |
 |---|---|
@@ -139,11 +154,16 @@ Dated things the later layers can hang on, each already in `SOURCES.md`:
 | 45,000 to 43,100 | Large plant-eaters collapse in the south-west |
 | by 43,000 | Plant cover shifts and burning rises in the south-east |
 | about 36,900 | Budj Bim erupts |
-| about 21,000 | The glacial maximum: the sea about 125 metres lower |
+| about 30,000 | The sea falls about 40 metres in under 2,000 years |
+| about 21,000 | The glacial maximum: the sea 125 to 134 metres lower |
 | about 20,000 | The footprints near Lake Mungo |
-| 13,000 to 7,000 | The sea comes in over the coasts |
+| about 19,000 | The Willandra Lakes dry |
+| 16,500 to 8,200 | The sea comes in, fastest from 14,500 to 14,000 |
+| about 8,000 | The plains to Tasmania and New Guinea go under |
+| about 6,500 | The sea settles near today's level |
 | within about 6,000 | The Pama-Nyungan languages spread from the north-east |
-| about 3,300 | The oldest dated dingo bones |
+| about 4,000 | The dingo arrives; the oldest dated bones are about 3,300 |
+| 3,600 to 3,200 | The thylacine goes from the mainland and New Guinea |
 
 ## Running it
 
@@ -168,6 +188,7 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 | `js/land.js` | Heights, the sea, where water runs and stands, the rain model |
 | `js/band.js` | The band, a season's rules, what it knows, saving |
 | `js/others.js` | Other bands: where they keep, meeting, kin, gifts |
+| `js/time.js` | Deep time: the sea, the rain and the lakes by year, and the chronicle |
 | `js/map.js` | The map on the screen |
 | `js/walk.js` | The country on foot, with three.js |
 | `js/art.js` | Every plant, animal and person, drawn in code |

@@ -115,7 +115,10 @@ function seasonShare(lat) {
 
 // Everything that follows from the heights and a sea level (metres, negative
 // for a lower sea).
-export function build(heights, sea) {
+// `opts.rain` scales the rain, and `opts.lakes` is false once the old lakes
+// have dried (js/time.js).
+export function build(heights, sea, opts) {
+  const wetter = opts && opts.rain > 0 ? opts.rain : 1, oldLakes = !opts || opts.lakes !== false;
   const N = W * H;
   const kind = new Uint8Array(N);
   const here = (x, y) => y * W + x;
@@ -173,7 +176,7 @@ export function build(heights, sea) {
       const i = here(x, y);
       if (ocean[i]) { east = 0; continue; }
       east += wide;
-      rain[i] = rainAt(lat, coastKm[i], east, heights[i]);
+      rain[i] = rainAt(lat, coastKm[i], east, heights[i]) * wetter;
     }
   }
 
@@ -250,7 +253,7 @@ export function build(heights, sea) {
       }
     }
   }
-  for (const lake of OLD_LAKES) {
+  for (const lake of oldLakes ? OLD_LAKES : []) {
     const cx = xOf(lake.lon), cy = yOf(lake.lat), r = Math.ceil(lake.km / CELL_KM) + 1;
     for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) {
       if (x < 0 || y < 0 || x >= W || y >= H) continue;
@@ -343,7 +346,7 @@ export function describe(land, i) {
     : r > 360 ? "grass and scrub" : r > 250 ? "dry scrub" : "desert";
   if (h > 1600) ground = "high mountain";
   else if (h > 900) ground = "high country, " + ground;
-  if (h < 0) ground += ", on the plain the sea will take";
+  if (land.today[i]) ground += ", on the plain the sea will take";
   if (land.stream[i] === 2) return "a river through " + ground;
   if (land.stream[i] === 1) return "a creek bed through " + ground;
   return ground;

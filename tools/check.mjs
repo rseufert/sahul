@@ -15,6 +15,7 @@ import * as K from "../js/book.js";
 import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt } from "../js/weather.js";
+import * as T from "../js/time.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -474,6 +475,130 @@ test("other bands: at lasting water, met by camping near, kin when there is enou
   assert.ok(/The band gives them red ochre from inland\./.test(said), said);
   assert.equal(u.ochre, 0); assert.ok(u.shell >= 0);
 });
+
+test("deep time: the sea falls and rises, the lakes dry, the plains go under, and the big animals go", () => {
+  // The line runs through the figures the sources give.
+  assert.equal(T.seaAt(45000), -65); assert.equal(T.seaAt(21000), -134); assert.equal(T.seaAt(2500), 0); assert.equal(T.seaAt(250), 0);
+  assert.ok(T.seaAt(31000) - T.seaAt(29000) >= 38, "about 40 metres in 2,000 years");
+  assert.ok(T.seaAt(14000) - T.seaAt(14500) >= 20, "40 millimetres a year for 500 years");
+  assert.ok(Math.abs((T.seaAt(8200) - T.seaAt(16500)) / 8.3 - 12) < 0.6, "about 12 metres in a thousand years");
+  for (let y = 45000; y > 21000; y -= 250) assert.ok(T.seaAt(y - 250) <= T.seaAt(y), "falling to 21,000");
+  for (let y = 21000; y > 0; y -= 250) assert.ok(T.seaAt(y - 250) >= T.seaAt(y), "rising after");
+  assert.ok(T.rainAt(21000) < T.rainAt(45000) && T.rainAt(5000) === 1 && T.rainAt(45000) === 1);
+  assert.equal(T.worldAt(45000).key, T.worldAt(44990).key);
+  // The first world is the one the game has always begun in.
+  const w0 = T.worldAt(45000), same = wells(L.build(heights, w0.sea, w0));
+  wells(land);
+  assert.deepEqual(same.water, land.water); assert.deepEqual(same.kind, land.kind);
+  // At the coldest: more land, more desert, and both plains dry.
+  const wc = T.worldAt(21000), cold = L.build(heights, wc.sea, wc);
+  const count = (l, f) => { let n = 0; for (let i = 0; i < l.ocean.length; i++) if (!l.ocean[i] && f(i)) n++; return n; };
+  assert.ok(count(cold, () => true) > count(land, () => true));
+  assert.ok(count(cold, (i) => cold.rain[i] < 250) > count(land, (i) => land.rain[i] < 250) * 1.3);
+  assert.equal(cold.ocean[at(142.5, -10.3)], 0); assert.equal(cold.ocean[at(146, -39.8)], 0);
+  // The Willandra Lakes are lakes until 19,000 years ago, and not after.
+  const mungo = at(143.1, -33.72);
+  assert.equal(L.build(heights, T.seaAt(19250), T.worldAt(19250)).kind[mungo], L.LAKE);
+  const wd = T.worldAt(18750), dried = L.build(heights, wd.sea, wd);
+  assert.notEqual(dried.kind[mungo], L.LAKE);
+  // Today: the sea is where it is, and Tasmania and New Guinea are cut off.
+  const wt = T.worldAt(250), now = L.build(heights, wt.sea, wt);
+  assert.deepEqual(now.ocean, now.today);
+  assert.equal(now.ocean[at(142.5, -10.3)], 1); assert.equal(now.ocean[at(146, -39.8)], 1);
+  // The big animals: named ones stay to their year, the rest thin out, and the thylacine keeps to Tasmania.
+  const mungoSite = SITES.find((s) => s.key === "mungo");
+  assert.ok(T.about("zygomaturus", 34000, 1, true) && !T.about("zygomaturus", 33000, 1, true));
+  let early = 0, late = 0;
+  for (let k = 0; k < 4000; k++) {
+    const seed = (k * 2654435761) >>> 0;       // as the walk makes it
+    if (beastsAt(400, -30, 142, seed, null, 45000).includes("diprotodon")) early++;
+    if (beastsAt(400, -30, 142, seed, null, 41000).includes("diprotodon")) late++;
+    assert.ok(!beastsAt(400, -30, 142, seed, mungoSite, 39000).some((k) => k !== "thylacine"), "gone by 40,000");
+    assert.ok(!beastsAt(400, -30, 142, seed, null, 3000).includes("thylacine"), "the thylacine gone from the mainland");
+    assert.ok(!livingAt(500, -34, 140, seed, { year: 39000 }).beasts.includes("wonambi"));
+  }
+  assert.deepEqual(beastsAt(400, -30, 142, 5, null), beastsAt(400, -30, 142, 5, null, 45000));
+  assert.ok(early > 0 && late > 0 && late < early * 0.5, early + " then " + late);
+  assert.ok(beastsAt(900, -42, 146.5, 3, null, 1000).includes("thylacine"), "and still in Tasmania");
+  // The chronicle: in order of time, each with words and a source, and in the field book.
+  for (let k = 0; k < T.CHRONICLE.length; k++) {
+    const e = T.CHRONICLE[k];
+    assert.ok(e.title && e.text.length > 80 && e.src, e.id);
+    assert.ok(e.year < 45000 && e.year > T.ENDS && (!k || e.year < T.CHRONICLE[k - 1].year), e.id);
+  }
+  assert.deepEqual(T.passed(45000, 43000).map((e) => e.id), ["southwest"]);
+  assert.equal(T.passed(45000, 250).length, T.CHRONICLE.length);
+  assert.ok(K.catalogue().some((p) => p.id === "time/lowest" && p.group === "time"));
+});
+
+test("a generation: the old die, children are born, the hands pile up, and the band walks on when the water fails", () => {
+  let n = 7;
+  const luck = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
+  const s = B.newGame(land, luck);
+  const home = s.y * L.W + s.x;
+  assert.equal(B.country(land, s.x, s.y).seasons, 4);
+  assert.equal(B.keeps(B.country(land, s.x, s.y)), 40);
+  const r = B.generation(s, land, luck, { seasons: 4 });
+  assert.equal(s.year, 44975); assert.equal(s.turns, 100); assert.equal(s.season, 0);
+  assert.ok(r.born > 0 && r.died > 0 && /Twenty-five years pass\./.test(r.told.join(" ")));
+  assert.equal(s.people, s.folk.length / 2);
+  assert.ok(s.people >= 24 && s.people <= 31, "grows a little by the lake: " + s.people);
+  assert.ok(B.ages(s)[0] <= 72 && B.ages(s).every((a, k, all) => !k || a <= all[k - 1]), "eldest first");
+  assert.ok(B.ages(s).some((a) => a < 25), "children of these years");
+  const st = B.stays(s).get(home);
+  assert.equal(st.seasons, 101); assert.equal(st.last, 100);
+  assert.equal(B.whenTurn(s, st.last).year, 44975);
+  // The far water the eldest carried is in song by now, and the home country is walked.
+  assert.ok(s.walked.some((v) => v === -1e6 + 1)); assert.ok(B.carried(s, home).n >= 5);
+  // A season played after it goes on the same record.
+  B.camp(s, land, home, B.reach(s, land), luck);
+  assert.equal(B.stays(s).get(home).seasons, 102);
+  assert.equal(B.census(s).seasons, 1); assert.equal(B.census(s).years, 25);
+  // Saved and read back.
+  const store = new Map();
+  globalThis.localStorage = { setItem: (k, v) => store.set(k, v), getItem: (k) => store.get(k) || null, removeItem: (k) => store.delete(k) };
+  B.save(s);
+  const back = B.load();
+  assert.equal(B.stays(back).get(home).seasons, 102); assert.deepEqual(back.deep, s.deep); assert.deepEqual(back.past, s.past);
+  delete globalThis.localStorage;
+
+  // Forty generations by the lake: the band holds near what the country keeps.
+  for (let g = 0; g < 40 && !s.over; g++) B.generation(s, land, luck, { seasons: 4 });
+  assert.ok(!s.over && s.people >= 34 && s.people <= 44, "about forty: " + s.people);
+  assert.ok(B.stays(s).get(home).seasons > 4000);
+  assert.equal(s.deep.length, 82);
+
+  // The lake dries and the rain thins: the band walks to water that lasts.
+  const wd = T.worldAt(18750), dried = wells(L.build(heights, wd.sea, wd));
+  const before = s.people, r2 = B.generation(s, dried, luck, { seasons: 4 });
+  if (B.country(dried, home % L.W, (home / L.W) | 0).seasons < 3) {
+    assert.ok(r2.stop && /walked about \d+ kilometres/.test(r2.told.join(" ")), r2.told.join(" "));
+    assert.ok(s.people < before && s.y * L.W + s.x !== home && s.did.failed === 1);
+    assert.equal(B.country(dried, s.x, s.y).seasons, 4);
+  } else assert.ok(B.country(dried, home % L.W, (home / L.W) | 0).seasons >= 3);
+
+  // The sea comes over a camp on the low plain.
+  const t = B.newGame(land, luck);
+  const plain = at(139.5, -12.9);
+  assert.equal(land.ocean[plain], 0);
+  let cx = plain % L.W, cy = (plain / L.W) | 0;
+  for (let k = 0; k < 40 && land.kind[cy * L.W + cx] === L.LAKE; k++) cx++;
+  t.x = cx; t.y = cy; t.log = [cy * L.W + cx, 24, 1];
+  const wt = T.worldAt(6000), sea = wells(L.build(heights, wt.sea, wt));
+  assert.equal(sea.ocean[cy * L.W + cx], 1, "the Gulf is sea by 6,000 years ago");
+  const r3 = B.generation(t, sea, luck, { seasons: 4 });
+  assert.ok(/The sea has come in over the old camp/.test(r3.told.join(" ")) && r3.stop && t.did.sea === 1);
+  assert.equal(sea.ocean[t.y * L.W + t.x], 0);
+  assert.ok(B.stays(t).has(cy * L.W + cx), "the hand stays where the camp was");
+
+  // The game stops when ships come.
+  const e = B.newGame(land, luck);
+  e.year = 270; e.turns = (45000 - 270) * 4;
+  const r4 = B.generation(e, now250(), luck, { seasons: 4 });
+  assert.ok(e.over && e.ended === 1 && e.year === T.ENDS && /The game stops here/.test(r4.told.join(" ")));
+});
+
+function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.sea, w)); }
 
 let failed = 0;
 for (const [name, run] of tests) {

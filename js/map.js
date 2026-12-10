@@ -32,11 +32,13 @@ export function createMap(canvas, land, state, onPick) {
   const g = canvas.getContext("2d");
   const N = W * H;
 
-  // The whole map in full colour, made once.
+  // The whole map in full colour, made once for each state of the world.
   const full = new Uint8ClampedArray(N * 4);
   const dull = new Uint8ClampedArray(N);       // the bare shape of the land, for country not yet seen
   const lit = new Float32Array(N);             // how the hills catch the light
   const turf = new Uint8Array(N);              // how much the ground's colour follows the season
+  function paint() {
+  dull.fill(0); lit.fill(0); turf.fill(0);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, h = land.heights[i];
     let c;
@@ -67,6 +69,8 @@ export function createMap(canvas, land, state, onPick) {
     }
     full[i * 4] = c[0]; full[i * 4 + 1] = c[1]; full[i * 4 + 2] = c[2]; full[i * 4 + 3] = 255;
   }
+  }
+  paint();
 
   const sheet = document.createElement("canvas");
   sheet.width = W; sheet.height = H;
@@ -243,7 +247,8 @@ export function createMap(canvas, land, state, onPick) {
     const hs = Math.max(2.5 * u, Math.min(11 * u, view.scale * 0.8));
     for (const p of hands) {
       const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
-      g.fillStyle = "#b2452c"; g.strokeStyle = "#b2452c";
+      // A hand where the sea has since come in is drawn pale.
+      g.fillStyle = g.strokeStyle = p.sea ? "#9fb4bd" : "#b2452c";
       if (hs < 4.5 * u) { g.beginPath(); g.arc(px, py, hs, 0, Math.PI * 2); g.fill(); continue; }
       g.lineCap = "round"; g.lineWidth = hs * 0.26;
       g.beginPath(); g.ellipse(px, py + hs * 0.35, hs * 0.5, hs * 0.55, 0, 0, Math.PI * 2); g.fill();
@@ -415,6 +420,8 @@ export function createMap(canvas, land, state, onPick) {
       }
     },
     set others(list) { others = list; },
+    // The world has changed: a new land, painted afresh.
+    set land(next) { land = next; paint(); },
     get coast() { return coast; },
     set coast(v) { coast = v; compose(); }
   };

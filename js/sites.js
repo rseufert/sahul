@@ -2,6 +2,7 @@
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
 import { W, latOf, lonOf, xOf, yOf } from "./land.js";
+import { about } from "./time.js";
 
 export const SITES = [
   {
@@ -41,7 +42,7 @@ export const SITES = [
         text: "In 2019 a skull of Genyornis was dug from the dry, salty bed of this lake, joined to most of the bird. It has a tall upper jaw shaped like a goose's, a wide gape and a bony crest on the head, and it showed the bird to be kin to waterfowl.",
         src: "Flinders University 2024, reporting McInerney, Blokland and Worthy 2024" },
       { at: "shore", title: "The great lake",
-        text: "This lake was once part of a far larger one. The lakes now called Frome, Blanche, Callabonna and Gregory were joined, and that great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. After that its level fell, step by step, as the inland dried. How full it stood in this season nobody can say, so what the game shows here is a guess.",
+        text: "This lake was once part of a far larger one. The lakes now called Frome, Blanche, Callabonna and Gregory were joined, and that great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. After that its level fell, step by step, as the inland dried. How full it stood when the game begins nobody can say, so what the game shows here is a guess.",
         src: "Cohen and others 2011, Geology 39: 167" }
     ]
   }
@@ -71,22 +72,22 @@ export const LANDMARKS = [
     "Limestone caves that worked as traps: animals fell into the open ones, and silt up to twenty metres deep in places kept their bones. One cave holds the largest deposit of Pleistocene animal bones known in Australia, and a skeleton of Thylacoleo stands in it. The great snake Wonambi was first described from bones found at Naracoorte, and bones of the lace monitor are known from these caves too. The part of the page read names no Traditional Owners, and the game adds none.",
     "Naracoorte Caves National Park, Wonambi and Lace monitor, Wikipedia", { big: ["thylacoleo", "wonambi"] }),
   mark("cuddie", "the claypan now called Cuddie Springs", 147.467, -30.783, 25, "after",
-    "A claypan on the floor of an old lake that fills only now and then. It is not a spring. Bones of Diprotodon, Genyornis and other big animals came out of a well sunk here in 1876. Later digs found such bones in the same layers as flaked stone and grinding stones, dated to between 28,000 and 33,000 years ago, long after this season. Whether the tools and the bones belong together is hard fought: water or digging may have mixed them, and the dates do not get older with depth.",
+    "A claypan on the floor of an old lake that fills only now and then. It is not a spring. Bones of Diprotodon, Genyornis and other big animals came out of a well sunk here in 1876. Later digs found such bones in the same layers as flaked stone and grinding stones, dated to between 28,000 and 33,000 years ago, long after the game begins. Whether the tools and the bones belong together is hard fought: water or digging may have mixed them, and the dates do not get older with depth.",
     "Cuddie Springs, Wikipedia", { big: ["diprotodon", "genyornis"] }),
   mark("weereewa", "Weereewa, the lake also called Lake George", 149.417, -35.167, 25, "land",
     "The lake is Weereewa or Ngungara in the Ngunnawal language. Its shore lies mainly in the traditional lands of the Gundungarra people, with Ngunnawal lands at its south-west, Ngarigo lands probably reaching its southern shore, and Walbanga lands not far to the east. No river runs out of it. Full, it is 1.5 to 4.5 metres deep, and in many years much less. Pollen in its mud has been read as a sign of people burning the country 120,000 years ago, far earlier than any accepted date for people here, and that reading is disputed.",
     "Lake George (New South Wales) and Fire-stick farming, Wikipedia"),
   mark("brewarrina", "the rock bar at Brewarrina", 146.853, -29.958, 25, "after",
-    "On this rock bar of the Barwon River stand rings of stone wall in the bed of the river, with pens to hold fish. They are called Baiame’s Ngunnhu, and their traditional custodians are the Ngemba Wayilwan people. Nobody has been able to say when they were first built, and it has been suggested they may be the oldest thing people have built anywhere. The game does not know whether they stood here in this season, and draws nothing.",
+    "On this rock bar of the Barwon River stand rings of stone wall in the bed of the river, with pens to hold fish. They are called Baiame’s Ngunnhu, and their traditional custodians are the Ngemba Wayilwan people. Nobody has been able to say when they were first built, and it has been suggested they may be the oldest thing people have built anywhere. The game does not know whether they stood here when the game begins, and draws nothing.",
     "Brewarrina Aboriginal Fish Traps, Wikipedia"),
   mark("huon", "the Huon Peninsula", 147.5, -6.417, 60, "after",
     "A peninsula on the north coast of New Guinea where the land is lifted about three metres at a time, it is thought by earthquakes, leaving old reefs as steps up the hills. The reefs are 33,000 to 52,000 years old. Stone tools about 40,000 years old have been found on top of the steps. The page read names the Yabob and Morwap among the communities whose home this is.",
     "Huon Peninsula, Wikipedia"),
   mark("warreen", "the cave now called Warreen", 145.913, -42.518, 30, "after",
-    "A cave in the upper Maxwell River valley. It is the oldest place people are known to have lived in Tasmania, at 35,000 years ago, ten thousand years after this season. A small pit in its floor gave nearly 10,000 pieces of stone, almost all milky quartz, and about 30,000 pieces of bone, mostly Bennett’s wallaby. The page read says its name means wombat in the local Tasmanian language.",
+    "A cave in the upper Maxwell River valley. It is the oldest place people are known to have lived in Tasmania, at 35,000 years ago, ten thousand years after the game begins. A small pit in its floor gave nearly 10,000 pieces of stone, almost all milky quartz, and about 30,000 pieces of bone, mostly Bennett’s wallaby. The page read says its name means wombat in the local Tasmanian language.",
     "Warreen Cave, Wikipedia"),
   mark("keilor", "the river terraces at Keilor", 144.838, -37.704, 20, "after",
-    "Where Dry Creek meets the Maribyrnong River, three terraces have been made out in the river’s banks. A fireplace dug out here in 1971 gave charcoal about 31,000 years old, some 14,000 years after this season. The page read gives the place a name, Murrup Tamboore, and names no Traditional Owners in its body. The game adds none.",
+    "Where Dry Creek meets the Maribyrnong River, three terraces have been made out in the river’s banks. A fireplace dug out here in 1971 gave charcoal about 31,000 years old, some 14,000 years after the game begins. The page read gives the place a name, Murrup Tamboore, and names no Traditional Owners in its body. The game adds none.",
     "Keilor archaeological site, Wikipedia"),
   mark("carpentaria", "the plain that is now the Gulf of Carpentaria", 139.5, -14, 130, "land",
     "This flat country is the floor of what is now the Gulf of Carpentaria. When the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times. The page read gives the lake no dates and no size, so the game’s map does not draw it.",
@@ -99,19 +100,19 @@ export const LANDMARKS = [
     "Arafura Sea and Cape York Peninsula, Wikipedia"),
   // Great landforms. `form` names the far shape drawn on foot (js/art.js).
   mark("uluru", "Uluṟu", 131.036, -25.345, 12, "land",
-    "A single great rock of arkose, a coarse sandstone, 348 metres high and 9.4 kilometres around. The park says the rock began to form about 550 million years ago, and that over the last 300 million years the softer rock around it wore away. The game takes it that the rock stood here in this season much as it does now. This is the country of Aṉangu. Ownership was returned to them in 1985, and they share in the decisions of the park. Aṉangu do not climb the rock, and the chain that climbers used was taken down in 2019. Parts of it are sacred sites. The park likens their details to sacred scripture, to be seen only where they are and by the right people, and asks that the north-east face be pictured only from far off. So the game draws the rock as a far shape with nothing on its face. The page read says people have lived in this country for more than 10,000 years, and gives no older date.",
+    "A single great rock of arkose, a coarse sandstone, 348 metres high and 9.4 kilometres around. The park says the rock began to form about 550 million years ago, and that over the last 300 million years the softer rock around it wore away. The game takes it that the rock stood here through the game’s years much as it does now. This is the country of Aṉangu. Ownership was returned to them in 1985, and they share in the decisions of the park. Aṉangu do not climb the rock, and the chain that climbers used was taken down in 2019. Parts of it are sacred sites. The park likens their details to sacred scripture, to be seen only where they are and by the right people, and asks that the north-east face be pictured only from far off. So the game draws the rock as a far shape with nothing on its face. The page read says people have lived in this country for more than 10,000 years, and gives no older date.",
     "Parks Australia, Uluṟu-Kata Tjuṯa National Park, pages on geology and photography; Uluru, Wikipedia", { form: "uluru" }),
   mark("katatjuta", "Kata Tjuṯa", 130.733, -25.3, 12, "land",
     "Thirty-six domes of conglomerate, 25 kilometres west of Uluṟu. The highest, Mount Olga, is 1,066 metres above the sea. The name means many heads. The rock began to form with Uluṟu’s about 550 million years ago, and the softer rock around it wore away over the last 300 million years. This is the country of Aṉangu. There are sensitive sites here that they ask people not to photograph, so the game draws the domes as a far shape and no more.",
     "Parks Australia, Uluṟu-Kata Tjuṯa National Park, pages on geology and photography; Kata Tjuta, Wikipedia", { form: "katatjuta" }),
   mark("karlukarlu", "Karlu Karlu", 134.283, -20.55, 15, "land",
-    "Round boulders of granite on a plain. The name means round boulders. Weather wore them into their shapes, and heat and cold have split some of them in two. The page read says only that the granite formed millions of years ago, so whether the boulders looked like this in the game’s season is the game’s guess. Most of the reserve is a registered sacred site. It was handed back to its traditional owners in 2008, and they run it together with park rangers. The page names the Kaytetye, Warumungu, Warlpiri and Alyawarre peoples as having ties to it. Only a few of its stories are told to visitors. The game tells none.",
+    "Round boulders of granite on a plain. The name means round boulders. Weather wore them into their shapes, and heat and cold have split some of them in two. The page read says only that the granite formed millions of years ago, so whether the boulders looked like this in the game’s years is the game’s guess. Most of the reserve is a registered sacred site. It was handed back to its traditional owners in 2008, and they run it together with park rangers. The page names the Kaytetye, Warumungu, Warlpiri and Alyawarre peoples as having ties to it. Only a few of its stories are told to visitors. The game tells none.",
     "Karlu Karlu / Devils Marbles Conservation Reserve, Wikipedia", { form: "karlukarlu" }),
   mark("purnululu", "the range now called the Bungle Bungles", 128.564, -17.463, 25, "land",
     "Domes of banded sandstone, in what is now Purnululu National Park. The range rises as high as 578 metres. It was a plateau of Devonian sandstone, worn down over some 20 million years, and how the domes came by their shape is not fully understood. The bands come from cyanobacteria and iron oxide. The colours in the game’s picture are its own. The Bungle Bungles Aboriginal Corporation holds native title for the Jaru, Gija and Malngin peoples, and the park is run together with its traditional owners.",
     "Purnululu National Park, Wikipedia", { form: "purnululu" }),
   mark("kandimalal", "Kandimalal, the crater also called Wolfe Creek", 127.796, -19.172, 12, "land",
-    "A crater 875 metres across, made when a meteorite about 15 metres wide struck the ground. Its floor lies 60 metres below the rim. The page read gives two ages, less than 120,000 years and about 150,000. By either, the crater was here in this season. Jaru people named it Kandimalal, and there are several Dreaming stories of how it was made. The game tells none of them.",
+    "A crater 875 metres across, made when a meteorite about 15 metres wide struck the ground. Its floor lies 60 metres below the rim. The page read gives two ages, less than 120,000 years and about 150,000. By either, the crater was here when the game begins. Jaru people named it Kandimalal, and there are several Dreaming stories of how it was made. The game tells none of them.",
     "Wolfe Creek Crater, Wikipedia", { form: "kandimalal" }),
   mark("ikara", "Ikara, the range also called Wilpena Pound", 138.574, -31.559, 20, "land",
     "A ring of mountains around a high basin, in the Flinders Ranges. Its walls are quartzite and sandstone laid down in the Ediacaran Period. The basin is a fold in the rock and not an old volcano, as people once thought. The highest point, St Mary Peak, is 1,171 metres. Ikara means meeting place in the language of the Adnyamathanha people, who share in running the park. Some Adnyamathanha people ask walkers to stop short of the peak, which is sacred.",
@@ -137,7 +138,7 @@ export const GENERAL = [
     text: "First Nations people pass the Dreaming on by telling, often older people to children. The stories hold law and right conduct, and what a person must know of plants, animals and water to live in a place. Nobody can dig up a story, so the game puts no words in these mouths. The Dreaming, on the map, says more.",
     src: "Common Ground, \u201cThe Dreaming\u201d" },
   { at: "genyornis", title: "Genyornis",
-    text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is near its end in this season. Its colours here are a guess.",
+    text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is near its end when the game begins. The game thins it out from then and has it gone by 40,000 years ago. Its colours here are a guess.",
     src: "Miller and others 2016, as reported by the University of Colorado; Flinders University 2024; Genyornis, Wikipedia" }
 ];
 
@@ -155,12 +156,13 @@ GENERAL.push(
     text: "Thylacoleo carnifex, called the marsupial lion: a meat-eater of 100 to 130 kilograms, about the weight of a lioness. It lasted until around 40,000 years ago. The greatest finds of its bones are from the Nullarbor Plain. There is little evidence of how people and this animal met.",
     src: "Thylacoleo, Wikipedia" },
   { at: "ochre", title: "Ochre",
-    text: "A lump of red ochre and a stone to grind it on. In the north of this land people were grinding ochre into crayons before this season: worn pieces lie in layers 45,000 to 60,000 years old. What they made with it is not known. No painting in Australia has been dated as old as this camp. The game puts ochre by every fire, and for most places that is a guess.",
+    text: "A lump of red ochre and a stone to grind it on. In the north of this land people were grinding ochre into crayons before the game begins: worn pieces lie in layers 45,000 to 60,000 years old. What they made with it is not known. No painting in Australia has been dated as old as this camp. The game puts ochre by every fire, and for most places that is a guess.",
     src: "Clarkson and others 2017, in The Conversation; Gabarnmung, Wikipedia" },
   { at: "hands", title: "Hands",
     text: (spot) => (spot.hands.people === 1 ? "One hand" : spot.hands.people + " hands") + " on the rock, one for each person in the band "
       + (spot.hands.now ? "this season" : "the last season it lived here") + ". The band has lived at this place for "
-      + (spot.hands.seasons === 1 ? "one season" : spot.hands.seasons + " seasons")
+      + (spot.hands.seasons === 1 ? "one season" : spot.hands.seasons.toLocaleString("en") + " seasons")
+      + (spot.hands.old ? ", about " + Math.round(spot.hands.seasons / 4).toLocaleString("en") + " years in all, and the fainter hands under these are the game\u2019s mark for the people before" : "")
       + ". Each hand was held to the rock while wet ochre was sprayed around it from the mouth. The oldest dated hands like these are in a cave on Muna, an island on a likely way to Sahul, and are at least 67,800 years old. None in Australia has been dated as old as this camp, so the rock and its hands are the game's guess.",
     src: "Oktaviana and others 2026, Nature; First Peoples - State Relations, Victoria, \u201cAboriginal rock art\u201d" },
   { at: "sky", title: "The night sky",
@@ -186,13 +188,13 @@ GENERAL.push(
     text: "A coastal taipan, about two metres long. Today it lives in the warm, wetter country of the north and east coasts and in southern New Guinea, in forest and woodland. It hunts in the morning and is nervous and alert. The Australian Museum says it is often regarded as the most dangerous snake in Australia, and that it will always choose to vanish if it can." + TODAY,
     src: "Australian Museum, “Coastal Taipan”" },
   { at: "wonambi", title: "Wonambi",
-    text: "Wonambi naracoortensis: a snake more than four metres long, perhaps six, with no venom, that killed by squeezing. It was first described from bones found at Naracoorte in South Australia, and is thought to have lain in wait at waterholes in cool, dry country. Wikipedia says the last of its kind died out some time in the last 50,000 years and gives no closer date. Whether one was alive in this season is not known. Its colours are a guess.",
+    text: "Wonambi naracoortensis: a snake more than four metres long, perhaps six, with no venom, that killed by squeezing. It was first described from bones found at Naracoorte in South Australia, and is thought to have lain in wait at waterholes in cool, dry country. Wikipedia says the last of its kind died out some time in the last 50,000 years and gives no closer date. Whether one was alive when the game begins is not known. Its colours are a guess.",
     src: "Wonambi, Wikipedia" },
   { at: "perentie", title: "Perentie",
     text: "A perentie, among the largest lizards alive: up to two and a half metres. Today it lives in the arid country, among rock outcrops and gorges. It digs fast, climbs, and stands up on its hind legs and tail to look around. It keeps away from people and is seldom seen." + TODAY,
     src: "Perentie, Wikipedia" },
   { at: "lacemonitor", title: "Lace monitor",
-    text: "A lace monitor, a goanna of the eastern forests, up to two metres long. It hunts on the ground and goes up a tree when disturbed, and a grown one may keep to the same tree for years. Its bones are known from the middle Pleistocene at Naracoorte Caves, so its kind was here long before this season.",
+    text: "A lace monitor, a goanna of the eastern forests, up to two metres long. It hunts on the ground and goes up a tree when disturbed, and a grown one may keep to the same tree for years. Its bones are known from the middle Pleistocene at Naracoorte Caves, so its kind was here long before the game begins.",
     src: "Lace monitor, Wikipedia" },
   { at: "saltie", title: "Saltwater crocodile",
     text: "Saltwater crocodiles. Today they live in the rivers, estuaries, swamps and billabongs of the north, in water from fresh to saltier than the sea, and not above about 250 metres. Grown ones are three to five metres, and one measured at least 6.15. In the cooler months the big ones bask on open mud banks. In the hot months they keep out of the sun. Bones from northern Queensland put to this crocodile are millions of years old, so it was here long before people.",
@@ -207,10 +209,10 @@ GENERAL.push(
     text: "A golden orb weaver in her web. The silk has a golden sheen, and the web is large and kept for a long time, hung in a gap between trees or shrubs where insects fly. The female is two to four centimetres in the body and the male about five millimetres. She is reluctant to bite. Huntsman spiders, with legs spanning up to 15 centimetres, live under loose bark and make no web. Nothing the game has read says how long either has lived here.",
     src: "Australian Museum, “Golden Orb Weaving Spiders” and “Huntsman Spiders”" },
   { at: "shark", title: "White shark",
-    text: "A white shark. Today it is recorded round the south of the land, from southern Queensland to the north-west, in cool coastal water over the shelf. It grows to at least six metres and 3,000 kilograms. Grown ones eat seals, dolphins and dead whales. The Australian Museum calls it one of the few sharks dangerous to people, and says the fear of it may not be wholly earned. Nothing the game has read says how old the species is. The shore it swims off here lies 65 metres below today's.",
+    text: "A white shark. Today it is recorded round the south of the land, from southern Queensland to the north-west, in cool coastal water over the shelf. It grows to at least six metres and 3,000 kilograms. Grown ones eat seals, dolphins and dead whales. The Australian Museum calls it one of the few sharks dangerous to people, and says the fear of it may not be wholly earned. Nothing the game has read says how old the species is. The shore it swims off here is not today's: for most of the game's years the sea stands lower.",
     src: "Australian Museum, “White Shark”" },
   { at: "grassfire", title: "Kites at the fire",
-    text: "A grass fire, and kites working its edge. In the northern savanna, kites gather at a fire front in hundreds and take what runs from the flames. Aboriginal people of the north say that some of these birds also spread fire. A black kite, a whistling kite or a brown falcon takes up a burning stick in its talons or beak and drops it in unburnt grass, at times across a creek or a firebreak, and the fire flushes more prey. A paper of 2017 gathered knowledge of this from twelve Aboriginal groups, beside what firefighters and others have seen. Waipuldanya, an Alawa man, told of it in a book of 1963, and thought his forefathers might have learnt to hunt with grass fire from the birds. The paper does not say he was right. Only a few birds at a fire do it. Nobody has an unmistakable photograph or film, and scientists have often put it down to accident. Knowledge of these birds is tied to ceremony, so the authors left out what Aboriginal people told them that was not already in print. The game tells no more than they do. It does not say who or what lit this fire, and nothing dates the habit to this season.",
+    text: "A grass fire, and kites working its edge. In the northern savanna, kites gather at a fire front in hundreds and take what runs from the flames. Aboriginal people of the north say that some of these birds also spread fire. A black kite, a whistling kite or a brown falcon takes up a burning stick in its talons or beak and drops it in unburnt grass, at times across a creek or a firebreak, and the fire flushes more prey. A paper of 2017 gathered knowledge of this from twelve Aboriginal groups, beside what firefighters and others have seen. Waipuldanya, an Alawa man, told of it in a book of 1963, and thought his forefathers might have learnt to hunt with grass fire from the birds. The paper does not say he was right. Only a few birds at a fire do it. Nobody has an unmistakable photograph or film, and scientists have often put it down to accident. Knowledge of these birds is tied to ceremony, so the authors left out what Aboriginal people told them that was not already in print. The game tells no more than they do. It does not say who or what lit this fire, and nothing dates the habit to the time the game begins.",
     src: "Bonta, Gosford, Eussen, Ferguson, Loveless and Witwer 2017, Journal of Ethnobiology 37(4): 700–718" }
 );
 
@@ -238,9 +240,11 @@ export const inSahul = (lat, lon) => lat < -10.8 || lon > 131;
 
 // Which of the big animals turn up on a walk, by the country. The ranges are
 // the ones the sources give, drawn loosely; how often is the game's rule.
-export function beastsAt(rain, lat, lon, seed, site) {
+// `year` is how many years ago it is: each of them thins out and is gone by
+// its own year (js/time.js). Left out, it is the game's first season.
+export function beastsAt(rain, lat, lon, seed, site, year) {
   const named = (site && site.big) || [], out = [];
-  const add = (kind, ok) => { if (named.includes(kind) || ok) out.push(kind); };
+  const add = (kind, ok) => { const here = named.includes(kind); if ((here || ok) && about(kind, year, seed, here)) out.push(kind); };
   const mainland = lat < -11 && lat > -39.3;
   add("genyornis", genyornisAt(rain, lat, seed, null));
   // Semi-arid plains and open woodland; not the far north-west, the south-west, Tasmania or New Guinea.
@@ -248,7 +252,8 @@ export function beastsAt(rain, lat, lon, seed, site) {
   // Mainly the semi-arid country of New South Wales and South Australia.
   add("procoptodon", lat < -26 && lat > -37 && lon > 129 && lon < 151 && rain > 150 && rain < 520 && seed % 4 === 2);
   // Once across the whole land, New Guinea to Tasmania.
-  add("thylacine", inSahul(lat, lon) && seed % 5 === 3);
+  // And in Tasmania long after it was gone from the rest.
+  if (inSahul(lat, lon) && seed % 5 === 3 && (lat <= -39.3 || about("thylacine", year, seed, true))) out.push("thylacine");
   add("thylacoleo", mainland && lat < -17 && rain < 900 && seed % 9 === 4);
   return out;
 }
@@ -267,7 +272,7 @@ export function livingAt(rain, lat, lon, seed, place) {
   if (rain > 700 && rain < 2600 && seed % 3 === 1 && ((lat > -19 && lat <= -10.8 && lon > 121) || (lat > -10.8 && lat < -6.5 && lon > 136 && lon < 150)
     || (lon > 144.5 && lat <= -19 && lat > -29.7))) beasts.push("coastaltaipan");
   // First found at Naracoorte; cool, dry country.
-  if (mainland && lat < -30 && rain > 220 && rain < 800 && seed % 7 === 5) beasts.push("wonambi");
+  if (mainland && lat < -30 && rain > 220 && rain < 800 && seed % 7 === 5 && about("wonambi", at.year, seed)) beasts.push("wonambi");
   // The arid country of the west and centre.
   if (mainland && rain < 350 && lat < -18 && lat > -31.5 && lon < 143 && seed % 3 === 1) beasts.push("perentie");
   // The eastern forests, Cape York to the south-east of South Australia.
@@ -278,7 +283,7 @@ export function livingAt(rain, lat, lon, seed, place) {
   if (at.wet && north && (at.sea || at.big) && (at.high || 0) < 250) beasts.push("saltie");
   else if (fresh && lat > -20.5 && lat < -11 && lon > 122.5 && lon < 146) beasts.push("freshie");
   // Mostly Queensland, in woodland beside fresh water.
-  if (fresh && lon > 138 && lat > -29.5 && lat < -15 && rain > 400 && rain < 1600 && seed % 3 === 2) beasts.push("quinkana");
+  if (fresh && lon > 138 && lat > -29.5 && lat < -15 && rain > 400 && rain < 1600 && seed % 3 === 2 && about("quinkana", at.year, seed)) beasts.push("quinkana");
 
   let crow = null;
   if (mainland) {

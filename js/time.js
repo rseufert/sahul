@@ -1,0 +1,108 @@
+// Deep time: how the world changes over the 45,000 years of the game.
+//
+// The sea, the rain and the old lakes each follow a line through the few
+// figures the sources give, and between those figures the line is the
+// game's own. SOURCES.md has each figure and says which are which. The
+// chronicle is the list of dated things told as the years reach them.
+
+export const ENDS = 250;          // years ago: the game stops when ships come from Britain
+
+// The sea, in metres against today's. [years ago, metres].
+//   45,000: the game's reading, as before.
+//   31,000 to 29,000: a fall of about 40 metres in under 2,000 years (Lambeck 2014).
+//   21,000: 134 metres below (Lambeck 2014).
+//   16,500 to 8,200: the main rise, at about 12 metres in a thousand years,
+//   and fastest from 14,500 to 14,000 at 40 millimetres a year or more (Lambeck 2014).
+//   5,000: about 3 metres below (Past sea level, Wikipedia).
+//   2,500 on: as today (Lambeck 2014).
+const SEA = [[45000, -65], [31000, -82], [29000, -122], [21000, -134], [16500, -120], [14500, -104],
+  [14000, -84], [8200, -20], [6500, -5], [5000, -3], [2500, 0], [0, 0]];
+
+// How much rain falls, against the game's own pattern at the start. The
+// sources say the land grew drier into the coldest years and wetter after;
+// they give no figure for the whole of it, so these are the game's.
+const RAIN = [[45000, 1], [30000, 0.86], [21000, 0.62], [16500, 0.7], [10000, 1], [0, 1]];
+
+function along(line, year) {
+  if (year >= line[0][0]) return line[0][1];
+  for (let n = 1; n < line.length; n++) {
+    if (year >= line[n][0]) {
+      const [y0, v0] = line[n - 1], [y1, v1] = line[n];
+      return v0 + (v1 - v0) * (y0 - year) / (y0 - y1);
+    }
+  }
+  return line[line.length - 1][1];
+}
+
+export const seaAt = (year) => Math.round(along(SEA, year));
+export const rainAt = (year) => Math.round(along(RAIN, year) * 50) / 50;
+// The Willandra Lakes: full of deep fresh water until 19,000 years ago.
+export const lakesAt = (year) => year > 19000;
+
+// The world of a year, and a word that is the same for every year that has
+// the same world, so the land is only worked out again when it changes.
+export function worldAt(year) {
+  const w = { sea: seaAt(year), rain: rainAt(year), lakes: lakesAt(year) };
+  w.key = w.sea + "/" + w.rain + "/" + (w.lakes ? 1 : 0);
+  return w;
+}
+
+// The big animals that are gone: the year each is last seen in the game.
+// From its start the game thins each out, so that it turns up in fewer and
+// fewer places, and after its year in none. The thylacine is gone from the
+// mainland and New Guinea at its year, and stays in Tasmania.
+export const LAST = { genyornis: 40000, diprotodon: 40000, procoptodon: 40000, thylacoleo: 40000,
+  wonambi: 40000, quinkana: 40000, zygomaturus: 33000, thylacine: 3200 };
+
+// Is this kind of animal still about, in this year, at a place with this seed?
+// `named` is for a place whose own record names the animal: no thinning there.
+export function about(kind, year, seed, named) {
+  const last = LAST[kind];
+  if (last === undefined || year === undefined) return true;
+  if (year <= last) return false;
+  if (named || kind === "thylacine") return true;
+  return (((seed >>> 9) % 97) / 97) < (year - last) / (45000 - last);
+}
+
+// The chronicle. Each is told once, when the years pass it.
+export const CHRONICLE = [
+  { year: 43100, id: "southwest", title: "The big plant-eaters fail in the south-west",
+    text: "Mud from the sea floor off the south-west keeps a record of the land beside it. In it, the spores of a fungus that grows on the dung of large plant-eating animals fall away between 45,000 and 43,100 years ago. The people who read it say that rules out a change of climate and points to people. It is one record from one region, and others call the cause contentious.",
+    src: "van der Kaars and others 2017, Nature Communications 8, abstract; Cohen and others 2011, abstract" },
+  { year: 40000, id: "gone", title: "The big animals are gone",
+    text: "Wikipedia says this land lost more than nine in ten of its largest animals between about 50,000 and 40,000 years ago. One study put it at about 46,000 years ago for all of them at once, and that was disputed. When Genyornis went is called an open question. In the game they have thinned out since its start and are gone from now on, but for two: Zygomaturus, which a bone by the Willandra Lakes puts as late as 33,000 years ago, and the thylacine.",
+    src: "Thylacine and Australian megafauna, Wikipedia; Westaway, Olley and Grün 2017" },
+  { year: 36900, id: "budjbim", title: "Budj Bim erupts",
+    text: "In the south-east a volcano pours out lava. Rock from the eruption is dated to 36,900 years ago, give or take 3,100. Budj Bim is a Gunditjmara Ancestral Being, and Gunditjmara people say their story is bound up with the eruption. The Dreaming, on the map, has what they and the people who dated it have said.",
+    src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope" },
+  { year: 35000, id: "south", title: "People in the far south, and beads of shell",
+    text: "The oldest place people are known to have lived in Tasmania is a cave now called Warreen, at 35,000 years ago. People are thought to have walked there across the plain that joins it to the mainland while the sea is low. Shell beads were made in this land from about this time, too.",
+    src: "Warreen Cave and Bass Strait, Wikipedia; Balme and O’Connor 2017, abstract" },
+  { year: 30000, id: "cold", title: "The cold deepens",
+    text: "About 30,000 years ago the sea falls fast, some 40 metres in under 2,000 years, as the ice of the world grows towards its greatest. Wikipedia says the south-east of this land cooled by as much as 9 degrees and the inland grew more arid. In the game the shore moves out, the rain thins and water that could be relied on begins to fail.",
+    src: "Lambeck and others 2014, PNAS 111, abstract; Prehistory of Australia, Wikipedia" },
+  { year: 21000, id: "lowest", title: "The sea at its lowest",
+    text: "From 29,000 to 21,000 years ago the sea falls slowly to its lowest, 134 metres under today’s by one reckoning for the whole world. In the Bonaparte Gulf of the north-west it stood about 125 metres lower. These are the coldest and driest years. Wikipedia says shifting sand dunes covered half the continent, lakes fell, and forest gave way to open woodland in the east and was lost in the south-west, though some places stayed humid.",
+    src: "Lambeck and others 2014, PNAS 111, abstract; Last Glacial Maximum, Wikipedia" },
+  { year: 20000, id: "footprints", title: "Footprints by the lakes",
+    text: "About 20,000 years ago people crossed wet clay near Lake Mungo and left their footprints in it. The Dreaming, on the map, has what has been said of them.",
+    src: "Australian Museum, “Mungo footprint mould”" },
+  { year: 19000, id: "lakesdry", title: "The Willandra Lakes dry",
+    text: "The Willandra Lakes held deep, fairly fresh water between 50,000 and 19,000 years ago, and then, through years of rising and falling, they dried. Wikipedia’s page on Lake Mungo says the creek that fed them stopped running about 14,000 years ago, and that the lake has been dry for some 20,000 years. In the game the lakes are dry from now on. About now, too, the world begins to warm and the sea to rise.",
+    src: "Willandra Lakes Region, Lake Mungo and Prehistory of Australia, Wikipedia" },
+  { year: 14500, id: "pulse", title: "The sea comes in",
+    text: "From about 16,500 to 8,200 years ago the sea rises about 12 metres in every thousand years. It is fastest from 14,500 to 14,000 years ago, at 40 millimetres a year or more: four metres in a hundred years. On flat country the shore moves a long way in one lifetime. The Dreaming, on the map, has what two researchers say people may remember of it.",
+    src: "Lambeck and others 2014, PNAS 111, abstract; Nunn and Reid 2015" },
+  { year: 8000, id: "cut", title: "Tasmania and New Guinea are cut off",
+    text: "Wikipedia says the sea flooded the plain to Tasmania about 8,000 years ago, after reaching in from the west from about 11,800, and that Torres Strait was last flooded about 8,000 years ago. Another of its pages has Tasmania cut off some 14,000 years ago. It says the people of Tasmania were isolated from the mainland from then. In the game each plain goes under when the game’s sea reaches the game’s heights, which may be earlier or later than this.",
+    src: "Bass Strait, Cape York Peninsula and Prehistory of Australia, Wikipedia" },
+  { year: 6500, id: "settles", title: "The sea settles",
+    text: "Wikipedia says the sea settled near where it is today about 6,500 years ago, and that between 8,000 and 6,000 years ago thousands of islands were made around the coast. New ways of living grew up on the new coasts. In western Victoria, traps for fish and eels with channels up to three kilometres long were in use from about 6,500 years ago.",
+    src: "Prehistory of Australia, Wikipedia" },
+  { year: 4000, id: "dingo", title: "The dingo, and the last thylacines of the mainland",
+    text: "Wikipedia says the dingo reached this land about 4,000 years ago; the oldest dated dingo bones are about 3,300 years old. The thylacine died out on the mainland and in New Guinea between about 3,600 and 3,200 years ago, and the Tasmanian devil with it. The dingo may be part of why; a growing number of people, new tools and a sharp change of climate are named as larger causes. In Tasmania the thylacine lived on into the 1930s. The game draws no dingo.",
+    src: "Prehistory of Australia, Thylacine and Dingo, Wikipedia" }
+];
+
+// The entries passed in going from one year to a later one.
+export const passed = (from, to) => CHRONICLE.filter((e) => e.year < from && e.year >= to);

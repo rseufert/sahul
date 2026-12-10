@@ -161,8 +161,10 @@ export function ochre() {
 
 // A slab of rock with hands on it: each a hand held to the rock while wet
 // ochre was blown around it, so the hand is left bare in a red cloud.
-export function handrock(hands, seed) {
-  const r = rng(seed * 7 + 3);
+// `old` is how many generations have lived at the place before, up to
+// three: each leaves a layer of fainter hands under the fresh ones.
+export function handrock(hands, seed, old) {
+  const r = rng(seed * 7 + 3), r2 = rng(seed * 13 + 5);
   return sheet(288, 192, (g) => {
     g.scale(3, 3);                       // drawn fine, so a hand reads as a hand
     const rock = "#a39684", pale = "#d6cab6";
@@ -170,6 +172,15 @@ export function handrock(hands, seed) {
     g.beginPath(); g.moveTo(3, 64); g.quadraticCurveTo(0, 20, 22, 8); g.quadraticCurveTo(50, -2, 78, 9);
     g.quadraticCurveTo(97, 22, 93, 64); g.closePath(); g.fill();
     blob(g, 30, 16, 14, 5, "#ada08e"); blob(g, 70, 50, 16, 6, "#978a79");
+    for (let n = 0; n < Math.min(3, old || 0) * 12; n++) {
+      const x = 12 + r2() * 72, y = 14 + r2() * 44;
+      if (Math.pow((x - 48) / 40, 2) + Math.pow((y - 38) / 26, 2) > 1) continue;
+      g.save(); g.globalAlpha = 0.34; g.translate(x, y + 0.5); g.rotate((r2() - 0.5) * 0.5);
+      blob(g, 0, 0, 5, 5, "#9a4a32"); blob(g, 0, 1.2, 1.7, 1.9, "#b3a692");
+      for (const [fx, fy] of [[-1.7, -2.7], [-0.6, -3.5], [0.5, -3.5], [1.6, -2.8]]) line(g, fx * 0.6, 0, fx, fy, 0.75, "#b3a692");
+      line(g, -1.4, 1.2, -3.1, 0.1, 0.75, "#b3a692");
+      g.restore();
+    }
     const placed = [];
     for (let tries = 0; placed.length < Math.min(hands, 40) && tries < 4000; tries++) {
       const x = 12 + r() * 72, y = 14 + r() * 44;

@@ -6,6 +6,7 @@ import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
+import { about } from "./time.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
 import { placeNear, artNote, extraNote } from "./dreaming.js";
@@ -128,9 +129,16 @@ function read(land, state, site, record) {
   spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
   spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
-  spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site);
+  spot.year = state.year;               // the big animals thin out and go, as the years pass
+  spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site, spot.year);
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
-  if (site && site.toward) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
+  // A named lake shore, while the lake holds water.
+  let lakeNear = false;
+  for (let dy = -4; dy <= 4 && !lakeNear; dy++) for (let dx = -4; dx <= 4; dx++) {
+    const nx = state.x + dx, ny = state.y + dy;
+    if (nx >= 0 && ny >= 0 && nx < W && ny < H && land.kind[ny * W + nx] === LAKE) { lakeNear = true; break; }
+  }
+  if (site && site.toward && lakeNear) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
   else if (land.kind[i] === PAN) { spot.shape = "pan"; spot.wet = !!(land.water[i] & bit); }
   else if (shore) {
     const d = Math.hypot(tx, ty) || 1;
@@ -143,12 +151,12 @@ function read(land, state, site, record) {
     spot.shape = "river"; spot.toward = [fx / n, fy / n]; spot.wet = !!(land.water[i] & bit);
   }
   spot.living = livingAt(spot.rain, spot.lat, spot.lon, spot.seed, { wet: spot.wet, sea: spot.sea, big: spot.big,
-    high: land.heights[i] - land.sea, season, raining: spot.weather.kind === "rain" });
+    high: land.heights[i] - land.sea, season, raining: spot.weather.kind === "rain", year: spot.year });
   // At a place with a record of its own, the animals that are gone are only the ones that record names.
   if (site) {
     const named = site.big || [];
     spot.living.beasts = spot.living.beasts.filter((kind) => (kind !== "wonambi" && kind !== "quinkana") || named.includes(kind));
-    if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi")) spot.living.beasts.push("wonambi");
+    if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi") && about("wonambi", spot.year, spot.seed, true)) spot.living.beasts.push("wonambi");
   }
   spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
   return spot;
@@ -613,7 +621,7 @@ export function createWalk(canvas, hud, sound, on) {
     flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
     // The band's hands, on a slab of rock by the camp.
     if (spot.hands) {
-      const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97), () => Art.handrock(spot.hands.people, spot.seed % 97)));
+      const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97) + "-" + (spot.hands.old || 0), () => Art.handrock(spot.hands.people, spot.seed % 97, spot.hands.old || 0)));
       slab.center.set(0.5, 0); slab.scale.set(3.6, 2.4, 1);
       slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
       lit.push([slab.material, 0.55]);
@@ -672,7 +680,7 @@ export function createWalk(canvas, hud, sound, on) {
       }
     }
     const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art)] : [], wall2 ? [extraNote(spot.art)] : []);
-    if (site && (site.big || []).includes("zygomaturus")) {
+    if (site && (site.big || []).includes("zygomaturus") && about("zygomaturus", spot.year, spot.seed, true)) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
     if (told.some((note) => note.at === "shells")) flat("shells", Art.shells, 5, 3, 2.4);
