@@ -667,6 +667,101 @@ of any rock face.
   "citation needed" tag. No page read says who in a community holds a
   song, beyond families, and the game does not say.
 
+## Other bands, kin, shell and ochre
+
+- **The other bands are the game's own** (`js/others.js`). The game puts at
+  most one band in each square of 16 cells, about 150 kilometres, at a
+  place its land model gives water in every season: 586 bands in all, none
+  in the dry interior. A band keeps to that water all year, which no real
+  band did. The bands have no names, no language and no country drawn for
+  them. No one knows who camped where 45,000 years ago, and the game does
+  not map the nations of today back onto that time. The map covers land
+  north of Sahul as well, and the game puts bands there by the same rule.
+- **The rules are the game's own.** That bands within about 55 kilometres
+  meet; that smoke is seen from about 130 kilometres; that a season with
+  enough to eat makes a marriage and a tie of kin; that a tie lapses after
+  ten years without a meeting; that kin within a season's walk take the
+  band in when its camp has no water; that they do so once and are then
+  owed a gift; that a band inland wants shell and gives ochre, and a band
+  within 140 kilometres of the sea wants ochre and gives shell; that the
+  band starts with ochre and gathers shell when it camps by the sea; that
+  two bands on one water leave less food for each. No marriage in the game
+  moves a person from one band to the other.
+- **Meeting when there is enough, and marrying between groups.** Of the
+  Ngaatjatjarra of the Western Desert: people came together in larger
+  numbers "only for particular circumstances", "when favourable ecological
+  conditions made it possible for a large number of people to remain at one
+  spot". "During good periods, such as after heavy rains, people are able
+  to meet up with visitors and neighbouring groups", and "remain together
+  for longer periods when food resources remain plentiful". "They
+  intermarry and thus increase the strength and efficacy of the network
+  even further." *Australian Aboriginal Kinship*, part one, "A historical
+  and ethnographic overview", pages 14 to 44, pacific-credo Publications.
+  The page as read shows no author's name; search results and the
+  publisher's listing give Laurent Dousset, 2011. About the first 80,000
+  of the chapter's 123,000 characters were read.
+  <https://books.openedition.org/pacific/561?lang=en>
+- **Relying on other groups in drought.** The same chapter: "During
+  droughts, people rely on both cultural conventions and their connections
+  with other groups and families" to keep access to country "favoured by
+  some rainfall"; "families and groups throughout the desert have rights of
+  mutual access and reciprocity"; "marriage may also play a role in the
+  distribution of privileges of access to sites". This is ethnography of
+  the last century from one region. The chapter does not say people went
+  "to kin" in those words, and it says nothing of a debt or a gift: the
+  game's "taken in once, then owed" is invented.
+- **The bunya gatherings.** "The largest pan-tribal gathering place in
+  eastern Australia"; held when the bunya nuts ripened, "especially during
+  'bumper crops'" about every three or four years; "evidently the largest
+  and widest-attended Indigenous gatherings in Australia"; among what was
+  done there, "the arrangement of marriages and the settling of disputes";
+  "1902 was the final known gathering on the range". **Secondary:** "Bunya
+  Mountains", Wikipedia. <https://en.wikipedia.org/wiki/Bunya_Mountains>
+- **Shell carried far from the sea.** "Aboriginal people carried other
+  types of shell over great distances": "32,000-year-old baler shell from
+  Widgingarri, 32,000-year-old cone shell beads from Mandu Mandu Creek,
+  30,000-year-old tusk shell beads from Riwi"; "The Riwi beads, found 500
+  kilometres from the ancient coast, are an exciting glimpse of an early
+  long-distance network." Western Australian Museum, *Lustre* online text
+  panels, "Guwan". The page names no author.
+  <http://museum.wa.gov.au/explore/lustre-online-text-panels/guwan/>
+  "Shell beads were made in Australia from about 35,000 years ago"; beads
+  at sites "more than 500 km from the coast at the time of their
+  deposition" suggest "they were either traded or exchanged 'down the
+  line.'" Balme and O'Connor 2017, "Traditions and Change in Scaphopod
+  Shell Beads in Northern Australia from the Pleistocene to the Recent
+  Past", in *Not Just For Show*, Oxbow Books: the abstract only. The
+  abstract places the beads that far inland mainly in the early Holocene.
+  <https://openresearch-repository.anu.edu.au/items/088a1f69-18bb-4a9c-8485-a533ad699069>
+  That Riwi is in the Kimberley and Mandu Mandu Creek on the Cape Range
+  peninsula of Western Australia: the title of Morse 1993, *Antiquity* 67,
+  and search results. **Secondary.**
+- **The game is ahead of this evidence.** The oldest shell in these sources
+  is about 35,000 years old, some 10,000 years after the game's season.
+  The card "Shell far from the sea" says so.
+- **Ochre from far off.** The bones of the cremation burial at Lake Mungo
+  were "liberally covered with ochre, sourced from a location several
+  hundred kilometres from the site". **Secondary:** "Lake Mungo remains",
+  Wikipedia. The game says only that ochre "was used at a burial beside
+  Lake Mungo" and shows nothing of it. Whether the ochre was fetched or
+  exchanged, the page does not say.
+  <https://en.wikipedia.org/wiki/Lake_Mungo_remains>
+  Red ochre mined in the north-west of South Australia; goods "transported
+  and exchanged along the trade routes"; "Trade exchanges happened either
+  with just one person or with large groups at market places and trading
+  centres"; routes meeting at waterholes and rivers. Queensland Museum
+  blog, "Indigenous Science: 'Australia Had Ancient Trade Routes Too'", 16
+  May 2012. The post has no byline.
+  <https://blog.qm.qld.gov.au/2012/05/16/indigenous-science-australia-had-ancient-trade-routes-too-2/>
+- **Not used.** The Wikipedia page "Ochre" on ochre traded "through the
+  network of ancient songlines" was not read word for word. The National
+  Gallery's page on trade refused automated reading. The Riwi paper came
+  back unreadable. The Western Australian Museum's names for Kimberley
+  exchange networks belong to named peoples of today and are not put on
+  the game's bands. The pages on the Pintupi, the Martu and kinship
+  systems held nothing on these points.
+- **Not built.** Other bands are not seen on foot.
+
 ## More animals and plants
 
 - **Diprotodon optatum: up to 3.8 metres long, 1.7 at the shoulder, up to

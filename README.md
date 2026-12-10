@@ -118,9 +118,17 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     record shows the band by age, what rests on few people and what is
     kept in song. The rule is the game's own and is labelled so. The game
     makes up no song.
+18. **Other bands.** The land is not empty. A wisp of smoke on the map is
+    another band, put by the game at lasting water and given no name. Camp
+    near one and the two meet. When there is enough to eat a marriage is
+    made and they are kin. Kin take the band in once when it is caught
+    without water within a season's walk, and are then owed a gift. Shell
+    from the sea passes inland and red ochre passes to the coast. Five
+    sourced cards go with it. The rules and the placing of the bands are
+    the game's own and are labelled so.
 
 Not built yet: time on the scale of generations, the climate changing, the
-sea rising, other bands, people's use of fire,
+sea rising, people's use of fire,
 trade.
 
 Dated things the later layers can hang on, each already in `SOURCES.md`:
@@ -159,6 +167,7 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 |---|---|
 | `js/land.js` | Heights, the sea, where water runs and stands, the rain model |
 | `js/band.js` | The band, a season's rules, what it knows, saving |
+| `js/others.js` | Other bands: where they keep, meeting, kin, gifts |
 | `js/map.js` | The map on the screen |
 | `js/walk.js` | The country on foot, with three.js |
 | `js/art.js` | Every plant, animal and person, drawn in code |

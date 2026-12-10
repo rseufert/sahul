@@ -12,6 +12,7 @@ import * as L from "../js/land.js";
 import * as B from "../js/band.js";
 import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
 import * as K from "../js/book.js";
+import * as O from "../js/others.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt } from "../js/weather.js";
 
@@ -401,6 +402,77 @@ test("knowledge lives in people: far water rests on the eldest, goes into song w
   assert.equal(older.folk.length, older.people * 2);
   assert.ok(B.carried(older, home).n >= 1); assert.equal(B.fade(older, land), null);
   delete globalThis.localStorage;
+});
+
+test("other bands: at lasting water, met by camping near, kin when there is enough, and kin take the band in once", () => {
+  const all = O.others(land);
+  assert.ok(all.length > 300); assert.equal(new Set(all.map((o) => o.id)).size, all.length);
+  for (const o of all) {
+    const i = o.y * L.W + o.x;
+    assert.ok(!land.ocean[i] && land.kind[i] !== L.LAKE && (land.water[i] & 15) === 15);
+    assert.equal(o.sea, land.coastKm[i] < 140);
+  }
+  // At the start: smoke within sight, and no band so near that the meeting is not a choice.
+  const first = B.newGame(land, () => 0.5), seen = O.knownOthers(first, land);
+  assert.ok(seen.length >= 1 && seen[0].far > O.NEAR && seen[0].far <= O.SMOKE);
+  assert.ok(seen.every((k) => !k.met && !k.kin && !k.owed));
+  assert.equal(first.ochre, 1); assert.equal(first.shell, -1);
+  // An inland band with enough to eat by its water in autumn, and dry ground a short walk off in winter and spring.
+  const luck = () => 0.5, cellOfBand = (o) => o.y * L.W + o.x;
+  const dryNear = (s, o, q) => { const f = B.reach(s, land); for (const [i, c] of f.cost) if (c > 3 && c < 9 && !B.hasWater(land, i % L.W, (i / L.W) | 0, q) && Math.hypot(i % L.W - o.x, ((i / L.W) | 0) - o.y) > O.NEAR + 1 && all.every((b) => Math.hypot(b.x - i % L.W, b.y - ((i / L.W) | 0)) > O.NEAR + 1)) return [i, f]; return null; };
+  let done = false;
+  for (const o of all) {
+    if (o.sea || B.foodAt(land, o.x, o.y, 1).total < 5) continue;
+    const s = B.newGame(land, luck);
+    s.kin = {}; s.x = o.x; s.y = o.y;
+    const probe = Object.assign({}, s), d2 = dryNear(probe, o, 2), d3 = dryNear(probe, o, 3);
+    if (!d2 || !d3) continue;
+    // Camp by their water in a season with enough: they meet, and are kin.
+    let told = B.camp(s, land, cellOfBand(o), B.reach(s, land), luck).join(" ");
+    assert.ok(/Another band keeps to water near here\. The two bands meet\./.test(told), told);
+    assert.ok(/A marriage is made between them, and they are kin now\./.test(told), told);
+    assert.ok(O.isKin(s, o) && O.hasMet(s, o) && !O.owes(s, o)); assert.equal(s.last.met, 1); assert.equal(s.last.kin, 1);
+    assert.equal(s.ochre, 1);
+    // Caught without water within a season's walk: the kin take the band in, and no one dies of thirst.
+    const before = s.people;
+    told = B.camp(s, land, d2[0], d2[1], luck).join(" ");
+    assert.ok(/The band walks on to its kin at the water to the [a-z-]+, and they take it in\./.test(told), told);
+    assert.ok(!/goes thirsty/.test(told), told);
+    assert.equal(s.x, o.x); assert.equal(s.y, o.y); assert.equal(s.people, before); assert.equal(s.last.guest, 1);
+    assert.equal(s.log[s.log.length - 3], cellOfBand(o)); assert.ok(O.owes(s, o)); assert.equal(O.refuge(s, land, o.x + 2, o.y), null);
+    // Owed, they do not take it in again.
+    const d = dryNear(s, o, 3);
+    told = B.camp(s, land, d[0], d[1], luck).join(" ");
+    assert.ok(/goes thirsty/.test(told), told);
+    if (s.over) continue;
+    // A gift of shell from the sea makes it good.
+    s.shell = cellOfBand(o) - 60;
+    const home = B.reach(s, land);
+    if (!home.cost.has(cellOfBand(o))) continue;
+    told = B.camp(s, land, cellOfBand(o), home, luck).join(" ");
+    assert.ok(/The band gives them shell from the sea, now about 5[0-9]0 kilometres from the shore it came from\./.test(told), told);
+    assert.ok(/What the band owed them is made good\./.test(told), told);
+    assert.equal(s.shell, -1); assert.ok(!O.owes(s, o)); assert.equal(s.last.gave, "shell");
+    assert.equal(O.refuge(s, land, o.x + 2, o.y), o);
+    // The band and its ties survive a save, and a tie left ten years lapses.
+    const kept = new Map();
+    globalThis.localStorage = { setItem: (k, v) => kept.set(k, v), getItem: (k) => kept.get(k) || null, removeItem: (k) => kept.delete(k) };
+    B.save(s);
+    const back = B.load();
+    assert.deepEqual(back.kin, s.kin); assert.equal(back.shell, -1); assert.equal(back.ochre, s.ochre);
+    delete globalThis.localStorage;
+    s.turns += O.TIE + 1;
+    assert.ok(!O.isKin(s, o)); assert.equal(O.refuge(s, land, o.x + 2, o.y), null);
+    done = true;
+    break;
+  }
+  assert.ok(done, "a band was found to play it through with");
+  // A band near the sea takes ochre, and the band comes away with shell.
+  const coast = all.find((o) => o.sea && B.foodAt(land, o.x, o.y, 1).total >= 4), u = B.newGame(land, luck);
+  u.kin = {}; u.x = coast.x; u.y = coast.y;
+  const said = B.camp(u, land, cellOfBand(coast), B.reach(u, land), luck).join(" ");
+  assert.ok(/The band gives them red ochre from inland\./.test(said), said);
+  assert.equal(u.ochre, 0); assert.ok(u.shell >= 0);
 });
 
 let failed = 0;

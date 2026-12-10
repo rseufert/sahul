@@ -15,6 +15,7 @@
 
 import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share } from "./weather.js";
+import { notice, refuge, meet } from "./others.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
 const REACH = 13;                // how far a band walks in a season, in cells
@@ -50,7 +51,9 @@ export function newGame(land, random = Math.random) {
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, book: {},
-    folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0 };
+    folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
+    kin: {}, shell: -1, ochre: 1, did: {} };
+  notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
   // The band knows its own country: every season of the ground around the lake.
   for (let season = 0; season < 4; season++) { state.season = season; look(state, land, x, y, HOME); }
@@ -241,17 +244,30 @@ export function camp(state, land, target, found, random = Math.random) {
   }
   state.people -= old; state.died += old;
   if (old) gone(state, land, told);
+  // No water at the camp: kin within a season's walk take the band in.
+  let at = target, guest = null;
+  if (!hasWater(land, state.x, state.y, state.season)) {
+    guest = refuge(state, land, state.x, state.y);
+    if (guest) {
+      told.push("There is no water here in the " + season + ". The band walks on to its kin at the water to the "
+        + compass(guest.x - state.x, guest.y - state.y) + ", and they take it in.");
+      state.x = guest.x; state.y = guest.y; at = guest.y * W + guest.x;
+      look(state, land, state.x, state.y, SIGHT + 2);
+      state.kin[guest.id][2] = 1; state.did.guest = 1;
+    }
+  }
   const good = hasWater(land, state.x, state.y, state.season);
   // Food: what the country gives, less what a long stay has used up, plus
   // what was brought in from the hunt on foot last season.
-  const food = foodAt(land, state.x, state.y, state.season), long = stayed(state, target);
+  const food = foodAt(land, state.x, state.y, state.season), long = stayed(state, at);
   const worn = Math.min(3, Math.max(0, long - 1)), fed = Math.min(2, state.meat || 0);
-  const total = Math.max(0, food.total - worn) + fed;
+  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed;      // two bands on one water
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
-  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0 };
+  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0, guest: guest ? 1 : 0 };
   let hard = 0;
+  if (guest) told.push("Two bands are on one water, and there is less for each.");
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
@@ -273,15 +289,25 @@ export function camp(state, land, target, found, random = Math.random) {
     told.push(lost === 1 ? "One person dies." : lost + " people die.");
   }
   if (hard) gone(state, land, told);
+  // The sea shore gives shell, and the band carries it on.
+  if (state.shell < 0 && food.list.some((f) => f[0] === "shore")) {
+    state.shell = at; state.last.shell = 1; state.did.shell = 1;
+    told.push("The band gathers shell at the shore to carry with it.");
+  }
+  // Another band near the camp: the two meet.
+  for (const line of meet(state, land, good && total >= 4, !!guest)) told.push(line);
   if (state.people <= 6) {
     state.over = true;
     told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
   }
   // The record: where the band lived this season, how many it was, and how the season went.
-  state.log.push(target, state.people, mark);
+  state.log.push(at, state.people, mark);
   if (state.log.length > 9000) state.log.splice(0, 3000);
   return told;
 }
+
+// The way from one cell to another, in words. South is down the map.
+export const compass = (dx, dy) => ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
 
 function birth(state, random) {
   state.folk.push(state.turns, lifeEnds(state.turns, state.turns, random));
@@ -308,7 +334,7 @@ function gone(state, land, told) {
   if (!lost) return;
   if (state.last) state.last.lost = lost.cells;
   const dx = lost.x - state.x, dy = lost.y - state.y, km = Math.round(Math.hypot(dx, dy) * CELL_KM / 10) * 10;
-  const way = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
+  const way = compass(dx, dy);
   told.push("No one now living has walked the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + way)
     + ". It is kept in song now" + (lost.water ? ": the band knows there is water there in " + seasonWords(lost.water) + ", but not where." : "."));
 }
@@ -512,7 +538,8 @@ export function save(state) {
   }
   const { x, y, people, year, season, turns, over } = state;
   try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log,
-    meat: state.meat || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died })); }
+    meat: state.meat || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died,
+    kin: state.kin || {}, shell: state.shell, ochre: state.ochre, did: state.did || {} })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -558,6 +585,19 @@ export function load() {
       state.walked.fill(NEVER);
       for (let c = 0; c < known.length; c++) if (known[c] & SEEN) state.walked[blockOf(c)] = state.turns;
     }
+    // Other bands: what is between this band and each it knows of.
+    state.kin = {};
+    if (d.kin && typeof d.kin === "object" && !Array.isArray(d.kin)) {
+      for (const id of Object.keys(d.kin).slice(0, 2000)) {
+        const t = d.kin[id];
+        if (/^\d{1,5}$/.test(id) && Array.isArray(t) && t.length === 4 && whole(t[0], 0, 1e7) && whole(t[1], -1, 1e7)
+          && whole(t[2], 0, 1) && whole(t[3], 0, 1)) state.kin[id] = t;
+      }
+    }
+    state.did = {};
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre"]) if (d.did[k] === 1) state.did[k] = 1;
+    state.shell = whole(d.shell, 0, W * H - 1) ? d.shell : -1;
+    state.ochre = d.ochre === 0 ? 0 : 1;
     const c = census(state);
     state.born = whole(d.born, 0, 1e6) ? d.born : c.born;
     state.died = whole(d.died, 0, 1e6) ? d.died : c.died;

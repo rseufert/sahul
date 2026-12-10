@@ -8,6 +8,7 @@ import * as Book from "./book.js";
 import * as Art from "./art.js";
 import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned } from "./dreaming.js";
+import * as Others from "./others.js";
 
 const SEA = -65;                    // metres: see SOURCES.md
 const $ = (id) => document.getElementById(id);
@@ -26,6 +27,7 @@ function refresh() {
   lived = Band.stays(state);
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0 }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
+  map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin }));
   map.sites = LANDMARKS.map((s) => ({ x: Land.xOf(s.lon), y: Land.yOf(s.lat), found: !!state.book[s.key + "/fire"] }));
   map.picked = -1;
   map.compose();
@@ -68,6 +70,18 @@ function place(hover) {
     }
   }
   if (i === here && state.meat) words += " What was brought in on foot will help in the coming season.";
+  // Another band near this place, and what is between the two.
+  const other = Others.otherNear(state, land, x, y);
+  if (other) {
+    const want = other.sea ? "red ochre" : "shell from the sea";
+    if (Others.isKin(state, other)) {
+      words += " The band\u2019s kin keep to water near here." + (Others.owes(state, other)
+        ? " They took the band in when it was dry, and are owed a gift of " + want + " before they will again."
+        : " If the band is caught without water within a season\u2019s walk of them, they will take it in.");
+    } else if (Others.hasMet(state, other)) {
+      words += " Another band keeps to water near here. In a season with enough to eat the two could become kin.";
+    } else words += " Smoke: another band keeps to water near here. Camp near it and the two will meet.";
+  }
   const site = siteAt(x, y);
   if (site && site.mark) {
     words += state.book[site.key + "/fire"] ? " Near " + site.name + ", which is in the field book."
@@ -202,6 +216,30 @@ function record() {
     fb.appendChild(tr);
   }
 
+  // Other bands the band knows of, and what it carries.
+  const known = Others.knownOthers(state, land).slice(0, 10), ob = $("record-others");
+  ob.textContent = "";
+  $("record-others-table").hidden = !known.length;
+  $("record-others-none").hidden = !!known.length;
+  for (const k of known) {
+    const tr = document.createElement("tr"), o = k.o, km = Math.round(k.far * Land.CELL_KM / 10) * 10;
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
+    cell((o.sea ? "Near the sea, " : "Inland, ") + (km < 40 ? "close by" : "about " + km + " kilometres to the " + Band.compass(o.x - state.x, o.y - state.y)));
+    const ago = Math.round((state.turns - k.last) / 4);
+    cell(k.kin ? "Kin, last together " + (ago < 1 ? "this year" : ago === 1 ? "a year ago" : ago + " years ago")
+      : k.last >= 0 ? "Once kin: the tie has lapsed" : k.met ? "Met, not kin" : "Smoke seen, not met");
+    cell(k.owed ? "Owed a gift of " + (o.sea ? "ochre" : "shell") : k.kin ? "Will take the band in" : "");
+    const show = document.createElement("button");
+    show.type = "button"; show.textContent = "Show";
+    show.addEventListener("click", () => { $("record").close(); map.goTo(o.x, o.y, 7); $("view").textContent = "The band"; });
+    cell("").appendChild(show);
+    ob.appendChild(tr);
+  }
+  const shellKm = state.shell >= 0 ? Math.round(Math.hypot(state.shell % Land.W - state.x, ((state.shell / Land.W) | 0) - state.y) * Land.CELL_KM / 10) * 10 : 0;
+  $("record-goods").textContent = "The band carries " + (state.ochre && state.shell >= 0 ? "red ochre and shell" : state.ochre ? "red ochre" : state.shell >= 0 ? "shell" : "nothing to give")
+    + (state.shell >= 0 ? (shellKm >= 40 ? ". The shell is about " + shellKm + " kilometres from the shore it came from." : ". The shell is from the shore close by.") : ".")
+    + " Bands inland want shell and give ochre. Bands near the sea want ochre and give shell.";
+
   // Country kept only in song.
   const sung = Band.songs(state, land), sb = $("record-song");
   sb.textContent = "";
@@ -285,7 +323,8 @@ function context() {
   }
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
-    mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0 };
+    mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0,
+    did: state.did || {} };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
@@ -333,7 +372,7 @@ function begin(fresh) {
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
       + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
-      + "Rings mark places with a record of their own.";
+      + "A wisp of smoke on the map is another band. Rings mark places with a record of their own.";
   } else $("tell").textContent = "The band is where you left it.";
 }
 

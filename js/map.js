@@ -80,6 +80,7 @@ export function createMap(canvas, land, state, onPick) {
   let coast = false;                         // draw today's coast
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
+  let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
   let sites = [];                            // landmarks, as cells: { x, y, found }
   let tracks = [];                           // its walks from camp to camp, as line ends
   let pulse = 0;
@@ -253,6 +254,17 @@ export function createMap(canvas, land, state, onPick) {
       g.stroke();
     }
 
+    // Other bands: a pale wisp of smoke over a small fire. Kin have a warm ring.
+    const os = Math.max(3.2 * u, Math.min(7 * u, view.scale * 0.6));
+    for (const p of others) {
+      const px = sx(p.x + 0.5), py = sy(p.y + 0.5), sway = Math.sin(pulse * 0.9 + p.x) * os * 0.5;
+      g.strokeStyle = "rgba(226, 232, 234, 0.85)"; g.lineWidth = Math.max(1.2 * u, os * 0.5); g.lineCap = "round";
+      g.beginPath(); g.moveTo(px, py - os * 0.6); g.quadraticCurveTo(px + os * 0.9, py - os * 2, px + sway, py - os * 3.4); g.stroke();
+      g.fillStyle = "#2a160c"; g.beginPath(); g.arc(px, py, os * 0.95, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#e2e8ea"; g.beginPath(); g.arc(px, py, os * 0.55, 0, Math.PI * 2); g.fill();
+      if (p.kin) { g.strokeStyle = "#ffb347"; g.lineWidth = 1.5 * u; g.beginPath(); g.arc(px, py, os * 1.9, 0, Math.PI * 2); g.stroke(); }
+    }
+
     // Landmarks, places with a dated record: a ring, filled once the band has been.
     const r = Math.max(3.5 * u, Math.min(7 * u, view.scale * 0.6));
     g.lineWidth = 1.5 * u;
@@ -402,6 +414,7 @@ export function createMap(canvas, land, state, onPick) {
         if (!f.cost.has(i + W)) rim.push(x, y + 1, x + 1, y + 1);
       }
     },
+    set others(list) { others = list; },
     get coast() { return coast; },
     set coast(v) { coast = v; compose(); }
   };
