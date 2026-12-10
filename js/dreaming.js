@@ -77,7 +77,7 @@ PLACES.push(
     key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
     today: "Today, Jawoyn country.",
     whose: "Jawoyn country. The name is Jawoyn for the place of the hole in the rock.",
-    text: "People sheltered under this rock about 45,000 years ago, about the time the game begins. A small slab that fell from its ceiling carries part of a design in charcoal. Those who dug it up think it likely about 28,000 years old, though the layers bound it only to between 15,600 and 45,600, and they called it the oldest confirmed rock picture in Australia. A later study says it is not clearly a painted motif. What it showed is not known.",
+    text: "People sheltered under this rock about 45,000 years ago, some 3,000 years after the game begins. A small slab that fell from its ceiling carries part of a design in charcoal. Those who dug it up think it likely about 28,000 years old, though the layers bound it only to between 15,600 and 45,600, and they called it the oldest confirmed rock picture in Australia. A later study says it is not clearly a painted motif. What it showed is not known.",
     src: "David and others 2011, Australian Archaeology 73, abstract; David and others 2013, Journal of Archaeological Science 40(5), abstract; David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
   },
   {

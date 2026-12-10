@@ -319,7 +319,7 @@ function deepChart(c) {
   const sy = (m) => 14 + (h - 40) * (-m) / 140, py = (p) => h - 26 - (h - 40) * p / 50;
   g.font = "12px Georgia, serif"; g.lineWidth = 1;
   g.strokeStyle = "rgba(243, 233, 214, 0.25)"; g.fillStyle = "#c9bda6"; g.textAlign = "center";
-  for (let year = 45000; year >= 5000; year -= 10000) {
+  for (const year of [Band.BEGINS, 40000, 30000, 20000, 10000]) {
     g.beginPath(); g.moveTo(px(year), 10); g.lineTo(px(year), h - 22); g.stroke();
     g.fillText(year.toLocaleString("en"), px(year), h - 6);
   }

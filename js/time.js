@@ -1,27 +1,28 @@
-// Deep time: how the world changes over the 45,000 years of the game.
+// Deep time: how the world changes over the 48,000 years of the game.
 //
 // The sea, the rain and the old lakes each follow a line through the few
 // figures the sources give, and between those figures the line is the
 // game's own. SOURCES.md has each figure and says which are which. The
 // chronicle is the list of dated things told as the years reach them.
 
+export const BEGINS = 48000;      // years ago: see SOURCES.md, "When the game is set"
 export const ENDS = 250;          // years ago: the game stops when ships come from Britain
 
 // The sea, in metres against today's. [years ago, metres].
-//   45,000: the game's reading, as before.
+//   48,000 to 45,000: the game's reading, held level.
 //   31,000 to 29,000: a fall of about 40 metres in under 2,000 years (Lambeck 2014).
 //   21,000: 134 metres below (Lambeck 2014).
 //   16,500 to 8,200: the main rise, at about 12 metres in a thousand years,
 //   and fastest from 14,500 to 14,000 at 40 millimetres a year or more (Lambeck 2014).
 //   5,000: about 3 metres below (Past sea level, Wikipedia).
 //   2,500 on: as today (Lambeck 2014).
-const SEA = [[45000, -65], [31000, -82], [29000, -122], [21000, -134], [16500, -120], [14500, -104],
+const SEA = [[48000, -65], [45000, -65], [31000, -82], [29000, -122], [21000, -134], [16500, -120], [14500, -104],
   [14000, -84], [8200, -20], [6700, -4], [4200, -1], [2500, 0], [0, 0]];
 
 // How much rain falls, against the game's own pattern at the start. The
 // sources say the land grew drier into the coldest years and wetter after;
 // they give no figure for the whole of it, so these are the game's.
-const RAIN = [[45000, 1], [30000, 0.86], [21000, 0.62], [16500, 0.7], [10000, 1], [0, 1]];
+const RAIN = [[48000, 1], [45000, 1], [30000, 0.86], [21000, 0.62], [16500, 0.7], [10000, 1], [0, 1]];
 
 function along(line, year) {
   if (year >= line[0][0]) return line[0][1];
@@ -38,7 +39,8 @@ export const seaAt = (year) => Math.round(along(SEA, year));
 export const rainAt = (year) => Math.round(along(RAIN, year) * 50) / 50;
 // How many degrees colder the air is than in later times: at least 9 from
 // 45,000 to 16,000 years ago (Miller, Magee and Jull 1997, for the dry
-// interior). The easing to nothing by 10,000 is the game's own.
+// interior). The same cold for the 3,000 years before that, and the easing
+// to nothing by 10,000, are the game's own.
 export const coolAt = (year) => (year >= 16000 ? 9 : year <= 10000 ? 0 : Math.round(9 * (year - 10000) / 6000));
 export const DINGO = 4000;        // years ago: the dingo is on the mainland from now
 
@@ -46,7 +48,7 @@ export const DINGO = 4000;        // years ago: the dingo is on the mainland fro
 // Nothing for ground the sea never passes, or that is already under it when
 // the game begins.
 export function seaComes(level) {
-  if (!(level < 0) || seaAt(45000) > level) return undefined;
+  if (!(level < 0) || seaAt(BEGINS) > level) return undefined;
   for (let year = 21000; year >= 0; year -= 50) if (seaAt(year) > level) return year;
   return undefined;
 }
@@ -80,7 +82,7 @@ export function worldAt(year) {
 // fewer places, and after its year in none. The thylacine is gone from the
 // mainland and New Guinea at its year, and stays in Tasmania.
 export const LAST = { genyornis: 40000, diprotodon: 40000, procoptodon: 40000, thylacoleo: 40000,
-  wonambi: 40000, quinkana: 40000, zygomaturus: 33000, thylacine: 3200 };
+  wonambi: 40000, quinkana: 40000, megalania: 40000, paludirex: 40000, zygomaturus: 33000, thylacine: 3200 };
 
 // Is this kind of animal still about, in this year, at a place with this seed?
 // `named` is for a place whose own record names the animal: no thinning there.
@@ -89,7 +91,7 @@ export function about(kind, year, seed, named) {
   if (last === undefined || year === undefined) return true;
   if (year <= last) return false;
   if (named || kind === "thylacine") return true;
-  return (((seed >>> 9) % 97) / 97) < (year - last) / (45000 - last);
+  return (((seed >>> 9) % 97) / 97) < (year - last) / (BEGINS - last);
 }
 
 // The chronicle. Each is told once, when the years pass it.

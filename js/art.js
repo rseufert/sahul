@@ -583,17 +583,18 @@ export function goanna(body, mark) {
   return pair(draw(false), draw(true));
 }
 
-// A crocodile. "salt" is broad in the snout, "fresh" is drawn narrower, and
-// "land" stands higher on its legs. The land one's shape is a guess.
+// A crocodile. "salt" is broad in the snout, "fresh" is drawn narrower,
+// "land" stands higher on its legs and "wide" has the broadest snout of all.
+// The shapes of the land one and the wide one are guesses.
 export function crocodile(kind) {
-  const body = kind === "fresh" ? "#6e6a4a" : kind === "land" ? "#6a5a40" : "#4e553e";
-  const dark = kind === "fresh" ? "#4a4832" : kind === "land" ? "#46392a" : "#33382a";
+  const body = kind === "fresh" ? "#6e6a4a" : kind === "land" ? "#6a5a40" : kind === "wide" ? "#5e5a46" : "#4e553e";
+  const dark = kind === "fresh" ? "#4a4832" : kind === "land" ? "#46392a" : kind === "wide" ? "#3e3b2e" : "#33382a";
   const draw = (step) => sheet(68, 16, (g) => {
     const up = kind === "land" ? -3 : 0;
     line(g, 2, 10 + up, 14, 9.4 + up, 1.6, body); line(g, 12, 9.5 + up, 28, 8.6 + up, 3.4, body);    // tail
     blob(g, 36, 8.6 + up, 11, 3.2, body);                                                           // body
     blob(g, 49, 8 + up, 4.6, 2.4, body);                                                            // head
-    line(g, 51, 8.4 + up, 64, 8.9 + up, kind === "fresh" ? 1.5 : kind === "land" ? 3 : 2.5, body);    // snout
+    line(g, 51, 8.4 + up, 64, 8.9 + up, kind === "fresh" ? 1.5 : kind === "land" ? 3 : kind === "wide" ? 3.8 : 2.5, body);    // snout
     g.fillStyle = dark;
     for (let x = 8; x < 46; x += 3) g.fillRect(x, 5.2 + up + (x < 26 ? (26 - x) * 0.14 : 0), 2, 1.4);   // the ridged back
     g.fillStyle = "#e8e0c0"; for (let x = 54; x < 64; x += 2) g.fillRect(x, 9.6 + up, 1, 1);          // teeth

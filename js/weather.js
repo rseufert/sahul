@@ -1,7 +1,7 @@
 // The weather on foot, and the moon. Both are the game's own. The weather is
 // a roll weighted by the same rough rain model the map uses: wet in the
 // north's summer and the south's winter, as it is today. It is not a
-// reconstruction of the weather 45,000 years ago.
+// reconstruction of the weather 48,000 years ago.
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * t;

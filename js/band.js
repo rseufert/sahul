@@ -20,14 +20,14 @@
 import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share } from "./weather.js";
 import { notice, refuge, meet } from "./others.js";
-import { ENDS } from "./time.js";
+import { ENDS, BEGINS } from "./time.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
 const REACH = 13;                // how far a band walks in a season, in cells
 const SIGHT = 4;                 // how far it sees from the path, in cells
 const HOME = 9;                  // how much country it knows at the start
 const KEY = "sahul.save.1";
-export const BEGINS = 45000;          // years ago: see SOURCES.md
+export { BEGINS };                   // years ago: 48,000, set in js/time.js
 
 const START = { lon: 143.1, lat: -33.72 };   // Lake Mungo
 export const GEN = 100;          // seasons in a generation of twenty-five years

@@ -15,8 +15,8 @@ and should be replaced by the primary work when someone has read it.
   the period this falls in (Marine Isotope Stage 3) sea level ranged between
   about 60 and 90 metres below present, higher early and lower late; a Red
   Sea record puts it near 75 metres below at 50,000 years ago. The figure of
-  65 metres for 45,000 years ago is the game's reading between those, not a
-  published value.
+  65 metres for 48,000 to 45,000 years ago is the game's reading between
+  those, not a published value.
   Siddall and others 2008, *Reviews of Geophysics* 46; Grant and others
   2012, *Nature* 491; both as cited in Kuijjer and others (preprint,
   University of Southampton) and Williams and others 2018, *Quaternary
@@ -36,7 +36,7 @@ and should be replaced by the primary work when someone has read it.
   (`js/land.js`): today's broad pattern of a summer monsoon in the north,
   winter rain in the south, a wetter east coast and a dry centre, with water
   run downhill over the heights. It is not a reconstruction of the climate
-  45,000 years ago.
+  48,000 years ago.
 - **The ground on foot.** A likeness made from the same model
   (`js/walk.js`). The plants are generic: trees, mallee, shrubs, grass and
   reeds, by how wet the place is. No claim is made about which species grew
@@ -59,15 +59,29 @@ and should be replaced by the primary work when someone has read it.
 - **Most occupation between 45,000 and 42,000 years ago.** **Secondary:**
   University of Adelaide news release on the same paper, 2003.
   <https://www.adelaide.edu.au/news/news472.html> Not used in the game's
-  text. The game begins at the start of that span.
+  text. The game begins 3,000 years before that span.
   Primary sought 10 December 2026: the abstract of Bowler and others 2003
   does not say when most occupation was, the full text was not readable,
   and the release's address now opens a news index, not the release.
 - **When the game is set, and how early people were here.** The game begins
-  45,000 years ago. It first began at 42,000; the date was moved back on
-  10 December 2026 so that it sits inside the firm record for people at
-  this lake (50,000 to 46,000 years, above) and inside the dated record of
-  Genyornis. Older claims are reported on the About page and not built on:
+  48,000 years ago. It first began at 42,000 and then at 45,000, and was
+  moved to 48,000 on 10 December 2026, at Rick's word, after the papers
+  behind the game's sources were read. At 48,000 it sits inside the firm
+  record for people at this lake (50,000 to 46,000 years, above); at the
+  young end of the 48,000 to 50,000 years that the review of 2018 argues
+  for people's arrival (below); inside the years the joined inland lake
+  last ran to Lake Eyre (50,000 to 47,000, Cohen and others 2011); near the
+  end of Genyornis, whose scorched shell is likely older than 47,000 (Miller
+  and others 2016); and before the collapse of the big animals that one
+  record puts at 45,000 to 43,100. What the move costs: Karnatukul (about
+  47,800) and Nawarla Gabarnmang (about 45,000) have no dated use yet when
+  the game begins, and their notes give their own dates. The eggshell
+  record of the cold begins at 45,000 years, and no source read gives the
+  sea or the rain for 48,000, so for its first 3,000 years the game holds
+  its cold, its sea and its rain level with its figures for 45,000. That is
+  the game's own. A game saved under an earlier start keeps its seasons
+  played and is moved to the new start. Older claims are reported on the
+  About page and not built on:
   - Madjedbebe, on the country of the Mirarr people: Clarkson, Jacobs,
     Marwick, Fullagar, Wallis, Smith, Roberts and others 2017, "Human
     occupation of northern Australia by 65,000 years ago", *Nature* 547:
@@ -260,7 +274,7 @@ papers themselves were not read.
   The air is drawn no colder.
 ## Deep time: the sea, the rain, the lakes and the animals by year
 
-The game runs from 45,000 years ago to about 250 years ago. `js/time.js`
+The game runs from 48,000 years ago to about 250 years ago. `js/time.js`
 holds the lines below. Read on 10 December 2026.
 
 - **The sea from 35,000 years ago.** "A rapid final fall in global sea
@@ -275,8 +289,8 @@ holds the lines below. Read on 10 December 2026.
   111(43): 15296–15303. The abstract and significance statement only. The
   paper covers the past 35,000 years.
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/>
-- **The game's line for the sea**, in metres against today's: 45,000 years
-  ago −65; 31,000 −82; 29,000 −122; 21,000 −134; 16,500 −120; 14,500 −104;
+- **The game's line for the sea**, in metres against today's: 48,000 and
+  45,000 years ago −65; 31,000 −82; 29,000 −122; 21,000 −134; 16,500 −120; 14,500 −104;
   14,000 −84; 8,200 −20; 6,700 −4; 4,200 −1; 2,500 and after, 0. Straight
   between each. From the paper: the 40-metre fall, −134 at 21,000, the 12
   metres a thousand years from 16,500 to 8,200, the 20 metres or more in
@@ -431,7 +445,8 @@ holds the lines below. Read on 10 December 2026.
   "up to 90%" or "no agreed dates": the page gives those sentences no
   footnote.
 - **The game's line for the rain is its own.** The rain everywhere is
-  scaled against the game's pattern at the start: 1 at 45,000 years ago,
+  scaled against the game's pattern at the start: 1 from 48,000 to 45,000
+  years ago,
   0.86 at 30,000, 0.62 at 21,000, 0.7 at 16,500, and 1 from 10,000 on. No
   source read gives a figure for the whole land, and the same page says
   some places stayed humid, which the game does not show. The game's start
@@ -659,8 +674,10 @@ holds the lines below. Read on 10 December 2026.
   open copy found, not read.
   <https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9995833/fullTextXML>
   Also: "Genyornis", Wikipedia. <https://en.wikipedia.org/wiki/Genyornis>
-- **The game's choice.** The game is set 45,000 years ago, inside the dated
-  range of the scorched eggshell and at the end of the unscorched record.
+- **The game's choice.** The game begins 48,000 years ago, inside the dated
+  range of the scorched eggshell and near the end of the unscorched record
+  (50,000 years, give or take 5,000). The note says the bird is near its
+  end when the game begins.
   Where it turns up (Lake Callabonna always, and about one
   place in three of the dry country) is the game's rule, not a finding. No
   find is claimed at Lake Mungo. Its colours are a guess.
@@ -1467,7 +1484,7 @@ of any rock face.
   game retells none of them, draws no figure in its sky, and says nothing of
   the ceremony the guide ties the Emu to. It takes only the reading of the
   season, which the guide offers for teaching. This is knowledge recorded in
-  this century. Nothing dates it, and the game does not place it 45,000
+  this century. Nothing dates it, and the game does not place it 48,000
   years ago.
 - **The game's own.** The Milky Way in the game is a likeness: a band of
   faint stars with a dark patch and a dark rift left out, and six bright
@@ -1599,7 +1616,7 @@ of any rock face.
   Also: <https://en.wikipedia.org/wiki/Songline>
   Accounts of the sea coming in, argued to be more than 7,000 years old:
   Nunn and Reid, under "The Dreaming" above.
-- **Where the game goes beyond its sources.** No song survives from 45,000
+- **Where the game goes beyond its sources.** No song survives from 48,000
   years ago, and nothing read says that people of that time kept country
   in song. The game takes it that they did. That song keeps the fact of
   water but blurs the place is the game's device, chosen by Rick Seufert
@@ -1642,7 +1659,7 @@ of any rock face.
   place its land model gives water in every season: 586 bands in all, none
   in the dry interior. A band keeps to that water all year, which no real
   band did. The bands have no names, no language and no country drawn for
-  them. No one knows who camped where 45,000 years ago, and the game does
+  them. No one knows who camped where 48,000 years ago, and the game does
   not map the nations of today back onto that time. The map covers land
   north of Sahul as well, and the game puts bands there by the same rule.
 - **The rules are the game's own.** That bands within about 55 kilometres
@@ -1743,7 +1760,7 @@ of any rock face.
   page shows no abstract).
   <https://www.cambridge.org/core/journals/antiquity/article/shell-beads-from-mandu-mandu-creek-rockshelter-cape-range-peninsula-western-australia-dated-before-30000-bp/AE2F11951EA74939D1548B167A8CBACD>
 - **The game is ahead of this evidence.** The oldest shell in these sources
-  is about 35,000 years old, some 10,000 years after the game's season.
+  is about 35,000 years old, some 13,000 years after the game begins.
   The card "Shell far from the sea" says so.
 - **Ochre from far off.** The bones of the cremation burial at Lake Mungo
   were "liberally covered with ochre, sourced from a location several
@@ -1875,11 +1892,9 @@ of any rock face.
 - **The game's own.** None of these animals is claimed at Lake Mungo by a
   source read here. Where each turns up, and how often, is the game's rule
   (`beastsAt` in `js/sites.js`), drawn loosely from the ranges above. The
-  plants follow where each grows today, not a reconstruction of 45,000
-  years ago. Megalania is left out: its youngest dated remains are about
-  50,000 years old by the page read then. A paper read on 10 December 2026
-  has it later; see the **Differs** line under "Left out" in the section on
-  reptiles and birds. The Tasmanian devil is left out for now: the page read
+  plants follow where each grows today, not a reconstruction of 48,000
+  years ago. Megalania was left out at first and was added on 10 December
+  2026; see the section on reptiles and birds. The Tasmanian devil is left out for now: the page read
   did not say where it stood on the mainland this early.
 ## Reptiles, birds, a spider, a shark and a grass fire
 
@@ -2187,13 +2202,62 @@ animal in today's range, and each note on foot says so.
   shark is drawn about 50 metres off the beach; the source says only
   "coastal". The crow's call is the game's own. No animal here can hurt the
   walker, and the game makes no game of danger.
-- **Left out.** Megalania, again: the Australian Museum gives only
-  "Pleistocene", and Wikipedia puts its youngest possible remains at about
-  50,000 years. Paludirex, the big extinct freshwater crocodile: Wikipedia
-  says it lasted to at least 50,000 years ago and calls its later dates
-  uncertain. Both stop short of the game's season on what was read. No crow
-  is drawn in Tasmania or New Guinea, since no page read covers them.
-  **Differs:** on a primary read 10 December 2026, neither stops short.
+- **Megalania, the giant goanna (added 10 December 2026).** Australian
+  Museum, "Megalania prisca": 3.5 to 5 metres head to tail; kin of the
+  Komodo dragon, and maybe closer to the perentie; open forests, woodlands
+  and perhaps grasslands; it may have eaten large mammals, snakes, other
+  reptiles and birds; bones from stream and river deposits and caves in
+  Queensland, New South Wales (Cuddie Springs among them), southern coastal
+  Victoria and South Australia (the Lake Eyre region and Naracoorte Caves),
+  and "not yet known from Tasmania, Western Australia or New Guinea" (read
+  institution page, through a reader, 10 December 2026).
+  <https://australian.museum/learn/australia-over-time/extinct-animals/megalania-prisca/>
+  That it lasted into the game's years: Hocknull and others 2020, *Nature
+  Communications* 11: 2250, on South Walker Creek near Nebo in Queensland:
+  "two giant monitor lizards ( Varanus priscus (“Megalania”) and a Komodo
+  Dragon-sized species)" (read full text, Europe PMC open copy, 10 December
+  2026). The youngest deposit there is 40,100 years old, give or take
+  1,700, and the paper says its animals died out locally some time after
+  that. It also says the first bones were found by Barada Barna Traditional
+  Owners. <https://doi.org/10.1038/s41467-020-15785-w>
+  **Secondary:** "Megalania", Wikipedia, for a length of perhaps 7 metres,
+  for every estimate being "highly uncertain", and for the idea that it
+  "may have been venomous". <https://en.wikipedia.org/wiki/Megalania>
+- **Paludirex, the wide-snouted freshwater crocodile (added 10 December
+  2026).** **Secondary:** "Paludirex", Wikipedia: up to 5 metres for the
+  larger kind; a skull "proportionally very wide"; "a large and robust
+  semi-aquatic ambush hunter" of lakes, swamps and rivers; bones from the
+  Darling Downs north to the Nebo district; the older name Pallimnarchus.
+  <https://en.wikipedia.org/wiki/Paludirex>
+  That it lasted into the game's years: Hocknull and others 2020 (above)
+  list a Pallimnarchus species at South Walker Creek and say "Our new
+  record refutes the claimed extinction timing of Pallimnarchus" (read full
+  text). They think it and Quinkana failed as the inland waters dried,
+  while Crocodylus held on at the coast. Ristevski and others 2026 (cited
+  under the freshwater crocodile) call a late Pleistocene record of
+  Paludirex vincenti uncertain, and the note says a review is less sure.
+- **The game's own, for these two.** Megalania turns up in about one place
+  in eleven of the open country east of about 136.5 degrees, and at Cuddie
+  Springs and Naracoorte, which the Museum's list names; Paludirex in about
+  one fresh water in five in Queensland south of about 17.5 degrees. Both
+  are thinned from the start and gone by 40,000 years ago; the paper says
+  only "sometime after" 40,100, so the last year is the game's reading. The
+  colours are guesses, Megalania is drawn as a large goanna without the
+  crest the Museum describes, and Paludirex as a crocodile with a wider
+  snout. Paludirex slides into the water when the walker comes close;
+  Megalania takes no notice. Neither can hurt the walker.
+- **Not used.** Wikipedia's line that meetings with Megalania "may have
+  inspired" stories of a creature it names: it ties a people's story to an
+  animal without that people's word, so the game does not repeat it. That
+  people had a hand in either animal's end: the 2020 paper found "no
+  evidence of butchery or kill sites" and argues for the drying climate,
+  and the game takes no side.
+- **Left out.** No crow is drawn in Tasmania or New Guinea, since no page
+  read covers them. Megalania and Paludirex were left out until 10 December
+  2026: the Australian Museum gives Megalania only "Pleistocene", and
+  Wikipedia puts its youngest possible remains at about 50,000 years and
+  says Paludirex lasted to at least 50,000 years ago.
+  **Differs** (both animals are now in the game, changed 10 December 2026): on a primary read 10 December 2026, neither stops short.
   Hocknull and others 2020 (cited under Quinkana) list Varanus priscus
   ("Megalania") and a Pallimnarchus species, the name the big freshwater
   crocodile went by before Ristevski and others 2020 set up Paludirex, in
@@ -2308,7 +2372,7 @@ back partly summarised; only what was read word for word is used.
   Wikipedia. <https://en.wikipedia.org/wiki/Panicum_decompositum>
 - **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
   14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
-  Nothing read puts seed grinding at 45,000 years, so the band does not
+  Nothing read puts seed grinding as early as the game's start, so the band does not
   grind seed. <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
   Primary sought 10 December 2026: Fullagar and Field 1997, "Pleistocene
   seed-grinding implements from the Australian arid zone", *Antiquity*
@@ -2598,7 +2662,8 @@ Each is placed by the coordinates its page gives.
   <https://en.wikipedia.org/wiki/Kati_Thanda%E2%80%93Lake_Eyre>
 
 The game's own: the game's rain leaves Warratyi and Karnatukul with no
-water, though people lived at both before the game's season. Their pages
+water, though people lived at Warratyi before the game begins and at Karnatukul
+from within a few hundred years of it. Their pages
 speak of a spring at one and of people gathering at the other when water
 elsewhere was gone, so the game puts lasting water at each. No ring marks
 Kati Thanda, because the game's map has no water within reach of it and a
@@ -2986,7 +3051,7 @@ says what its page does not say.
   people of the place now, and "In later times" where the page only says a
   people lived there before colonisation or for a long time.
 - It is never written of the game's years. Nothing read says who the
-  people at any place 45,000 years ago were, what they called themselves,
+  people at any place 48,000 years ago were, what they called themselves,
   or whose ancestors they were.
 - **No line** at Lake Callabonna, Devil's Lair, Naracoorte, Cuddie Springs,
   Warreen, Mount Kosciuszko, or the three drowned plains: the pages read
@@ -3385,9 +3450,9 @@ below names it and says which figures it carries; the rest are unchanged.
   is Wikipedia's rounding; NASA's page does not use it.
 - **The game's own.** It turns the axis at one steady rate, 25,772 years to
   a turn, with the tilt held at 23.44 degrees. The real rate and tilt both
-  vary, so the sum is rough, and rougher further back: at 45,000 years the
-  axis has gone round one and three-quarter times, and an error of two in a
-  hundred in the rate moves the sky some twelve degrees.
+  vary, so the sum is rough, and rougher further back: at 48,000 years the
+  axis has gone round nearly twice, and an error of two in a hundred in the
+  rate moves the sky some thirteen degrees.
 - **The six stars.** Position, drift across the sky, parallax, speed toward
   or away from us and brightness, from the infobox of each star's page:
   "Acrux", "Mimosa (star)", "Gacrux", "Delta Crucis", "Alpha Centauri" and
@@ -3451,10 +3516,10 @@ below names it and says which figures it carries; the rest are unchanged.
   Cross will reach "up to 67° south declination". The game's sum has it
   pass about 74 degrees south. The game states neither. Still
   **Secondary**. No primary was sought on 10 December 2026.
-- **What the note on foot says for 45,000 years ago**, all computed: the
-  Cross 27 degrees from the pole (30 today); its long bar 9 degrees (6
-  today), because Gacrux drifts a quarter of an arcsecond a year; Alpha
-  Centauri 24 degrees from its place today, 8.5 light-years off and about
+- **What the note on foot says for 48,000 years ago**, all computed: the
+  Cross 18 degrees from the pole (30 today); its long bar 9 and a half
+  degrees (6 today), because Gacrux drifts a quarter of an arcsecond a year;
+  Alpha Centauri 25 degrees from its place today, 8.8 light-years off and about
   a magnitude and a half fainter; the Milky Way's centre highest on spring
   evenings. Around 12,000 years ago the Cross stands 60 degrees from the
   pole and rises and sets from every part of the land.
@@ -4048,13 +4113,13 @@ paint: charcoal, red ochre, yellow ochre or white clay (`PIGMENTS` in
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
-  (Bowler and others 2003), some 5,000 years after the game begins. The game
+  (Bowler and others 2003), some 8,000 years after the game begins. The game
   says so on its About page and does not show them.
 - **Kangaroos and emus on the walk.** Drawn as generic animals of the
   mainland. Emus and marsupials are attested as food at Lake Mungo (above);
   no claim is made about species.
 - **Other megafauna.** Zygomaturus and Genyornis are drawn. Zygomaturus has
-  a dated find at these lakes some 12,000 years after the game begins, so
+  a dated find at these lakes some 15,000 years after the game begins, so
   the animal was here throughout. Genyornis is inside its dated record.
 - **Dogs before 4,000 years ago.** There is no dingo at the camp until
   then. The oldest dingo bones in Australia, from the Madura Caves, are
@@ -4076,7 +4141,7 @@ All of this is the game's own. None of it is a claim about the past.
 
 - **The weather** is a roll weighted by the same rough model of today's
   rain that the map uses: wet in the north's summer and the south's winter.
-  It is not a reconstruction of the weather 45,000 years ago.
+  It is not a reconstruction of the weather 48,000 years ago.
 - **The moon's phase** is carried on from season to season by a fixed step.
   It is not worked out from any calendar.
 - **The sounds** are made in code from noise and plain tones. There are no

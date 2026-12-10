@@ -1,6 +1,6 @@
 // The night sky of a year. Worked out, not observed.
 //
-// Two things move the stars over the game's 45,000 years, and both are
+// Two things move the stars over the game's 48,000 years, and both are
 // sums done here from figures in SOURCES.md:
 //   the slow turning of the Earth's axis, which carries the sky's poles
 //   round a circle and changes which stars rise, and in which season;

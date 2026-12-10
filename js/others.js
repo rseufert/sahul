@@ -3,7 +3,7 @@
 // The land is not empty. The game puts other bands at lasting water, at
 // most one to each square of about 150 kilometres, and gives them no names:
 // no one knows who camped where in this season, and the nations of today
-// cannot be read back 45,000 years. A band of the game keeps to its water
+// cannot be read back 48,000 years. A band of the game keeps to its water
 // all year, which no real band did. All of this is the game's own. What it
 // leans on, from records of recent times, is in SOURCES.md: that bands met
 // when there was enough to eat, that groups intermarried, that people in

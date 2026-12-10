@@ -90,7 +90,7 @@ test("a season with water is good; a season without costs lives", () => {
   const s = B.newGame(land);
   const here = s.y * L.W + s.x;
   let told = B.camp(s, land, here, B.reach(s, land), () => 0);
-  assert.equal(s.season, 1); assert.equal(s.people, 25); assert.equal(s.year, 45000);
+  assert.equal(s.season, 1); assert.equal(s.people, 25); assert.equal(s.year, 48000);
   assert.ok(told.join(" ").includes("good season"));
   // Find a reachable cell with no water next season.
   const found = B.reach(s, land), next = B.nextSeason(s);
@@ -107,10 +107,11 @@ test("the year turns after four seasons, and a band of six is finished", () => {
   const s = B.newGame(land);
   const here = s.y * L.W + s.x;
   for (let n = 0; n < 4; n++) B.camp(s, land, here, B.reach(s, land), () => 1);
-  assert.equal(s.year, 44999); assert.equal(s.season, 0);
-  assert.equal(B.BEGINS, 45000);
-  assert.equal(B.moved(41990, undefined), 44990, "an old save keeps its ten years played");
-  assert.equal(B.moved(44990, 45000), 44990);
+  assert.equal(s.year, 47999); assert.equal(s.season, 0);
+  assert.equal(B.BEGINS, 48000);
+  assert.equal(B.moved(41990, undefined), 47990, "an old save keeps its ten years played");
+  assert.equal(B.moved(44990, 45000), 47990, "and so does one from the start at 45,000");
+  assert.equal(B.moved(44990, 48000), 44990);
   s.people = 7;
   const found = B.reach(s, land);
   let dry = -1;
@@ -194,8 +195,8 @@ test("the band keeps a record: where it lived, how many it was, and a hand for e
   assert.equal(lived.size, 2);
   assert.deepEqual(lived.get(home), { seasons: 2, first: 0, last: 1, people: 25 });
   assert.equal(lived.get(dry).last, 2); assert.equal(lived.get(dry).people, s.people);
-  assert.deepEqual(B.whenTurn(s, 0), { season: 0, year: 45000 });
-  assert.deepEqual(B.whenTurn(s, 2), { season: 2, year: 45000 });
+  assert.deepEqual(B.whenTurn(s, 0), { season: 0, year: 48000 });
+  assert.deepEqual(B.whenTurn(s, 2), { season: 2, year: 48000 });
   assert.deepEqual(B.tracks(s), [[home, dry]]);
   const c = B.census(s);
   assert.equal(c.seasons, 2); assert.equal(c.born, 1); assert.equal(c.died, 25 - s.people);
@@ -480,16 +481,16 @@ test("other bands: at lasting water, met by camping near, kin when there is enou
 
 test("deep time: the sea falls and rises, the lakes dry, the plains go under, and the big animals go", () => {
   // The line runs through the figures the sources give.
-  assert.equal(T.seaAt(45000), -65); assert.equal(T.seaAt(21000), -134); assert.equal(T.seaAt(2500), 0); assert.equal(T.seaAt(250), 0);
+  assert.equal(T.seaAt(48000), -65); assert.equal(T.seaAt(21000), -134); assert.equal(T.seaAt(2500), 0); assert.equal(T.seaAt(250), 0);
   assert.ok(T.seaAt(31000) - T.seaAt(29000) >= 38, "about 40 metres in 2,000 years");
   assert.ok(T.seaAt(14000) - T.seaAt(14500) >= 20, "40 millimetres a year for 500 years");
   assert.ok(Math.abs((T.seaAt(8200) - T.seaAt(16500)) / 8.3 - 12) < 0.6, "about 12 metres in a thousand years");
-  for (let y = 45000; y > 21000; y -= 250) assert.ok(T.seaAt(y - 250) <= T.seaAt(y), "falling to 21,000");
+  for (let y = 48000; y > 21000; y -= 250) assert.ok(T.seaAt(y - 250) <= T.seaAt(y), "falling to 21,000");
   for (let y = 21000; y > 0; y -= 250) assert.ok(T.seaAt(y - 250) >= T.seaAt(y), "rising after");
-  assert.ok(T.rainAt(21000) < T.rainAt(45000) && T.rainAt(5000) === 1 && T.rainAt(45000) === 1);
-  assert.equal(T.worldAt(45000).key, T.worldAt(44990).key);
+  assert.ok(T.rainAt(21000) < T.rainAt(48000) && T.rainAt(5000) === 1 && T.rainAt(48000) === 1);
+  assert.equal(T.worldAt(48000).key, T.worldAt(44990).key);
   // The first world is the one the game has always begun in.
-  const w0 = T.worldAt(45000), same = wells(L.build(heights, w0.sea, w0));
+  const w0 = T.worldAt(48000), same = wells(L.build(heights, w0.sea, w0));
   wells(land);
   assert.deepEqual(same.water, land.water); assert.deepEqual(same.kind, land.kind);
   // At the coldest: more land, more desert, and both plains dry.
@@ -513,23 +514,23 @@ test("deep time: the sea falls and rises, the lakes dry, the plains go under, an
   let early = 0, late = 0;
   for (let k = 0; k < 4000; k++) {
     const seed = (k * 2654435761) >>> 0;       // as the walk makes it
-    if (beastsAt(400, -30, 142, seed, null, 45000).includes("diprotodon")) early++;
+    if (beastsAt(400, -30, 142, seed, null, 48000).includes("diprotodon")) early++;
     if (beastsAt(400, -30, 142, seed, null, 41000).includes("diprotodon")) late++;
     assert.ok(!beastsAt(400, -30, 142, seed, mungoSite, 39000).some((k) => k !== "thylacine"), "gone by 40,000");
     assert.ok(!beastsAt(400, -30, 142, seed, null, 3000).includes("thylacine"), "the thylacine gone from the mainland");
     assert.ok(!livingAt(500, -34, 140, seed, { year: 39000 }).beasts.includes("wonambi"));
   }
-  assert.deepEqual(beastsAt(400, -30, 142, 5, null), beastsAt(400, -30, 142, 5, null, 45000));
+  assert.deepEqual(beastsAt(400, -30, 142, 5, null), beastsAt(400, -30, 142, 5, null, 48000));
   assert.ok(early > 0 && late > 0 && late < early * 0.5, early + " then " + late);
   assert.ok(beastsAt(900, -42, 146.5, 3, null, 1000).includes("thylacine"), "and still in Tasmania");
   // The chronicle: in order of time, each with words and a source, and in the field book.
   for (let k = 0; k < T.CHRONICLE.length; k++) {
     const e = T.CHRONICLE[k];
     assert.ok(e.title && e.text.length > 80 && e.src, e.id);
-    assert.ok(e.year < 45000 && e.year > T.ENDS && (!k || e.year < T.CHRONICLE[k - 1].year), e.id);
+    assert.ok(e.year < 48000 && e.year > T.ENDS && (!k || e.year < T.CHRONICLE[k - 1].year), e.id);
   }
-  assert.deepEqual(T.passed(45000, 43000).map((e) => e.id), ["southwest"]);
-  assert.equal(T.passed(45000, 250).length, T.CHRONICLE.length);
+  assert.deepEqual(T.passed(48000, 43000).map((e) => e.id), ["southwest"]);
+  assert.equal(T.passed(48000, 250).length, T.CHRONICLE.length);
   assert.ok(K.catalogue().some((p) => p.id === "time/lowest" && p.group === "time"));
 });
 
@@ -541,7 +542,7 @@ test("a generation: the old die, children are born, the hands pile up, and the b
   assert.equal(B.country(land, s.x, s.y).seasons, 4);
   assert.equal(B.keeps(B.country(land, s.x, s.y)), 40);
   const r = B.generation(s, land, luck, { seasons: 4 });
-  assert.equal(s.year, 44975); assert.equal(s.turns, 100); assert.equal(s.season, 0);
+  assert.equal(s.year, 47975); assert.equal(s.turns, 100); assert.equal(s.season, 0);
   assert.ok(r.born > 0 && r.died > 0 && /Twenty-five years pass\./.test(r.told.join(" ")));
   assert.equal(s.people, s.folk.length / 2);
   assert.ok(s.people >= 24 && s.people <= 31, "grows a little by the lake: " + s.people);
@@ -549,7 +550,7 @@ test("a generation: the old die, children are born, the hands pile up, and the b
   assert.ok(B.ages(s).some((a) => a < 25), "children of these years");
   const st = B.stays(s).get(home);
   assert.equal(st.seasons, 101); assert.equal(st.last, 100);
-  assert.equal(B.whenTurn(s, st.last).year, 44975);
+  assert.equal(B.whenTurn(s, st.last).year, 47975);
   // The far water the eldest carried is in song by now, and the home country is walked.
   assert.ok(s.walked.some((v) => v === -1e6 + 1)); assert.ok(B.carried(s, home).n >= 5);
   // A season played after it goes on the same record.
@@ -595,7 +596,7 @@ test("a generation: the old die, children are born, the hands pile up, and the b
 
   // The game stops when ships come.
   const e = B.newGame(land, luck);
-  e.year = 270; e.turns = (45000 - 270) * 4;
+  e.year = 270; e.turns = (48000 - 270) * 4;
   const r4 = B.generation(e, now250(), luck, { seasons: 4 });
   assert.ok(e.over && e.ended === 1 && e.year === T.ENDS && /The game stops here/.test(r4.told.join(" ")));
 });
@@ -612,7 +613,7 @@ test("the dingo, the cold and burning: each keeps to its years, its country and 
   }
   assert.ok(seen > 100 && seen < 300, String(seen));
   // The cold: nine degrees to 16,000 years ago, none from 10,000.
-  assert.equal(T.coolAt(45000), 9); assert.equal(T.coolAt(16000), 9); assert.equal(T.coolAt(10000), 0); assert.equal(T.coolAt(250), 0);
+  assert.equal(T.coolAt(48000), 9); assert.equal(T.coolAt(16000), 9); assert.equal(T.coolAt(10000), 0); assert.equal(T.coolAt(250), 0);
   assert.ok(T.coolAt(13000) > 0 && T.coolAt(13000) < 9);
   const mungo = airAt(-33.7, 60, 2, 600), darwin = airAt(-12.4, 30, 2, 5), high = airAt(-36.4, 2000, 2, 120);
   assert.ok(mungo.dawn > 0 && mungo.dawn - 9 <= 0, "frost by the lake in a cold-years winter, none in later times");
@@ -669,7 +670,7 @@ function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.se
 
 test("the sky of a year, the sea's arrival and the lake in the gulf: worked out, and said to be", () => {
   // Today's sky comes out as it is: the Cross 30 degrees from the pole, six degrees long, the Milky Way's heart up on winter evenings.
-  const now = Sky.reading(0, -33.7), old = Sky.reading(45000, -33.7), mid = Sky.reading(12000, -33.7);
+  const now = Sky.reading(0, -33.7), old = Sky.reading(48000, -33.7), mid = Sky.reading(12000, -33.7);
   assert.ok(Math.abs(now.pole - 30) < 1 && Math.abs(now.bar - 6) < 0.3 && now.season === 2 && now.cross === "never" && now.moved < 0.01);
   // And the sums agree with what the pages say of the past and the future.
   const greek = Sky.reading(2000, -33.7).pole, briton = Sky.reading(5500, -33.7).pole;
@@ -683,7 +684,7 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   assert.ok(old.bar > 8.5 && old.bar < 10 && old.moved > 20 && old.moved < 30 && old.mag > 0.9 && old.far > 7.5 && old.far < 9.5);
   assert.ok(mid.pole > 55 && mid.cross === "sets" && mid.season === 0);
   // The turn to the ground is a true turn, and the sky's south pole stands as high as the place is far south.
-  for (const [lat, season, time, years] of [[-33.7, 2, 0.9, 45000], [-12, 0, 0.1, 21000], [-42, 3, 0.5, 0]]) {
+  for (const [lat, season, time, years] of [[-33.7, 2, 0.9, 48000], [-12, 0, 0.1, 21000], [-42, 3, 0.5, 0]]) {
     const m = Sky.matrix(lat, season, time, years);
     const det = m[0] * (m[4] * m[8] - m[5] * m[7]) - m[1] * (m[3] * m[8] - m[5] * m[6]) + m[2] * (m[3] * m[7] - m[4] * m[6]);
     assert.ok(Math.abs(det - 1) < 1e-9);
@@ -694,12 +695,12 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   assert.ok(Sky.COALSACK[0] < -0.9 && Sky.COALSACK[0] > -1.1 && Math.abs(Sky.COALSACK[1]) < 0.03);
   // The words say what they are.
   const sky = GENERAL.find((n) => n.at === "sky");
-  for (const spot of [{ year: 45000, lat: -33.7 }, { year: 12000, lat: -12 }, { year: 300, lat: -20 }, {}]) {
+  for (const spot of [{ year: 48000, lat: -33.7 }, { year: 12000, lat: -12 }, { year: 300, lat: -20 }, {}]) {
     const said = sky.text(spot);
     assert.ok(/Kamilaroi/.test(said) && /does not guess/.test(said), "the note keeps its own words");
     if (spot.year >= 1000) assert.ok(/computed, not observed/.test(said) && /scattered for show/.test(said));
   }
-  assert.ok(/About 45,000 years ago/.test(sky.text({ year: 45000, lat: -33.7 })) && /close to today/.test(sky.text({ year: 300, lat: -20 })));
+  assert.ok(/About 48,000 years ago/.test(sky.text({ year: 48000, lat: -33.7 })) && /close to today/.test(sky.text({ year: 300, lat: -20 })));
 
   // The sea: one pass over the heights says the same as the land of any sea.
   const tide = L.tides(heights), cell = (lon, lat) => L.yOf(lat) * L.W + L.xOf(lon);
@@ -724,14 +725,14 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   const wadj = SITES.find((s) => s.key === "wadjemup"), w = year(wadj.lon, wadj.lat);
   assert.ok(w[0] === "under" && w[1] > 5500 && w[1] < 7000, String(w));
   assert.equal(T.seaComes(5), undefined); assert.equal(T.seaComes(-90), undefined); assert.equal(T.seaComes(-60), T.seaComes(-60));
-  const line = T.seaWords({ what: "island", level: -23 }, 45000), after = T.seaWords({ what: "island", level: -23 }, 5000);
+  const line = T.seaWords({ what: "island", level: -23 }, 48000), after = T.seaWords({ what: "island", level: -23 }, 5000);
   assert.ok(/^In the game the sea cuts this ground off from the mainland about 8,[0-9]00 years ago: /.test(line) && /not a survey\.$/.test(line), line);
   assert.ok(/the sea cut this ground off/.test(after), after);
-  assert.ok(/comes within about 30 kilometres/.test(T.seaWords({ what: "near", level: -30, km: 30 }, 45000)));
-  assert.equal(T.seaWords(null, 45000), ""); assert.equal(T.seaWords({ what: "under", level: -100 }, 45000), "");
+  assert.ok(/comes within about 30 kilometres/.test(T.seaWords({ what: "near", level: -30, km: 30 }, 48000)));
+  assert.equal(T.seaWords(null, 48000), ""); assert.equal(T.seaWords({ what: "under", level: -100 }, 48000), "");
 
   // The lake in the gulf is the hollow the heights hold, and the note gives its numbers as they are.
-  const start = L.build(heights, T.seaAt(45000)), gulf = SITES.find((s) => s.key === "carpentaria");
+  const start = L.build(heights, T.seaAt(48000)), gulf = SITES.find((s) => s.key === "carpentaria");
   let cells = 0, km2 = 0, rim = -999, floor = 0, inRing = 0;
   for (let y = L.yOf(-12.3); y <= L.yOf(-14.2); y++) for (let x = L.xOf(138.5); x <= L.xOf(139.8); x++) {
     const i = y * L.W + x;
@@ -773,13 +774,13 @@ test("the four documents of December 2026: new cards are sourced, and what was s
 test("tracks to read, what a camp leaves, and each picture in its own year", () => {
   const at = (k) => PLACES.find((p) => p.key === k), ubirr = at("ubirr"), roo = at("kangaroo");
   // A picture is on its rock from its own year on, and the rock is bare before.
-  assert.ok(!D.made(ubirr, 45000) && !D.made(ubirr, 10001) && D.made(ubirr, 10000) && D.made(ubirr, 250));
+  assert.ok(!D.made(ubirr, 48000) && !D.made(ubirr, 10001) && D.made(ubirr, 10000) && D.made(ubirr, 250));
   assert.ok(!D.made(ubirr.extra, 4001) && D.made(ubirr.extra, 4000));
   assert.ok(!D.made(roo, 17301) && D.made(roo, 17300) && !D.made(at("elvina"), 5001) && D.made(at("elvina"), 5000));
-  assert.ok(D.made(at("murujuga"), 45000), "estimates only: shown in every year");
+  assert.ok(D.made(at("murujuga"), 48000), "estimates only: shown in every year");
   for (const p of [ubirr, roo, at("elvina")]) assert.ok(D.made(p, undefined) && /from [\d,]+ years ago/.test(D.whenOf(p, undefined)), p.key);
-  const early = D.artNote(roo, 45000), late = D.artNote(roo, 5000);
-  assert.equal(early.prompt, "the bare rock"); assert.ok(/rock is bare/.test(early.text) && /27,700 years from now/.test(early.text) && /Dreaming page/.test(early.text));
+  const early = D.artNote(roo, 48000), late = D.artNote(roo, 5000);
+  assert.equal(early.prompt, "the bare rock"); assert.ok(/rock is bare/.test(early.text) && /30,700 years from now/.test(early.text) && /Dreaming page/.test(early.text));
   assert.equal(late.prompt, "the painted rock"); assert.ok(/on its rock/.test(late.text) && !/bare/.test(late.text));
   assert.equal(D.extraNote(ubirr, 9000).prompt, "the bare wall"); assert.equal(D.extraNote(ubirr, 3000).prompt, "the painted wall");
   // The three new things to look at each have a page, and each says what is the game's own.
@@ -795,7 +796,7 @@ test("tracks to read, what a camp leaves, and each picture in its own year", () 
 
 test("made things come in their own year and their own country, and fishing is sourced", () => {
   const mungo = [-33.7, 143.1], kakadu = [-12.4, 132.9], tas = [-42, 146.5], png = [-6, 145];
-  assert.equal(kitAt(45000, ...kakadu, { rain: 1400 }).size + kitAt(45000, ...mungo, { rain: 280 }).size, 0, "nothing at the start");
+  assert.equal(kitAt(48000, ...kakadu, { rain: 1400 }).size + kitAt(48000, ...mungo, { rain: 280 }).size, 0, "nothing at the start");
   assert.ok(!kitAt(32001, ...kakadu, {}).has("axe") && kitAt(32000, ...kakadu, {}).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"));
   assert.ok(!kitAt(30001, ...mungo, { rain: 280 }).has("grindstone") && kitAt(30000, ...mungo, { rain: 280 }).has("grindstone") && !kitAt(30000, ...kakadu, { rain: 1400 }).has("grindstone"));
   assert.ok(!kitAt(10001, ...mungo, {}).has("boomerang") && kitAt(10000, ...mungo, {}).has("boomerang"));
@@ -833,6 +834,32 @@ test("people are drawn in the colours of paint, and more of them after good seas
   globalThis.localStorage = { setItem: (k, v) => kept.set(k, v), getItem: (k) => kept.get(k) || null, removeItem: (k) => kept.delete(k) };
   s.well = 7; B.save(s); assert.equal(B.load().well, 7);
   delete globalThis.localStorage;
+});
+
+test("the giant goanna and the wide-snouted crocodile: where, until when, and a note for each", () => {
+  const has = (r, kind) => r.beasts.includes(kind), creek = { wet: true, sea: false, big: false, high: 90, season: 2 };
+  let east = 0, croc = 0;
+  for (let seed = 0; seed < 440; seed++) {
+    const at = (extra) => Object.assign({ year: 48000 }, extra);
+    if (has(livingAt(500, -27, 150, seed, at({})), "megalania")) east++;
+    if (has(livingAt(700, -22, 148.5, seed, at(creek)), "paludirex")) croc++;
+    assert.ok(!has(livingAt(500, -27, 120, seed, at({})), "megalania"), "not the west");
+    assert.ok(!has(livingAt(900, -42, 146.5, seed, at({})), "megalania") && !has(livingAt(2500, -6, 142, seed, at({})), "megalania"), "nor Tasmania or New Guinea");
+    assert.ok(!has(livingAt(700, -22, 148.5, seed, at({})), "paludirex"), "fresh water only");
+    assert.ok(!has(livingAt(900, -15, 127, seed, at(creek)), "paludirex") && !has(livingAt(600, -36, 146, seed, at(creek)), "paludirex"), "Queensland only");
+    assert.ok(!has(livingAt(500, -27, 150, seed, { year: 40000 }), "megalania"), "gone by 40,000");
+    assert.ok(!has(livingAt(700, -22, 148.5, seed, Object.assign({ year: 40000 }, creek)), "paludirex"), "gone by 40,000");
+  }
+  assert.ok(east >= 30 && east <= 50, "about one place in eleven: " + east);
+  assert.ok(croc >= 70 && croc <= 100, "about one place in five: " + croc);
+  assert.equal(T.LAST.megalania, 40000); assert.equal(T.LAST.paludirex, 40000);
+  for (const kind of ["megalania", "paludirex"]) {
+    const note = GENERAL.find((n) => n.at === kind);
+    assert.ok(note && /Barada Barna/.test(note.text) && /guess/.test(note.text) && /Hocknull/.test(note.src), kind);
+    assert.equal(K.WHERE[kind][0], "gone");
+  }
+  for (const key of ["naracoorte", "cuddie"]) assert.ok(SITES.find((s) => s.key === key).big.includes("megalania"), key);
+  assert.equal(T.BEGINS, 48000); assert.equal(T.seaAt(T.BEGINS), T.seaAt(45000)); assert.equal(T.worldAt(T.BEGINS).key, T.worldAt(45000).key);
 });
 
 let failed = 0;

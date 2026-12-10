@@ -175,8 +175,11 @@ function read(land, state, site, record) {
   // At a place with a record of its own, the animals that are gone are only the ones that record names.
   if (site) {
     const named = site.big || [];
-    spot.living.beasts = spot.living.beasts.filter((kind) => (kind !== "wonambi" && kind !== "quinkana") || named.includes(kind));
-    if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi") && about("wonambi", spot.year, spot.seed, true)) spot.living.beasts.push("wonambi");
+    const gone = ["wonambi", "quinkana", "megalania", "paludirex"];
+    spot.living.beasts = spot.living.beasts.filter((kind) => !gone.includes(kind) || named.includes(kind));
+    for (const kind of ["wonambi", "megalania"]) {
+      if (named.includes(kind) && !spot.living.beasts.includes(kind) && about(kind, spot.year, spot.seed, true)) spot.living.beasts.push(kind);
+    }
   }
   spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
   spot.well = state.well || 0;                    // good seasons one after another
@@ -545,6 +548,8 @@ export function createWalk(canvas, hud, sound, on) {
       saltie: [() => Art.crocodile("salt"), 2, [4.4, 1.04], { shy: 16, walk: 0.25, run: 2.4, wade: -9, roam: 6, swims: true, sink: 0.72 }],
       freshie: [() => Art.crocodile("fresh"), 3, [2.4, 0.56], { shy: 20, walk: 0.3, run: 3, wade: -9, roam: 6, swims: true, sink: 0.36 }],
       quinkana: [() => Art.crocodile("land"), 1, [3, 0.7], { shy: 0, walk: 0.5, run: 0.5, roam: 40 }],
+      megalania: [() => Art.goanna("#6e6248", "#a89a70"), 1, [4.6, 1.15], { shy: 0, walk: 0.45, run: 0.45, roam: 40 }],
+      paludirex: [() => Art.crocodile("wide"), 1, [4.8, 1.13], { shy: 16, walk: 0.25, run: 2.4, wade: -9, roam: 6, swims: true, sink: 0.76 }],
       dingo: [Art.dingo, 2, [1.5, 0.9], { shy: 34, walk: 1.5, run: 10 }]
     };
     // And one dingo that keeps to the camp.

@@ -3,9 +3,9 @@
 A game about deep time in ancient Australia. Play it at
 <https://rickseufert.com/sahul/>.
 
-About 45,000 years ago the sea stood some 65 metres lower than it does now.
+About 48,000 years ago the sea stood some 65 metres lower than it does now.
 Australia, New Guinea and Tasmania were one landmass, which geologists call
-Sahul. People had already lived on it for thousands of years.
+Sahul. People were already living on it.
 
 You guide one band of people through that country. Not an empire: a band.
 The game is about knowing a place and staying in it for two thousand
@@ -83,7 +83,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 11. **Reptiles, crows, a spider, a shark and a grass fire.** Saltwater and
     freshwater crocodiles in the north, which go to the water when you come
     close. The inland and coastal taipans, a perentie, a lace monitor, and
-    two that are gone: the snake Wonambi and the crocodile Quinkana. Crows
+    four that are gone: the snake Wonambi, the crocodiles Quinkana and
+    Paludirex, and the giant goanna Megalania. Crows
     or ravens near the camp, a golden orb web, and a white shark off
     southern beaches. In the northern dry season, a grass fire with kites
     over it, one of which now and then carries a burning stick to unburnt
@@ -128,7 +129,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     the game's own and are labelled so.
 19. **Deep time.** The band can be left at a place for a generation of
     twenty-five years, or for a thousand years, and the game runs from
-    45,000 years ago to about 250. The world changes as the years pass
+    48,000 years ago to about 250. The world changes as the years pass
     (`js/time.js`): the sea falls to 134 metres under today's at 21,000
     years ago and rises again, the rain thins towards the coldest years and
     comes back, the Willandra Lakes dry at 19,000, and the plains to
