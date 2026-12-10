@@ -1,6 +1,7 @@
 # Sahul
 
-A game about deep time in ancient Australia. Working title.
+A game about deep time in ancient Australia. Play it at
+<https://rickseufert.com/sahul/>.
 
 About 45,000 years ago the sea stood some 65 metres lower than it does now.
 Australia, New Guinea and Tasmania were one landmass, which geologists call
@@ -120,7 +121,11 @@ Dated things the later layers can hang on, each already in `SOURCES.md`:
 
 ## Running it
 
-It is a static page. Serve the folder and open it:
+It is served from this repo by GitHub Pages at
+<https://rickseufert.com/sahul/>. `tile.png` is the picture the site's home
+page uses for it.
+
+It is a static page. To run it yourself, serve the folder and open it:
 
     python3 -m http.server 8000
 
