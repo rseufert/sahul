@@ -52,6 +52,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, food, fire, trade.
 
+Dated things the later layers can hang on, each already in `SOURCES.md`:
+
+| Years ago | What |
+|---|---|
+| about 36,900 | Budj Bim erupts |
+| about 20,000 | The footprints near Lake Mungo |
+| 13,000 to 7,000 | The sea comes in over the coasts |
+| within about 6,000 | The Pama-Nyungan languages spread from the north-east |
+| about 3,300 | The oldest dated dingo bones |
+
 ## Running it
 
 It is a static page. Serve the folder and open it:

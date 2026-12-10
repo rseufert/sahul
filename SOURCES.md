@@ -162,6 +162,30 @@ and should be replaced by the primary work when someone has read it.
 - **That the four coastal places are sea today and dry land in the game** is
   worked out from the heights, and `tools/check.mjs` checks it.
 
+## Languages and ancestry
+
+- **83 genomes of Aboriginal Australians, all speakers of Pama-Nyungan
+  languages; one founding population that differentiated about 10,000 to
+  32,000 years ago; "a population expansion in northeast Australia during
+  the Holocene", "associated with limited gene flow from this region to the
+  rest of Australia", "consistent with the spread of the Pama-Nyungan
+  languages"; Papuan and Aboriginal Australian ancestors diversified 25,000
+  to 40,000 years ago; Sahul settled by 47,500 to 55,000 years ago.**
+  Malaspinas and others 2016, "A genomic history of Aboriginal Australia",
+  *Nature* 538: 207-214, doi:10.1038/nature18299. The abstract was read in
+  the PubMed Central copy. <https://pmc.ncbi.nlm.nih.gov/articles/PMC7617037/>
+- **Pama-Nyungan: 306 of the 400 Aboriginal languages, across most of the
+  mainland; a mid-Holocene spread from the Gulf Plains of the north-east;
+  the parent language "may have been spoken as recently as about 5,000
+  years ago".** **Secondary:** "Pama-Nyungan languages", Wikipedia, citing
+  Bouckaert, Bowern and Atkinson 2018 in *Nature Ecology & Evolution*, which
+  refused automated reading.
+  <https://en.wikipedia.org/wiki/Pama%E2%80%93Nyungan_languages>
+- **Not claimed.** The paper's abstract does not give "4,000 years", does
+  not name Cape York as the source, and does not tie the spread to new stone
+  tools or to the dingo. Those turn up in popular accounts, and the game
+  does not repeat them.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago
@@ -173,6 +197,10 @@ and should be replaced by the primary work when someone has read it.
 - **Other megafauna.** Zygomaturus and Genyornis are drawn. Zygomaturus has
   a dated find at these lakes inside the game's period. Genyornis is past
   the end of its dated record (see above).
+- **Dogs.** There is no dingo at the camp. The oldest dingo bones in
+  Australia, from the Madura Caves, are dated to between 3,348 and 3,081
+  years ago. **Secondary:** "Dingo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Dingo>
 - **Dreaming stories.** The game tells none and invents none. See "The
   Dreaming" above for what it does say and where each line comes from.
 - **What the nations at Lake Mungo tell.** The Paakantyi, Mutthi Mutthi and
