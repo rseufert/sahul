@@ -7,7 +7,7 @@ import { siteAt, LANDMARKS, wells } from "./sites.js";
 import * as Book from "./book.js";
 import * as Art from "./art.js";
 import { createSound } from "./sound.js";
-import { PLACES, placeNear, drowned } from "./dreaming.js";
+import { PLACES, placeNear, drowned, todayOf } from "./dreaming.js";
 import * as Others from "./others.js";
 import * as Time from "./time.js";
 
@@ -107,8 +107,10 @@ function place(hover) {
     words += state.book[site.key + "/fire"] ? " Near " + site.name + ", which is in the field book."
       : " The ring marks " + site.name + ". Camp near it to learn what is known of it.";
   }
-  $("place").textContent = words;
   const p = placeNear(i, 30), said = $("said");
+  const whose = todayOf(site, p);
+  $("place").textContent = words;
+  $("whose").textContent = whose; $("whose").hidden = !whose;
   said.hidden = !p;
   if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
 }

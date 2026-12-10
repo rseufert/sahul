@@ -13,7 +13,7 @@ import * as B from "../js/band.js";
 import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
-import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
+import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
 
@@ -636,6 +636,31 @@ test("the dingo, the cold and burning: each keeps to its years, its country and 
   assert.equal(B.green(s, cell()), 0, "a year, and no more");
   const pages = K.catalogue();
   for (const id of ["dingo", "othersmoke", "burnt", "cold", "card/burning"]) assert.ok(pages.some((p) => p.id === id && p.text.length > 80 && p.src), id);
+});
+
+test("named places: a line on whose Country each is today, said of today and only where a page read says", () => {
+  const lines = SITES.concat(PLACES).filter((p) => p.today);
+  assert.ok(lines.length >= 30, String(lines.length));
+  for (const p of lines) assert.ok(/^(Today|In later times)[ ,]/.test(p.today) && p.today.endsWith(".") && !/future/i.test(p.today), p.key);
+  // No line where the pages read name no people, or disagree.
+  for (const key of ["callabonna", "devilslair", "naracoorte", "cuddie", "warreen", "kosciuszko", "carpentaria", "bassian", "arafura"]) assert.equal(SITES.find((s) => s.key === key).today, undefined, key);
+  assert.equal(PLACES.find((p) => p.key === "elvina").today, undefined);
+  assert.ok(/names no one/.test(PLACES.find((p) => p.key === "elvina").whose));
+  // The line is the place's own, and only within the place's reach.
+  const kgari = SITES.find((s) => s.key === "kgari"), x = L.xOf(kgari.lon), y = L.yOf(kgari.lat);
+  assert.equal(todayOf(siteAt(x, y), placeNear(y * L.W + x, 30)), "Today, the Country of the Butchulla people.");
+  assert.equal(todayOf(siteAt(x - 30, y), placeNear(y * L.W + x - 30, 30)), "");
+  assert.equal(todayOf(null, PLACES.find((p) => p.key === "budjbim")), "Today, the Country of the Gunditjmara people.");
+  // The new places: thirteen of them, four with a far shape, and one more dated event.
+  for (const key of ["wadjemup", "koonalda", "koroitj", "kosciuszko", "kgari", "reef", "nitmiluk", "burringurrah", "kuk", "watarrka", "madjedbebe", "berrin", "nemangkawi"]) {
+    const s = LANDMARKS.find((m) => m.key === key);
+    assert.ok(s && s.notes[0].text.length > 300 && /Wikipedia/.test(s.notes[0].src), key);
+  }
+  assert.deepEqual(LANDMARKS.filter((s) => s.form).map((s) => s.form).sort(), ["burringurrah", "ikara", "kandimalal", "karlukarlu", "katatjuta", "kosciuszko", "nemangkawi", "purnululu", "uluru", "watarrka"]);
+  assert.equal(T.CHRONICLE.find((e) => e.id === "gardens").year, 9000);
+  // The sea takes Wadjemup and the reef's ground, and leaves K'gari.
+  const late = L.build(heights, T.seaAt(250)), at = (k) => { const s = SITES.find((m) => m.key === k); return L.yOf(s.lat) * L.W + L.xOf(s.lon); };
+  assert.equal(late.ocean[at("wadjemup")], 1); assert.equal(late.ocean[at("reef")], 1); assert.equal(late.ocean[at("kgari")], 0);
 });
 
 function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.sea, w)); }

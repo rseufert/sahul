@@ -814,7 +814,7 @@ export function xraywall() {
 
 // Great landforms, seen far off. Each is a plain shape against the sky and
 // nothing more: no face of the rock is drawn in detail.
-export function landform(kind) {
+export function landform(kind, white) {
   const r = rng(kind.length * 977 + 13);
   const shape = (g, pts, colour) => { g.fillStyle = colour; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts.slice(1)) g.lineTo(x, y); g.closePath(); g.fill(); };
   if (kind === "uluru") return sheet(440, 50, (g) => {
@@ -850,6 +850,40 @@ export function landform(kind) {
     pts.push([440, 20]);
     shape(g, pts, "#94623f");
     shape(g, pts.map(([x, y]) => [x, Math.min(20, y + 6)]), "#a67449");
+  });
+  if (kind === "burringurrah") return sheet(440, 50, (g) => {   // one long rise, steeper at one end
+    const top = [[0, 50], [14, 42], [40, 33], [80, 25], [130, 17], [190, 10], [240, 6], [285, 5], [330, 9], [370, 17], [400, 28], [424, 40], [440, 50]];
+    shape(g, top, "#7d4f3a");
+    shape(g, top.map(([x, y]) => [x, Math.min(50, y + 12 + (x % 3))]), "#96623f");
+    for (const x of [96, 168, 252, 318, 372]) shape(g, [[x, 50], [x + 5, 26 + (x % 7)], [x + 9, 50]], "#6f4532");   // gullies down its side
+  });
+  if (kind === "kosciuszko") return sheet(440, 48, (g) => {     // a high, rounded range
+    const ridge = (base, tall, colour, shift) => {
+      const pts = [[0, 48]];
+      for (let x = 0; x <= 440; x += 20) pts.push([x, 48 - (base + tall * (0.5 + 0.5 * Math.sin(x / 61 + shift)) * Math.sin(Math.PI * x / 440))]);
+      pts.push([440, 48]); shape(g, pts, colour); return pts;
+    };
+    const far = ridge(10, 30, white ? "#3f4d5a" : "#6d7a78", 0.4);                      // the crest, dark against a pale sky
+    if (white) shape(g, far.map(([x, y]) => [x, Math.min(48, y + 2.2)]), "#dfe6ec");   // the far haze pales everything, so the shading is strong
+    shape(g, far.map(([x, y]) => [x, Math.min(48, y + 9)]), white ? "#7d90a2" : "#78866f");
+    if (white) for (const x of [70, 150, 236, 300, 372]) shape(g, [[x, 48 - 22], [x + 9, 48 - 30 + (x % 5)], [x + 16, 48 - 21]], "#2f3a43");   // bare rock through the snow
+    ridge(4, 20, white ? "#a9b9c6" : "#667560", 2.1);
+    ridge(2, 10, "#58664f", 4.0);                               // the wooded foot of the range, clear of snow
+  });
+  if (kind === "watarrka") return sheet(440, 42, (g) => {       // a wall of cliff, cut by the canyon's mouth
+    const wall = [[0, 42], [0, 16], [30, 12], [70, 13], [120, 9], [176, 10], [196, 12], [200, 42]];
+    const other = [[226, 42], [230, 13], [262, 9], [320, 11], [372, 8], [410, 13], [440, 17], [440, 42]];
+    shape(g, wall, "#a4532e"); shape(g, other, "#a4532e");
+    shape(g, [[0, 42], [0, 27], [200, 26], [200, 42]], "#8a4326"); shape(g, [[226, 42], [229, 26], [440, 28], [440, 42]], "#8a4326");   // scree under the face
+    for (const x of [44, 92, 150, 250, 300, 356, 404]) blob(g, x, 11 - (x % 4), 14, 5, "#b8663a");            // domes along the rim
+    shape(g, [[200, 42], [198, 14], [213, 30], [229, 14], [226, 42]], "#5e2f1e");                              // the cleft, in shadow
+  });
+  if (kind === "nemangkawi") return sheet(440, 90, (g) => {     // a wall of bare limestone, with ice on its shoulders
+    const top = [[0, 90], [20, 70], [50, 58], [82, 62], [112, 40], [140, 46], [168, 24], [196, 30], [222, 6], [246, 22], [270, 18], [300, 38], [328, 34], [360, 54], [392, 60], [420, 74], [440, 90]];
+    shape(g, top, "#5d6166");
+    shape(g, top.map(([x, y]) => [x, Math.min(90, y + 26)]), "#6e7378");
+    shape(g, top.map(([x, y]) => [x, Math.min(90, y + 56)]), "#4c5a4a");                                       // forest far below
+    for (const [x, y, w] of [[150, 40, 34], [262, 32, 40], [318, 48, 30], [100, 56, 24]]) shape(g, [[x - w / 2, y + 6], [x - w / 4, y - 3], [x + w / 4, y - 1], [x + w / 2, y + 7], [x, y + 11]], "#eef2f5");
   });
   return sheet(440, 70, (g) => {                                // Ikara: a wall of tilted rock
     const pts = [[0, 70]];

@@ -11,7 +11,7 @@ import { others } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { noteId } from "./book.js";
-import { placeNear, artNote, extraNote } from "./dreaming.js";
+import { placeNear, artNote, extraNote, todayOf } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
@@ -129,6 +129,7 @@ function read(land, state, site, record) {
   spot.hands = record || null;          // the band's own record of this place
   const place = placeNear(i, 30);
   spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
+  spot.today = todayOf(site, place);    // whose Country this named place is today, where a source says
   spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
   spot.year = state.year;               // the big animals thin out and go, as the years pass
@@ -684,10 +685,13 @@ export function createWalk(canvas, hud, sound, on) {
     // A great landform, far off: a plain shape against the sky.
     if (spot.site && spot.site.form) {
       const [wide, high, far] = { uluru: [225, 25.6, 232], katatjuta: [245, 44.5, 245], karlukarlu: [84, 18, 120],
-        purnululu: [270, 40.5, 236], kandimalal: [290, 13.2, 228], ikara: [310, 49.3, 250] }[spot.site.form];
-      const shape = new THREE.Sprite(card("form-" + spot.site.form, () => Art.landform(spot.site.form)));
+        purnululu: [270, 40.5, 236], kandimalal: [290, 13.2, 228], ikara: [310, 49.3, 250],
+        burringurrah: [300, 34, 240], kosciuszko: [330, 46, 250], watarrka: [280, 28, 232], nemangkawi: [300, 61, 250] }[spot.site.form];
+      const white = spot.site.form === "nemangkawi" || (spot.site.form === "kosciuszko" && spot.snow);   // ice, or the season's snow
+      const shape = new THREE.Sprite(card("form-" + spot.site.form + (white ? "-white" : ""), () => Art.landform(spot.site.form, white)));
       shape.center.set(0.5, 0); shape.scale.set(wide, high, 1);
-      shape.position.set(40, Math.min(ground(40, -far), ground(-60, -far), ground(140, -far)) - 1.5, -far); sc.add(shape);
+      const lows = Math.min(ground(40, -far), ground(-60, -far), ground(140, -far));
+      shape.position.set(40, (lows > base - 3 ? lows : Math.max(base - 3, ground(40, -far))) - 1.5, -far); sc.add(shape);   // in hill country, stood on the ground straight ahead
     }
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
@@ -1254,6 +1258,7 @@ export function createWalk(canvas, hud, sound, on) {
     const w = world;
     let s = w.spot.words.charAt(0).toUpperCase() + w.spot.words.slice(1) + ", " + SEASONS[w.spot.season] + ".";
     if (w.spot.site) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
+    if (w.spot.today) s += " " + w.spot.today;
     if (w.spot.snow) s += " Snow on the ground."; else if (w.spot.frost) s += " Frost at first light.";
     if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
     if (w.spot.other) s += " Smoke of another band, " + w.spot.other.km + " kilometres off.";

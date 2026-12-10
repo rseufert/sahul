@@ -137,7 +137,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     generation the old die, children are born, and the country around the
     camp decides how many the band can be. If its water fails the band
     walks to water that lasts, at a cost. If the sea comes over the camp it
-    moves, and its hand stays on the map. Twelve dated events are told as
+    moves, and its hand stays on the map. Thirteen dated events are told as
     the years reach them, each with its source, and the record has a chart
     of the sea and the band over the whole of it. The sea's line runs
     through published figures; what happens to the band is the game's own
@@ -151,6 +151,13 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     years. A dingo is by the fire on the mainland from 4,000 years ago.
     Camped near another band, its smoke stands on the skyline. What is
     sourced and what is the game's own is set out in `SOURCES.md`.
+
+21. **More named places, and whose Country each is today.** Thirteen more
+    places are ringed on the map, from Madjedbebe to Nemangkawi, four of
+    them with a far shape on foot. Every named place where a page read
+    says so now carries a line on whose Country it is today. The line is
+    said of today or of later times, never of the game's years, and is
+    left off where the pages name no people or disagree.
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.

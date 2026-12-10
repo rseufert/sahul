@@ -16,6 +16,7 @@ export const PLACES = [
   },
   {
     key: "budjbim", name: "Budj Bim", lon: 141.93, lat: -38.06,
+    today: "Today, the Country of the Gunditjmara people.",
     whose: "Country of the Gunditjmara people.",
     text: "Budj Bim is a Gunditjmara Ancestral Being, and the volcano that the lava here flowed from. Gunditjmara people say their story is bound up with its eruption. Rock from that eruption has been dated to 36,900 years ago, give or take 3,100, some thousands of years after the game begins. The people who dated it say that if the story recalls the eruption, it could be among the oldest still told. On the lava, Gunditjmara people built channels and traps for eels at least 6,600 years ago.",
     src: "Budj Bim Cultural Landscape, budjbim.com.au; Matchan and others 2020, as reported by AuScope"
@@ -40,6 +41,7 @@ export const PLACES = [
   },
   {
     key: "tiwi", name: "The Tiwi Islands", lon: 130.6, lat: -11.6, sea: [130.6, -12.1],
+    today: "Today, the Country of the Tiwi people.",
     whose: "Country of the Tiwi people.",
     text: "Tiwi people tell of an old woman who crawled between the two islands, Bathurst and Melville, with the water following behind her. Nunn and Reid put what the account describes at about 8,200 to 9,650 years ago.",
     src: "Nunn and Reid, as reported in Scientific American, 2015"
@@ -57,6 +59,7 @@ export const PLACES = [
 PLACES.push(
   {
     key: "wilgiemia", name: "Wilgie Mia", lon: 117.65, lat: -26.967,
+    today: "Today, a place of great meaning to the Wajarri Yamatji people and their neighbours.",
     whose: "A place of great meaning to the Wajarri Yamatji people and their neighbours. The account here is from Joan Martin (Yaarna), a Widi woman.",
     text: "A hill of red ochre in the Weld Range, near Cue: the largest and deepest old Aboriginal ochre mine in Australia. The page read says it has been worked for 27,000 to 40,000 years, and does not say how that is known, so it may not have been opened when the game begins. Joan Martin, who was taught the old stories by her mother, her uncle and her aunt, says of it: “The red ochre is the blood of that red kangaroo.” She says people came from Queensland for it. She tells more in her book, and some she chooses not to tell.",
     src: "Joan Martin (Yaarna): A Widi Woman, as told to Bruce Shaw, Aboriginal Studies Press 2011, chapter 6; Wilgie Mia, Wikipedia"
@@ -71,12 +74,14 @@ PLACES.push(
 PLACES.push(
   {
     key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
+    today: "Today, Jawoyn country.",
     whose: "Jawoyn country. The name is Jawoyn for the place of the hole in the rock.",
     text: "People sheltered under this rock at least 44,000 years ago, about the time the game begins. A piece of painted rock that fell from its ceiling is about 28,000 years old: the oldest firmly dated rock painting in Australia. What the painting showed is not known.",
     src: "David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
   },
   {
     key: "murujuga", name: "Murujuga", lon: 116.8, lat: -20.6, art: true, inland: true, pic: "murujuga",
+    today: "Today, cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples.",
     whose: "Cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples, through the Murujuga Aboriginal Corporation.",
     text: "More than a million engravings are cut into the rocks here, the thylacine among them. The engravers took away the outer few millimetres of the rock’s red-brown skin. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025. A 700-metre boardwalk at Nganjarli brings visitors to some of the engravings, and rangers of the corporation, who are Traditional Custodians, lead tours. The corporation asks visitors not to photograph or share pictures of engraved faces and human-like figures, so the game draws none. The picture is a thylacine drawn for the game from the description. It copies no one engraving.",
     ahead: "The ages here are estimates, so the game cannot say whether any engraving was on these rocks in its own season.",
@@ -84,6 +89,7 @@ PLACES.push(
   },
   {
     key: "ubirr", name: "Ubirr", lon: 132.959, lat: -12.409, art: true, pic: "ubirr",
+    today: "Today, the country of Bininj/Mungguy, as Kakadu National Park names its people.",
     whose: "In Kakadu National Park. The park names the people of this country as Bininj/Mungguy.",
     text: "A rock outcrop whose painted galleries the park opens to walkers, and where rangers give talks. Near the main gallery is a painting of a thylacine. The park says the animal is believed to have died out on the mainland 2,000 to 3,000 years ago, and that the painting gives an idea of the age of some of this art. Much of the art at Ubirr shows fish, turtles, goanna and other animals that are food, some in the X-ray style of the last 1,500 years. The park says that some paintings in Kakadu are up to 20,000 years old, that the act of painting generally matters more than the painting, and that some could only be painted by people with the right knowledge. Ubirr also has paintings that tell of creation, the Rainbow Serpent among them. The game draws none of those. The picture is a likeness drawn for the game, after a photograph that Dave Pape gave to the public domain.",
     ahead: "The game shows it ahead of its time. Nothing dates this painting to the game’s own season.",
@@ -98,6 +104,7 @@ PLACES.push(
   },
   {
     key: "kangaroo", name: "The Kimberley kangaroo", lon: 126.78, lat: -15.16, art: true, pic: "kangaroo",
+    today: "Today, Balanggarra Country.",
     whose: "On the Unghango clan estate in Balanggarra Country, in the north-east Kimberley. The Balanggarra Aboriginal Corporation worked with the researchers who dated it.",
     text: "The oldest painting known to be still on its rock in Australia: a kangaroo, about 17,300 years old. Mud wasps built nests under the paint and over it, and the nests were dated by radiocarbon. Cissy Gore-Birch, who chaired the corporation, said it matters that Indigenous knowledge and stories are not lost and go on being shared for generations to come. The page read does not say where the shelter is, so the diamond stands only for the north-east Kimberley. The picture is a likeness drawn for the game, after the photograph published with the study: an animal in outline, its body filled with strokes.",
     ahead: "The game shows it some 28,000 years ahead of its time, and stands it on a rock in the open. The real one is in a rock shelter.",
@@ -105,7 +112,7 @@ PLACES.push(
   },
   {
     key: "elvina", name: "The emu at Elvina", lon: 151.264, lat: -33.644, art: true, inland: true, pic: "elvina",
-    whose: "In Ku-ring-gai Chase National Park, near Sydney. The pages read name the Guringai people.",
+    whose: "In Ku-ring-gai Chase National Park, near Sydney. The park is named for the Guringai people, long thought to be the traditional owners here. Wikipedia says more recent research suggests that was not so, and the game names no one for this place.",
     text: "An emu cut into a flat sheet of sandstone. Around Sydney an engraver made a line of holes with a pointed stone or shell, then rubbed them into one groove about two centimetres wide and as deep. The engravings of this country are put at around 5,000 years, and some perhaps 7,000. This emu lies in the same pose as the Emu in the sky, the dark shape in the Milky Way, and in autumn the Emu stands over it in the same way. The Aboriginal Heritage walk in the same park takes in other engravings. It asks walkers not to touch them, for they are very delicate. The picture is a likeness drawn for the game, after a tracing published by Barnaby Norris and Ray Norris.",
     ahead: "The game shows it some 40,000 years ahead of its time.",
     src: "Sydney rock engravings, Wikipedia; Australian Aboriginal astronomy, Wikipedia; NSW National Parks, Aboriginal Heritage walk; Norris and Norris 2006, Wikimedia Commons"
@@ -120,6 +127,11 @@ export function drowned(land, p) {
   const i = yOf(p.sea[1]) * W + xOf(p.sea[0]);
   return { seaToday: land.today[i] === 1, dryInGame: !land.ocean[i] };
 }
+
+// Whose Country a named place is today, where a page read for the game
+// says so. It is said of today, never of the game's years: no one knows
+// what the people of those years called themselves.
+export const todayOf = (site, place) => (site && site.today) || (place && place.today) || "";
 
 // The marked place within a short walk of a cell, or null.
 export function placeNear(i, km) {

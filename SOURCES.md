@@ -264,7 +264,7 @@ holds the lines below. Read on 10 December 2026.
   **Secondary:** "Prehistory of Australia", Wikipedia. The oldest dated
   bones, about 3,300 years, are under "The dingo, the cold, burning and
   far smoke" below. The game draws the dingo from 4,000 years ago.
-- **The chronicle** (`CHRONICLE` in `js/time.js`). Twelve dated entries,
+- **The chronicle** (`CHRONICLE` in `js/time.js`). Thirteen dated entries,
   each told once when the years pass it, each with its source on the card.
   They draw on the entries above and on ones already in this file: the
   south-western core (van der Kaars 2017), Budj Bim (Matchan 2020 by way of
@@ -655,8 +655,13 @@ of any rock face.
   Parks and Wildlife Service.
   <https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/aboriginal-heritage-walk>
   The Sydney engravings also include Ancestral figures, Baiame and
-  Daramulan among them. The game draws neither. The name Guringai is given
-  as the pages read give it; they do not say whether it is disputed.
+  Daramulan among them. The game draws neither. The name Guringai was first
+  given as those pages give it. A page read later says the park "gets its
+  name from the Guringai Aboriginal people who were long thought to be the
+  traditional owners" and that "more contemporary research suggests that
+  this was not the case". The game now says so and names no one for the
+  place. **Secondary:** "Ku-ring-gai Chase National Park", Wikipedia.
+  <https://en.wikipedia.org/wiki/Ku-ring-gai_Chase_National_Park>
 - **Not drawn, for want of a source read.** Carnarvon Gorge and the
   shelters of Gariwerd: the park pages refused automated reading, and
   Wikipedia did not say what is painted where. Bunjil's Shelter shows an
@@ -1434,6 +1439,144 @@ Added on 10 December 2026.
 - The far smoke on foot marks another band within about 55 kilometres. The
   placing of the bands is the game's own (see "Other bands, kin, shell and
   ochre"). No person, camp or shelter of another band is drawn.
+
+## More named places, and whose Country each is today
+
+Added on 10 December 2026. Every page here is Wikipedia, so every fact in
+this section is **Secondary**. Each new place's note says what its page
+does not say.
+
+### The line on whose Country a place is today
+
+- The panel and the walk add one line at a named place (`today` in
+  `js/sites.js` and `js/dreaming.js`). It is written "Today" where the page
+  read speaks of traditional owners, custodians, native title or the
+  people of the place now, and "In later times" where the page only says a
+  people lived there before colonisation or for a long time.
+- It is never written of the game's years. Nothing read says who the
+  people at any place 45,000 years ago were, what they called themselves,
+  or whose ancestors they were.
+- **No line** at Lake Callabonna, Devil's Lair, Naracoorte, Cuddie Springs,
+  Warreen, Mount Kosciuszko, or the three drowned plains: the pages read
+  name no people for them, name a language and no people, or are garbled
+  (the Naracoorte town page puts two peoples both "to the east").
+  **No line** at the Elvina engraving, for the reason given under it above.
+- Only named places carry the line. The game holds no map of whose Country
+  lies where. The AIATSIS map of Indigenous Australia is not licensed for
+  this use and says of itself that it is not suitable for native title or
+  boundary questions; that is from memory of the map's own note and was
+  not re-read.
+- **Sources for the lines on places already in the game:**
+  "The Wurundjeri Indigenous Australians inhabited the area for
+  approximately 40,000 years." "Keilor, Victoria", Wikipedia.
+  <https://en.wikipedia.org/wiki/Keilor,_Victoria>
+  "hold native title in trust for the Jaru, Gija (or Kija) and Malngin
+  people". "Purnululu National Park", Wikipedia.
+  "Karlu Karlu is within country originally belonging to the Alyawarre
+  people"; "the Kaytetye, Warumungu and Warlpiri people". "Karlu Karlu /
+  Devils Marbles Conservation Reserve", Wikipedia.
+  "The local Djaru (Jaru) Aboriginal people refer to the crater as
+  Kandimalal". "Wolfe Creek Crater", Wikipedia.
+  "is the traditional land of the Paakantyi, Muthi Muthi, and Ngiyampaa
+  people". "Lake Mungo", Wikipedia.
+  The rest restate what each place's own entry above already gives.
+
+### The thirteen places
+
+- **Wadjemup (Rottnest Island).** "a remnant of Pleistocene dune ridges";
+  "at least 17,000 years ago"; at the sea's lowest "a conspicuous hill,
+  high above the surrounding coastal plain"; cut off "around 7,000 years
+  ago" in the lead and "approximately 6,500 years ago" in the body; "There
+  is no material evidence or oral tradition of Aboriginal occupation";
+  Wadjemup, "place across the water where the spirits are"; an Aboriginal
+  prison "between 1838 and 1931" for "over 3,600" people; "an Indigenous
+  Land Use Agreement between the state government and the Whadjuk people".
+  <https://en.wikipedia.org/wiki/Rottnest_Island>
+- **Koonalda Cave.** "Large doline 60m in diam. and 25m deep"; "total
+  length of cave 1200m"; finger lines "dated as 20,000 years old"; used
+  "22,000 years ago"; "abandoned 19,000 years ago"; "Aboriginal people had
+  mined flint there"; "the local Mirning people, who consider the site to
+  be sacred"; "a prohibited area" from 1968; vandals in December 2022.
+  <https://en.wikipedia.org/wiki/Koonalda_Cave>
+- **Koroitj (Tower Hill).** Main crater "3.2 kilometres (2.0 mi) by 2.4";
+  "within 3,800 years either side of 36,800 years"; an older date of
+  "c.25,000 BP"; the axe "found buried under volcanic ash near Tower Hill
+  in 1947"; "minimum age constraint for human presence in Victoria";
+  "evidence for the Gunditjmara oral histories"; "The Dhauwurdwurrung name
+  for the volcano is Koroitj"; "The Koroitgundidj people long inhabited
+  this region". <https://en.wikipedia.org/wiki/Tower_Hill_(volcano)>
+- **Mount Kosciuszko.** "2,228 metres"; "formed by geologic uplift";
+  "Eroded granite intrusions remain at the summit as large boulders";
+  Ngarigo names for Mount Townsend that "all … mean bogong moth"; the
+  proposed dual name and the disagreement over it.
+  <https://en.wikipedia.org/wiki/Mount_Kosciuszko> The ice is from
+  "Kosciuszko National Park", above.
+- **K'gari.** "123 km (76 mi) long"; "the largest sand island in the world
+  at 1,840 km2"; dunes to "244 metres"; lakes "over 35,000 years"; "became
+  an island 10,000–20,000 years ago due to rising seas"; "part of the
+  traditional lands of the Butchulla people"; native title in 2014. The
+  page also says people have lived there "from between 5,000 and 50,000
+  years ago", which the game does not repeat as a date.
+  <https://en.wikipedia.org/wiki/K%27gari>
+- **The Great Barrier Reef.** "over 2,900 individual reefs"; "2,300
+  kilometres"; the living reef "about 9,000 years ago" or "6,000 to 8,000
+  years old"; "sea level was 120 metres (390 ft) lower"; "limestone
+  platforms that are relics of past (Pleistocene) phases of reef growth";
+  "living in the area for at least 40,000 years"; "these 70 or so clan
+  groups". The page does not say the platforms stood as dry hills or that
+  people lived on them. That is the game's inference, and its note says
+  so. <https://en.wikipedia.org/wiki/Great_Barrier_Reef>
+- **Nitmiluk.** "thirteen gorges, with rapids and falls"; "the local
+  Jawoyn people, who are custodians of Nitmiluk National Park"; "place of
+  the cicada dreaming"; the Jatbula Trail. No dates on the page.
+  <https://en.wikipedia.org/wiki/Nitmiluk_National_Park>
+- **Burringurrah (Mount Augustus).** "1,106 metres"; "approximately 858
+  metres … above the surrounding plain"; "almost eight kilometres"; "more
+  than twice the size of Uluru"; "about 900 million years ago"; "The local
+  Wadjari people call it Burringurrah" (spelt Wajarri elsewhere on the
+  page, and in the game); "a sacred site for thousands of years". The page
+  tells the story of the name in one clause. The game does not.
+  <https://en.wikipedia.org/wiki/Mount_Augustus_(Western_Australia)>
+- **Kuk Swamp.** "about 1,550 metres"; drainage "beginning about 9,000
+  years ago"; bananas and sugar cane "6,900 – 6,400 years ago"; "one of the
+  earliest known sites for the development of agriculture"; "the Kawelka
+  people, a Melpa-speaking tribe, lives in the Kuk Swamp area".
+  <https://en.wikipedia.org/wiki/Kuk_Swamp>
+- **Watarrka (Kings Canyon).** "over 100 m (330 ft) high"; "formed more
+  than 400 million years ago"; "Luritja people have inhabited the area for
+  at least 20,000 years", cited there to a tour operator's page; "the
+  Luritja word for the local umbrella bush"; "Part of the gorge is an
+  Aboriginal sacred site"; "visitors are not allowed to swim in it".
+  <https://en.wikipedia.org/wiki/Kings_Canyon_(Northern_Territory)>
+- **Madjedbebe.** "possibly by 65,000 ± 6,000 years ago and at least by
+  50,000 years ago"; "questioned by some experts"; the 2020 termite study;
+  ochre "from the lowest occupation levels"; art mostly "in the last 1500
+  years"; public access "No"; "lands traditionally inhabited by the
+  Mirarr"; "Mirarr people had always known about the existence of the
+  site". <https://en.wikipedia.org/wiki/Madjedbebe>
+- **Berrin (Mount Gambier).** "a maar complex"; "four maars"; "one of
+  Australia's youngest volcanoes"; "from over 28,000 to less than 4,300";
+  "a little before 6000 years ago"; "The Boandik (or Bungandidj) people
+  occupied the area before the colonisation"; "the mountain itself was
+  called Berrin"; Warwar, "crow country"; the dual names of February 2022.
+  The page names an ancestral being and tells part of the story. The game
+  does neither. <https://en.wikipedia.org/wiki/Mount_Gambier_(volcano)>
+- **Nemangkawi (Puncak Jaya).** "4,884 m … the highest mountain peak of an
+  island on Earth"; "0.165 ± 0.008 km² in 2024"; "~99% since ~1850";
+  "expected to disappear by the beginning of the 2030s"; "free of ice" at
+  the peak, with glaciers "on its slopes"; "Nemangkawi Ninggok", "Peak of
+  the White Arrow", in "the indigenous Amungme peoples' language". The
+  ice caps of the cold years are from "Last Glacial Period", above.
+  <https://en.wikipedia.org/wiki/Puncak_Jaya>
+- **The game's own:** the four far shapes (Burringurrah, Kosciuszko,
+  Watarrka, Nemangkawi) are plain outlines drawn for the game, not
+  surveys. Snow is drawn on Kosciuszko when the game's air says so, and
+  ice on Nemangkawi in every year. The two volcanoes that are not yet
+  there when the game begins never appear on foot: the ground does not
+  change.
+- **Read and not used:** Kutikina Cave (no ages on its page, and it lies
+  within Warreen's ring); Carnarvon Gorge (no dates and no people named);
+  the Ivane Valley (no page).
 
 ## What is left out, and why
 

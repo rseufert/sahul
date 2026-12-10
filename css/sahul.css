@@ -202,3 +202,6 @@ a { color: var(--fire); }
   #panel:has(#card:not([hidden])) .acts.small { display: none; }
 }
 #card-shut { position: sticky; bottom: -0.55rem; display: block; width: 100%; text-align: left; background: #1a1410; }
+
+/* Whose Country a named place is today. */
+#whose { margin: 0.35rem 0 0; font-size: 0.82rem; font-style: italic; color: #d9b98a; }
