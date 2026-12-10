@@ -1,0 +1,126 @@
+// Checks on the land and the rules, run with Node:
+//
+//     node tools/check.mjs
+//
+// It reads data/elevation.png itself (the picture is stored unfiltered, so
+// inflating it is enough) and runs the same code the page runs.
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import zlib from "node:zlib";
+import * as L from "../js/land.js";
+import * as B from "../js/band.js";
+import { siteAt } from "../js/sites.js";
+
+const here = new URL("..", import.meta.url);
+const buf = fs.readFileSync(new URL("data/elevation.png", here));
+let pos = 8; const idat = [];
+while (pos < buf.length) {
+  const n = buf.readUInt32BE(pos), kind = buf.toString("latin1", pos + 4, pos + 8);
+  if (kind === "IDAT") idat.push(buf.subarray(pos + 8, pos + 8 + n));
+  pos += 12 + n;
+}
+const raw = zlib.inflateSync(Buffer.concat(idat));
+const heights = new Int16Array(L.W * L.H);
+for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) {
+  const o = y * (1 + L.W * 3) + 1 + x * 3;
+  heights[y * L.W + x] = raw[o] * 256 + raw[o + 1] - 32768;
+}
+
+const land = L.build(heights, -65);
+const at = (lon, lat) => L.yOf(lat) * L.W + L.xOf(lon);
+const tests = [];
+const test = (name, run) => tests.push([name, run]);
+
+test("the sea is lower: Torres Strait and Bass Strait are land or lake", () => {
+  assert.equal(land.ocean[at(142.5, -10.3)], 0);
+  // Walk dry land from Tasmania to the mainland.
+  const seen = new Uint8Array(L.W * L.H), stack = [at(146.7, -42.5)], goal = at(145, -37);
+  seen[stack[0]] = 1; let joined = false;
+  while (stack.length) {
+    const i = stack.pop(); if (i === goal) { joined = true; break; }
+    const x = i % L.W, y = (i / L.W) | 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
+      const j = ny * L.W + nx;
+      if (!seen[j] && !land.ocean[j] && land.kind[j] !== L.LAKE) { seen[j] = 1; stack.push(j); }
+    }
+  }
+  assert.ok(joined, "Tasmania is joined to the mainland");
+});
+
+test("there is a lake in the Gulf of Carpentaria, and today it is sea", () => {
+  const i = at(139, -13);
+  assert.equal(land.kind[i], L.LAKE);
+  assert.equal(land.today[i], 1);
+});
+
+test("Lake Mungo is a lake with water all year", () => {
+  const i = at(143.1, -33.72);
+  assert.equal(land.kind[i], L.LAKE);
+  assert.equal(land.water[i], 15);
+});
+
+test("the centre is dry and Lake Eyre is a pan", () => {
+  assert.ok(land.rain[at(133.9, -23.7)] < 300);
+  assert.equal(land.kind[at(137.3, -28.5)], L.PAN);
+  assert.ok(land.rain[at(143.5, -4.2)] > 2000, "New Guinea is wet");
+});
+
+test("a new band camps by the lake, knows its country, and has water every season", () => {
+  const s = B.newGame(land);
+  assert.notEqual(land.kind[s.y * L.W + s.x], L.LAKE);
+  assert.ok(siteAt(s.x, s.y), "the camp is at the Mungo site");
+  for (let season = 0; season < 4; season++) {
+    assert.ok(B.hasWater(land, s.x, s.y, season));
+    assert.equal(B.knownWater(s, land, s.x, s.y, season), "water");
+  }
+  assert.equal(s.season, 0);
+});
+
+test("a season with water is good; a season without costs lives", () => {
+  const s = B.newGame(land);
+  const here = s.y * L.W + s.x;
+  let told = B.camp(s, land, here, B.reach(s, land), () => 0);
+  assert.equal(s.season, 1); assert.equal(s.people, 25); assert.equal(s.year, 42000);
+  assert.ok(told.join(" ").includes("good season"));
+  // Find a reachable cell with no water next season.
+  const found = B.reach(s, land), next = B.nextSeason(s);
+  let dry = -1;
+  for (const i of found.cost.keys()) if (!B.hasWater(land, i % L.W, (i / L.W) | 0, next)) { dry = i; break; }
+  assert.ok(dry >= 0, "some dry ground is in reach");
+  told = B.camp(s, land, dry, found);
+  assert.ok(s.people < 25);
+  assert.ok(told.join(" ").includes("no water"));
+  assert.ok(s.known[dry] & (1 << next), "and now the band knows it");
+});
+
+test("the year turns after four seasons, and a band of six is finished", () => {
+  const s = B.newGame(land);
+  const here = s.y * L.W + s.x;
+  for (let n = 0; n < 4; n++) B.camp(s, land, here, B.reach(s, land), () => 1);
+  assert.equal(s.year, 41999); assert.equal(s.season, 0);
+  s.people = 7;
+  const found = B.reach(s, land);
+  let dry = -1;
+  for (const i of found.cost.keys()) if (!B.hasWater(land, i % L.W, (i / L.W) | 0, 1)) { dry = i; break; }
+  B.camp(s, land, dry, found);
+  assert.ok(s.over);
+  assert.deepEqual(B.camp(s, land, dry, found), []);
+});
+
+test("the band cannot walk on water or across the sea", () => {
+  const s = B.newGame(land);
+  for (const i of B.reach(s, land).cost.keys()) {
+    assert.equal(land.ocean[i], 0); assert.notEqual(land.kind[i], L.LAKE);
+  }
+});
+
+let failed = 0;
+for (const [name, run] of tests) {
+  try { run(); console.log("ok   " + name); }
+  catch (e) { failed++; console.log("FAIL " + name + "\n     " + e.message); }
+}
+console.log(failed ? failed + " failed" : "all " + tests.length + " pass");
+process.exit(failed ? 1 : 0);

@@ -1,0 +1,288 @@
+// The country from above: draws the map and takes the pointer.
+
+import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe } from "./land.js";
+import { SEEN, knownWater, pathTo, nextSeason } from "./band.js";
+
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+// Ground colours, driest to wettest.
+const GROUND = [
+  [140, [201, 137, 88]],     // desert
+  [260, [205, 160, 104]],    // dry scrub
+  [380, [190, 172, 110]],    // grass and scrub
+  [600, [150, 160, 98]],     // open woodland
+  [950, [98, 136, 84]],      // forest
+  [1600, [58, 110, 76]],     // rainforest
+  [3200, [38, 92, 66]]
+];
+
+function groundColour(rain) {
+  for (let n = 1; n < GROUND.length; n++) {
+    if (rain <= GROUND[n][0]) {
+      const t = clamp((rain - GROUND[n - 1][0]) / (GROUND[n][0] - GROUND[n - 1][0]), 0, 1);
+      return mix(GROUND[n - 1][1], GROUND[n][1], t);
+    }
+  }
+  return GROUND[GROUND.length - 1][1];
+}
+
+export function createMap(canvas, land, state, onPick) {
+  const g = canvas.getContext("2d");
+  const N = W * H;
+
+  // The whole map in full colour, made once.
+  const full = new Uint8ClampedArray(N * 4);
+  const dull = new Uint8ClampedArray(N);       // the bare shape of the land, for country not yet seen
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, h = land.heights[i];
+    let c;
+    if (land.ocean[i]) {
+      c = mix([52, 118, 150], [16, 44, 74], clamp((land.sea - h) / 900, 0, 1));
+      if (land.sea - h < 25) c = mix(c, [86, 150, 170], 0.5);
+    } else {
+      const a = land.heights[Math.max(0, y - 1) * W + Math.max(0, x - 1)];
+      const b = land.heights[Math.min(H - 1, y + 1) * W + Math.min(W - 1, x + 1)];
+      const shade = clamp(1 + (a - b) / 420, 0.72, 1.22);
+      dull[i] = 82 * shade;
+    }
+    if (land.ocean[i]) { /* done above */ }
+    else if (land.kind[i] === LAKE) c = [70, 146, 182];
+    else if (land.kind[i] === PAN) c = [226, 216, 194];
+    else {
+      c = groundColour(land.rain[i]);
+      if (h > 900) c = mix(c, [154, 146, 136], clamp((h - 900) / 1400, 0, 0.8));
+      const shade = dull[i] / 82;
+      c = [c[0] * shade, c[1] * shade, c[2] * shade];
+      if (land.stream[i] === 2) c = mix(c, [52, 124, 168], 0.85);
+      else if (land.stream[i] === 1) c = mix(c, [90, 140, 160], 0.22);
+    }
+    full[i * 4] = c[0]; full[i * 4 + 1] = c[1]; full[i * 4 + 2] = c[2]; full[i * 4 + 3] = 255;
+  }
+
+  const sheet = document.createElement("canvas");
+  sheet.width = W; sheet.height = H;
+  const sg = sheet.getContext("2d");
+  const shown = sg.createImageData(W, H);
+
+  const view = { scale: 1, x: 0, y: 0 };     // x, y: the cell at the top left
+  let found = null;                          // where the band can reach
+  let rim = [];                              // the edge of that, as line ends
+  let picked = -1;                           // the cell chosen, or -1
+  let coast = false;                         // draw today's coast
+  let pulse = 0;
+
+  // What is shown: full colour where the band has been, a plain shape where
+  // it has not, and bright water where it knows of water next season.
+  function compose() {
+    const px = shown.data, next = 1 << nextSeason(state);
+    for (let i = 0; i < N; i++) {
+      const o = i * 4, seen = state.known[i] & SEEN;
+      let r, gg, b;
+      if (seen) {
+        r = full[o]; gg = full[o + 1]; b = full[o + 2];
+        if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
+          // Bright where the water is a river, a creek or a pan; a faint
+          // wash where it is only that the rain is falling.
+          const t = land.stream[i] || land.kind[i] === PAN ? 0.78 : land.kind[i] === LAKE ? 0.45 : 0.1;
+          r += (120 - r) * t; gg += (226 - gg) * t; b += (255 - b) * t;
+        }
+      } else if (land.ocean[i]) { r = 20; gg = 40; b = 58; }
+      else if (land.kind[i] === LAKE) { r = 58; gg = 78; b = 92; }
+      else { r = dull[i] * 1.12; gg = dull[i]; b = dull[i] * 0.86; }
+      if (found && found.cost.has(i)) { r += 14; gg += 14; b += 12; }
+      if (coast) {
+        const x = i % W, t = land.today[i];
+        if (((x + ((i / W) | 0)) & 1) === 0
+          && ((x > 0 && land.today[i - 1] !== t) || (i >= W && land.today[i - W] !== t))) { r = 255; gg = 250; b = 235; }
+      }
+      px[o] = r; px[o + 1] = gg; px[o + 2] = b; px[o + 3] = 255;
+    }
+    sg.putImageData(shown, 0, 0);
+  }
+
+  function size() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+
+  function bound() {
+    const least = Math.min(canvas.width / W, canvas.height / H) * 0.9;
+    view.scale = clamp(view.scale, least, 40 * (window.devicePixelRatio || 1));
+    const cw = canvas.width / view.scale, ch = canvas.height / view.scale;
+    view.x = cw >= W ? (W - cw) / 2 : clamp(view.x, 0, W - cw);
+    view.y = ch >= H ? (H - ch) / 2 : clamp(view.y, 0, H - ch);
+  }
+
+  function whole() {
+    size();
+    view.scale = Math.min(canvas.width / W, canvas.height / H);
+    bound();
+  }
+
+  function toBand(scale) {
+    size();
+    view.scale = (scale || 9) * Math.min(2, window.devicePixelRatio || 1);
+    view.x = state.x + 0.5 - canvas.width / view.scale / 2;
+    view.y = state.y + 0.5 - canvas.height / view.scale / 2;
+    bound();
+  }
+
+  const sx = (cx) => (cx - view.x) * view.scale;
+  const sy = (cy) => (cy - view.y) * view.scale;
+
+  function draw(now) {
+    size(); bound();
+    pulse = (now || 0) / 1000;
+    g.fillStyle = "#14283a";
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(sheet, sx(0), sy(0), W * view.scale, H * view.scale);
+    const u = Math.max(1, canvas.width / canvas.clientWidth);     // one CSS pixel
+
+    // The edge of a season's walking.
+    g.strokeStyle = "rgba(255, 244, 214, 0.6)";
+    g.lineWidth = 1.5 * u;
+    g.beginPath();
+    for (let n = 0; n < rim.length; n += 4) {
+      g.moveTo(sx(rim[n]), sy(rim[n + 1])); g.lineTo(sx(rim[n + 2]), sy(rim[n + 3]));
+    }
+    g.stroke();
+
+    if (picked >= 0 && found && found.cost.has(picked)) {
+      const path = pathTo(found, picked);
+      g.strokeStyle = "rgba(255, 244, 214, 0.9)";
+      g.lineWidth = 2 * u;
+      g.setLineDash([5 * u, 4 * u]);
+      g.beginPath();
+      path.forEach((i, n) => {
+        const px = sx((i % W) + 0.5), py = sy(((i / W) | 0) + 0.5);
+        if (n) g.lineTo(px, py); else g.moveTo(px, py);
+      });
+      g.stroke();
+      g.setLineDash([]);
+      const px = sx((picked % W) + 0.5), py = sy(((picked / W) | 0) + 0.5);
+      g.beginPath();
+      g.arc(px, py, Math.max(6 * u, view.scale * 0.9), 0, Math.PI * 2);
+      g.stroke();
+    }
+
+    // The band: a fire, and a ring so it can be found from far off.
+    const bx = sx(state.x + 0.5), by = sy(state.y + 0.5);
+    const ring = (10 + 5 * Math.sin(pulse * 2.4)) * u;
+    g.strokeStyle = "rgba(255, 236, 190, 0.85)";
+    g.lineWidth = 1.5 * u;
+    g.beginPath(); g.arc(bx, by, ring, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#2a160c";
+    g.beginPath(); g.arc(bx, by, 4.5 * u, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffb347";
+    g.beginPath(); g.arc(bx, by, 3 * u, 0, Math.PI * 2); g.fill();
+  }
+
+  // The cell under a point of the canvas, or -1.
+  function cellAt(clientX, clientY) {
+    const box = canvas.getBoundingClientRect();
+    const k = canvas.width / box.width;
+    const cx = Math.floor(view.x + (clientX - box.left) * k / view.scale);
+    const cy = Math.floor(view.y + (clientY - box.top) * k / view.scale);
+    return cx < 0 || cy < 0 || cx >= W || cy >= H ? -1 : cy * W + cx;
+  }
+
+  // A sentence or two about a cell, as the band knows it.
+  function words(i) {
+    if (i < 0) return "";
+    if (!(state.known[i] & SEEN)) {
+      if (land.ocean[i]) return "The sea.";
+      return "Country the band has not seen." + (found && found.cost.has(i)
+        ? " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking." : "");
+    }
+    let s = describe(land, i);
+    s = s.charAt(0).toUpperCase() + s.slice(1) + ".";
+    if (land.ocean[i] || land.kind[i] === LAKE) return s;
+    const x = i % W, y = (i / W) | 0, season = nextSeason(state);
+    const k = knownWater(state, land, x, y, season);
+    s += k === "water" ? " The band has seen water here in " + SEASONS[season] + "."
+      : k === "dry" ? " The band has seen it dry in " + SEASONS[season] + "."
+      : " The band has not seen it in " + SEASONS[season] + ".";
+    if (found && found.cost.has(i) && (x !== state.x || y !== state.y)) {
+      s += " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking.";
+    } else if (x !== state.x || y !== state.y) s += " Too far to reach in a season.";
+    return s;
+  }
+
+  // Pointers: drag to move the map, pinch or wheel to zoom, tap to choose.
+  const down = new Map();
+  let moved = 0, pinch = 0;
+  canvas.addEventListener("pointerdown", (e) => {
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* a made-up pointer */ }
+    down.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (down.size === 1) moved = 0;
+    if (down.size === 2) {
+      const [a, b] = [...down.values()];
+      pinch = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const p = down.get(e.pointerId);
+    if (!p) { onPick("hover", cellAt(e.clientX, e.clientY)); return; }
+    const k = canvas.width / canvas.getBoundingClientRect().width;
+    if (down.size === 1) {
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      moved += Math.abs(dx) + Math.abs(dy);
+      view.x -= dx * k / view.scale; view.y -= dy * k / view.scale;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    if (down.size === 2) {
+      const [a, b] = [...down.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch > 0) zoom(d / pinch, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      pinch = d; moved = 99;
+    }
+    bound();
+  });
+  const up = (e) => {
+    if (!down.has(e.pointerId)) return;
+    down.delete(e.pointerId);
+    if (e.type === "pointerup" && moved < 8 && down.size === 0) {
+      const i = cellAt(e.clientX, e.clientY);
+      picked = i >= 0 && found && found.cost.has(i) ? i : -1;
+      onPick("pick", i);
+    }
+  };
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    zoom(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+  }, { passive: false });
+
+  function zoom(by, clientX, clientY) {
+    const box = canvas.getBoundingClientRect();
+    const k = canvas.width / box.width;
+    const px = (clientX - box.left) * k, py = (clientY - box.top) * k;
+    const cx = view.x + px / view.scale, cy = view.y + py / view.scale;
+    view.scale *= by; bound();
+    view.x = cx - px / view.scale; view.y = cy - py / view.scale;
+    bound();
+  }
+
+  return {
+    view, draw, compose, whole, toBand, words, zoom,
+    get picked() { return picked; },
+    set picked(i) { picked = i; },
+    set found(f) {
+      found = f; rim = [];
+      for (const i of f.cost.keys()) {
+        const x = i % W, y = (i / W) | 0;
+        if (!f.cost.has(i - 1)) rim.push(x, y, x, y + 1);
+        if (!f.cost.has(i + 1)) rim.push(x + 1, y, x + 1, y + 1);
+        if (!f.cost.has(i - W)) rim.push(x, y, x + 1, y);
+        if (!f.cost.has(i + W)) rim.push(x, y + 1, x + 1, y + 1);
+      }
+    },
+    get coast() { return coast; },
+    set coast(v) { coast = v; compose(); }
+  };
+}

@@ -1,0 +1,151 @@
+:root {
+  --ink: #f3e9d6;
+  --dim: #c9bda6;
+  --card: rgba(24, 18, 14, 0.86);
+  --edge: rgba(243, 233, 214, 0.22);
+  --fire: #ffb347;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: #14283a;
+  color: var(--ink);
+  font: 16px/1.45 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#game { position: fixed; inset: 0; }
+
+canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+
+canvas[hidden], section[hidden], [hidden] { display: none !important; }
+
+#bar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem;
+  padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.9rem;
+  background: linear-gradient(rgba(10, 16, 24, 0.82), rgba(10, 16, 24, 0));
+  pointer-events: none;
+}
+
+#bar h1 {
+  margin: 0;
+  font-size: 1.15rem; font-weight: normal;
+  letter-spacing: 0.32em; text-transform: uppercase;
+}
+
+#bar p { margin: 0; color: var(--dim); font-size: 0.95rem; }
+#bar #when { color: var(--ink); }
+
+#panel, #hud .acts, #walk-note {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+
+#panel {
+  position: absolute; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  width: min(27rem, calc(100% - 2rem));
+  padding: 0.8rem 0.9rem;
+}
+
+#panel p { margin: 0 0 0.6rem; }
+#place { color: var(--dim); font-size: 0.92rem; min-height: 2.6em; }
+#tell:empty, #place:empty { display: none; }
+
+.acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.acts.small { margin-top: 0.5rem; }
+
+button {
+  font: inherit; color: var(--ink);
+  background: rgba(243, 233, 214, 0.08);
+  border: 1px solid var(--edge); border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+button.main { background: #7a3c1c; border-color: #b0623a; }
+button:hover:not(:disabled) { background: rgba(243, 233, 214, 0.18); }
+button.main:hover:not(:disabled) { background: #914a24; }
+button:disabled { opacity: 0.5; cursor: default; }
+button[aria-pressed="true"] { background: rgba(243, 233, 214, 0.26); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px; }
+.acts.small button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+
+#game[data-mode="walk"] #panel,
+#game[data-mode="walk"] #band,
+#game[data-mode="load"] #panel { display: none; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+
+#walk-where, #walk-help {
+  position: absolute; left: 1rem; margin: 0;
+  max-width: calc(100% - 2rem);
+  text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+#walk-where { top: calc(3.2rem + env(safe-area-inset-top)); }
+#walk-help { top: calc(5rem + env(safe-area-inset-top)); color: var(--dim); font-size: 0.88rem; }
+
+#walk-prompt {
+  position: absolute; left: 50%; bottom: 5.4rem; transform: translateX(-50%);
+  margin: 0; padding: 0.3rem 0.8rem;
+  background: var(--card); border: 1px solid var(--edge); border-radius: 4px;
+  white-space: nowrap; pointer-events: none;
+}
+
+#walk-note {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(30rem, calc(100% - 2rem));
+  padding: 1rem 1.1rem;
+}
+
+#walk-note h2, #about h2 {
+  margin: 0 0 0.5rem; font-size: 1.05rem; font-weight: normal;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--fire);
+}
+
+#walk-note p { margin: 0 0 0.7rem; }
+#walk-note-src { color: var(--dim); font-size: 0.85rem; font-style: italic; }
+
+#hud .acts {
+  position: absolute; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding: 0.5rem;
+}
+
+dialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  color: var(--ink); background: #1a1410;
+  border: 1px solid var(--edge); border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+}
+
+dialog::backdrop { background: rgba(6, 10, 16, 0.7); }
+dialog p { margin: 0 0 0.8rem; }
+a { color: var(--fire); }
+
+.noscript { position: absolute; inset: auto 1rem 1rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  #panel { left: 0.5rem; width: calc(100% - 1rem); bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+  #walk-help { display: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #walk-help { display: none; }
+}

@@ -2,7 +2,7 @@
 
 A game about deep time in ancient Australia. Working title.
 
-About 40,000 years ago the sea stood some 60 metres lower than it does now.
+About 42,000 years ago the sea stood some 65 metres lower than it does now.
 Australia, New Guinea and Tasmania were one landmass, which geologists call
 Sahul. People had already lived on it for thousands of years.
 
@@ -23,12 +23,53 @@ takes the shelf.
 **The country, on foot.** Drop into any place on the map and walk it in
 first person: waterholes, camps, rock shelters, the animals of the time.
 
-## The first slice
+## What is built
 
-1. The map of Sahul with the sea at its old level.
-2. One band, seasons, and water.
-3. One walk on foot, at Lake Mungo about 42,000 years ago, when the lake
-   was full.
+The first slice.
+
+1. **The map of Sahul** with the sea 65 metres lower. Torres Strait and Bass
+   Strait are land, and a lake stands in the Gulf of Carpentaria. None of
+   that is drawn by hand: it follows from the heights. A button draws
+   today's coast over it.
+2. **One band, seasons, and water.** A turn is a season. Choose where the
+   band camps for the coming season, within a season's walk. Water at the
+   camp makes a good season; none costs lives. Whatever the band sees of a
+   place in a season it knows from then on, and the map shows it: bright
+   water is water the band has seen in the season to come. The band starts
+   knowing its own country around the lake. The game saves itself in the
+   browser.
+3. **A walk on foot** from any camp: the ground, plants and water of the
+   place, a day that turns to night, the band at its fire. At the lake now
+   called Lake Mungo there are five things to look at, each with its source.
+
+Not built yet: time on the scale of generations, the climate changing, the
+sea rising, other bands, food, fire, trade.
+
+## Running it
+
+It is a static page. Serve the folder and open it:
+
+    python3 -m http.server 8000
+
+Keys on foot: W A S D to walk, the mouse to look, E to look closer, M for
+the map. On a phone: the left thumb walks, the right thumb looks.
+
+    node tools/check.mjs                                   # the land and the rules
+    python3 -I tools/heightmap.py TILE_DIR data/elevation.png   # rebuild the heights
+
+## The files
+
+| File | What it is |
+|---|---|
+| `js/land.js` | Heights, the sea, where water runs and stands, the rain model |
+| `js/band.js` | The band, a season's rules, what it knows, saving |
+| `js/map.js` | The map on the screen |
+| `js/walk.js` | The country on foot, with three.js |
+| `js/art.js` | Every plant, animal and person, drawn in code |
+| `js/sites.js` | Places with something sourced to say |
+| `js/main.js` | Ties them together |
+| `data/elevation.png` | The heights: metres = R x 256 + G - 32768 |
+| `SOURCES.md` | Where every stated fact comes from |
 
 ## Where the content comes from
 
@@ -42,13 +83,11 @@ This is the rule for everything the game says about people, law and story.
   particular nations, and some are restricted. The game **does not invent
   Dreaming stories**, and it does not retell a story beyond what its owners
   have published. Where it uses one, it names the nation and the source.
-- Every fact in the game traces to an entry in `SOURCES.md`, added as the
-  content is written. If a thing has no source, it does not go in.
+- Every fact in the game traces to an entry in `SOURCES.md`. If a thing has
+  no source, it does not go in.
+- People are drawn as plain dark figures. The game does not invent faces,
+  names or words for them.
 - Words: "Aboriginal people", "First Nations", "the Dreaming", and a
   nation's own name wherever one applies.
 - The tone is plain and respectful. No jokes at the expense of the people
   the game is about.
-
-## State
-
-Nothing is built yet. The engine is not chosen.
