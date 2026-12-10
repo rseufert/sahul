@@ -58,7 +58,7 @@ function crossed() {
 }
 
 // What the map says about the place where the band is camped.
-function read(land, state, site) {
+function read(land, state, site, record) {
   const i = state.y * W + state.x, season = state.season, bit = 1 << season;
   let relief = 0, tx = 0, ty = 0, sea = false, shore = false;
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -74,6 +74,7 @@ function read(land, state, site) {
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
   spot.lon = lonOf(state.x);
+  spot.hands = record || null;          // the band's own record of this place
   spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site);
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   if (site && site.toward) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
@@ -340,6 +341,12 @@ export function createWalk(canvas, hud) {
       eagle.scale.set(6, 2.5, 1); sc.add(eagle);
     }
     flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
+    // The band's hands, on a slab of rock by the camp.
+    if (spot.hands) {
+      const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97), () => Art.handrock(spot.hands.people, spot.seed % 97)));
+      slab.center.set(0.5, 0); slab.scale.set(3.6, 2.4, 1);
+      slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab);
+    }
     const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
     if (site && (site.big || []).includes("zygomaturus")) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
@@ -347,10 +354,13 @@ export function createWalk(canvas, hud) {
     if (told.some((note) => note.at === "shells")) flat("shells", Art.shells, 5, 3, 2.4);
     for (const note of told) {
       const made = Object.assign({ seen: false }, note);
+      if (note.at === "hands" && !spot.hands) continue;
+      if (typeof note.text === "function") made.text = note.text(spot);
       if (note.at === "fire") made.where = () => [0, 0, 7];
       else if (note.at === "teller") made.where = () => [teller[0], teller[1], 2.6];
       else if (note.at === "shells") made.where = () => [5, 3, 3.5];
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
+      else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
       else if (note.at === "sky") made.near = () => eye.up;
       else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
       else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
@@ -512,9 +522,9 @@ export function createWalk(canvas, hud) {
     hud.where.textContent = s;
   }
 
-  function enter(land, state, site) {
+  function enter(land, state, site, record) {
     leave();
-    const spot = read(land, state, site);
+    const spot = read(land, state, site, record);
     world = build(spot); scene = world.scene;
     // Stand back from the fire and face it, with the water beyond if there is a shore.
     const face = spot.shape === "shore" ? spot.toward : [0, -1];

@@ -21,7 +21,7 @@ export function newGame(land) {
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
-    known: new Uint8Array(W * H) };
+    known: new Uint8Array(W * H), log: [y * W + x, 24, 1] };
   // The band knows its own country: every season of the ground around the lake.
   for (let season = 0; season < 4; season++) { state.season = season; look(state, land, x, y, HOME); }
   state.season = 0;
@@ -117,7 +117,8 @@ export function camp(state, land, target, found, random = Math.random) {
   const km = Math.round((found.cost.get(target) || 0) * CELL_KM / 10) * 10;
   if (moved) told.push("The band walks about " + km + " kilometres and makes camp for the " + season + ".");
   else told.push("The band stays where it is for the " + season + ".");
-  if (hasWater(land, state.x, state.y, state.season)) {
+  const good = hasWater(land, state.x, state.y, state.season);
+  if (good) {
     told.push("There is water here. It is a good season.");
     if (state.people < 40 && random() < 0.35) { state.people += 1; told.push("A child is born."); }
   } else {
@@ -130,7 +131,43 @@ export function camp(state, land, target, found, random = Math.random) {
       told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
     }
   }
+  // The record: where the band lived this season, how many it was, and how the season went.
+  state.log.push(target, state.people, good ? 1 : 0);
+  if (state.log.length > 9000) state.log.splice(0, 3000);
   return told;
+}
+
+// The season and year of a turn, counted from the turn it is now.
+export function whenTurn(state, turn) {
+  const now = (BEGINS - state.year) * 4 + state.season, t = Math.max(0, now - (state.turns - turn));
+  return { season: t % 4, year: BEGINS - Math.floor(t / 4) };
+}
+
+// Every place the band has lived, from the record: how many seasons, when
+// first and last (as turns), and how many people it was the last time.
+export function stays(state) {
+  const out = new Map(), n = state.log.length / 3, first = state.turns - (n - 1);
+  for (let k = 0; k < n; k++) {
+    const i = state.log[k * 3], turn = first + k;
+    let s = out.get(i);
+    if (!s) out.set(i, s = { seasons: 0, first: turn });
+    s.seasons += 1; s.last = turn; s.people = state.log[k * 3 + 1];
+  }
+  return out;
+}
+
+// The count of the band over the seasons on record.
+export function census(state) {
+  const n = state.log.length / 3, people = [];
+  let born = 0, died = 0, good = 0, dry = 0;
+  for (let k = 0; k < n; k++) {
+    const p = state.log[k * 3 + 1];
+    if (k) { if (p > people[k - 1]) born += p - people[k - 1]; else died += people[k - 1] - p; }
+    if (k) { if (state.log[k * 3 + 2]) good += 1; else dry += 1; }
+    people.push(p);
+  }
+  return { seasons: Math.max(0, n - 1), people, now: state.people, most: Math.max(state.people, ...people),
+    least: Math.min(state.people, ...people), born, died, good, dry };
 }
 
 export function when(state) {
@@ -148,7 +185,7 @@ export function save(state) {
   }
   runs.push(v, n);
   const { x, y, people, year, season, turns, over } = state;
-  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS })); }
+  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -165,7 +202,9 @@ export function load() {
     if (!whole(d.x, 0, W - 1) || !whole(d.y, 0, H - 1) || !whole(d.people, 0, 99)
       || !whole(d.year, 0, BEGINS) || !whole(d.season, 0, 3)) return null;
     return { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
-      turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known };
+      turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known,
+      log: Array.isArray(d.log) && d.log.length % 3 === 0 && d.log.length <= 9000
+        && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 1)) ? d.log : [] };
   } catch (e) { return null; }
 }
 

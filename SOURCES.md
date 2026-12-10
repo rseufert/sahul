@@ -241,6 +241,34 @@ and should be replaced by the primary work when someone has read it.
   work that out. The ochre by every fire is the game's guess outside the
   north.
 
+## Hands and the record
+
+- **The oldest dated hand stencils: at least 67,800 years, in a cave on Muna
+  off south-eastern Sulawesi, dated by uranium-series on the calcite over
+  and under the paint; its authors say it supports people reaching Sahul by
+  a northern route through Sulawesi.** Oktaviana, Joannes-Boyau, Hakim and
+  others 2026, "Rock art from at least 67,800 years ago in Sulawesi",
+  *Nature*, doi:10.1038/s41586-025-09968-y, as given in the journal's press
+  release of 22 January 2026.
+  <https://www.natureasia.com/en/info/press-releases/detail/9213>
+- **How a hand stencil is made: ochre ground with water on a slab, then
+  "spraying paint from the mouth over a hand held against the wall"; red,
+  purple and yellow from ochre clays; "We do not fully know why Aboriginal
+  people produced rock art."** First Peoples - State Relations, Victorian
+  Government, "Fact sheet: Aboriginal rock art", updated 20 November 2024.
+  The same page says never to disturb or touch a real site.
+  <https://www.firstpeoplesrelations.vic.gov.au/fact-sheet-aboriginal-rock-art>
+- **Hand stencils are found in Europe, eastern Asia, Australia and South
+  America; no age is given for any in Australia.** **Secondary:** "Cave
+  painting", Wikipedia. <https://en.wikipedia.org/wiki/Cave_painting>
+- **The game's own.** The rock by the camp, the hands on it (one for each
+  person in the band the last season it lived there), the red hands on the
+  map and the band's record are all the game's invention. A hand stencil is
+  the print of a person's own hand, made the same way around the world; no
+  people's design is used. No hand stencil in Australia is dated as old as
+  the game, and nothing says a band counted itself this way. No count of
+  people survives from this time; the numbers in the record are the game's.
+
 ## More animals and plants
 
 - **Diprotodon optatum: up to 3.8 metres long, 1.7 at the shoulder, up to

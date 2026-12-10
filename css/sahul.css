@@ -142,6 +142,12 @@ dialog h3 { margin: 1.1rem 0 0.35rem; font-size: 1rem; font-weight: normal; colo
 #told .src, .told .src { color: var(--dim); font-size: 0.85rem; font-style: italic; }
 #told button, .told button { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
 dialog form { position: sticky; bottom: -1.1rem; background: #1a1410; padding: 0.6rem 0 0.2rem; }
+#record-chart { position: static; width: 100%; height: auto; display: block; margin: 0.4rem 0; image-rendering: auto; }
+dialog .key { color: var(--dim); font-size: 0.88rem; }
+dialog table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-bottom: 0.8rem; }
+dialog th { text-align: left; font-weight: normal; color: var(--dim); border-bottom: 1px solid var(--edge); padding: 0.25rem 0.4rem 0.25rem 0; }
+dialog td { border-bottom: 1px solid var(--edge); padding: 0.3rem 0.4rem 0.3rem 0; vertical-align: top; }
+dialog td button { font-size: 0.82rem; padding: 0.15rem 0.5rem; }
 #said { display: block; margin: 0 0 0.6rem; font-size: 0.9rem; text-align: left; border-color: var(--fire); }
 #said[hidden] { display: none; }
 a { color: var(--fire); }

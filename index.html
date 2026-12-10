@@ -30,6 +30,7 @@
     <div class="acts small">
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
+      <button id="record-open" type="button">The record</button>
       <button id="dreaming-open" type="button">The Dreaming</button>
       <button id="about-open" type="button">About</button>
     </div>
@@ -54,12 +55,26 @@
   <dialog id="about">
     <h2>About Sahul</h2>
     <p>About 45,000 years ago the sea stood lower than it does now, somewhere between 60 and 90 metres lower. The game draws it 65 metres lower. Australia, New Guinea and Tasmania were one land, which is now called Sahul.</p>
-    <p>You guide one band of people. A turn is a season. Choose where the band will camp for the coming season. If there is water there, it is a good season. What the band has seen of a place in a season, it knows from then on. Bright water on the map is water the band has seen in the season to come.</p>
+    <p>You guide one band of people, and you can read its record at any time: how many it has been, and where it has lived. A turn is a season. Choose where the band will camp for the coming season. If there is water there, it is a good season. What the band has seen of a place in a season, it knows from then on. Bright water on the map is water the band has seen in the season to come.</p>
     <p>The game begins on the shore of the lake now called Lake Mungo, in the country of the Paakantyi, Mutthi Mutthi and Ngiyampaa peoples, who look after it today together with the park service. About 5,000 years after the game begins, two people were buried by this lake. The game does not show them.</p>
     <p>How long people have been in Sahul is argued over. Tools and ground ochre at Madjedbebe in the north, on the country of the Mirarr people, have been dated to about 65,000 years ago, and some researchers question that date. About 50,000 years has been widely accepted since the 1990s. At this lake the oldest signs of people are 50,000 to 46,000 years old. A study in 1999 put one of the burials here at 62,000 years, and in 2003 four dating methods agreed on about 40,000. The game begins at 45,000, inside the time that is firm for this lake.</p>
     <p>Nobody knows what languages were spoken by this lake 45,000 years ago. Most languages of the mainland today, about 300 of 400, belong to one family, Pama-Nyungan, and linguists think it spread out from the north-east only within the last several thousand years. A 2016 study of the genomes of 83 Aboriginal Australians found that they descend from one founding population, which had settled into its regions between about 10,000 and 32,000 years ago. It found only limited gene flow out of the north-east since then, and its authors say that fits the spread of those languages. So the words are much younger than the people&rsquo;s ties to their regions. That is one more reason the game gives nobody a name or a word.</p>
     <p>The heights of the land are measured. The rain, the rivers and the look of the ground on foot are the game&rsquo;s own rough model. The game tells no Dreaming stories, and says nothing about people, law or story that does not come from a public source. The Dreaming, on the map, says what it does draw on. The sources are listed in <a href="SOURCES.md">SOURCES.md</a>.</p>
     <form method="dialog"><button type="submit" class="main">Close</button> <button type="button" id="again">Begin again</button></form>
+  </dialog>
+
+  <dialog id="record">
+    <h2>The band&rsquo;s record</h2>
+    <p id="record-sum"></p>
+    <canvas id="record-chart" width="560" height="150" aria-label="The number of people in the band, season by season. Red dots are dry seasons."></canvas>
+    <p class="key">The line is the number of people, season by season. A red dot is a dry season.</p>
+    <h3>Where the band has lived</h3>
+    <table>
+      <thead><tr><th>Place</th><th>Seasons</th><th>Last lived there</th><th>People then</th><th></th></tr></thead>
+      <tbody id="record-places"></tbody>
+    </table>
+    <p class="key">Each of these places has a red hand on the map. On foot, the band&rsquo;s hands are on a rock by the camp: one hand for each person. The record and the hands are the game&rsquo;s own. No count of people survives from this time.</p>
+    <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>
 
   <dialog id="dreaming">

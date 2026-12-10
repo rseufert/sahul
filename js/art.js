@@ -159,6 +159,35 @@ export function ochre() {
   });
 }
 
+// A slab of rock with hands on it: each a hand held to the rock while wet
+// ochre was blown around it, so the hand is left bare in a red cloud.
+export function handrock(hands, seed) {
+  const r = rng(seed * 7 + 3);
+  return sheet(288, 192, (g) => {
+    g.scale(3, 3);                       // drawn fine, so a hand reads as a hand
+    const rock = "#a39684", pale = "#d6cab6";
+    g.fillStyle = rock;
+    g.beginPath(); g.moveTo(3, 64); g.quadraticCurveTo(0, 20, 22, 8); g.quadraticCurveTo(50, -2, 78, 9);
+    g.quadraticCurveTo(97, 22, 93, 64); g.closePath(); g.fill();
+    blob(g, 30, 16, 14, 5, "#ada08e"); blob(g, 70, 50, 16, 6, "#978a79");
+    const placed = [];
+    for (let tries = 0; placed.length < Math.min(hands, 40) && tries < 4000; tries++) {
+      const x = 12 + r() * 72, y = 14 + r() * 44;
+      if (Math.pow((x - 48) / 40, 2) + Math.pow((y - 38) / 26, 2) > 1) continue;
+      if (placed.some((p) => Math.hypot(p[0] - x, p[1] - y) < 8.2)) continue;
+      placed.push([x, y, r() < 0.3 ? 0.72 : 1, (r() - 0.5) * 0.5]);
+    }
+    for (const [x, y] of placed) { blob(g, x, y, 5, 5, "#9a3a22"); blob(g, x + 0.6, y - 0.6, 3.8, 3.6, "#a63f26"); }
+    for (const [x, y, k, lean] of placed) {
+      g.save(); g.translate(x, y + 0.5); g.rotate(lean); g.scale(k, k);
+      blob(g, 0, 1.2, 1.7, 1.9, pale);
+      for (const [fx, fy] of [[-1.7, -2.7], [-0.6, -3.5], [0.5, -3.5], [1.6, -2.8]]) line(g, fx * 0.6, 0, fx, fy, 0.75, pale);
+      line(g, -1.4, 1.2, -3.1, 0.1, 0.75, pale);
+      g.restore();
+    }
+  });
+}
+
 // An eagle high overhead, seen from below.
 export function eagle() {
   return sheet(24, 10, (g) => {

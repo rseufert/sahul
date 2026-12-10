@@ -169,6 +169,26 @@ test("the big animals and the plants keep to the country their sources give", ()
   }
 });
 
+test("the band keeps a record: where it lived, how many it was, and a hand for each place", () => {
+  const s = B.newGame(land), home = s.y * L.W + s.x;
+  assert.deepEqual(s.log, [home, 24, 1]);
+  B.camp(s, land, home, B.reach(s, land), () => 0);          // a child is born
+  const found = B.reach(s, land);
+  let dry = -1;
+  for (const i of found.cost.keys()) if (!B.hasWater(land, i % L.W, (i / L.W) | 0, 2)) { dry = i; break; }
+  B.camp(s, land, dry, found);
+  const lived = B.stays(s);
+  assert.equal(lived.size, 2);
+  assert.deepEqual(lived.get(home), { seasons: 2, first: 0, last: 1, people: 25 });
+  assert.equal(lived.get(dry).last, 2); assert.equal(lived.get(dry).people, s.people);
+  assert.deepEqual(B.whenTurn(s, 0), { season: 0, year: 45000 });
+  assert.deepEqual(B.whenTurn(s, 2), { season: 2, year: 45000 });
+  const c = B.census(s);
+  assert.equal(c.seasons, 2); assert.equal(c.born, 1); assert.equal(c.died, 25 - s.people);
+  assert.equal(c.good, 1); assert.equal(c.dry, 1); assert.equal(c.most, 25);
+  assert.ok(GENERAL.find((n) => n.at === "hands").text({ hands: { people: 25, seasons: 2, now: true } }).startsWith("25 hands"));
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }

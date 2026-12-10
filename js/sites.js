@@ -70,6 +70,12 @@ GENERAL.push(
   { at: "ochre", title: "Ochre",
     text: "A lump of red ochre and a stone to grind it on. In the north of this land people were grinding ochre into crayons before this season: worn pieces lie in layers 45,000 to 60,000 years old. What they made with it is not known. No painting in Australia has been dated as old as this camp. The game puts ochre by every fire, and for most places that is a guess.",
     src: "Clarkson and others 2017, in The Conversation; Gabarnmung, Wikipedia" },
+  { at: "hands", title: "Hands",
+    text: (spot) => (spot.hands.people === 1 ? "One hand" : spot.hands.people + " hands") + " on the rock, one for each person in the band "
+      + (spot.hands.now ? "this season" : "the last season it lived here") + ". The band has lived at this place for "
+      + (spot.hands.seasons === 1 ? "one season" : spot.hands.seasons + " seasons")
+      + ". Each hand was held to the rock while wet ochre was sprayed around it from the mouth. The oldest dated hands like these are in a cave on Muna, an island on a likely way to Sahul, and are at least 67,800 years old. None in Australia has been dated as old as this camp, so the rock and its hands are the game's guess.",
+    src: "Oktaviana and others 2026, Nature; First Peoples - State Relations, Victoria, \u201cAboriginal rock art\u201d" },
   { at: "sky", title: "The night sky",
     text: "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. The Wiradjuri name for it is given as Gugurmin. The game draws the Milky Way and its dark lanes as the sky has them now, and leaves the emu to the people whose it is.",
     src: "Australian Aboriginal astronomy, Wikipedia" }

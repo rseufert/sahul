@@ -10,11 +10,18 @@ const SEA = -65;                    // metres: see SOURCES.md
 const $ = (id) => document.getElementById(id);
 const game = $("game");
 
-let land, state, map, found, walk = null, last = 0;
+let land, state, map, found, lived = new Map(), walk = null, last = 0;
+
+const seasonOf = (turn) => {
+  const w = Band.whenTurn(state, turn);
+  return "the " + Land.SEASONS[w.season] + " of " + w.year.toLocaleString("en") + " years ago";
+};
 
 function refresh() {
   found = Band.reach(state, land);
   map.found = found;
+  lived = Band.stays(state);
+  map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0 }));
   map.picked = -1;
   map.compose();
   $("when").textContent = Band.when(state);
@@ -37,7 +44,14 @@ function label() {
 function place(hover) {
   const here = state.y * Land.W + state.x;
   const i = map.picked >= 0 ? map.picked : hover >= 0 ? hover : here;
-  $("place").textContent = (i === here ? "The camp. " : "") + map.words(i);
+  let words = (i === here ? "The camp. " : "") + map.words(i);
+  const st = lived.get(i);
+  if (st) {
+    const n = st.seasons === 1 ? "one season" : st.seasons + " seasons";
+    words += i === here ? " The band has lived here for " + n + "."
+      : " The band lived here for " + n + ", last in " + seasonOf(st.last) + ", when it was " + st.people + " people.";
+  }
+  $("place").textContent = words;
   const p = placeNear(i, 30), said = $("said");
   said.hidden = !p;
   if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
@@ -74,6 +88,54 @@ function dreaming() {
     list.appendChild(item);
   }
   map.marks = PLACES.map((p) => ({ x: Land.xOf(p.lon), y: Land.yOf(p.lat) }));
+}
+
+// The band's record: its numbers over the seasons, and where it has lived.
+function record() {
+  const c = Band.census(state), n = c.people.length;
+  const count = (k, one, many) => (k === 1 ? "one " + one : k + " " + many);
+  $("record-sum").textContent = "The record covers " + count(c.seasons, "season", "seasons") + ". The band is " + c.now
+    + " people now. The most it has been is " + c.most + " and the fewest " + c.least + ". "
+    + (c.born === 1 ? "One child has been born" : c.born + " children have been born") + " and "
+    + (c.died === 1 ? "one person has died" : c.died + " people have died") + ". "
+    + count(c.good, "season was good", "seasons were good") + " and " + count(c.dry, "was dry", "were dry") + ".";
+
+  const cv = $("record-chart"), g = cv.getContext("2d"), w = cv.width, h = cv.height;
+  g.clearRect(0, 0, w, h);
+  const top = Math.max(40, c.most), px = (k) => 34 + (w - 46) * (n > 1 ? k / (n - 1) : 0.5), py = (p) => h - 22 - (h - 36) * p / top;
+  g.strokeStyle = "rgba(243, 233, 214, 0.25)"; g.lineWidth = 1; g.fillStyle = "#c9bda6"; g.font = "12px Georgia, serif";
+  for (const p of [0, 20, 40]) {
+    g.beginPath(); g.moveTo(34, py(p)); g.lineTo(w - 12, py(p)); g.stroke();
+    g.textAlign = "right"; g.fillText(String(p), 28, py(p) + 4);
+  }
+  g.strokeStyle = "#ffb347"; g.lineWidth = 2; g.beginPath();
+  c.people.forEach((p, k) => { if (k) g.lineTo(px(k), py(p)); else g.moveTo(px(k), py(p)); });
+  g.stroke();
+  g.fillStyle = "#b2452c";
+  for (let k = 1; k < n; k++) if (!state.log[k * 3 + 2]) { g.beginPath(); g.arc(px(k), py(c.people[k]), 3, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = "#c9bda6";
+  if (n) {
+    const first = state.turns - (n - 1);
+    g.textAlign = "left"; g.fillText(Band.whenTurn(state, first).year.toLocaleString("en") + " years ago", 34, h - 5);
+    g.textAlign = "right"; g.fillText("now", w - 12, h - 5);
+  }
+
+  const body = $("record-places");
+  body.textContent = "";
+  const rows = [...lived.entries()].sort((a, b) => b[1].last - a[1].last).slice(0, 60);
+  for (const [i, st] of rows) {
+    const tr = document.createElement("tr"), near = placeNear(i, 30);
+    let name = Land.describe(land, i);
+    name = (near ? "Near " + near.name + ": " : "") + (near ? name : name.charAt(0).toUpperCase() + name.slice(1));
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
+    cell(name); cell(String(st.seasons)); cell(seasonOf(st.last)); cell(String(st.people));
+    const show = document.createElement("button");
+    show.type = "button"; show.textContent = "Show";
+    show.addEventListener("click", () => { $("record").close(); map.goTo(i % Land.W, (i / Land.W) | 0, 7); $("view").textContent = "The band"; });
+    cell("").appendChild(show);
+    body.appendChild(tr);
+  }
+  $("record").showModal();
 }
 
 function openDreaming(key) {
@@ -129,7 +191,9 @@ async function walkIn() {
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";
-  walk.enter(land, state, siteAt(state.x, state.y));
+  const st = lived.get(state.y * Land.W + state.x);
+  walk.enter(land, state, siteAt(state.x, state.y),
+    st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns } : null);
 }
 
 function walkOut() {
@@ -170,6 +234,7 @@ async function start() {
   });
   $("about-open").addEventListener("click", () => $("about").showModal());
   $("dreaming-open").addEventListener("click", () => openDreaming(""));
+  $("record-open").addEventListener("click", record);
   $("said").addEventListener("click", () => openDreaming($("said").dataset.key));
   $("again").addEventListener("click", () => { $("about").close(); begin(true); });
   window.addEventListener("keydown", (e) => {
@@ -180,7 +245,8 @@ async function start() {
   window.Sahul = {
     land, state, map, Band, Land,
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, PLACES,
+    go, walkIn, walkOut, begin, openDreaming, record, PLACES,
+    get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };
   requestAnimationFrame(frame);

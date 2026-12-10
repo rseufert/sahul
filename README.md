@@ -56,6 +56,11 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    today are marked, with whose they are. There is ochre by the fire. At
    night the Milky Way is drawn with its dark lanes. The game imitates no
    Aboriginal art and draws no Ancestral Beings; `SOURCES.md` says why.
+8. **Hands and the record.** Every place the band has lived gets a red hand
+   on the map. On foot, a rock by the camp carries the band's hand stencils,
+   one for each person. "The record" shows the band's numbers season by
+   season and a table of where it has lived. All of this is the game's own
+   device, and its note says so.
 
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, food, fire, trade.

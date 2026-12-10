@@ -71,6 +71,7 @@ export function createMap(canvas, land, state, onPick) {
   let picked = -1;                           // the cell chosen, or -1
   let coast = false;                         // draw today's coast
   let marks = [];                            // marked places, as cells
+  let hands = [];                            // where the band has lived, as cells
   let pulse = 0;
 
   // What is shown: full colour where the band has been, a plain shape where
@@ -175,6 +176,21 @@ export function createMap(canvas, land, state, onPick) {
       const px = sx((picked % W) + 0.5), py = sy(((picked / W) | 0) + 0.5);
       g.beginPath();
       g.arc(px, py, Math.max(6 * u, view.scale * 0.9), 0, Math.PI * 2);
+      g.stroke();
+    }
+
+    // Where the band has lived: a hand in red ochre. From far off, a red dot.
+    const hs = Math.max(2.5 * u, Math.min(11 * u, view.scale * 0.8));
+    for (const p of hands) {
+      const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
+      g.fillStyle = "#b2452c"; g.strokeStyle = "#b2452c";
+      if (hs < 4.5 * u) { g.beginPath(); g.arc(px, py, hs, 0, Math.PI * 2); g.fill(); continue; }
+      g.lineCap = "round"; g.lineWidth = hs * 0.26;
+      g.beginPath(); g.ellipse(px, py + hs * 0.35, hs * 0.5, hs * 0.55, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath();
+      for (const [fx, fy] of [[-0.5, -0.75], [-0.18, -1], [0.16, -1], [0.48, -0.8], [-0.95, 0.05]]) {
+        g.moveTo(px + fx * hs * 0.5, py + hs * 0.2); g.lineTo(px + fx * hs, py + fy * hs);
+      }
       g.stroke();
     }
 
@@ -290,6 +306,7 @@ export function createMap(canvas, land, state, onPick) {
   return {
     view, draw, compose, whole, toBand, goTo, words, zoom,
     set marks(list) { marks = list; },
+    set hands(list) { hands = list; },
     get picked() { return picked; },
     set picked(i) { picked = i; },
     set found(f) {
