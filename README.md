@@ -108,13 +108,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 16. **The field book.** Every note, landmark and card found so far, kept
     with its source, with a count of what is left in each group.
 
-17. **Knowledge held by people.** Everyone in the band has an age, and a
-    person carries the country they have walked since they were ten. The
-    oldest carry three far waters from their youth. When the last person
-    who walked a country dies, the band forgets its water and the map keeps
-    only the shape of the land. The only way to pass country on is to walk
-    it together. The record shows the band by age and what rests on few
-    people. The rule is the game's own and is labelled so.
+17. **Knowledge held by people, and kept in song.** Everyone in the band
+    has an age, and a person carries the country they have walked since
+    they were ten. The oldest carry three far waters from their youth.
+    While someone lives who walked a country, the band knows it exactly.
+    When the last of them dies it is kept in song: the band knows there is
+    water there and in which seasons, but not where, and the map shows a
+    plain shape with a soft wash. Walking it again makes it exact. The
+    record shows the band by age, what rests on few people and what is
+    kept in song. The rule is the game's own and is labelled so. The game
+    makes up no song.
 
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, people's use of fire,

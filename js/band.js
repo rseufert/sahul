@@ -8,10 +8,10 @@
 //
 // The knowledge lives in people. Everyone in the band has an age, and a
 // person carries the country they have walked since they were ten. Country
-// stays known while someone who carries it lives. When the last of them
-// dies, what the band knew of its water is lost, and only the shape of the
-// land is left on the map. The only way to pass country on is to walk it
-// together. This is the game's own device: see SOURCES.md.
+// is known exactly while someone who carries it lives. When the last of
+// them dies it is kept in song: the band still knows that there is water
+// somewhere in that country, and in which seasons, but not where. Walking
+// it again makes it exact. This is the game's own device: see SOURCES.md.
 
 import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share } from "./weather.js";
@@ -105,7 +105,8 @@ export function knownWater(state, land, x, y, season) {
     if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
     const i = ny * W + nx;
     if (land.ocean[i]) continue;
-    if (!(state.known[i] & (1 << season))) { unknown = true; continue; }
+    // Country kept only in song is not known cell by cell.
+    if (!(state.known[i] & (1 << season)) || inSong(state, land, i)) { unknown = true; continue; }
     if (land.water[i] & (1 << season)) return "water";
   }
   return unknown ? "unknown" : "dry";
@@ -219,14 +220,17 @@ export function camp(state, land, target, found, random = Math.random) {
   state.season = nextSeason(state);
   if (state.season === 0) state.year -= 1;
   state.turns += 1;
+  const inSongBefore = state.walked.reduce((n, v) => n + (v === LOST), 0);
   for (const i of path) look(state, land, i % W, (i / W) | 0, SIGHT);
   const moved = path.length > 1;
   state.x = target % W; state.y = (target / W) | 0;
   look(state, land, state.x, state.y, SIGHT + 2);
+  const found2 = inSongBefore - state.walked.reduce((n, v) => n + (v === LOST), 0);
   const season = SEASONS[state.season];
   const km = Math.round((found.cost.get(target) || 0) * CELL_KM / 10) * 10;
   if (moved) told.push("The band walks about " + km + " kilometres and makes camp for the " + season + ".");
   else told.push("The band stays where it is for the " + season + ".");
+  if (found2 > 0) told.push("The band walks country it knew only from song, and finds it as the song has it. It is walked country again.");
   // Age: those whose time has come this season.
   let old = 0;
   for (let k = 0; k < state.folk.length && state.folk.length > 2;) {
@@ -306,7 +310,7 @@ function gone(state, land, told) {
   const dx = lost.x - state.x, dy = lost.y - state.y, km = Math.round(Math.hypot(dx, dy) * CELL_KM / 10) * 10;
   const way = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
   told.push("No one now living has walked the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + way)
-    + ". What the band knew of its water is lost.");
+    + ". It is kept in song now" + (lost.water ? ": the band knows there is water there in " + seasonWords(lost.water) + ", but not where." : "."));
 }
 
 // How many living people carry country last walked at `stamp`.
@@ -316,13 +320,15 @@ function carriers(state, stamp) {
   return n;
 }
 
-// Forget every square that no one living carries: its water in each
-// season goes, and the shape of the land stays. Returns how many cells
-// were lost and where their middle is, or null.
+// Every square that no one living carries is from now on kept in song.
+// Nothing is thrown away: the cells keep what was known, and the square is
+// marked, so that walking it again brings all of it back. Returns how many
+// cells went into song, where their middle is, and whether the song tells
+// of water there, or null.
 export function fade(state, land) {
   if (!state.folk.length) return null;
   const floor = Math.min(state.folk[0] + MIND, state.turns);     // the eldest's tenth year
-  let cells = 0, sx = 0, sy = 0;
+  let cells = 0, sx = 0, sy = 0, water = 0;
   for (let b = 0; b < state.walked.length; b++) {
     const s = state.walked[b];
     if (s <= LOST || s >= floor) continue;
@@ -332,24 +338,77 @@ export function fade(state, land) {
     for (let y = y0; y < Math.min(H, y0 + BLOCK); y++) for (let x = x0; x < Math.min(W, x0 + BLOCK); x++) {
       const i = y * W + x;
       if (land.ocean[i] || land.kind[i] === LAKE || !(state.known[i] & 15)) continue;
-      state.known[i] &= SEEN; had++;
+      had++;
     }
+    water |= sungOf(state, land, b);
     cells += had; sx += (x0 + BLOCK / 2) * had; sy += (y0 + BLOCK / 2) * had;
   }
-  return cells ? { cells, x: sx / cells, y: sy / cells } : null;
+  return cells ? { cells, x: sx / cells, y: sy / cells, water } : null;
+}
+
+// What the song holds of one square: a bit for each season in which the
+// band once saw water somewhere in it.
+export function sungOf(state, land, b) {
+  const x0 = (b % BW) * BLOCK, y0 = ((b / BW) | 0) * BLOCK;
+  let mask = 0;
+  for (let y = y0; y < Math.min(H, y0 + BLOCK); y++) for (let x = x0; x < Math.min(W, x0 + BLOCK); x++) {
+    const i = y * W + x;
+    if (!land.ocean[i] && land.kind[i] !== LAKE) mask |= state.known[i] & land.water[i] & 15;
+  }
+  return mask;
+}
+
+// Is this cell in country that is kept only in song?
+export const inSong = (state, land, i) => !!state.walked && state.walked[blockOf(i)] === LOST && !land.ocean[i] && land.kind[i] !== LAKE;
+
+// The same for every square at once, for drawing: 0 where the square is
+// not in song, else 16 plus the seasons the song tells of water.
+export function songMap(state, land) {
+  const out = new Uint8Array(BW * BH);
+  for (let b = 0; b < out.length; b++) if (state.walked[b] === LOST) out[b] = 16 | sungOf(state, land, b);
+  return out;
+}
+
+// The stretches of country kept only in song: squares that touch are one
+// stretch. Each has its middle, its size in squares and its seasons of water.
+export function songs(state, land) {
+  const done = new Uint8Array(BW * BH), out = [];
+  for (let b = 0; b < done.length; b++) {
+    if (done[b] || state.walked[b] !== LOST) continue;
+    const g = { squares: 0, x: 0, y: 0, water: 0 }, open = [b];
+    done[b] = 1;
+    while (open.length) {
+      const c = open.pop(), cx = c % BW, cy = (c / BW) | 0;
+      g.squares++; g.x += cx * BLOCK + BLOCK / 2; g.y += cy * BLOCK + BLOCK / 2; g.water |= sungOf(state, land, c);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx, ny = cy + dy, n = ny * BW + nx;
+        if (nx < 0 || ny < 0 || nx >= BW || ny >= BH || done[n] || state.walked[n] !== LOST) continue;
+        done[n] = 1; open.push(n);
+      }
+    }
+    g.x = Math.min(W - 1, Math.round(g.x / g.squares)); g.y = Math.min(H - 1, Math.round(g.y / g.squares));
+    out.push(g);
+  }
+  return out.sort((p, q) => q.squares - p.squares).slice(0, 8);
+}
+
+// The seasons of a mask, in words.
+export function seasonWords(mask) {
+  const names = SEASONS.filter((n, k) => mask & (1 << k));
+  return names.length === 4 ? "every season" : names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
 }
 
 // What is carried of a cell: how many living people have walked it and how
-// many years ago it was last walked. `lost` if it was known and is not now.
+// many years ago it was last walked. `sung` if it is kept only in song.
 export function carried(state, i) {
   const s = state.walked[(((i / W) | 0) >> 3) * BW + ((i % W) >> 3)];
-  if (s === LOST) return { n: 0, lost: true };
-  if (s === NEVER) return { n: 0, lost: false };
-  return { n: carriers(state, s), years: Math.round((state.turns - s) / 4), lost: false };
+  if (s === LOST) return { n: 0, sung: true };
+  if (s === NEVER) return { n: 0, sung: false };
+  return { n: carriers(state, s), years: Math.round((state.turns - s) / 4), sung: false };
 }
 
 // One number for each square of the map: how many living people carry it,
-// up to 9, and 255 where it has been lost. For drawing.
+// up to 9, and 255 where it is kept only in song. For drawing.
 export function resting(state) {
   const out = new Uint8Array(BW * BH), seen = new Map();
   for (let b = 0; b < out.length; b++) {

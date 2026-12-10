@@ -2,7 +2,7 @@
 
 import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe, latOf } from "./land.js";
 import { share } from "./weather.js";
-import { SEEN, knownWater, pathTo, nextSeason, carried, resting, blockOf } from "./band.js";
+import { SEEN, knownWater, pathTo, nextSeason, carried, resting, blockOf, songMap, sungOf, seasonWords } from "./band.js";
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -92,22 +92,27 @@ export function createMap(canvas, land, state, onPick) {
     const fresh = new Float32Array(H);
     for (let y = 0; y < H; y++) fresh[y] = share(latOf(y), state.season) - 0.5;
     // How many living people carry each square of country.
-    const rest = resting(state);
+    const rest = resting(state), song = songMap(state, land);
     for (let i = 0; i < N; i++) {
       const o = i * 4, seen = state.known[i] & SEEN;
       let r, gg, b;
-      if (seen) {
+      if (seen && song[blockOf(i)] && !land.ocean[i] && land.kind[i] !== LAKE) {
+        // Kept in song and not walked by anyone living: the plain shape of
+        // the land, a little warmer, with a soft wash over the whole square
+        // where the song tells of water next season. Not where: only that.
+        r = dull[i] * 1.2 + 10; gg = dull[i] * 1.02 + 6; b = dull[i] * 0.84;
+        if (song[blockOf(i)] & next) {
+          const far = Math.hypot((i % W) % 8 - 3.5, ((i / W) | 0) % 8 - 3.5), t = 0.5 * Math.max(0.25, 1 - far / 5.5);
+          r += (120 - r) * t; gg += (214 - gg) * t; b += (240 - b) * t;
+        }
+      } else if (seen) {
         r = full[o]; gg = full[o + 1]; b = full[o + 2];
         if (turf[i]) {
           const t = fresh[(i / W) | 0] * turf[i] / 255 * (land.water[i] & (1 << state.season) ? 1.25 : 1);
           r *= 1 - 0.3 * t; gg *= 1 + 0.07 * t; b *= 1 - 0.16 * Math.abs(t);
         }
-        if (!land.ocean[i] && land.kind[i] !== LAKE) {
-          if (!(state.known[i] & 15)) {
-            // No one living has walked it: the colour drains towards the plain shape.
-            r += (dull[i] * 1.12 - r) * 0.62; gg += (dull[i] - gg) * 0.62; b += (dull[i] * 0.86 - b) * 0.62;
-          } else if (rest[blockOf(i)] === 1) { r += (255 - r) * 0.34; gg += (232 - gg) * 0.34; b += (176 - b) * 0.34; }   // it rests on one person
-        }
+        // Country that rests on one person is drawn lighter.
+        if (!land.ocean[i] && land.kind[i] !== LAKE && rest[blockOf(i)] === 1) { r += (255 - r) * 0.34; gg += (232 - gg) * 0.34; b += (176 - b) * 0.34; }
         if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
           // Bright where the water is a river, a creek or a pan; a faint
           // wash where it is only that the rain is falling.
@@ -301,7 +306,12 @@ export function createMap(canvas, land, state, onPick) {
     s = s.charAt(0).toUpperCase() + s.slice(1) + ".";
     if (land.ocean[i] || land.kind[i] === LAKE) return s;
     const x = i % W, y = (i / W) | 0, season = nextSeason(state);
-    if (!(state.known[i] & 15)) return s + " No one now living has walked this country. What the band knew of its water is lost.";
+    if (carried(state, i).sung) {
+      const mask = sungOf(state, land, blockOf(i));
+      return "Country kept in song. No one now living has walked it. " + (mask ? "The song tells of water somewhere here in " + seasonWords(mask)
+        + ", but not where. Walk it to find the water again." : "The song tells of no water here.")
+        + (found && found.cost.has(i) ? " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking." : " Too far to reach in a season.");
+    }
     const k = knownWater(state, land, x, y, season);
     s += k === "water" ? " The band has seen water here in " + SEASONS[season] + "."
       : k === "dry" ? " The band has seen it dry in " + SEASONS[season] + "."
@@ -313,7 +323,7 @@ export function createMap(canvas, land, state, onPick) {
     if (c.n >= 1 && c.n <= 3 && c.n * 2 < state.folk.length) {
       const ago = c.years < 1 ? "this year" : c.years === 1 ? "about a year ago" : "about " + c.years + " years ago";
       s += (c.n === 1 ? " Only the eldest has walked this country, " : " Only the " + (c.n === 2 ? "two" : "three") + " eldest have walked this country, ")
-        + ago + ". Unless the band walks it again, what is known of its water will die with them.";
+        + ago + ". Unless the band walks it again, it will be kept only in song when they are gone: that there is water here, but not where.";
     }
     return s;
   }

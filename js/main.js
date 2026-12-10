@@ -202,6 +202,25 @@ function record() {
     fb.appendChild(tr);
   }
 
+  // Country kept only in song.
+  const sung = Band.songs(state, land), sb = $("record-song");
+  sb.textContent = "";
+  $("record-song-table").hidden = !sung.length;
+  $("record-song-none").hidden = !!sung.length;
+  for (const g of sung) {
+    const tr = document.createElement("tr");
+    const dx = g.x - state.x, dy = g.y - state.y, km = Math.round(Math.hypot(dx, dy) * Land.CELL_KM / 10) * 10;
+    const way = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
+    cell(km < 40 ? "Close by" : "About " + km + " kilometres to the " + way);
+    cell(g.water ? "Water in " + Band.seasonWords(g.water) : "No water");
+    const show = document.createElement("button");
+    show.type = "button"; show.textContent = "Show";
+    show.addEventListener("click", () => { $("record").close(); map.goTo(g.x, g.y, 7); $("view").textContent = "The band"; });
+    cell("").appendChild(show);
+    sb.appendChild(tr);
+  }
+
   const body = $("record-places");
   body.textContent = "";
   const rows = [...lived.entries()].sort((a, b) => b[1].last - a[1].last).slice(0, 60);
@@ -313,7 +332,7 @@ function begin(fresh) {
     $("tell").textContent = "Your band is camped on the shore of a lake. Choose where it will spend the "
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
-      + "The oldest of the band walked far water when they were young: zoom out to see it. It is known only while they live, unless the band walks it again. "
+      + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
       + "Rings mark places with a record of their own.";
   } else $("tell").textContent = "The band is where you left it.";
 }

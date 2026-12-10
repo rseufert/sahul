@@ -326,7 +326,7 @@ test("the landmarks: on dry land, each its own place, and water where the source
   assert.ok(SITES.find((s) => s.key === "naracoorte").big.includes("wonambi"));
 });
 
-test("knowledge lives in people: far water rests on the eldest, dies with them, and is kept by walking it", () => {
+test("knowledge lives in people: far water rests on the eldest, goes into song when they die, and is made exact by walking it", () => {
   const far = (st) => { const out = []; for (let i = 0; i < st.known.length; i++) if ((st.known[i] & 16) && Math.hypot(i % L.W - st.x, ((i / L.W) | 0) - st.y) > 14) out.push(i); return out; };
   const s = B.newGame(land, () => 0.5), home = s.y * L.W + s.x;
   assert.deepEqual(B.ages(s).slice(0, 3), [62, 55, 48]); assert.equal(B.ages(s).length, 24);
@@ -341,16 +341,36 @@ test("knowledge lives in people: far water rests on the eldest, dies with them, 
   assert.ok(B.carried(s, home).n >= 19);
   // No one dies of age in the first seasons, whatever the luck.
   for (const luck of [() => 0, () => 0.999]) assert.ok(B.newGame(land, luck).folk.every((v, k) => k % 2 === 0 || v >= 8));
-  // The eldest dies: what only they had walked is forgotten, and the shape of the land stays.
+  // The eldest dies: what only they had walked is kept in song. The band
+  // knows there is water in that country and in which seasons, but not where.
+  const wet = mine.find((i) => B.knownWater(s, land, i % L.W, (i / L.W) | 0, 0) === "water");
+  assert.ok(wet >= 0); assert.equal(B.songs(s, land).length, 0);
   s.folk[1] = 1;
   const told = B.camp(s, land, home, B.reach(s, land), () => 0.99).join(" ");
   assert.ok(/The eldest of the band dies, aged about 62\./.test(told), told);
-  assert.ok(/No one now living has walked the country about \d+ kilometres to the /.test(told), told);
+  assert.ok(/No one now living has walked the country about \d+ kilometres to the [a-z-]+\. It is kept in song now: the band knows there is water there in every season, but not where\./.test(told), told);
   assert.equal(s.people, 23); assert.equal(B.ages(s).length, 23); assert.equal(s.last.died, 1);
-  for (const i of mine) { assert.equal(s.known[i] & 15, 0); assert.equal(s.known[i] & 16, 16); assert.ok(B.carried(s, i).lost); }
-  assert.equal(B.knownWater(s, land, mine[0] % L.W, (mine[0] / L.W) | 0, 0), "unknown");
+  for (const i of mine) { assert.ok(B.carried(s, i).sung); assert.ok(B.inSong(s, land, i)); assert.equal(B.knownWater(s, land, i % L.W, (i / L.W) | 0, 0), "unknown"); }
+  assert.equal(B.knownFood(s, land, wet % L.W, (wet / L.W) | 0, 0), null);
+  const sung = B.songs(s, land);
+  assert.equal(sung.length, 1); assert.equal(sung[0].water, 15); assert.equal(B.seasonWords(15), "every season"); assert.equal(B.seasonWords(5), "summer and winter");
   assert.deepEqual(B.few(s).map((f) => f.n), [1, 2]);
   assert.equal(B.census(s).died, 1);
+  // Walking into it makes the whole of it exact again, and the band is told so.
+  const v = B.newGame(land, () => 0.5);
+  v.folk[1] = 1;
+  B.camp(v, land, v.y * L.W + v.x, B.reach(v, land), () => 0.99);
+  assert.equal(B.songs(v, land).length, 1);
+  v.x = wet % L.W - 9; v.y = (wet / L.W) | 0;
+  const near = B.reach(v, land);
+  let goal = -1;
+  for (const i of near.cost.keys()) if (Math.hypot(i % L.W - wet % L.W, ((i / L.W) | 0) - ((wet / L.W) | 0)) < 3) { goal = i; break; }
+  assert.ok(goal >= 0);
+  const back2 = B.camp(v, land, goal, near, () => 0.99).join(" ");
+  assert.ok(/finds it as the song has it/.test(back2), back2);
+  assert.equal(B.songs(v, land).length, 0);
+  assert.equal(B.knownWater(v, land, wet % L.W, (wet / L.W) | 0, 0), "water");
+  assert.ok(B.carried(v, wet).n >= 18);
   // Walked again while the eldest lives, the same country is carried by everyone old enough.
   const t = B.newGame(land, () => 0.5), theirs = far(t).filter((i) => B.carried(t, i).n === 1);
   t.turns = 1;

@@ -619,30 +619,43 @@ of any rock face.
   the game, and nothing says a band counted itself this way. No count of
   people survives from this time; the numbers in the record are the game's.
 
-## Knowledge held by people
+## Knowledge held by people, and kept in song
 
-- **The rule is the game's own.** Nothing read says that a band lost its
-  knowledge of water when a person died, and the game does not claim it.
-  The parts of the rule, all invented for the game (`js/band.js`): the ages
-  of the 24 people at the start, from 1 to 62; that a person carries the
-  country they have walked from the age of ten; that a person dies of age
-  somewhere between about 58 and 72; that hardship is likeliest to take
-  children under five and people over 45; that the land is cut into
-  squares of eight cells, each keeping the season it was last walked; that
-  the three eldest walked three far waters 49, 41 and 36 years before the
-  game begins; and that country is passed on only by walking it together.
-  The three far waters are chosen by the game from its own land model:
-  places with water in every season, 185 to 335 kilometres from the camp,
-  in three directions.
-- **Why the rule is harsher than what is known.** Songlines: "A
-  knowledgeable person is able to navigate across the land by repeating the
-  words of the song", which tell of landmarks, waterholes and other natural
-  features; songlines "are often passed down in families". **Secondary:**
-  "Songline", Wikipedia. <https://en.wikipedia.org/wiki/Songline>
+- **The rule is the game's own.** Nothing read says how a band of this
+  time kept or lost its knowledge of water, and the game does not claim to
+  know. The parts of the rule, all invented for the game (`js/band.js`):
+  the ages of the 24 people at the start, from 1 to 62; that a person
+  carries the country they have walked from the age of ten; that a person
+  dies of age somewhere between about 58 and 72; that hardship is likeliest
+  to take children under five and people over 45; that the land is cut
+  into squares of eight cells, each keeping the season it was last walked;
+  that the three eldest walked three far waters 49, 41 and 36 years before
+  the game begins; that country no living person has walked is "kept in
+  song", so that the band knows there is water somewhere in a square and
+  in which seasons, but not in which cell; and that walking into such a
+  square makes all of it exact again. The three far waters are chosen by
+  the game from its own land model: places with water in every season, 185
+  to 335 kilometres from the camp, in three directions.
+- **What the rule leans on.** Songlines: "A knowledgeable person is able to
+  navigate across the land by repeating the words of the song", which tell
+  of landmarks, waterholes and other natural features; songlines "are
+  often passed down in families". **Secondary:** "Songline", Wikipedia.
+  <https://en.wikipedia.org/wiki/Songline>
   Accounts of the sea coming in, argued to be more than 7,000 years old:
-  Nunn and Reid, under "The Dreaming" above. The game plays no song and
-  tells no story, so in the game walking stands in for both. The About
-  page, the record and the card "What the old carry" each say so.
+  Nunn and Reid, under "The Dreaming" above.
+- **Where the game goes beyond its sources.** No song survives from 45,000
+  years ago, and nothing read says that people of that time kept country
+  in song. The game takes it that they did. That song keeps the fact of
+  water but blurs the place is the game's device, chosen by Rick Seufert
+  on 10 December 2026 as a middle ground: the first version of the rule
+  had the knowledge lost outright, which was harsher than the sources. The
+  sources read say the opposite of a blur, that the words of a song tell
+  where the waterholes are. The About page, the record and the card "What
+  the old carry" each say the rule is the game's own.
+- **What the game does not do.** It makes up no song, gives none any words
+  or tune, plays none, and tells no story of any place. A songline is the
+  path of a creator-being, and the game draws none: the band's dotted
+  tracks on the map are its own walks and are not called songlines.
 - **"The eldest", not "Elder".** An Elder is "someone who has gained
   recognition as a custodian of knowledge and lore", and "may be male or
   female, and of any age". **Secondary:** "Australian Aboriginal elder",
