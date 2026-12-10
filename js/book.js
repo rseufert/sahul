@@ -1,0 +1,175 @@
+// The field book: everything the game has told you, kept with its source.
+//
+// Three kinds of page go in it. Notes looked at on foot. Landmarks the band
+// has come to. And cards: one short piece of what is known, shown after a
+// season when it fits what the band just did. Every page has an entry in
+// SOURCES.md.
+
+import { SITES, GENERAL } from "./sites.js";
+
+export const GROUPS = [
+  ["places", "Places"],
+  ["gone", "Animals now gone"],
+  ["living", "Animals living today"],
+  ["camp", "The camp and its tools"],
+  ["food", "Food"],
+  ["country", "Country, sky and weather"],
+  ["people", "People and time"]
+];
+
+// Where a note belongs, and a word on where to find it.
+const WHERE = {
+  teller: ["camp", "By any fire."], ochre: ["camp", "By any fire."], hands: ["camp", "At a camp the band has lived in."],
+  spears: ["camp", "By any fire."], sky: ["country", "Look up on a clear night."],
+  genyornis: ["gone", "Dry country of the mainland."], diprotodon: ["gone", "Plains and open woodland, away from the far north."],
+  procoptodon: ["gone", "Dry country of the south-east."], thylacine: ["gone", "Anywhere in Sahul, now and then."],
+  thylacoleo: ["gone", "The mainland, seldom."], zygomaturus: ["gone", "The shore of Lake Mungo."],
+  wonambi: ["gone", "Cool, dry country of the south."], quinkana: ["gone", "Fresh water in the north-east."],
+  inlandtaipan: ["living", "The clay plains of the Channel Country."], coastaltaipan: ["living", "Wet country of the north and east coasts."],
+  perentie: ["living", "The arid west and centre."], lacemonitor: ["living", "The eastern forests."],
+  saltie: ["living", "Sea shores and main rivers of the north."], freshie: ["living", "Smaller fresh water of the north."],
+  web: ["living", "Wooded country, near the camp."], shark: ["living", "A sea beach in the south."],
+  grassfire: ["living", "The northern grass country, in the dry months."],
+  kangaroo: ["food", "Most of the mainland."], emu: ["food", "Most of the mainland."],
+  nest: ["food", "The mainland, in winter."], mussels: ["food", "The shallows of fresh water in the east and south."]
+};
+const CROW = { raven: "The east, the south and the centre.", torresian: "The north.", little: "The dry west and centre." };
+
+// The cards. `when` is given what just happened:
+//   { turns, season, lat, lon, rain, foods (a Set), moved, born, died, good,
+//     lean, dry, sea, mainland, camps (how many places lived in), people }
+export const CARDS = [
+  { id: "crossing", group: "people", title: "Across the sea", when: (c) => c.turns >= 1,
+    text: "To reach this land at all, people had to cross the sea. The islands between Asia and Sahul stand in deep-water straits that never dried. It is believed people came by land through New Guinea, or island to island by way of Timor to the north-west. With the sea at its lowest, the strait they faced on that second way was about 90 kilometres wide. The pages the game has read do not say what they crossed in.",
+    src: "History of Indigenous Australians and Wallacea, Wikipedia" },
+  { id: "willandra", group: "country", title: "The chain of lakes", when: (c) => c.turns >= 1 && Math.hypot(c.lon - 143.1, c.lat + 33.7) < 1.6,
+    text: "The lake the game begins on is one of a chain: Mulurulu, Garnpung, Leaghur, Mungo, Arumpo and the Chibnalwood lakes. They were full of deep, fairly fresh water from about 50,000 to 19,000 years ago, fed by Willandra Creek, an old arm of the Lachlan River. The creek stopped running about 14,000 years ago and the lakes have been dry since.",
+    src: "Willandra Lakes Region and Lake Mungo, Wikipedia" },
+  { id: "fish", group: "food", title: "Fish", when: (c) => c.foods.has("fish"),
+    text: "The ear-bones of fish lie in old fireplaces at Lake Mungo. Those that have been dated are about 19,000 years old. One reading is that fish came into the lake with floods and were trapped as it shrank, sluggish for want of air and easy to take, and that people came for them then. How they caught them is not known.",
+    src: "Lake Mungo, Wikipedia" },
+  { id: "nothrower", group: "camp", title: "What the band does not carry", when: (c) => c.turns >= 2,
+    text: "Some things known across this land in later times are not in the game, because their record is too young. The spear-thrower came into use about 5,000 years ago. The oldest boomerang found is about 10,000 years old. The oldest dingo bones are about 3,300. So the band hunts with spears thrown by hand, and without dogs.",
+    src: "Woomera (spear-thrower), Spear-thrower, Boomerang and Dingo, Wikipedia" },
+  { id: "eggs", group: "food", title: "Emu eggs", when: (c) => c.foods.has("eggs"),
+    text: "Emus breed in May and June. The male then sits on the eggs for about eight weeks, hardly eating or drinking, and loses a good deal of his weight. That makes eggs a winter food. Emu eggs were among what people left in the Warratyi shelter in the Flinders Ranges, which was first used about 49,000 years ago.",
+    src: "Emu and Warratyi, Wikipedia" },
+  { id: "mussels", group: "food", title: "Mussels", when: (c) => c.foods.has("mussels"),
+    text: "The floodplain mussel lives in still fresh water across the east and south, and can live more than twenty years. It is food, though the flesh is tough. Freshwater mussels are among what people at Lake Mungo are thought to have eaten, and they made tools of the shells: three shell tools there are 30,000 to 40,000 years old, and a fourth may be older.",
+    src: "Floodplain mussel and Lake Mungo, Wikipedia" },
+  { id: "yabbies", group: "food", title: "Yabbies", when: (c) => c.foods.has("yabbies"),
+    text: "The word yabby comes from yabidj, the name for freshwater crayfish in the Wemba Wemba and Woiwurrung-Taungurung languages. A yabby is 10 to 20 centimetres long and lives in the inland water of the south-east. It is active in the warm months and goes half asleep when the water falls below 16 degrees, which is why the game has none in winter.",
+    src: "Common yabby, Wikipedia" },
+  { id: "game", group: "food", title: "Kangaroo", when: (c) => c.foods.has("game") && c.mainland,
+    text: "At Warratyi, first used about 49,000 years ago, most of the bone people left is yellow-footed rock-wallaby. In Warreen Cave in Tasmania, used from 35,000 years ago, it is mostly Bennett\u2019s wallaby. The red kangaroo of the inland eats green grass above all, so it gathers where rain has fallen. The game puts more game in a place in its wet season for that reason.",
+    src: "Warratyi, Warreen Cave and Red kangaroo, Wikipedia" },
+  { id: "band", group: "people", title: "A band", when: (c) => c.born > 0 || c.turns >= 5,
+    text: "A band is a small group of kin, and the largest are usually put at no more than 30 to 50 people. Families can leave to join other bands, and a band may split up for part of the year and come together again. Power in a band is mostly shared. The best hunters are known for it, but that does not put them in charge. Wikipedia names the Pitjantjatjara and the Aboriginal Tasmanians among its examples.",
+    src: "Band society, Wikipedia" },
+  { id: "roots", group: "food", title: "Murnong", when: (c) => c.foods.has("roots"),
+    text: "Murnong, the yam daisy, grows across the south. Its sweet root is replaced each year. In the south-east, women dug it with a digging stick, carried it in a dillybag, and roasted it in an earth oven, and leaving part of the root in the ground made more plants grow. This is recorded from recent centuries, and nothing the game has read dates it to this season. Cattle, sheep and goats brought it close to dying out.",
+    src: "Microseris walteri, Wikipedia" },
+  { id: "shore", group: "food", title: "The lost shore", when: (c) => c.foods.has("shore"),
+    text: "Whatever people ate along the coast in this season, the proof of it is under the sea. The shore the band stands on lies about 65 metres below today’s, and the heaps of shell that mark old coastal camps elsewhere cannot have lasted here. The page the game read on shell middens gives no date for any in Australia. So the food of the sea shore in the game is a guess.",
+    src: "Midden, Wikipedia; see the land, in SOURCES.md" },
+  { id: "grinding", group: "food", title: "Seed and stone", when: (c) => c.mainland && c.rain < 450 && c.lat < -20 && (c.season === 0 || c.season === 1),
+    text: "In summer and autumn the native millet of the inland sets seed. In later times it was a staple, gathered and ground to flour. But the oldest grinding stones known in this land are about 30,000 years old, at Cuddie Springs, and those at Lake Mungo are 25,000 to 14,000. That is long after this season, so the band does not grind seed in the game.",
+    src: "Panicum decompositum, Australian Aboriginal artefacts and Lake Mungo, Wikipedia" },
+  { id: "tracks", group: "people", title: "The dotted lines", when: (c) => c.camps >= 3,
+    text: "The dotted lines on the map are the band\u2019s own record of its walks from camp to camp. They are not songlines. A songline, or dreaming track, is the path of an Ancestral creator-being across the land or the sky. It is held in song cycles, stories, dance and art, and a single one can cross the lands of several language groups. The game draws none.",
+    src: "Songline, Wikipedia" },
+  { id: "seasons", group: "country", title: "Four seasons are the game’s", when: (c) => c.turns >= 4 && c.season === 0,
+    text: "The game counts four seasons to keep its rules plain. People who know this land count otherwise. The Traditional Owners of Kakadu recognise six: Kudjewk, the monsoon; Bangkerreng, the \u201cknock \u2019em down\u201d storms; Yekke, cooler but still humid; Wurrkeng, the cold weather; Kurrung, hot and dry; and Kunumeleng, the storms before the monsoon. The Yolngu of Arnhem Land and the Noongar of the south-west also count six.",
+    src: "Parks Australia, Kakadu National Park, “Seasons”; Indigenous Australian seasons, Wikipedia" },
+  { id: "cold", group: "country", title: "The cold", when: (c) => c.season === 2 && c.lat < -25,
+    text: "The air is colder than it will be in your time. Emu eggshell from the dry inland shows it was at least 9 degrees cooler there, on average, between 45,000 and 16,000 years ago. The cold is still deepening, and will be at its worst about 21,000 years ago.",
+    src: "Miller, Magee and Jull 1997, Nature 385: 241; Last Glacial Maximum, Wikipedia" },
+  { id: "dryheart", group: "country", title: "The dry heart", when: (c) => !c.good && c.lon > 130 && c.lon < 142 && c.lat < -22 && c.lat > -33,
+    text: "The lowest ground in the land lies out here: the bed of Kati Thanda, as the lake also called Lake Eyre is named in the Arabana language, about 15 metres below the sea. It is mostly in the traditional lands of the Arabana people, with the Dieri to its east and the Kuyani at its southern end. In your time it is most often empty, and filled right up only three times between 1860 and 2025. The inland is already drying in this season. The game\u2019s map shows no water near it at all, so no ring marks it.",
+    src: "Kati Thanda\u2013Lake Eyre, Wikipedia; Cohen and others 2011" },
+  { id: "noone", group: "people", title: "No one yet", when: (c) => c.lat < -40.6,
+    text: "By the dates so far, nobody has lived here yet. People are thought to have first crossed the plain to Tasmania about 40,000 years ago, and the oldest place they are known to have lived on the island, Warreen Cave, is 35,000 years old. The game lets your band come 5,000 years early.",
+    src: "Bass Strait and Warreen Cave, Wikipedia" },
+  { id: "spread", group: "people", title: "One kilometre a year", when: (c) => c.turns >= 7 && c.moved,
+    text: "A study of 2021 worked out that people spread across this land at about one kilometre a year, and took 5,000 to 6,000 years to reach Tasmania. Your band can walk further than that in a single season. The figure is for a whole people filling a continent, generation by generation, and not for one band on the move.",
+    src: "History of Indigenous Australians, Wikipedia" },
+  { id: "bigones", group: "gone", title: "People and the big animals", when: (c) => c.turns >= 6 && c.mainland,
+    text: "Why the big animals died out is not settled. One study had them all gone from the mainland in the same short time about 46,000 years ago, and that was disputed. Another found that 50 of the 88 kinds have no dates at all from after the ice age before the last, and that only 8 to 14 are firmly known to have lived alongside people. Bones of Diprotodon lie in the Warratyi shelter, and the page read says it was probably killed and cooked. In the game a spear will not bring down an animal that size.",
+    src: "Australian megafauna and Warratyi, Wikipedia" },
+  { id: "eggshell", group: "gone", title: "Whose eggs?", when: (c) => c.turns >= 9 && c.mainland && c.rain < 500,
+    text: "Burnt eggshell from more than 200 places has been read as the eggs of Genyornis, cooked on people\u2019s fires, and as a sign that people had a hand in that bird\u2019s end. A later study gives the eggs to a much smaller extinct bird instead, the megapode Progura. The game\u2019s note on Genyornis gives the first reading; this is the second.",
+    src: "Australian megafauna, Wikipedia" },
+  { id: "axe", group: "camp", title: "The axe", when: (c) => c.turns >= 8,
+    text: "Wikipedia calls the Warratyi shelter, first used about 49,000 years ago, the earliest evidence in Australia of stone-axe technology, though it gives no date for the axe itself. At Nauwalabila, a shelter in Kakadu, pieces of axes lie all through the deposit back to 30,000 years ago. The game puts no axe in anyone\u2019s hand, since it shows no one at work.",
+    src: "Warratyi and Nauwalabila I, Wikipedia" },
+  { id: "fire", group: "country", title: "Fire on the land", when: (c) => c.turns >= 10,
+    text: "Fire-stick farming, or cool burning, is the name for the way Aboriginal people regularly burn country with fire. An archaeologist coined the term in 1969. How old the practice is, nobody agrees. Pollen from Lake George has been read as burning 120,000 years ago. A study of charcoal from more than 220 places found no clear rise in fire when people arrived. So the band in the game lights a cooking fire and nothing more.",
+    src: "Fire-stick farming, Wikipedia" },
+  { id: "rising", group: "country", title: "Land the sea will take", when: (c) => c.sea || c.drowned,
+    text: "This is country the sea will cover. About 21,000 years ago the sea will stand lowest of all, some 125 metres under today\u2019s. Then it will rise. The plain to Tasmania and the plain to New Guinea will both go under about 8,000 years ago. The Dreaming, on the map, has more on what people may remember of that.",
+    src: "Last Glacial Maximum, Bass Strait and Cape York Peninsula, Wikipedia" },
+  { id: "after", group: "people", title: "What came of it", when: (c) => c.turns >= 12,
+    text: "Some 45,000 years after this season, when ships came from Britain, the people of this land were about 600 nations and spoke about 250 languages. Wikipedia says that in the 150 years that followed, nine in ten of them died, of brought-in disease and in fighting with the colonists.",
+    src: "History of Indigenous Australians, Wikipedia" }
+];
+
+// The page id of a note in the walk.
+export function noteId(site, note, spot) {
+  if (site && site.notes.includes(note)) return site.key + "/" + note.at;
+  return note.at === "crow" ? "crow/" + spot.living.crow : note.at;
+}
+
+// Every page there is: id, group, title, text, source, and for a page not
+// yet found, a word on where to look.
+export function catalogue() {
+  const out = [];
+  const words = (note, spot) => ["title", "text", "src"].map((k) => (typeof note[k] === "function" ? note[k](spot) : note[k]));
+  for (const site of SITES) for (const note of site.notes) {
+    const gone = note.at === "zygomaturus";
+    const [title, text, src] = words(note, {});
+    out.push({ id: site.key + "/" + note.at, group: gone ? "gone" : "places", title: site.mark || gone ? title : title + ", at " + site.name.replace(/^the lake now called /, ""),
+      text, src, hint: site.mark ? "Come to " + site.name + "." : "On foot at " + site.name + "." });
+  }
+  for (const note of GENERAL) {
+    if (note.at === "crow") {
+      for (const kind of Object.keys(CROW)) {
+        const [title, text, src] = words(note, { living: { crow: kind } });
+        out.push({ id: "crow/" + kind, group: "living", title: kind === "raven" ? title : kind === "little" ? "Little crows" : "Torresian crows", text, src, hint: CROW[kind] });
+      }
+      continue;
+    }
+    const [group, hint] = WHERE[note.at] || ["country", ""];
+    const [title, text, src] = words(note, { hands: { people: 24, seasons: 1, now: true } });
+    out.push({ id: note.at, group, title, text, src, hint });
+  }
+  for (const c of CARDS) out.push({ id: "card/" + c.id, group: c.group, title: c.title, text: c.text, src: c.src, hint: "Told after a season, when it fits." });
+  return out;
+}
+
+// Keep a page. `page` is its own words, for a page whose words depend on
+// when it was read. Returns true if it is new.
+export function keep(state, id, page) {
+  if (!state.book) state.book = {};
+  const fresh = !state.book[id];
+  state.book[id] = page || state.book[id] || 1;
+  return fresh;
+}
+
+// The next card to show after a season: the first that fits and has not
+// been shown. One a season, so they last.
+export function nextCard(state, ctx) {
+  for (const c of CARDS) if (!(state.book && state.book["card/" + c.id]) && c.when(ctx)) return c;
+  return null;
+}
+
+// The book as it stands: each group with its pages, found ones first.
+export function pages(state) {
+  const all = catalogue(), book = state.book || {};
+  return GROUPS.map(([key, name]) => {
+    const list = all.filter((p) => p.group === key).map((p) => {
+      const kept = book[p.id];
+      return Array.isArray(kept) ? Object.assign({}, p, { title: kept[0], text: kept[1], src: kept[2], found: true }) : Object.assign({}, p, { found: !!kept });
+    });
+    return { key, name, found: list.filter((p) => p.found), missing: list.filter((p) => !p.found) };
+  });
+}

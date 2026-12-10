@@ -21,6 +21,12 @@
 
   <section id="panel" aria-label="The band">
     <p id="tell" aria-live="polite"></p>
+    <article id="card" hidden aria-live="polite">
+      <h2 id="card-title"></h2>
+      <p id="card-text"></p>
+      <p id="card-src"></p>
+      <button id="card-shut" type="button" class="small">Kept in the field book. Close</button>
+    </article>
     <p id="place"></p>
     <button id="said" type="button" hidden></button>
     <div class="acts">
@@ -31,14 +37,19 @@
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
       <button id="record-open" type="button">The record</button>
+      <button id="book-open" type="button">Field book</button>
       <button id="dreaming-open" type="button">The Dreaming</button>
       <button id="about-open" type="button">About</button>
     </div>
   </section>
 
   <section id="hud" hidden aria-label="On foot">
-    <p id="walk-where"></p>
-    <p id="walk-help">Click to look around. W, A, S and D to walk. E to look closer. M for the map.</p>
+    <div id="walk-top">
+      <p id="walk-where"></p>
+      <p id="walk-hunt"></p>
+      <p id="walk-help">Click to look around. W, A, S and D to walk, Shift to run, C to creep. E to look closer. F to throw a spear. M for the map.</p>
+    </div>
+    <p id="walk-told" hidden aria-live="polite"></p>
     <p id="walk-prompt" hidden></p>
     <article id="walk-note" hidden>
       <h2 id="walk-note-title"></h2>
@@ -48,6 +59,8 @@
     </article>
     <div class="acts">
       <button id="walk-look" type="button" class="main" hidden>Look</button>
+      <button id="walk-throw" type="button">Throw</button>
+      <button id="walk-creep" type="button" class="small" aria-pressed="false">Creep</button>
       <button id="walk-sound" type="button" class="small">Sound is on</button>
       <button id="walk-out" type="button">Back to the map</button>
     </div>
@@ -62,6 +75,8 @@
     <p>Nobody knows what languages were spoken by this lake 45,000 years ago. Most languages of the mainland today, about 300 of 400, belong to one family, Pama-Nyungan, and linguists think it spread out from the north-east only within the last several thousand years. A 2016 study of the genomes of 83 Aboriginal Australians found that they descend from one founding population, which had settled into its regions between about 10,000 and 32,000 years ago. It found only limited gene flow out of the north-east since then, and its authors say that fits the spread of those languages. So the words are much younger than the people&rsquo;s ties to their regions. That is one more reason the game gives nobody a name or a word.</p>
     <p>The climate then was not today&rsquo;s, and it was changing. Emu eggshell from the dry interior shows the air there was at least 9 degrees Celsius cooler, on average, between 45,000 and 16,000 years ago than it has been since. The great inland lakes were going: one made of the lakes now called Frome, Blanche, Callabonna and Gregory last joined Lake Eyre between 50,000 and 47,000 years ago, and then fell. The big animals were going too. In a seabed core off the south-west, a dung fungus that marks many large plant-eaters falls away between 45,000 and 43,100 years ago. In a core off the Murray-Darling, the plant cover changes sharply by 43,000 years ago, with more burning. The authors of the first study blame people and not climate. The cause is still argued. The game begins inside this change and does not yet show it: its rain follows today&rsquo;s pattern, its air is no colder, and its animals do not thin out.</p>
     <p>The heights of the land are measured. The rain, the rivers and the look of the ground on foot are the game&rsquo;s own rough model. Of the animals, the ones now gone are placed by where and when their bones are dated. The crocodiles, snakes, lizards, crows, spiders and the shark are today&rsquo;s animals in today&rsquo;s ranges, since nothing read for the game dates most of them, and each one&rsquo;s note says so. The game tells no Dreaming stories, and says nothing about people, law or story that does not come from a public source. The Dreaming, on the map, says what it does draw on. The sources are listed in <a href="SOURCES.md">SOURCES.md</a>.</p>
+    <p>Water lets the band stay, and food decides how it fares. Each place has its foods by season: fish and mussels in lasting water, yabbies in the warm months, emu eggs in winter, game where rain has brought green feed, roots in the wetter south. Each of those has a source for where and when it is found. How much each is worth, and the way a long stay wears a place out, are the game&rsquo;s own rules. On foot you can hunt kangaroo and emu with a wooden spear thrown by hand, and gather mussels and eggs; what you bring in helps in the season after. The spear-thrower, the boomerang and the dog are all thousands of years in the future, so none is here. How far a spear carries, and how close an animal lets you come, are the game&rsquo;s guesses.</p>
+    <p>Rings on the map are landmarks: places with a dated record of their own, or a piece of the old geography. Camp near one and the game tells you what was found there and who says so. After other seasons it tells you one short thing that is known and fits what the band has just done. All of it is kept in the field book, with its source.</p>
     <h3>If you want to give</h3>
     <p>Two registered Australian charities work with Aboriginal and Torres Strait Islander communities today. <a href="https://www.countryneedspeople.org.au/" target="_blank" rel="noopener noreferrer">Country Needs People</a> backs Indigenous rangers and Indigenous Protected Areas, and says it is led by a majority Indigenous board. The <a href="https://www.ilf.org.au/" target="_blank" rel="noopener noreferrer">Indigenous Literacy Foundation</a> sends books to remote communities and helps them publish their own stories in their own languages. This game has no tie to either, and takes nothing from a gift.</p>
     <form method="dialog"><button type="submit" class="main">Close</button> <button type="button" id="again">Begin again</button></form>
@@ -70,14 +85,22 @@
   <dialog id="record">
     <h2>The band&rsquo;s record</h2>
     <p id="record-sum"></p>
-    <canvas id="record-chart" width="560" height="150" aria-label="The number of people in the band, season by season. Red dots are dry seasons."></canvas>
-    <p class="key">The line is the number of people, season by season. A red dot is a dry season.</p>
+    <canvas id="record-chart" width="560" height="150" aria-label="The number of people in the band, season by season. Red dots are dry seasons and pale dots are lean ones."></canvas>
+    <p class="key">The line is the number of people, season by season. A red dot is a season without water. A pale dot is a season with water but little to eat.</p>
     <h3>Where the band has lived</h3>
     <table>
       <thead><tr><th>Place</th><th>Seasons</th><th>Last lived there</th><th>People then</th><th></th></tr></thead>
       <tbody id="record-places"></tbody>
     </table>
     <p class="key">Each of these places has a red hand on the map, and a faint dotted line joins one camp to the next. On foot, the band&rsquo;s hands are on a rock by the camp: one hand for each person. The record and the hands are the game&rsquo;s own. No count of people survives from this time.</p>
+    <form method="dialog"><button type="submit" class="main">Close</button></form>
+  </dialog>
+
+  <dialog id="book">
+    <h2>The field book</h2>
+    <p id="book-sum"></p>
+    <p class="key">Everything the game has told you is kept here with its source. Notes come from looking closer on foot. Landmarks come from camping near a ring on the map. Cards come after a season, when one fits what the band has just done.</p>
+    <div id="book-pages" class="told"></div>
     <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>
 

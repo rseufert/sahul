@@ -1,7 +1,7 @@
 // Places the walk knows something about. Every line a note says has an
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
-import { lonOf, latOf } from "./land.js";
+import { W, latOf, lonOf, xOf, yOf } from "./land.js";
 
 export const SITES = [
   {
@@ -46,6 +46,71 @@ export const SITES = [
     ]
   }
 ];
+
+// Landmarks: real places with a dated record, or a piece of the old
+// geography. Coming to one is told on the map, and on foot its note is by
+// the fire. Each is placed by the coordinates its source gives. `when` says
+// where its record stands against the game's season: "before" (people were
+// there already), "after" (the record is later), or "land".
+const mark = (key, name, lon, lat, km, when, text, src, more) => Object.assign({
+  key, name, title: "Near " + name, lon, lat, km, mark: true, when,
+  notes: [{ at: "fire", title: name.charAt(0).toUpperCase() + name.slice(1), text, src }]
+}, more || {});
+
+export const LANDMARKS = [
+  mark("warratyi", "the rock shelter now called Warratyi", 138.959, -30.592, 25, "before",
+    "A rock shelter in a gorge of the northern Flinders Ranges, on the ancestral lands of the Adnyamathanha people. People first used it about 49,000 years ago, and it is the oldest place people are known to have lived in the inland. In its floor were stone tools, ochre, bone needles that include the oldest bone tool found in Australia, emu eggs, bones of Diprotodon, remains of Genyornis, and shreds of plant fibre that may be from nets. Most of the bone is rock-wallaby. It was found in 2011 by Clifford Coulthard, an Adnyamathanha elder, and the archaeologist Giles Hamm, who came on a spring with rock art around it. The game’s rain would leave this place dry, so the game puts that spring here.",
+    "Warratyi, Wikipedia", { big: ["diprotodon", "genyornis"], well: true }),
+  mark("devilslair", "the cave now called Devil’s Lair", 115.107, -34.068, 25, "before",
+    "A limestone cave in the far south-west, five kilometres from today’s coast. One dating puts people here as early as 48,000 years ago; the same page also gives a start of 31,000. Its floor held hearths, stone tools and bone points, and far later, beads ground from the leg bones of kangaroos or their kin between 19,000 and 12,700 years ago. It is named for the bones of Tasmanian devils found in it. The page read names no Traditional Owners, and the game adds none.",
+    "Devil’s Lair, Wikipedia"),
+  mark("karnatukul", "Karnatukul, in the Little Sandy Desert", 121.87, -25.27, 60, "before",
+    "Karnatukul is a rock shelter with rock art in the Carnarvon Range, Katjarra. The Martu people are recognised as the traditional owners today. A study of 2018 dated its first use to about 47,800 years ago, and it is the oldest place of unbroken use known in the Western Desert. Wattle was gathered here all through that time, for firewood, food, medicine and tools. Martu people used to gather at Katjarra when other water had dried up, so the game puts water here, which its own rain would not. The game marks the desert and not the shelter, since the page read gives no place for the shelter itself.",
+    "Little Sandy Desert, Wikipedia", { well: true }),
+  mark("naracoorte", "the caves at Naracoorte", 140.798, -37.036, 25, "land",
+    "Limestone caves that worked as traps: animals fell into the open ones, and silt up to twenty metres deep in places kept their bones. One cave holds the largest deposit of Pleistocene animal bones known in Australia, and a skeleton of Thylacoleo stands in it. The great snake Wonambi was first described from bones found at Naracoorte, and bones of the lace monitor are known from these caves too. The part of the page read names no Traditional Owners, and the game adds none.",
+    "Naracoorte Caves National Park, Wonambi and Lace monitor, Wikipedia", { big: ["thylacoleo", "wonambi"] }),
+  mark("cuddie", "the claypan now called Cuddie Springs", 147.467, -30.783, 25, "after",
+    "A claypan on the floor of an old lake that fills only now and then. It is not a spring. Bones of Diprotodon, Genyornis and other big animals came out of a well sunk here in 1876. Later digs found such bones in the same layers as flaked stone and grinding stones, dated to between 28,000 and 33,000 years ago, long after this season. Whether the tools and the bones belong together is hard fought: water or digging may have mixed them, and the dates do not get older with depth.",
+    "Cuddie Springs, Wikipedia", { big: ["diprotodon", "genyornis"] }),
+  mark("weereewa", "Weereewa, the lake also called Lake George", 149.417, -35.167, 25, "land",
+    "The lake is Weereewa or Ngungara in the Ngunnawal language. Its shore lies mainly in the traditional lands of the Gundungarra people, with Ngunnawal lands at its south-west, Ngarigo lands probably reaching its southern shore, and Walbanga lands not far to the east. No river runs out of it. Full, it is 1.5 to 4.5 metres deep, and in many years much less. Pollen in its mud has been read as a sign of people burning the country 120,000 years ago, far earlier than any accepted date for people here, and that reading is disputed.",
+    "Lake George (New South Wales) and Fire-stick farming, Wikipedia"),
+  mark("brewarrina", "the rock bar at Brewarrina", 146.853, -29.958, 25, "after",
+    "On this rock bar of the Barwon River stand rings of stone wall in the bed of the river, with pens to hold fish. They are called Baiame’s Ngunnhu, and their traditional custodians are the Ngemba Wayilwan people. Nobody has been able to say when they were first built, and it has been suggested they may be the oldest thing people have built anywhere. The game does not know whether they stood here in this season, and draws nothing.",
+    "Brewarrina Aboriginal Fish Traps, Wikipedia"),
+  mark("huon", "the Huon Peninsula", 147.5, -6.417, 60, "after",
+    "A peninsula on the north coast of New Guinea where the land is lifted about three metres at a time, it is thought by earthquakes, leaving old reefs as steps up the hills. The reefs are 33,000 to 52,000 years old. Stone tools about 40,000 years old have been found on top of the steps. The page read names the Yabob and Morwap among the communities whose home this is.",
+    "Huon Peninsula, Wikipedia"),
+  mark("warreen", "the cave now called Warreen", 145.913, -42.518, 30, "after",
+    "A cave in the upper Maxwell River valley. It is the oldest place people are known to have lived in Tasmania, at 35,000 years ago, ten thousand years after this season. A small pit in its floor gave nearly 10,000 pieces of stone, almost all milky quartz, and about 30,000 pieces of bone, mostly Bennett’s wallaby. The page read says its name means wombat in the local Tasmanian language.",
+    "Warreen Cave, Wikipedia"),
+  mark("keilor", "the river terraces at Keilor", 144.838, -37.704, 20, "after",
+    "Where Dry Creek meets the Maribyrnong River, three terraces have been made out in the river’s banks. A fireplace dug out here in 1971 gave charcoal about 31,000 years old, some 14,000 years after this season. The page read gives the place a name, Murrup Tamboore, and names no Traditional Owners in its body. The game adds none.",
+    "Keilor archaeological site, Wikipedia"),
+  mark("carpentaria", "the plain that is now the Gulf of Carpentaria", 139.5, -14, 130, "land",
+    "This flat country is the floor of what is now the Gulf of Carpentaria. When the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times. The page read gives the lake no dates and no size, so the game’s map does not draw it.",
+    "Cape York Peninsula, Wikipedia"),
+  mark("bassian", "the plain between the mainland and Tasmania", 148, -40, 70, "land",
+    "This is the Bassian Plain, dry land that joins Tasmania to the mainland while the sea is low. People are thought to have reached Tasmania across it about 40,000 years ago. At the height of the cold, about 18,000 years ago, a large shallow lake lay in its middle. The sea covered the plain about 8,000 years ago and made Bass Strait.",
+    "Bass Strait, Wikipedia"),
+  mark("arafura", "the plain between Australia and New Guinea", 139, -10.3, 110, "land",
+    "While the sea is low, the floors of the Arafura Sea, the Gulf of Carpentaria and Torres Strait make one wide, flat bridge of land between Australia and New Guinea. Most of the Arafura Sea is only 50 to 80 metres deep today. Torres Strait was last flooded about 8,000 years ago.",
+    "Arafura Sea and Cape York Peninsula, Wikipedia")
+];
+SITES.push(...LANDMARKS);
+
+// Two landmarks stand in country the game's rain leaves dry, and their
+// sources say there was water: a spring at Warratyi, and Katjarra, where
+// people gathered when other water was gone. Give each its water.
+export function wells(land) {
+  for (const s of LANDMARKS) {
+    if (!s.well) continue;
+    const x = xOf(s.lon), y = yOf(s.lat);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) land.water[(y + dy) * W + x + dx] |= 15;
+  }
+  return land;
+}
 
 // Things to look at wherever they turn up, not only at a named place.
 export const GENERAL = [
@@ -128,6 +193,24 @@ GENERAL.push(
   { at: "grassfire", title: "Kites at the fire",
     text: "A grass fire, and kites working its edge. Black kites and whistling kites gather at smoke and take what runs from the flames. In the north, Aboriginal people and firefighters also report that kites and brown falcons pick up burning sticks and drop them on unburnt grass to flush more prey. A paper of 2017 gathered these accounts. The evidence is what people have seen and told, and no one has yet filmed it. The game shows it as it is reported. It does not say who or what lit this fire, and nothing dates the habit to this season.",
     src: "Bonta and others 2017, Journal of Ethnobiology 37: 700, as reported on Wikipedia: Black kite, Whistling kite, Brown falcon" }
+);
+
+GENERAL.push(
+  { at: "spears", title: "Spears",
+    text: "Wood rots, and no spear of this age has been found in this land. Wooden spears from elsewhere in the world are at least 400,000 years old, so the game gives the band plain wooden spears, thrown by hand. The spear-thrower came into use in Australia only about 5,000 years ago. The oldest boomerang found, in a swamp in South Australia, is about 10,000 years old. Neither is here, and there are no dogs. How far a thrown spear carries is the game’s guess.",
+    src: "Spear-thrower, Woomera (spear-thrower), Boomerang, Australian Aboriginal artefacts and Dingo, Wikipedia" },
+  { at: "kangaroo", title: "Kangaroos",
+    text: "The red kangaroo of the open inland: a grown male is 1.3 to 1.6 metres in the body and 55 to 90 kilograms, a female 18 to 40. It eats mostly green grass, so it goes where rain has fallen. In the Warratyi shelter, first used about 49,000 years ago, most of the bone is rock-wallaby. The ones here are drawn as no one kind.",
+    src: "Red kangaroo and Warratyi, Wikipedia" },
+  { at: "emu", title: "Emus",
+    text: "Up to 1.9 metres tall and 18 to 60 kilograms, and able to sprint at 48 kilometres an hour. Emus breed in May and June, and the male sits on the eggs for about eight weeks, hardly eating or drinking. Emus are among what people are thought to have eaten at Lake Mungo, and emu eggs were found in the Warratyi shelter.",
+    src: "Emu, Lake Mungo and Warratyi, Wikipedia" },
+  { at: "nest", title: "An emu’s nest",
+    text: "Eggs on the ground, in the cold of the year. Emus breed in May and June and the eggs hatch after about eight weeks, so winter is the season for them. Emu eggs were among the things found in the Warratyi shelter, first used about 49,000 years ago. How people found and took them is not recorded, and here you simply pick some up.",
+    src: "Emu and Warratyi, Wikipedia" },
+  { at: "mussels", title: "Mussels",
+    text: "Freshwater mussels in the shallows. The floodplain mussel lives in still water across the east and south, and can live more than twenty years. It is food, though the flesh is tough. Freshwater mussels are among what people are thought to have eaten at Lake Mungo, and tools made of shell there are 30,000 to 40,000 years old. Here you gather some by hand.",
+    src: "Floodplain mussel and Lake Mungo, Wikipedia" }
 );
 
 // Is this Sahul? The map's north-west corner holds other islands, across

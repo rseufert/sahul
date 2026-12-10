@@ -6,6 +6,8 @@ import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, beastsAt, plantsAt, livingAt } from "./sites.js";
+import { foodAt } from "./band.js";
+import { noteId } from "./book.js";
 import { weatherAt, moonAt } from "./weather.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
@@ -140,11 +142,21 @@ function read(land, state, site, record) {
   spot.living = livingAt(spot.rain, spot.lat, spot.lon, spot.seed, { wet: spot.wet, sea: spot.sea, big: spot.big,
     high: land.heights[i] - land.sea, season, raining: spot.weather.kind === "rain" });
   // At a place with a record of its own, the animals that are gone are only the ones that record names.
-  if (site) spot.living.beasts = spot.living.beasts.filter((kind) => kind !== "wonambi" && kind !== "quinkana");
+  if (site) {
+    const named = site.big || [];
+    spot.living.beasts = spot.living.beasts.filter((kind) => (kind !== "wonambi" && kind !== "quinkana") || named.includes(kind));
+    if (named.includes("wonambi") && !spot.living.beasts.includes("wonambi")) spot.living.beasts.push("wonambi");
+  }
+  spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
   return spot;
 }
 
-export function createWalk(canvas, hud, sound) {
+// What a spear can bring down, and the big animals it will not.
+const GAME = { kangaroo: "a kangaroo", emu: "an emu" };
+const TOO_BIG = new Set(["diprotodon", "zygomaturus", "genyornis", "procoptodon", "thylacoleo"]);
+const THROW = 19;                 // metres a second: the game's guess, see SOURCES.md
+
+export function createWalk(canvas, hud, sound, on) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "low-power" });
   renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true;
@@ -169,7 +181,7 @@ export function createWalk(canvas, hud, sound) {
   camera.rotation.order = "YXZ";
 
   let scene = null, world = null, active = false;
-  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0 };
+  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0, pace: 0, creep: false };
   const keys = new Set();
   const stick = { x: 0, y: 0 };
   let open = null;                  // the note being read
@@ -603,14 +615,39 @@ export function createWalk(canvas, hud, sound) {
       slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
       lit.push([slab.material, 0.55]);
     }
+    // The band's spears, stood by the fire.
+    const rack = new THREE.Sprite(card("spears", Art.spears));
+    rack.center.set(0.5, 0); rack.scale.set(0.95, 2.2, 1);
+    rack.position.set(-3.2, ground(-3.2, -3.4) - 0.05, -3.4); sc.add(rack); shadowOf(rack);
+    lit.push([rack.material, 0.8]);
+    // Mussels at the edge of fresh water, and in winter an emu's nest out on dry ground.
+    let mussels = null, nest = null;
+    if (edge && !spot.sea && spot.foods.has("mussels")) {
+      for (let t = 0; t < 60 && !mussels; t++) {
+        const x = edge[0] + (rand() - 0.5) * 30, z = edge[1] + (rand() - 0.5) * 30, h = ground(x, z);
+        if (h > 0.03 && h < 0.22) mussels = [x, z];
+      }
+      if (mussels) flat("mussels", Art.mussels, mussels[0], mussels[1], 2.6);
+    }
+    if (south && spot.foods.has("eggs")) {
+      for (let t = 0; t < 40 && !nest; t++) {
+        const a = rand() * 6.283, d = 55 + rand() * 70, x = Math.cos(a) * d, z = Math.sin(a) * d;
+        if (ground(x, z) > 0.9) nest = [x, z];
+      }
+      if (nest) {
+        const n = new THREE.Sprite(card("nest", Art.nest));
+        n.center.set(0.5, 0); n.scale.set(1.5, 0.75, 1); n.position.set(nest[0], ground(nest[0], nest[1]) - 0.05, nest[1]); sc.add(n);
+      }
+    }
     const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
     if (site && (site.big || []).includes("zygomaturus")) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
     if (told.some((note) => note.at === "shells")) flat("shells", Art.shells, 5, 3, 2.4);
     for (const note of told) {
-      const made = Object.assign({ seen: false }, note);
+      const made = Object.assign({ seen: false, from: note }, note);
       if (note.at === "hands" && !spot.hands) continue;
+      if ((note.at === "mussels" && !mussels) || (note.at === "nest" && !nest)) continue;
       if ((note.at === "crow" && !crows) || (note.at === "web" && !web) || (note.at === "shark" && !shark) || (note.at === "grassfire" && !blaze)) continue;
       for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
       if (note.at === "fire") made.where = () => [0, 0, 7];
@@ -618,6 +655,9 @@ export function createWalk(canvas, hud, sound) {
       else if (note.at === "shells") made.where = () => [5, 3, 3.5];
       else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
       else if (note.at === "hands") made.where = () => [-7.5, 6, 5.5];
+      else if (note.at === "spears") made.where = () => [-3.2, -3.4, 2.4];
+      else if (note.at === "mussels") { made.where = () => [mussels[0], mussels[1], 4]; made.gather = "mussels"; }
+      else if (note.at === "nest") { made.where = () => [nest[0], nest[1], 4]; made.gather = "emu eggs"; }
       else if (note.at === "crow") made.where = () => [crows.birds[0].position.x, crows.birds[0].position.z, 26];
       else if (note.at === "web") made.where = () => [web[0], web[1], 6];
       else if (note.at === "shark") made.where = () => [shark.sprite.visible ? shark.sprite.position.x : 9999, shark.sprite.position.z, 120];
@@ -635,6 +675,7 @@ export function createWalk(canvas, hud, sound) {
 
     return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze,
+      hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
       time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
   }
 
@@ -783,11 +824,18 @@ export function createWalk(canvas, hud, sound) {
 
   function animals(w, dt) {
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+    // How close an animal lets you come: nearer if you creep or stand still,
+    // nearer again if the wind blows from it to you. The game's own rule.
+    const blow = clamp(w.weather.wind * 1.5, 0, 1), wx = Math.cos(w.weather.toward), wz = Math.sin(w.weather.toward);
+    const quiet = me.pace < 0.05 ? 0.4 : me.pace < 0.6 ? 0.5 : me.pace > 1.5 ? 1.5 : 1;
     for (const b of w.beasts) {
+      if (b.dead) continue;
       const away = Math.hypot(b.x - me.x, b.z - me.z);
       b.t -= dt;
       const thirsty = w.dusk && !!b.drink, goal = thirsty ? b.drink : b.home;
-      if (b.shy && away < b.shy) {
+      const scent = away > 0.5 ? ((b.x - me.x) * wx + (b.z - me.z) * wz) / away : 0;
+      if (b.shy && (b.spooked || away < b.shy * quiet * (1 + 0.4 * scent * blow))) {
+        b.spooked = false;
         const fresh = b.speed !== b.run;
         b.heading = Math.atan2(b.z - me.z, b.x - me.x) + (Math.sin(b.x) * 0.4); b.speed = b.run; b.t = 2.5;
         if (b.swims) {                     // a crocodile goes to the water, wherever you stand
@@ -824,6 +872,88 @@ export function createWalk(canvas, hud, sound) {
       b.sprite.material = b.mats[side][frame];
       const lift = b.hop && b.speed ? Math.abs(Math.sin(b.f * 1.57)) * b.hop * (b.speed >= b.run ? 1.6 : 0.6) : 0;
       b.sprite.position.set(b.x, Math.max(w.ground(b.x, b.z), -b.sink) + lift, b.z);
+    }
+  }
+
+  // Say one short thing in the middle of the view for a few seconds.
+  function say(w, words) { w.hunt.said = words; w.hunt.until = w.clock + 4.5; }
+
+  function tally(w) {
+    if (!hud.hunt) return;
+    const h = w.hunt, n = h.spears;
+    hud.hunt.textContent = (n === 1 ? "One spear" : n ? n + " spears" : "No spear") + " in hand."
+      + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "");
+  }
+
+  // Throw a spear the way you are looking, a little above the line of sight.
+  function cast() {
+    const w = world;
+    if (!active || !w || open) return;
+    if (w.hunt.spears < 1) { say(w, "No spear in hand. Walk to one and pick it up."); return; }
+    const a = me.pitch + 0.19, cp = Math.cos(a);      // thrown a little high, so the dot is true at a dozen metres
+    const dir = new THREE.Vector3(-Math.sin(me.yaw) * cp, Math.sin(a), -Math.cos(me.yaw) * cp);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.026, 2.3, 5), new THREE.MeshBasicMaterial({ color: 0x6b4a2b }));
+    w.tinted.push(mesh.material);
+    const p = camera.position.clone().addScaledVector(dir, 0.9); p.y -= 0.2;
+    w.scene.add(mesh);
+    w.hunt.shots.push({ mesh, p, v: dir.multiplyScalar(THROW), flying: true, kill: null });
+    w.hunt.spears -= 1; tally(w);
+  }
+
+  const UP = new THREE.Vector3(0, 1, 0);
+  function spearsFly(w, dt) {
+    const h = w.hunt;
+    for (let k = h.shots.length - 1; k >= 0; k--) {
+      const s = h.shots[k];
+      if (s.flying) {
+        s.v.y -= 9.8 * dt; s.p.addScaledVector(s.v, dt);
+        const floor = w.ground(s.p.x, s.p.z);
+        for (const b of w.beasts) {
+          if (b.dead || !(GAME[b.kind] || TOO_BIG.has(b.kind))) continue;
+          const base = w.ground(b.x, b.z), wide = Math.max(0.5, b.sprite.scale.x * 0.4);
+          if (Math.hypot(b.x - s.p.x, b.z - s.p.z) > wide || s.p.y < base + 0.1 || s.p.y > base + b.sprite.scale.y * 0.95) continue;
+          if (GAME[b.kind]) {                    // it is down where it stood
+            b.dead = true; b.speed = 0; s.kill = b; s.flying = false;
+            const m = b.sprite.material.clone(); m.rotation = Math.PI / 2; w.tinted.push(m);
+            b.sprite.material = m; b.sprite.position.y = base + b.sprite.scale.x * 0.3;
+            s.p.set(b.x, base + 1.1, b.z); s.v.set(0.25, -1, 0.1);
+            say(w, "The spear strikes, and " + GAME[b.kind].replace(/^an? /, "the ") + " is down. Walk to it.");
+          } else {                               // too big for one spear
+            s.v.set(-s.v.x * 0.12, 1.5, -s.v.z * 0.12);
+            say(w, "The spear glances off. An animal this size will not fall to one spear.");
+          }
+          for (const o of w.beasts) if (!o.dead && o.shy && Math.hypot(o.x - b.x, o.z - b.z) < 60) o.spooked = true;
+          if (sound) sound.thump(Math.hypot(b.x - me.x, b.z - me.z));
+          break;
+        }
+        if (s.flying && s.p.y <= floor) {
+          s.flying = false; s.p.y = floor + 0.55;
+          for (const o of w.beasts) if (!o.dead && o.shy && Math.hypot(o.x - s.p.x, o.z - s.p.z) < 14) o.spooked = true;
+          if (floor < -1.1) {                    // out of reach, in deep water
+            w.scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); h.shots.splice(k, 1);
+            say(w, "The spear is lost in deep water."); tally(w);
+            continue;
+          }
+        }
+        s.mesh.position.copy(s.p);
+        if (s.v.lengthSq() > 0.0001) s.mesh.quaternion.setFromUnitVectors(UP, s.v.clone().normalize());
+      } else if (Math.hypot(s.p.x - me.x, s.p.z - me.z) < 2.4) {      // walk up to it and it is in your hand again
+        w.scene.remove(s.mesh); s.mesh.geometry.dispose(); s.mesh.material.dispose(); h.shots.splice(k, 1);
+        h.spears += 1;
+        if (s.kill) {
+          s.kill.sprite.visible = false;
+          const c = w.casters.find((q) => q.sprite === s.kill.sprite); if (c) c.mesh.visible = false;
+          h.taken.push(GAME[s.kill.kind]);
+          if (on) on.take(1);
+          say(w, "You take up the spear and carry " + GAME[s.kill.kind].replace(/^an? /, "the ") + " back for the camp.");
+        } else say(w, "You pick up the spear.");
+        tally(w);
+      }
+    }
+    if (hud.told) {
+      const show = w.clock < h.until && !open;
+      hud.told.hidden = !show;
+      if (show) hud.told.textContent = h.said;
     }
   }
 
@@ -934,7 +1064,9 @@ export function createWalk(canvas, hud, sound) {
     const len = Math.hypot(fwd, side);
     if (len > 1) { fwd /= len; side /= len; }
     if (len > 0.01 && !open) {
-      const speed = keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6;
+      const creep = me.creep || keys.has("KeyC") || keys.has("ControlLeft");
+      const speed = creep ? 1.8 : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6;
+      me.pace = speed * Math.min(1, len) / 4.6;
       const sin = Math.sin(me.yaw), cos = Math.cos(me.yaw);
       const vx = (-sin * fwd + cos * side) * speed * dt, vz = (-cos * fwd - sin * side) * speed * dt;
       const ok = (x, z) => w.ground(x, z) > -1.15 && Math.abs(x) < HALF - 25 && Math.abs(z) < HALF - 25;
@@ -942,7 +1074,7 @@ export function createWalk(canvas, hud, sound) {
       else if (ok(me.x + vx, me.z)) me.x += vx;
       else if (ok(me.x, me.z + vz)) me.z += vz;
       me.bob += dt * speed * 1.5;
-    }
+    } else me.pace = 0;
     camera.position.set(me.x, w.ground(me.x, me.z) + EYE + Math.sin(me.bob) * 0.035, me.z);
     camera.rotation.set(me.pitch, me.yaw, 0);
 
@@ -989,6 +1121,7 @@ export function createWalk(canvas, hud, sound) {
       at.needsUpdate = true;
     }
     animals(w, dt);
+    spearsFly(w, dt);
     birds(w, dt);
     sky(w);
     if (sound) hear(w, dt);
@@ -1008,8 +1141,18 @@ export function createWalk(canvas, hud, sound) {
     const note = world && world.near;
     if (!note) return;
     open = note; note.seen = true;
+    let more = "";
+    if (note.gather && !note.gathered) {
+      note.gathered = true; world.hunt.taken.push(note.gather);
+      if (on) on.take(1);
+      more = " You gather some for the camp."; tally(world);
+    }
+    if (on && note.from) {
+      const own = note.at !== "crow" && ["title", "text", "src"].some((k) => typeof note.from[k] === "function");
+      on.seen(noteId(world.spot.site, note.from, world.spot), own ? [note.title, note.text, note.src] : null);
+    }
     hud.noteTitle.textContent = note.title;
-    hud.noteText.textContent = note.text;
+    hud.noteText.textContent = note.text + more;
     hud.noteSrc.textContent = "Source: " + note.src + ".";
     hud.note.hidden = false;
     count();
@@ -1035,11 +1178,12 @@ export function createWalk(canvas, hud, sound) {
     me.yaw = Math.atan2(-face[0], -face[1]);
     active = true; open = null; hud.note.hidden = true;
     if (sound) sound.play();
-    resize(); count(); step(0);
+    resize(); count(); tally(world); step(0);
   }
 
   function leave() {
-    active = false; keys.clear(); stick.x = stick.y = 0;
+    active = false; keys.clear(); stick.x = stick.y = 0; me.pace = 0;
+    if (hud.told) hud.told.hidden = true;
     if (sound) sound.hush();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
     if (!scene) return;
@@ -1055,6 +1199,7 @@ export function createWalk(canvas, hud, sound) {
   window.addEventListener("keydown", (e) => {
     if (!active) return;
     if (e.code === "KeyE" || e.code === "Enter" || e.code === "Space") { e.preventDefault(); if (!e.repeat) look(); return; }
+    if (e.code === "KeyF") { if (!e.repeat) cast(); return; }
     if (e.code.startsWith("Arrow")) e.preventDefault();
     keys.add(e.code);
   });
@@ -1072,6 +1217,7 @@ export function createWalk(canvas, hud, sound) {
     if (!active) return;
     if (sound) sound.start();
     if (e.pointerType === "mouse") {
+      if (document.pointerLockElement === canvas && e.button === 0) cast();      // a click, once the mouse is held, throws
       if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
         try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (err) { /* drag to look instead */ }
       }
@@ -1097,7 +1243,9 @@ export function createWalk(canvas, hud, sound) {
   canvas.addEventListener("pointerup", lift);
   canvas.addEventListener("pointercancel", lift);
   hud.look.addEventListener("click", look);
+  if (hud.throw) hud.throw.addEventListener("click", cast);
+  if (hud.creep) hud.creep.addEventListener("click", () => { me.creep = !me.creep; hud.creep.setAttribute("aria-pressed", String(me.creep)); });
   hud.noteShut.addEventListener("click", close);
 
-  return { enter, leave, step, look, me, keys, get active() { return active; }, get world() { return world; } };
+  return { enter, leave, step, look, cast, me, keys, get active() { return active; }, get world() { return world; } };
 }

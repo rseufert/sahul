@@ -80,6 +80,7 @@ export function createMap(canvas, land, state, onPick) {
   let coast = false;                         // draw today's coast
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
+  let sites = [];                            // landmarks, as cells: { x, y, found }
   let tracks = [];                           // its walks from camp to camp, as line ends
   let pulse = 0;
 
@@ -239,6 +240,16 @@ export function createMap(canvas, land, state, onPick) {
       g.stroke();
     }
 
+    // Landmarks, places with a dated record: a ring, filled once the band has been.
+    const r = Math.max(3.5 * u, Math.min(7 * u, view.scale * 0.6));
+    g.lineWidth = 1.5 * u;
+    for (const p of sites) {
+      const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
+      g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2);
+      g.fillStyle = p.found ? "#ffb347" : "rgba(26, 20, 16, 0.55)"; g.fill();
+      g.strokeStyle = "#ffb347"; g.stroke();
+    }
+
     // Places where something has been said in public: a plain diamond.
     const m = Math.max(4.5 * u, Math.min(9 * u, view.scale * 0.8));
     g.lineWidth = 1.5 * u;
@@ -352,6 +363,7 @@ export function createMap(canvas, land, state, onPick) {
     view, draw, compose, whole, toBand, goTo, words, zoom,
     set marks(list) { marks = list; },
     set hands(list) { hands = list; },
+    set sites(list) { sites = list; },
     set tracks(list) { tracks = list; },
     get picked() { return picked; },
     set picked(i) { picked = i; },

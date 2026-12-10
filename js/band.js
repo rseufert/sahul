@@ -1,11 +1,13 @@
 // The band and the rules of a season.
 //
 // A turn is a season. The band chooses where to camp for the coming season
-// and walks there. If there is water at the camp, it is a good season. If
-// not, it is a hard one. What the band has seen of a place in a season, it
-// knows about that season from then on. That knowledge is the game.
+// and walks there. If there is water at the camp it can stay, and how well
+// it does depends on what there is to eat there in that season. Without
+// water it is a hard season. What the band has seen of a place in a season,
+// it knows about that season from then on. That knowledge is the game.
 
-import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf } from "./land.js";
+import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
+import { share } from "./weather.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
 const REACH = 13;                // how far a band walks in a season, in cells
@@ -21,7 +23,7 @@ export function newGame(land) {
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
-    known: new Uint8Array(W * H), log: [y * W + x, 24, 1] };
+    known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, book: {} };
   // The band knows its own country: every season of the ground around the lake.
   for (let season = 0; season < 4; season++) { state.season = season; look(state, land, x, y, HOME); }
   state.season = 0;
@@ -63,6 +65,60 @@ export function hasWater(land, x, y, season) {
   }
   return false;
 }
+
+// What there is to eat at a camp in a season, from the camp's cell and the
+// cells around it. Each food has a source in SOURCES.md for where and when
+// it is found; the amounts are the game's own. Returns the foods in order,
+// each as [name, amount], and the sum.
+export const FOOD_WORDS = { fish: "fish", mussels: "mussels", yabbies: "yabbies", shore: "the food of the sea shore",
+  eggs: "emu eggs", game: "game", roots: "roots" };
+export function foodAt(land, x, y, season) {
+  const bit = 1 << season, lat = latOf(y), lon = lonOf(x), rain = land.rain[y * W + x];
+  let lake = false, river = false, creek = false, sea = false;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+    const i = ny * W + nx;
+    if (land.ocean[i]) sea = true;
+    else if (land.kind[i] === LAKE) lake = true;
+    else if (land.stream[i] === 2) river = true;
+    else if (land.stream[i] === 1 && (land.water[i] & bit)) creek = true;
+  }
+  const mainland = lat < -10.8 && lat > -39.3, fresh = lake || river || creek;
+  const wet = share(lat, season), list = [];
+  const add = (name, n) => { if (n > 0) list.push([name, n]); };
+  // Fish in lasting water, and easier to take as the water falls.
+  add("fish", lake || river ? 2 + (wet < 0.5 ? 1 : 0) : creek ? 1 : 0);
+  // The floodplain mussel: still fresh water of the east and south.
+  add("mussels", fresh && mainland && lon > 129 ? 1 : 0);
+  // Yabbies: inland water of the south-east, and not in the cold.
+  add("yabbies", fresh && lat < -24 && lat > -39.3 && lon > 129 && season !== 2 ? 1 : 0);
+  // The sea shore. The shore of this time is under the sea now, so this is the game's guess.
+  add("shore", sea ? 2 : 0);
+  // Emus lay in late autumn and the male sits through the winter.
+  add("eggs", mainland && rain < 1500 && season === 2 ? 1 : 0);
+  // Game everywhere, more in grass and woodland, and more where rain has brought green feed.
+  add("game", Math.min(3, (rain > 250 && rain < 1200 ? 2 : 1) + (wet >= 0.6 && rain >= 200 && rain < 900 ? 1 : 0)));
+  // Murnong, the yam daisy, in the wetter south.
+  add("roots", lat < -30 && rain > 420 ? 1 : 0);
+  return { list, total: list.reduce((n, f) => n + f[1], 0) };
+}
+
+// What the band knows of the food at a camp in a season: the foods, or null
+// if it has not seen the place in that season.
+export function knownFood(state, land, x, y, season) {
+  if (!(state.known[y * W + x] & SEEN) || knownWater(state, land, x, y, season) === "unknown") return null;
+  return foodAt(land, x, y, season);
+}
+
+// How many seasons in a row the band has now camped at a cell.
+export function stayed(state, cell) {
+  let n = 0;
+  for (let k = state.log.length - 3; k >= 0 && state.log[k] === cell; k -= 3) n++;
+  return n;
+}
+
+const listed = (names) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
 
 // Everywhere the band could walk to in a season: cost and the way back.
 export function reach(state, land) {
@@ -118,12 +174,37 @@ export function camp(state, land, target, found, random = Math.random) {
   if (moved) told.push("The band walks about " + km + " kilometres and makes camp for the " + season + ".");
   else told.push("The band stays where it is for the " + season + ".");
   const good = hasWater(land, state.x, state.y, state.season);
+  // Food: what the country gives, less what a long stay has used up, plus
+  // what was brought in from the hunt on foot last season.
+  const food = foodAt(land, state.x, state.y, state.season), long = stayed(state, target);
+  const worn = Math.min(3, Math.max(0, long - 1)), fed = Math.min(2, state.meat || 0);
+  const total = Math.max(0, food.total - worn) + fed;
+  const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
+  let mark = good ? 1 : 0;
+  state.meat = 0;
+  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: 0, moved, km };
   if (good) {
-    told.push("There is water here. It is a good season.");
-    if (state.people < 40 && random() < 0.35) { state.people += 1; told.push("A child is born."); }
+    if (fed) told.push("The band comes to the season well fed from the hunt.");
+    if (total >= 6) {
+      told.push("There is water here and plenty to eat: " + eaten + ". It is a good season.");
+      if (state.people < 50 && random() < 0.4) { state.people += 1; state.last.born = 1; told.push("A child is born."); }
+    } else if (total >= 4) {
+      told.push("There is water here, and enough to eat: " + eaten + ".");
+      if (state.people < 50 && random() < 0.2) { state.people += 1; state.last.born = 1; told.push("A child is born."); }
+    } else {
+      mark = 2;
+      told.push("There is water here but little to eat" + (eaten ? ": " + eaten : "") + ". It is a lean season.");
+      if (random() < 0.25) { state.people -= 1; state.last.died = 1; told.push("One person dies."); }
+    }
+    if (worn) told.push(long === 2 ? "A third season in one place: food is a little harder to find."
+      : "The band has been here " + (long + 1) + " seasons, and food near the camp is getting scarce.");
+    if (state.people <= 6) {
+      state.over = true;
+      told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
+    }
   } else {
     const lost = Math.max(1, Math.round(state.people * 0.15));
-    state.people -= lost;
+    state.people -= lost; state.last.died = lost;
     told.push("There is no water here in the " + season + ". The band digs for it and goes thirsty.");
     told.push(lost === 1 ? "One person dies." : lost + " people die.");
     if (state.people <= 6) {
@@ -132,7 +213,7 @@ export function camp(state, land, target, found, random = Math.random) {
     }
   }
   // The record: where the band lived this season, how many it was, and how the season went.
-  state.log.push(target, state.people, good ? 1 : 0);
+  state.log.push(target, state.people, mark);
   if (state.log.length > 9000) state.log.splice(0, 3000);
   return told;
 }
@@ -172,15 +253,15 @@ export function tracks(state) {
 // The count of the band over the seasons on record.
 export function census(state) {
   const n = state.log.length / 3, people = [];
-  let born = 0, died = 0, good = 0, dry = 0;
+  let born = 0, died = 0, good = 0, dry = 0, lean = 0;
   for (let k = 0; k < n; k++) {
     const p = state.log[k * 3 + 1];
     if (k) { if (p > people[k - 1]) born += p - people[k - 1]; else died += people[k - 1] - p; }
-    if (k) { if (state.log[k * 3 + 2]) good += 1; else dry += 1; }
+    if (k) { const m = state.log[k * 3 + 2]; if (m === 2) lean += 1; else if (m) good += 1; else dry += 1; }
     people.push(p);
   }
   return { seasons: Math.max(0, n - 1), people, now: state.people, most: Math.max(state.people, ...people),
-    least: Math.min(state.people, ...people), born, died, good, dry };
+    least: Math.min(state.people, ...people), born, died, good, dry, lean };
 }
 
 export function when(state) {
@@ -198,7 +279,8 @@ export function save(state) {
   }
   runs.push(v, n);
   const { x, y, people, year, season, turns, over } = state;
-  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log })); }
+  try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log,
+    meat: state.meat || 0, book: state.book || {} })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -217,8 +299,23 @@ export function load() {
     return { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
       turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known,
       log: Array.isArray(d.log) && d.log.length % 3 === 0 && d.log.length <= 9000
-        && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 1)) ? d.log : [] };
+        && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 2)) ? d.log : [],
+      meat: whole(d.meat, 0, 9) ? d.meat : 0, book: readBook(d.book) };
   } catch (e) { return null; }
+}
+
+// The field book as saved: each page's id, with 1 or the page's own words
+// (title, text, source) where those depend on when it was read.
+function readBook(b) {
+  const out = {};
+  if (!b || typeof b !== "object" || Array.isArray(b)) return out;
+  for (const id of Object.keys(b).slice(0, 400)) {
+    const v = b[id];
+    if (id.length > 60) continue;
+    if (v === 1) out[id] = 1;
+    else if (Array.isArray(v) && v.length === 3 && v.every((t) => typeof t === "string" && t.length < 2000)) out[id] = v;
+  }
+  return out;
 }
 
 // A game saved when the game began at another date keeps its seasons played.

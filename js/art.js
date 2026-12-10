@@ -587,3 +587,38 @@ export function burnt() {
     for (let n = 0; n < 40; n++) blob(g, 4 + r() * 40, 5 + r() * 38, 1 + r() * 2, 1 + r() * 2, r() < 0.5 ? "#34302c" : "#15110f");
   });
 }
+
+// Three wooden spears stood together in the ground, points up.
+export function spears() {
+  return sheet(24, 56, (g) => {
+    line(g, 5, 55, 11, 2, 1.6, "#6b4a2b");
+    line(g, 12, 55, 12, 1, 1.6, "#7a5632");
+    line(g, 19, 55, 14, 3, 1.6, "#5e4126");
+    line(g, 11, 2, 11.3, 0.5, 1, "#3a2a1a"); line(g, 12, 1, 12, 0, 1, "#3a2a1a"); line(g, 14, 3, 13.8, 1.2, 1, "#3a2a1a");
+  });
+}
+
+// A scrape in the ground with a clutch of large dark eggs.
+export function nest() {
+  return sheet(32, 16, (g) => {
+    blob(g, 16, 12, 14, 4, "#7a6a48");
+    for (const [x, y] of [[9, 10], [14, 8.5], [19.5, 9], [24, 10.5], [12, 12], [17.5, 12.5], [22, 13]]) {
+      blob(g, x, y, 2.8, 2.1, "#27382f"); blob(g, x - 0.7, y - 0.7, 1, 0.7, "#3f5547");
+    }
+    line(g, 2, 13, 6, 9, 1, "#9a8a5a"); line(g, 30, 13, 27, 9, 1, "#9a8a5a");
+  });
+}
+
+// Freshwater mussels in the mud at the water's edge: dark shells, some open.
+export function mussels() {
+  const r = rng(11);
+  return sheet(32, 32, (g) => {
+    for (let n = 0; n < 16; n++) {
+      const a = r() * 6.28, d = r() * 12;
+      g.save(); g.translate(16 + Math.cos(a) * d, 16 + Math.sin(a) * d); g.rotate(r() * 3);
+      blob(g, 0, 0, 2.8, 1.5, r() > 0.3 ? "#2c2a26" : "#4a443a");
+      if (r() > 0.7) blob(g, 0.4, -0.2, 1.6, 0.7, "#cfc8ba");
+      g.restore();
+    }
+  });
+}

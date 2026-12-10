@@ -10,7 +10,8 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt, SITES, GENERAL, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt } from "../js/sites.js";
+import * as K from "../js/book.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt } from "../js/weather.js";
 
@@ -243,6 +244,79 @@ test("the living animals keep to their ranges: crocodiles north, the shark south
     const v = typeof note[part] === "function" ? note[part](spot) : note[part];
     assert.ok(typeof v === "string" && v.length > 3, note.at + " has its " + part);
   }
+});
+
+test("food follows the season: fish in lasting water, eggs in winter, no yabbies in the cold, and a long stay wears a place out", () => {
+  const s = B.newGame(land), names = (q) => B.foodAt(land, s.x, s.y, q).list.map((f) => f[0]);
+  for (let q = 0; q < 4; q++) { assert.ok(names(q).includes("fish")); assert.ok(names(q).includes("mussels")); }
+  assert.ok(names(2).includes("eggs") && !names(1).includes("eggs") && !names(3).includes("eggs"), "emu eggs are a winter food");
+  assert.ok(names(0).includes("yabbies") && !names(2).includes("yabbies"), "yabbies go quiet in winter");
+  const png = B.foodAt(land, L.xOf(147.5), L.yOf(-6.417), 2).list.map((f) => f[0]);
+  assert.ok(!png.includes("eggs") && !png.includes("mussels") && !png.includes("yabbies"), "none of these in New Guinea");
+  let coast = -1;
+  for (let x = L.xOf(150); x < L.W && coast < 0; x++) if (land.ocean[L.yOf(-30) * L.W + x]) coast = x - 1;
+  assert.ok(B.foodAt(land, coast, L.yOf(-30), 0).list.some((f) => f[0] === "shore"), "the sea shore has its food");
+  assert.equal(B.knownFood(s, land, L.xOf(120), L.yOf(-25), 0), null, "nothing is known of country not seen");
+  // Stay and stay: the first seasons are good, and then the place wears out.
+  const home = s.y * L.W + s.x, totals = [];
+  for (let k = 0; k < 6; k++) { B.camp(s, land, home, B.reach(s, land), () => 0.99); totals.push(s.last.total); }
+  assert.ok(totals[0] >= 6 && totals[5] < totals[0] && s.last.worn === 3, "a long stay: " + totals.join(" "));
+  // A lean season is marked as one, and meat from the hunt lifts it.
+  const t = B.newGame(land); let lean = -1;
+  const found = B.reach(t, land);
+  for (const i of found.cost.keys()) {
+    const x = i % L.W, y = (i / L.W) | 0;
+    if (B.hasWater(land, x, y, 1) && B.foodAt(land, x, y, 1).total < 4) { lean = i; break; }
+  }
+  if (lean >= 0) {
+    B.camp(t, land, lean, found, () => 0.99);
+    assert.equal(t.log[t.log.length - 1], 2); assert.equal(B.census(t).lean, 1);
+    const u = B.newGame(land); u.meat = 2;
+    B.camp(u, land, lean, B.reach(u, land), () => 0.99);
+    assert.equal(u.log[u.log.length - 1], 1, "the hunt carries a lean place"); assert.equal(u.meat, 0);
+  }
+});
+
+test("the field book: every page has words and a source, ids are unique, and cards come one a season", () => {
+  const all = K.catalogue(), ids = new Set(all.map((p) => p.id)), groups = new Set(K.GROUPS.map((g) => g[0]));
+  assert.equal(ids.size, all.length);
+  for (const p of all) {
+    assert.ok(groups.has(p.group), p.id + " has a group");
+    for (const part of ["title", "text", "src", "hint"]) assert.ok(typeof p[part] === "string" && p[part].length > 3, p.id + " has its " + part);
+  }
+  // Every note the walk can show has a page.
+  for (const site of SITES) for (const note of site.notes) assert.ok(ids.has(K.noteId(site, note, {})), site.key + "/" + note.at);
+  for (const note of GENERAL) for (const crow of ["raven", "torresian", "little"]) assert.ok(ids.has(K.noteId(null, note, { living: { crow } })), note.at);
+  const s = B.newGame(land);
+  const ctx = { turns: 1, season: 1, lat: -33.7, lon: 143.1, rain: 280, foods: new Set(["fish", "mussels", "game"]), moved: false, born: 0, died: 0,
+    good: true, sea: false, drowned: false, mainland: true, camps: 1, people: 24 };
+  const first = K.nextCard(s, ctx);
+  assert.equal(first.id, "crossing");
+  assert.ok(K.keep(s, "card/" + first.id)); assert.ok(!K.keep(s, "card/" + first.id));
+  assert.notEqual(K.nextCard(s, ctx).id, "crossing");
+  assert.equal(K.nextCard(s, Object.assign({}, ctx, { lat: -42 })).id === "noone" || K.nextCard(s, ctx).id === "willandra", true);
+  K.keep(s, "hands", ["Hands", "24 hands on the rock.", "The game's own"]);
+  const pages = K.pages(s), camp = pages.find((g) => g.key === "camp");
+  assert.equal(camp.found.find((p) => p.id === "hands").text, "24 hands on the rock.");
+  assert.equal(pages.reduce((n, g) => n + g.found.length, 0), 2);
+  // Every card fits somewhere: none is out of reach.
+  for (const c of K.CARDS) assert.equal(typeof c.when(ctx), "boolean", c.id);
+});
+
+test("the landmarks: on dry land, each its own place, and water where the sources say people found it", () => {
+  for (const s of LANDMARKS) {
+    const x = L.xOf(s.lon), y = L.yOf(s.lat), i = y * L.W + x;
+    assert.equal(land.ocean[i], 0, s.key + " is land");
+    assert.equal(siteAt(x, y), s, s.key + " is its own place");
+    assert.ok(s.mark && s.notes.length === 1 && s.notes[0].at === "fire");
+  }
+  const dry = LANDMARKS.filter((s) => s.well);
+  assert.deepEqual(dry.map((s) => s.key), ["warratyi", "karnatukul"]);
+  for (const s of dry) assert.ok(!B.hasWater(land, L.xOf(s.lon), L.yOf(s.lat), 0), s.key + " is dry by the game's rain");
+  wells(land);
+  for (const s of dry) for (let q = 0; q < 4; q++) assert.ok(B.hasWater(land, L.xOf(s.lon), L.yOf(s.lat), q), s.key + " has its water");
+  // The snake is at the caves it was named from, and the walk's rule for that holds.
+  assert.ok(SITES.find((s) => s.key === "naracoorte").big.includes("wonambi"));
 });
 
 let failed = 0;

@@ -490,6 +490,221 @@ animal in today's range, and each note on foot says so.
   uncertain. Both stop short of the game's season on what was read. No crow
   is drawn in Tasmania or New Guinea, since no page read covers them.
 
+## Food, hunting, landmarks and the field book
+
+Almost everything in this section is from Wikipedia, read on 2026-12-10, so
+it is **secondary** throughout unless a line says otherwise. Each claim was
+checked against the page's own words by a second reading. Long pages come
+back partly summarised; only what was read word for word is used.
+
+### Food by season
+
+- **Lake Mungo: people "would have consumed" emus, marsupials, crustaceans,
+  freshwater mussels and fish; fish ear-bones in hearths dated about 19,000
+  years; the reading that fish were trapped as the lake shrank and, short of
+  oxygen, were sluggish and easy to catch; three shell tools 40,000 to
+  30,000 years old and a possible fourth older.** "Lake Mungo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Lake_Mungo>
+- **Willandra lakes: Mulurulu, Garnpung, Leaghur, Mungo, Arumpo and the
+  Chibnalwood lakes, with Willandra Creek; full of deep, fairly fresh water
+  from about 50,000 to 19,000 years ago; fed by an old channel of the
+  Lachlan; the creek stopped flowing about 14,000 years ago.** "Willandra
+  Lakes Region" and "Lake Mungo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Willandra_Lakes_Region>
+- **Floodplain mussel: still fresh water in Queensland, New South Wales,
+  Victoria and South Australia; lives over 20 years; food for Aboriginal
+  people though the flesh is tough.** "Floodplain mussel", Wikipedia.
+  <https://en.wikipedia.org/wiki/Floodplain_mussel>
+- **Yabby: inland south-east; 10 to 20 centimetres; active in the warm
+  months and dormant below 16 degrees; the name from yabidj in Wemba Wemba
+  and Woiwurrung-Taungurung.** "Common yabby", Wikipedia.
+  <https://en.wikipedia.org/wiki/Common_yabby>
+- **Emu: to 1.9 metres, 18 to 60 kilograms, 48 kilometres an hour; breeds in
+  May and June; the male incubates for about eight weeks, hardly eats or
+  drinks and loses a significant amount of weight.** "Emu", Wikipedia. This
+  is why eggs are a winter food in the game, and not a spring one.
+  <https://en.wikipedia.org/wiki/Emu>
+- **Red kangaroo: males 1.3 to 1.6 metres head and body and 55 to 90
+  kilograms, females 18 to 40; eats mainly green grass; open country; not in
+  the fertile south-west, the east coast or the northern rainforest.** "Red
+  kangaroo", Wikipedia. <https://en.wikipedia.org/wiki/Red_kangaroo>
+- **Murnong: southern Australia; a sweet tuber replaced each year; in the
+  south-east women dug it with a digging stick, carried it in a dillybag and
+  roasted it in an earth oven; leaving part of the tuber made more plants
+  grow; cattle, sheep and goats led to its near extinction.** "Microseris
+  walteri", Wikipedia. The page gives no harvest season and no date for the
+  practice, and the card says so.
+  <https://en.wikipedia.org/wiki/Microseris_walteri>
+- **Native millet: inland; seeds from December to May; a staple ground to
+  flour.** "Panicum decompositum", Wikipedia.
+  <https://en.wikipedia.org/wiki/Panicum_decompositum>
+- **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
+  14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
+  Nothing read puts seed grinding at 45,000 years, so the band does not
+  grind seed. <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
+- **Shell middens: the page read gives no Australian dates.** "Midden",
+  Wikipedia. <https://en.wikipedia.org/wiki/Midden>
+
+The game's own: how much each food is worth; that a place gives "plenty" at
+six, "enough" at four and is "lean" below that; that a long stay wears a
+place out; that game is better in a place's wet season (a reading of the
+red kangaroo following green feed); where the food of the sea shore is
+found, since that shore is under the sea now; and the chances of a birth or
+a death in each kind of season.
+
+### Hunting and tools
+
+- **Spear-thrower: in use in Australia from about 5,000 years ago.**
+  "Woomera (spear-thrower)" and "Spear-thrower", Wikipedia.
+  <https://en.wikipedia.org/wiki/Woomera_(spear-thrower)>
+- **Wooden spears elsewhere in the world are at least 400,000 years old; the
+  pages read give no date for a hand-thrown spear in Australia.** "Spear",
+  Wikipedia. <https://en.wikipedia.org/wiki/Spear>
+- **The oldest boomerang found, from Wyrie Swamp in South Australia, is
+  about 10,000 years old.** "Boomerang", Wikipedia. Two pages word the age
+  differently, about 10,000 years and 9,500 years.
+  <https://en.wikipedia.org/wiki/Boomerang>
+- **Nauwalabila I, in Kakadu: axe fragments throughout the deposit, back to
+  30,000 years.** "Nauwalabila I", Wikipedia.
+  <https://en.wikipedia.org/wiki/Nauwalabila_I>
+- **Fire-stick farming: the practice of regularly burning vegetation; the
+  term coined by Rhys Jones in 1969; Lake George pollen read as burning
+  about 120,000 years ago; a 2010 study of more than 220 sites found no rise
+  in fire at human arrival.** "Fire-stick farming", Wikipedia.
+  <https://en.wikipedia.org/wiki/Fire-stick_farming>
+
+The game's own: that the band carries three plain wooden spears; how fast
+and far one flies; that only kangaroo and emu fall to one; how close an
+animal lets a walker come, and that creeping, standing still and the wind
+change it; and that looking at mussels or a nest gathers some. The fallen
+animal is shown lying down and nothing more.
+
+### Landmarks
+
+Each is placed by the coordinates its page gives.
+
+- **Warratyi.** In a gorge of the northern Flinders Ranges; the oldest
+  known site of human habitation in inland Australia, from about 49,000
+  years ago; bone needles including the oldest bone tool found in Australia;
+  earliest ochre use and stone-axe technology; emu eggs, Diprotodon bone
+  ("probably killed and cooked"), Genyornis; mostly yellow-footed
+  rock-wallaby; plant fibre that may be nets; found in 2011 by Clifford
+  Coulthard and Giles Hamm, who "found a spring surrounded by rock art".
+  "Warratyi", Wikipedia. <https://en.wikipedia.org/wiki/Warratyi>
+- **Devil's Lair.** Limestone cave 5 kilometres from the modern coast;
+  occupation as early as 48,000 years ago, though the same page also gives
+  31,000; hearths, stone and bone artefacts; beads of macropod limb-bone
+  19,000 to 12,700 years old; named for Tasmanian devil remains.
+  <https://en.wikipedia.org/wiki/Devil%27s_Lair>
+- **Karnatukul.** About 47,830 years, a 2018 study; the oldest known site of
+  continuous occupation in the Western Desert; wattle collected throughout,
+  for firewood, food, medicine and tools; the Martu recognised as
+  traditional owners today; "used to congregate at Katjarra when other
+  water sources had dried up". "Little Sandy Desert", Wikipedia. The page
+  gives no coordinates for the shelter, so the mark is at the desert's.
+  <https://en.wikipedia.org/wiki/Little_Sandy_Desert>
+- **Naracoorte Caves.** Animals fell into open caves; silt up to 20 metres
+  thick in places; the largest Pleistocene vertebrate fossil cave deposit; a
+  Thylacoleo skeleton in the Victoria Fossil Cave.
+  <https://en.wikipedia.org/wiki/Naracoorte_Caves_National_Park>
+- **Cuddie Springs.** A claypan on the floor of an ancient ephemeral lake;
+  Diprotodon, Genyornis and others identified from a well sunk in 1876;
+  megafauna bone with stone tools and grinding stones dated 28,000 to
+  33,000 years; the association disputed. <https://en.wikipedia.org/wiki/Cuddie_Springs>
+- **Weereewa, Lake George.** Names in the Ngunnawal language; Gundungarra,
+  Ngunnawal, Ngarigo and Walbanga lands as the page places them; no
+  outflow; 1.5 to 4.5 metres deep when full.
+  <https://en.wikipedia.org/wiki/Lake_George_(New_South_Wales)>
+- **Brewarrina.** Stone walls and pens on a rock bar of the Barwon River;
+  Baiame's Ngunnhu; Ngemba Wayilwan custodians; "difficult to assign an
+  original date"; suggested to be the oldest human construction in the
+  world. The page also gives the creation story. The game gives the name
+  and does not retell the story.
+  <https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps>
+- **Huon Peninsula.** Uplift events of about 3 metres, believed to be from
+  earthquakes; reef tracts 33,000 to 52,000 years old; stone tools about
+  40,000 years old on the terraces; the Yabob and Morwap named.
+  <https://en.wikipedia.org/wiki/Huon_Peninsula>
+- **Warreen Cave.** Upper Maxwell River valley; 35,000 years; the oldest
+  site of known human settlement in Tasmania; nearly 10,000 pieces of stone,
+  mostly milky quartz, and about 30,000 of bone, mostly Bennett's wallaby;
+  the name means wombat. <https://en.wikipedia.org/wiki/Warreen_Cave>
+- **Keilor.** Where Dry Creek meets the Maribyrnong; three terraces; a
+  hearth dug in 1971 with charcoal about 31,000 years old; the name Murrup
+  Tamboore. The body of the page names no Traditional Owners.
+  <https://en.wikipedia.org/wiki/Keilor_archaeological_site>
+- **Lake Carpentaria.** An enormous freshwater lake in the centre of what is
+  now the Gulf, when land joined Arnhem Land and New Guinea; no dates or
+  size on the page; Torres Strait flooded about 8,000 years ago. "Cape York
+  Peninsula", Wikipedia. <https://en.wikipedia.org/wiki/Cape_York_Peninsula>
+- **Bassian Plain.** People reached Tasmania about 40,000 years ago; a large
+  shallow lake at the glacial maximum, 18,000 years ago; flooded about 8,000
+  years ago. <https://en.wikipedia.org/wiki/Bass_Strait>
+- **Arafura Sea.** 50 to 80 metres deep in most places; with the Gulf and
+  Torres Strait it formed a large, flat land bridge to New Guinea.
+  <https://en.wikipedia.org/wiki/Arafura_Sea>
+- **Kati Thanda, Lake Eyre (a card, not a landmark).** The name is Arabana;
+  mostly Arabana lands, Dieri to the east, Kuyani at the southern end;
+  lowest point about 15 metres below sea level; most often empty, filled
+  completely three times between 1860 and 2025.
+  <https://en.wikipedia.org/wiki/Kati_Thanda%E2%80%93Lake_Eyre>
+
+The game's own: the game's rain leaves Warratyi and Karnatukul with no
+water, though people lived at both before the game's season. Their pages
+speak of a spring at one and of people gathering at the other when water
+elsewhere was gone, so the game puts lasting water at each. No ring marks
+Kati Thanda, because the game's map has no water within reach of it and a
+ring would lead a band to its death. Mungo and Callabonna, the two older
+sites, have no ring either: their notes are found on foot.
+
+Left out: Koonalda Cave, which is sacred to the Mirning people and whose
+record is later than the game's season. Madjedbebe and Nauwalabila as
+landmarks, since their oldest dates are contested and the About page
+already says so. Boodie Cave, Riwi, Parmerpar Meethaner and Kosipe, whose
+pages could not be read.
+
+### Cards on people, time and country
+
+- **Bands: at most 30 to 50 people as a rule; families can disperse to join
+  other bands; bands split and regroup with the seasons; generally
+  egalitarian; the best hunters are recognised without gaining authority;
+  the Pitjantjatjara and Aboriginal Tasmanians among the examples.** "Band
+  society", Wikipedia. A sentence there about elders deciding carries a
+  "citation needed" tag and is not used.
+  <https://en.wikipedia.org/wiki/Band_society>
+- **Songlines: the paths of creator-beings; recorded in song cycles,
+  stories, dance and art; one can span the lands of several language
+  groups.** "Songline", Wikipedia. <https://en.wikipedia.org/wiki/Songline>
+- **Arrival: by a land bridge through New Guinea, or island-hopping to the
+  north-west by way of Timor; a strait about 90 kilometres wide at the
+  glacial maximum; a 2021 study's spread of about one kilometre a year and
+  5,000 to 6,000 years to reach Tasmania; about 600 nations and 250
+  languages at British arrival; 90 per cent dead within 150 years from
+  disease and conflict.** "History of Indigenous Australians", Wikipedia.
+  <https://en.wikipedia.org/wiki/History_of_Indigenous_Australians>
+- **Wallacea lies between deep-water straits.** "Wallacea", Wikipedia.
+  <https://en.wikipedia.org/wiki/Wallacea>
+- **Kakadu's six seasons, with the park's own labels: Kudjewk, monsoon;
+  Bangkerreng, "knock 'em down" storms; Yekke, cooler but still humid;
+  Wurrkeng, cold weather; Kurrung, hot dry weather; Kunumeleng, pre-monsoon
+  storms.** Parks Australia, Kakadu National Park, "Seasons". This one is a
+  primary source. <https://kakadu.gov.au/discover/nature/seasons/>
+- **The Yolngu and the Noongar also count six seasons.** "Indigenous
+  Australian seasons", Wikipedia.
+  <https://en.wikipedia.org/wiki/Indigenous_Australian_seasons>
+- **Megafauna: one study had all mainland megafauna extinct about 46,000
+  years ago, and it was disputed; 50 of 88 species have no dates after the
+  penultimate glacial maximum; 8 to 14 species firmly overlap with people;
+  eggshell from over 200 sites read as Genyornis, and later given to the
+  megapode Progura.** "Australian megafauna", Wikipedia.
+  <https://en.wikipedia.org/wiki/Australian_megafauna>
+- **Sea level about 125 metres lower at the glacial maximum, 21,000 years
+  ago.** "Last Glacial Maximum", Wikipedia. A map caption on the same page
+  says "more than 110 metres".
+  <https://en.wikipedia.org/wiki/Last_Glacial_Maximum>
+
+The game's own: which card is shown when, and that there is one a season.
+
 ## Languages and ancestry
 
 - **83 genomes of Aboriginal Australians, all speakers of Pama-Nyungan

@@ -82,8 +82,27 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     grass, as is reported. Each has a sourced note. Most are today's animals
     in today's ranges, and the notes say so.
 
+12. **Food by season.** Water lets the band stay and food decides how it
+    fares: fish and mussels in lasting water, yabbies in the warm months,
+    emu eggs in winter, game where rain has brought green feed, roots in the
+    wetter south. A long stay wears a place out, so each season has a best
+    place to be.
+13. **Hunting on foot.** Three wooden spears, thrown by hand, for kangaroo
+    and emu. Creep, stand still and keep the wind in your face to get close.
+    Mussels and emu eggs can be gathered. What is brought in helps in the
+    season after. No spear-thrower, boomerang or dog: all are thousands of
+    years in the future.
+14. **Landmarks.** Thirteen rings on the map, each a real place with a dated
+    record or a piece of the old geography. Camping near one tells what was
+    found there and who says so.
+15. **Cards.** After a season the game tells one sourced thing that fits
+    what the band has just done, 24 in all.
+16. **The field book.** Every note, landmark and card found so far, kept
+    with its source, with a count of what is left in each group.
+
 Not built yet: time on the scale of generations, the climate changing, the
-sea rising, other bands, food, people's use of fire, trade.
+sea rising, other bands, knowledge held by elders, people's use of fire,
+trade.
 
 Dated things the later layers can hang on, each already in `SOURCES.md`:
 

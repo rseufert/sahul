@@ -3,7 +3,8 @@
 import * as Land from "./land.js";
 import * as Band from "./band.js";
 import { createMap } from "./map.js";
-import { siteAt } from "./sites.js";
+import { siteAt, LANDMARKS, wells } from "./sites.js";
+import * as Book from "./book.js";
 import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned } from "./dreaming.js";
 
@@ -24,6 +25,7 @@ function refresh() {
   lived = Band.stays(state);
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0 }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
+  map.sites = LANDMARKS.map((s) => ({ x: Land.xOf(s.lon), y: Land.yOf(s.lat), found: !!state.book[s.key + "/fire"] }));
   map.picked = -1;
   map.compose();
   $("when").textContent = Band.when(state);
@@ -52,6 +54,23 @@ function place(hover) {
     const n = st.seasons === 1 ? "one season" : st.seasons + " seasons";
     words += i === here ? " The band has lived here for " + n + "."
       : " The band lived here for " + n + ", last in " + seasonOf(st.last) + ", when it was " + st.people + " people.";
+  }
+  const x = i % Land.W, y = (i / Land.W) | 0, next = Band.nextSeason(state);
+  if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
+    const food = Band.knownFood(state, land, x, y, next);
+    if (food) {
+      const worn = i === here ? Math.min(3, Math.max(0, Band.stayed(state, here) - 1)) : 0, total = Math.max(0, food.total - worn);
+      const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
+      const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+      words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
+        + (worn ? " The band has been here a while, and food near the camp is harder to find." : "");
+    }
+  }
+  if (i === here && state.meat) words += " What was brought in on foot will help in the coming season.";
+  const site = siteAt(x, y);
+  if (site && site.mark) {
+    words += state.book[site.key + "/fire"] ? " Near " + site.name + ", which is in the field book."
+      : " The ring marks " + site.name + ". Camp near it to learn what is known of it.";
   }
   $("place").textContent = words;
   const p = placeNear(i, 30), said = $("said");
@@ -100,7 +119,7 @@ function record() {
     + " people now. The most it has been is " + c.most + " and the fewest " + c.least + ". "
     + (c.born === 1 ? "One child has been born" : c.born + " children have been born") + " and "
     + (c.died === 1 ? "one person has died" : c.died + " people have died") + ". "
-    + count(c.good, "season was good", "seasons were good") + " and " + count(c.dry, "was dry", "were dry") + ".";
+    + ((t) => t.charAt(0).toUpperCase() + t.slice(1))(count(c.good, "season was good", "seasons were good")) + ", " + count(c.lean, "was lean", "were lean") + " and " + count(c.dry, "was dry", "were dry") + ".";
 
   const cv = $("record-chart"), g = cv.getContext("2d"), w = cv.width, h = cv.height;
   g.clearRect(0, 0, w, h);
@@ -113,8 +132,12 @@ function record() {
   g.strokeStyle = "#ffb347"; g.lineWidth = 2; g.beginPath();
   c.people.forEach((p, k) => { if (k) g.lineTo(px(k), py(p)); else g.moveTo(px(k), py(p)); });
   g.stroke();
-  g.fillStyle = "#b2452c";
-  for (let k = 1; k < n; k++) if (!state.log[k * 3 + 2]) { g.beginPath(); g.arc(px(k), py(c.people[k]), 3, 0, Math.PI * 2); g.fill(); }
+  for (let k = 1; k < n; k++) {
+    const m = state.log[k * 3 + 2];
+    if (m === 1) continue;
+    g.fillStyle = m ? "#e6dcc6" : "#b2452c";
+    g.beginPath(); g.arc(px(k), py(c.people[k]), 3, 0, Math.PI * 2); g.fill();
+  }
   g.fillStyle = "#c9bda6";
   if (n) {
     const first = state.turns - (n - 1);
@@ -140,6 +163,77 @@ function record() {
   $("record").showModal();
 }
 
+// The field book: every page found so far, by group, and what is left.
+function book() {
+  const box = $("book-pages");
+  box.textContent = "";
+  let have = 0, all = 0;
+  const add = (parent, tag, text, cls) => {
+    const e = document.createElement(tag);
+    e.textContent = text; if (cls) e.className = cls;
+    parent.appendChild(e); return e;
+  };
+  for (const group of Book.pages(state)) {
+    const n = group.found.length, of = n + group.missing.length;
+    have += n; all += of;
+    const head = add(box, "h3", group.name);
+    add(head, "span", n + " of " + of);
+    for (const p of group.found) {
+      const item = add(box, "article", "");
+      add(item, "h4", p.title);
+      add(item, "p", p.text);
+      add(item, "p", "Source: " + p.src + ".", "src");
+    }
+    if (group.missing.length) {
+      const hints = new Map();
+      for (const p of group.missing) hints.set(p.hint, (hints.get(p.hint) || 0) + 1);
+      add(box, "p", n ? "Still to find:" : "Nothing found yet. To find:", "missing");
+      const list = add(box, "ul", "");
+      for (const [hint, k] of hints) add(list, "li", (k > 1 ? k + " pages. " : "") + hint);
+    }
+  }
+  $("book-sum").textContent = "The band’s field book holds " + have + " of " + all + " pages.";
+  const d = $("book");
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+}
+
+// What just happened, for choosing a card.
+function context() {
+  const i = state.y * Land.W + state.x, last = state.last || {};
+  const lat = Land.latOf(state.y), lon = Land.lonOf(state.x);
+  let sea = false;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const nx = state.x + dx, ny = state.y + dy;
+    if (nx >= 0 && ny >= 0 && nx < Land.W && ny < Land.H && land.ocean[ny * Land.W + nx]) sea = true;
+  }
+  return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
+    moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
+    mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people };
+}
+
+// After a season: the landmark the band has come to, or one thing that is
+// known and fits. It goes into the field book as it is shown.
+function tellCard() {
+  const site = siteAt(state.x, state.y);
+  let card = null;
+  if (site && site.mark && !state.book[site.key + "/fire"]) {
+    const n = site.notes[0];
+    card = { id: site.key + "/fire", title: n.title, text: n.text, src: n.src };
+  } else if (!state.over) {
+    const c = Book.nextCard(state, context());
+    if (c) card = { id: "card/" + c.id, title: c.title, text: c.text, src: c.src };
+  }
+  $("card").hidden = !card;
+  if (!card) return null;
+  Book.keep(state, card.id);
+  $("card-title").textContent = card.title;
+  $("card-text").textContent = card.text;
+  $("card-src").textContent = "Source: " + card.src + ".";
+  $("card").scrollTop = 0;
+  return card;
+}
+
 function openDreaming(key) {
   const d = $("dreaming");
   if (!d.open) d.showModal();
@@ -148,19 +242,21 @@ function openDreaming(key) {
 }
 
 function onPick(kind, i) {
-  if (kind === "pick") label();
+  if (kind === "pick") { label(); $("card").hidden = true; }
   place(i);
 }
 
 function begin(fresh) {
-  if (fresh) { Band.forget(); Object.assign(state, Band.newGame(land)); }
+  if (fresh) { Band.forget(); Object.assign(state, Band.newGame(land)); state.last = null; }
+  $("card").hidden = true;
   refresh();
   map.toBand(9);
   $("view").textContent = "All of Sahul";
   if (state.turns === 0) {
     $("tell").textContent = "Your band is camped on the shore of a lake. Choose where it will spend the "
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
-      + "Bright water is water the band has seen in that season.";
+      + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
+      + "Rings mark places with a record of their own.";
   } else $("tell").textContent = "The band is where you left it.";
 }
 
@@ -170,6 +266,8 @@ function go() {
   const target = map.picked >= 0 ? map.picked : here;
   const told = Band.camp(state, land, target, found);
   $("tell").textContent = told.join(" ");
+  lived = Band.stays(state);
+  tellCard();
   Band.save(state);
   refresh();
   // Keep the band on the screen.
@@ -192,8 +290,13 @@ async function walkIn() {
     walk = createWalk($("walk"), {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
       note: $("walk-note"), noteTitle: $("walk-note-title"), noteText: $("walk-note-text"),
-      noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut")
-    }, sound);
+      noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut"),
+      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep")
+    }, sound, {
+      // A note looked at goes into the field book; food brought in helps next season.
+      seen(id, page) { if (Book.keep(state, id, page)) Band.save(state); },
+      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Band.save(state); }
+    });
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";
@@ -206,6 +309,7 @@ function walkOut() {
   if (walk) walk.leave();
   $("walk").hidden = true; $("hud").hidden = true; $("map").hidden = false;
   game.dataset.mode = "map";
+  refresh();
   $("walk-in").disabled = false;
 }
 
@@ -219,7 +323,7 @@ function frame(now, manual) {
 
 async function start() {
   const heights = await Land.loadHeights("data/elevation.png");
-  land = Land.build(heights, SEA);
+  land = wells(Land.build(heights, SEA));
   state = Band.load() || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
   game.dataset.mode = "map";
@@ -243,6 +347,8 @@ async function start() {
   $("about-open").addEventListener("click", () => $("about").showModal());
   $("dreaming-open").addEventListener("click", () => openDreaming(""));
   $("record-open").addEventListener("click", record);
+  $("book-open").addEventListener("click", book);
+  $("card-shut").addEventListener("click", () => { $("card").hidden = true; });
   $("said").addEventListener("click", () => openDreaming($("said").dataset.key));
   $("again").addEventListener("click", () => { $("about").close(); begin(true); });
   window.addEventListener("keydown", (e) => {
@@ -253,7 +359,7 @@ async function start() {
   window.Sahul = {
     land, state, map, Band, Land,
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, record, PLACES, sound,
+    go, walkIn, walkOut, begin, openDreaming, record, book, Book, PLACES, sound,
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };
