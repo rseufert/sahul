@@ -619,6 +619,41 @@ of any rock face.
   the game, and nothing says a band counted itself this way. No count of
   people survives from this time; the numbers in the record are the game's.
 
+## Knowledge held by people
+
+- **The rule is the game's own.** Nothing read says that a band lost its
+  knowledge of water when a person died, and the game does not claim it.
+  The parts of the rule, all invented for the game (`js/band.js`): the ages
+  of the 24 people at the start, from 1 to 62; that a person carries the
+  country they have walked from the age of ten; that a person dies of age
+  somewhere between about 58 and 72; that hardship is likeliest to take
+  children under five and people over 45; that the land is cut into
+  squares of eight cells, each keeping the season it was last walked; that
+  the three eldest walked three far waters 49, 41 and 36 years before the
+  game begins; and that country is passed on only by walking it together.
+  The three far waters are chosen by the game from its own land model:
+  places with water in every season, 185 to 335 kilometres from the camp,
+  in three directions.
+- **Why the rule is harsher than what is known.** Songlines: "A
+  knowledgeable person is able to navigate across the land by repeating the
+  words of the song", which tell of landmarks, waterholes and other natural
+  features; songlines "are often passed down in families". **Secondary:**
+  "Songline", Wikipedia. <https://en.wikipedia.org/wiki/Songline>
+  Accounts of the sea coming in, argued to be more than 7,000 years old:
+  Nunn and Reid, under "The Dreaming" above. The game plays no song and
+  tells no story, so in the game walking stands in for both. The About
+  page, the record and the card "What the old carry" each say so.
+- **"The eldest", not "Elder".** An Elder is "someone who has gained
+  recognition as a custodian of knowledge and lore", and "may be male or
+  female, and of any age". **Secondary:** "Australian Aboriginal elder",
+  Wikipedia. So the game says "the eldest" and "the old", which are about
+  age alone, and does not call anyone in the band an Elder.
+  <https://en.wikipedia.org/wiki/Australian_Aboriginal_elder>
+- **Not used.** The Songline page's sentence that some songlines run
+  hundreds of kilometres through the lands of many peoples carries a
+  "citation needed" tag. No page read says who in a community holds a
+  song, beyond families, and the game does not say.
+
 ## More animals and plants
 
 - **Diprotodon optatum: up to 3.8 metres long, 1.7 at the shoulder, up to

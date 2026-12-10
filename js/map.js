@@ -2,7 +2,7 @@
 
 import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe, latOf } from "./land.js";
 import { share } from "./weather.js";
-import { SEEN, knownWater, pathTo, nextSeason } from "./band.js";
+import { SEEN, knownWater, pathTo, nextSeason, carried, resting, blockOf } from "./band.js";
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -91,6 +91,8 @@ export function createMap(canvas, land, state, onPick) {
     // The country greens in its wet season and yellows in its dry.
     const fresh = new Float32Array(H);
     for (let y = 0; y < H; y++) fresh[y] = share(latOf(y), state.season) - 0.5;
+    // How many living people carry each square of country.
+    const rest = resting(state);
     for (let i = 0; i < N; i++) {
       const o = i * 4, seen = state.known[i] & SEEN;
       let r, gg, b;
@@ -99,6 +101,12 @@ export function createMap(canvas, land, state, onPick) {
         if (turf[i]) {
           const t = fresh[(i / W) | 0] * turf[i] / 255 * (land.water[i] & (1 << state.season) ? 1.25 : 1);
           r *= 1 - 0.3 * t; gg *= 1 + 0.07 * t; b *= 1 - 0.16 * Math.abs(t);
+        }
+        if (!land.ocean[i] && land.kind[i] !== LAKE) {
+          if (!(state.known[i] & 15)) {
+            // No one living has walked it: the colour drains towards the plain shape.
+            r += (dull[i] * 1.12 - r) * 0.62; gg += (dull[i] - gg) * 0.62; b += (dull[i] * 0.86 - b) * 0.62;
+          } else if (rest[blockOf(i)] === 1) { r += (255 - r) * 0.34; gg += (232 - gg) * 0.34; b += (176 - b) * 0.34; }   // it rests on one person
         }
         if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
           // Bright where the water is a river, a creek or a pan; a faint
@@ -293,6 +301,7 @@ export function createMap(canvas, land, state, onPick) {
     s = s.charAt(0).toUpperCase() + s.slice(1) + ".";
     if (land.ocean[i] || land.kind[i] === LAKE) return s;
     const x = i % W, y = (i / W) | 0, season = nextSeason(state);
+    if (!(state.known[i] & 15)) return s + " No one now living has walked this country. What the band knew of its water is lost.";
     const k = knownWater(state, land, x, y, season);
     s += k === "water" ? " The band has seen water here in " + SEASONS[season] + "."
       : k === "dry" ? " The band has seen it dry in " + SEASONS[season] + "."
@@ -300,6 +309,12 @@ export function createMap(canvas, land, state, onPick) {
     if (found && found.cost.has(i) && (x !== state.x || y !== state.y)) {
       s += " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking.";
     } else if (x !== state.x || y !== state.y) s += " Too far to reach in a season.";
+    const c = carried(state, i);
+    if (c.n >= 1 && c.n <= 3 && c.n * 2 < state.folk.length) {
+      const ago = c.years < 1 ? "this year" : c.years === 1 ? "about a year ago" : "about " + c.years + " years ago";
+      s += (c.n === 1 ? " Only the eldest has walked this country, " : " Only the " + (c.n === 2 ? "two" : "three") + " eldest have walked this country, ")
+        + ago + ". Unless the band walks it again, what is known of its water will die with them.";
+    }
     return s;
   }
 

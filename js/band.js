@@ -5,6 +5,13 @@
 // it does depends on what there is to eat there in that season. Without
 // water it is a hard season. What the band has seen of a place in a season,
 // it knows about that season from then on. That knowledge is the game.
+//
+// The knowledge lives in people. Everyone in the band has an age, and a
+// person carries the country they have walked since they were ten. Country
+// stays known while someone who carries it lives. When the last of them
+// dies, what the band knew of its water is lost, and only the shape of the
+// land is left on the map. The only way to pass country on is to walk it
+// together. This is the game's own device: see SOURCES.md.
 
 import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share } from "./weather.js";
@@ -18,21 +25,68 @@ export const BEGINS = 45000;          // years ago: see SOURCES.md
 
 const START = { lon: 143.1, lat: -33.72 };   // Lake Mungo
 
-export function newGame(land) {
+// Who carries what. The land is cut into squares of eight cells, and each
+// keeps the turn it was last walked. A person carries a square if they were
+// ten or more at that turn. A turn is a season, so ten years is forty.
+const BLOCK = 8, BW = Math.ceil(W / BLOCK), BH = Math.ceil(H / BLOCK);
+const NEVER = -1e6, LOST = NEVER + 1;
+export const MIND = 40;
+// The band at the start, in years, eldest first. The spread is the game's own.
+const AGES = [62, 55, 48, 44, 41, 38, 35, 33, 30, 28, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 1];
+// Far water at the start: how many seasons ago each place was last walked.
+// The first is carried by the eldest alone, the second by the two eldest,
+// the third by the three eldest.
+const LORE = [196, 164, 144];
+
+// The turn a person will die of age, if nothing else takes them first.
+function lifeEnds(birth, now, random) {
+  const span = Math.max(4 * (58 + Math.floor(random() * 15)), now - birth + 8 + Math.floor(random() * 24));
+  return birth + span;
+}
+
+export function newGame(land, random = Math.random) {
   // Camp on dry ground on the east shore of the lake.
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
-    known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, book: {} };
+    known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, book: {},
+    folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0 };
+  for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
   // The band knows its own country: every season of the ground around the lake.
   for (let season = 0; season < 4; season++) { state.season = season; look(state, land, x, y, HOME); }
+  // And the oldest carry far water that they walked when they were young.
+  farWater(land, x, y).forEach(([fx, fy], k) => {
+    for (let season = 0; season < 4; season++) { state.season = season; look(state, land, fx, fy, SIGHT, -LORE[k]); }
+  });
   state.season = 0;
   return state;
 }
 
+// Up to three places with water in every season, two to three seasons'
+// walk from the start and in three different directions. The farthest
+// comes first.
+function farWater(land, sx, sy) {
+  const best = [null, null, null];
+  for (let y = Math.max(0, sy - 36); y <= Math.min(H - 1, sy + 36); y++) for (let x = Math.max(0, sx - 36); x <= Math.min(W - 1, sx + 36); x++) {
+    const i = y * W + x, d = Math.hypot(x - sx, y - sy);
+    if (d < 20 || d > 36 || land.ocean[i] || land.kind[i] === LAKE || (land.water[i] & 15) !== 15) continue;
+    const part = Math.floor((Math.atan2(y - sy, x - sx) + Math.PI) / (Math.PI * 2 / 3)) % 3, off = Math.abs(d - 27);
+    if (!best[part] || off < best[part][2]) best[part] = [x, y, off, d];
+  }
+  return best.filter(Boolean).sort((a, b) => b[3] - a[3]);
+}
+
 // Mark what the band can see from a cell, in the season it is now.
-export function look(state, land, cx, cy, r) {
+// The squares it covers are marked as walked at `stamp`, which is now
+// unless told otherwise.
+export function look(state, land, cx, cy, r, stamp = state.turns) {
   const bit = (1 << state.season) | SEEN;
+  if (state.walked) {
+    const x0 = Math.max(0, cx - r) >> 3, x1 = Math.min(W - 1, cx + r) >> 3, y0 = Math.max(0, cy - r) >> 3, y1 = Math.min(H - 1, cy + r) >> 3;
+    for (let by = y0; by <= y1; by++) for (let bx = x0; bx <= x1; bx++) {
+      if (state.walked[by * BW + bx] < stamp) state.walked[by * BW + bx] = stamp;
+    }
+  }
   for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) {
     if (x < 0 || y < 0 || x >= W || y >= H) continue;
     if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > r * r + 1) continue;
@@ -173,6 +227,16 @@ export function camp(state, land, target, found, random = Math.random) {
   const km = Math.round((found.cost.get(target) || 0) * CELL_KM / 10) * 10;
   if (moved) told.push("The band walks about " + km + " kilometres and makes camp for the " + season + ".");
   else told.push("The band stays where it is for the " + season + ".");
+  // Age: those whose time has come this season.
+  let old = 0;
+  for (let k = 0; k < state.folk.length && state.folk.length > 2;) {
+    if (state.folk[k + 1] > state.turns) { k += 2; continue; }
+    told.push((k === 0 ? "The eldest of the band dies" : "One of the old people dies") + ", aged about "
+      + Math.round((state.turns - state.folk[k]) / 4) + ".");
+    state.folk.splice(k, 2); old += 1;
+  }
+  state.people -= old; state.died += old;
+  if (old) gone(state, land, told);
   const good = hasWater(land, state.x, state.y, state.season);
   // Food: what the country gives, less what a long stay has used up, plus
   // what was brought in from the hunt on foot last season.
@@ -182,40 +246,140 @@ export function camp(state, land, target, found, random = Math.random) {
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
-  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: 0, moved, km };
+  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0 };
+  let hard = 0;
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
       told.push("There is water here and plenty to eat: " + eaten + ". It is a good season.");
-      if (state.people < 50 && random() < 0.4) { state.people += 1; state.last.born = 1; told.push("A child is born."); }
+      if (state.people < 50 && random() < 0.4) { birth(state, random); told.push("A child is born."); }
     } else if (total >= 4) {
       told.push("There is water here, and enough to eat: " + eaten + ".");
-      if (state.people < 50 && random() < 0.2) { state.people += 1; state.last.born = 1; told.push("A child is born."); }
+      if (state.people < 50 && random() < 0.2) { birth(state, random); told.push("A child is born."); }
     } else {
       mark = 2;
       told.push("There is water here but little to eat" + (eaten ? ": " + eaten : "") + ". It is a lean season.");
-      if (random() < 0.25) { state.people -= 1; state.last.died = 1; told.push("One person dies."); }
-    }
-    if (worn) told.push(long === 2 ? "A third season in one place: food is a little harder to find."
-      : "The band has been here " + (long + 1) + " seasons, and food near the camp is getting scarce.");
-    if (state.people <= 6) {
-      state.over = true;
-      told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
+      if (random() < 0.25) { take(state, random); hard = 1; told.push("One person dies."); }
     }
   } else {
     const lost = Math.max(1, Math.round(state.people * 0.15));
-    state.people -= lost; state.last.died = lost;
+    for (let n = 0; n < lost; n++) take(state, random);
+    hard = lost;
     told.push("There is no water here in the " + season + ". The band digs for it and goes thirsty.");
     told.push(lost === 1 ? "One person dies." : lost + " people die.");
-    if (state.people <= 6) {
-      state.over = true;
-      told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
-    }
+  }
+  if (hard) gone(state, land, told);
+  if (state.people <= 6) {
+    state.over = true;
+    told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
   }
   // The record: where the band lived this season, how many it was, and how the season went.
   state.log.push(target, state.people, mark);
   if (state.log.length > 9000) state.log.splice(0, 3000);
   return told;
+}
+
+function birth(state, random) {
+  state.folk.push(state.turns, lifeEnds(state.turns, state.turns, random));
+  state.people += 1; state.born += 1; state.last.born = 1;
+}
+
+// Hardship takes one person. The very young and the old are the likeliest.
+function take(state, random) {
+  const w = [];
+  let sum = 0;
+  for (let k = 0; k < state.folk.length; k += 2) {
+    const age = (state.turns - state.folk[k]) / 4, v = age < 5 ? 3 : age > 45 ? 2 + (age - 45) / 5 : 1;
+    w.push(v); sum += v;
+  }
+  let r = random() * sum, k = 0;
+  while (k < w.length - 1 && r >= w[k]) { r -= w[k]; k++; }
+  state.folk.splice(k * 2, 2);
+  state.people -= 1; state.died += 1; state.last.died += 1;
+}
+
+// After a death: forget what no one living carries, and say so.
+function gone(state, land, told) {
+  const lost = fade(state, land);
+  if (!lost) return;
+  if (state.last) state.last.lost = lost.cells;
+  const dx = lost.x - state.x, dy = lost.y - state.y, km = Math.round(Math.hypot(dx, dy) * CELL_KM / 10) * 10;
+  const way = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
+  told.push("No one now living has walked the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + way)
+    + ". What the band knew of its water is lost.");
+}
+
+// How many living people carry country last walked at `stamp`.
+function carriers(state, stamp) {
+  let n = 0;
+  for (let k = 0; k < state.folk.length; k += 2) if (state.folk[k] + MIND <= stamp) n++;
+  return n;
+}
+
+// Forget every square that no one living carries: its water in each
+// season goes, and the shape of the land stays. Returns how many cells
+// were lost and where their middle is, or null.
+export function fade(state, land) {
+  if (!state.folk.length) return null;
+  const floor = Math.min(state.folk[0] + MIND, state.turns);     // the eldest's tenth year
+  let cells = 0, sx = 0, sy = 0;
+  for (let b = 0; b < state.walked.length; b++) {
+    const s = state.walked[b];
+    if (s <= LOST || s >= floor) continue;
+    state.walked[b] = LOST;
+    const x0 = (b % BW) * BLOCK, y0 = ((b / BW) | 0) * BLOCK;
+    let had = 0;
+    for (let y = y0; y < Math.min(H, y0 + BLOCK); y++) for (let x = x0; x < Math.min(W, x0 + BLOCK); x++) {
+      const i = y * W + x;
+      if (land.ocean[i] || land.kind[i] === LAKE || !(state.known[i] & 15)) continue;
+      state.known[i] &= SEEN; had++;
+    }
+    cells += had; sx += (x0 + BLOCK / 2) * had; sy += (y0 + BLOCK / 2) * had;
+  }
+  return cells ? { cells, x: sx / cells, y: sy / cells } : null;
+}
+
+// What is carried of a cell: how many living people have walked it and how
+// many years ago it was last walked. `lost` if it was known and is not now.
+export function carried(state, i) {
+  const s = state.walked[(((i / W) | 0) >> 3) * BW + ((i % W) >> 3)];
+  if (s === LOST) return { n: 0, lost: true };
+  if (s === NEVER) return { n: 0, lost: false };
+  return { n: carriers(state, s), years: Math.round((state.turns - s) / 4), lost: false };
+}
+
+// One number for each square of the map: how many living people carry it,
+// up to 9, and 255 where it has been lost. For drawing.
+export function resting(state) {
+  const out = new Uint8Array(BW * BH), seen = new Map();
+  for (let b = 0; b < out.length; b++) {
+    const s = state.walked[b];
+    if (s === LOST) { out[b] = 255; continue; }
+    if (s === NEVER) continue;
+    if (!seen.has(s)) seen.set(s, Math.min(9, carriers(state, s)));
+    out[b] = seen.get(s);
+  }
+  return out;
+}
+export const blockOf = (i) => (((i / W) | 0) >> 3) * BW + ((i % W) >> 3);
+
+// The ages of the band in years, eldest first.
+export const ages = (state) => state.folk.filter((v, k) => k % 2 === 0).map((b) => Math.floor((state.turns - b) / 4));
+
+// The far country that rests on few people: each stretch walked at one
+// time and carried by three or fewer, with where it is and how long ago.
+export function few(state) {
+  const groups = new Map();
+  for (let b = 0; b < state.walked.length; b++) {
+    const s = state.walked[b];
+    if (s <= LOST) continue;
+    let g = groups.get(s);
+    if (!g) groups.set(s, g = { n: carriers(state, s), years: Math.round((state.turns - s) / 4), squares: 0, x: 0, y: 0 });
+    g.squares++; g.x += (b % BW) * BLOCK + BLOCK / 2; g.y += ((b / BW) | 0) * BLOCK + BLOCK / 2;
+  }
+  return [...groups.values()].filter((g) => g.n <= 3 && g.n < state.folk.length / 2)
+    .map((g) => Object.assign(g, { x: Math.round(g.x / g.squares), y: Math.round(g.y / g.squares) }))
+    .sort((a, b) => a.n - b.n || b.years - a.years).slice(0, 6);
 }
 
 // The season and year of a turn, counted from the turn it is now.
@@ -260,6 +424,10 @@ export function census(state) {
     if (k) { const m = state.log[k * 3 + 2]; if (m === 2) lean += 1; else if (m) good += 1; else dry += 1; }
     people.push(p);
   }
+  // A birth and a death in one season leave the count as it was, so the
+  // band keeps its own tally where it has one.
+  if (Number.isInteger(state.born)) born = state.born;
+  if (Number.isInteger(state.died)) died = state.died;
   return { seasons: Math.max(0, n - 1), people, now: state.people, most: Math.max(state.people, ...people),
     least: Math.min(state.people, ...people), born, died, good, dry, lean };
 }
@@ -278,9 +446,14 @@ export function save(state) {
     else { runs.push(v, n); v = state.known[i]; n = 1; }
   }
   runs.push(v, n);
+  const walked = [];
+  for (let b = 0, k = 0; b < state.walked.length; b = k) {
+    while (k < state.walked.length && state.walked[k] === state.walked[b]) k++;
+    walked.push(state.walked[b], k - b);
+  }
   const { x, y, people, year, season, turns, over } = state;
   try { localStorage.setItem(KEY, JSON.stringify({ x, y, people, year, season, turns, over, runs, start: BEGINS, log: state.log,
-    meat: state.meat || 0, book: state.book || {} })); }
+    meat: state.meat || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
 
@@ -296,11 +469,40 @@ export function load() {
     d.year = moved(d.year, d.start);
     if (!whole(d.x, 0, W - 1) || !whole(d.y, 0, H - 1) || !whole(d.people, 0, 99)
       || !whole(d.year, 0, BEGINS) || !whole(d.season, 0, 3)) return null;
-    return { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
+    const state = { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
       turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known,
       log: Array.isArray(d.log) && d.log.length % 3 === 0 && d.log.length <= 9000
         && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 2)) ? d.log : [],
       meat: whole(d.meat, 0, 9) ? d.meat : 0, book: readBook(d.book) };
+    // Who is in the band, and what they carry. A game saved before the
+    // band had ages is given a spread of them, and carries all it knows.
+    const far = (v) => whole(v, -1e7, 2e7);
+    if (Array.isArray(d.folk) && d.folk.length === d.people * 2 && d.folk.every(far)) {
+      const pairs = [];
+      for (let k = 0; k < d.folk.length; k += 2) pairs.push([d.folk[k], d.folk[k + 1]]);
+      state.folk = pairs.sort((a, b) => a[0] - b[0]).flat();
+    } else {
+      state.folk = [];
+      for (let k = 0; k < d.people; k++) {
+        const born = state.turns - AGES[Math.floor(k * AGES.length / d.people)] * 4;
+        state.folk.push(born, lifeEnds(born, state.turns, Math.random));
+      }
+    }
+    state.walked = new Int32Array(BW * BH).fill(NEVER);
+    let b = 0;
+    if (Array.isArray(d.walked) && d.walked.length % 2 === 0 && d.walked.every(far)) {
+      for (let n = 0; n < d.walked.length && b <= state.walked.length; n += 2) {
+        state.walked.fill(d.walked[n], b, Math.min(state.walked.length, b + d.walked[n + 1])); b += d.walked[n + 1];
+      }
+    }
+    if (b !== state.walked.length) {
+      state.walked.fill(NEVER);
+      for (let c = 0; c < known.length; c++) if (known[c] & SEEN) state.walked[blockOf(c)] = state.turns;
+    }
+    const c = census(state);
+    state.born = whole(d.born, 0, 1e6) ? d.born : c.born;
+    state.died = whole(d.died, 0, 1e6) ? d.died : c.died;
+    return state;
   } catch (e) { return null; }
 }
 

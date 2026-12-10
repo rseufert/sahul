@@ -163,6 +163,45 @@ function record() {
     g.textAlign = "right"; g.fillText("now", w - 12, h - 5);
   }
 
+  // The band by age: one mark for each person, pale for those under ten.
+  const ages = Band.ages(state), av = $("record-ages"), ag = av.getContext("2d"), aw = av.width, ah = av.height;
+  ag.clearRect(0, 0, aw, ah);
+  const ax = (years) => 34 + (aw - 46) * Math.min(80, years) / 80, piles = new Map();
+  ag.strokeStyle = "rgba(243, 233, 214, 0.25)"; ag.lineWidth = 1; ag.fillStyle = "#c9bda6"; ag.font = "12px Georgia, serif"; ag.textAlign = "center";
+  ag.beginPath(); ag.moveTo(34, ah - 20); ag.lineTo(aw - 12, ah - 20); ag.stroke();
+  for (let y = 0; y <= 80; y += 10) ag.fillText(String(y), ax(y), ah - 5);
+  for (const a of ages) {
+    const pile = piles.get(a >> 1) || 0;
+    piles.set(a >> 1, pile + 1);
+    ag.fillStyle = a < 10 ? "#e6dcc6" : "#ffb347";
+    ag.beginPath(); ag.arc(ax((a >> 1) * 2 + 1), ah - 27 - pile * 9, 3.5, 0, Math.PI * 2); ag.fill();
+  }
+  const grown = ages.filter((a) => a >= 10).length;
+  $("record-ages-key").textContent = ages.length ? "One mark for each person, by age in years. The eldest is about " + ages[0] + ". "
+    + grown + " of the " + ages.length + " are ten or older and carry the country they walk. The pale marks are the children under ten."
+    : "No one is left in the band.";
+
+  // Far country that rests on three people or fewer.
+  const few = Band.few(state), fb = $("record-few");
+  fb.textContent = "";
+  $("record-few-table").hidden = !few.length;
+  $("record-few-none").hidden = !!few.length;
+  for (const f of few) {
+    const tr = document.createElement("tr"), at = f.y * Land.W + f.x;
+    const dx = f.x - state.x, dy = f.y - state.y, km = Math.round(Math.hypot(dx, dy) * Land.CELL_KM / 10) * 10;
+    const way = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"][((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
+    let name = Land.describe(land, at);
+    cell(name.charAt(0).toUpperCase() + name.slice(1) + (km < 40 ? ", close by" : ", about " + km + " kilometres to the " + way));
+    cell(f.n === 1 ? "The eldest alone" : "The " + (f.n === 2 ? "two" : "three") + " eldest");
+    cell(f.years < 1 ? "This year" : f.years === 1 ? "A year ago" : f.years + " years ago");
+    const show = document.createElement("button");
+    show.type = "button"; show.textContent = "Show";
+    show.addEventListener("click", () => { $("record").close(); map.goTo(f.x, f.y, 7); $("view").textContent = "The band"; });
+    cell("").appendChild(show);
+    fb.appendChild(tr);
+  }
+
   const body = $("record-places");
   body.textContent = "";
   const rows = [...lived.entries()].sort((a, b) => b[1].last - a[1].last).slice(0, 60);
@@ -227,7 +266,7 @@ function context() {
   }
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
-    mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people };
+    mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0 };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
@@ -274,6 +313,7 @@ function begin(fresh) {
     $("tell").textContent = "Your band is camped on the shore of a lake. Choose where it will spend the "
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
+      + "The oldest of the band walked far water when they were young: zoom out to see it. It is known only while they live, unless the band walks it again. "
       + "Rings mark places with a record of their own.";
   } else $("tell").textContent = "The band is where you left it.";
 }

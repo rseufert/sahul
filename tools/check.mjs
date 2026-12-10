@@ -326,6 +326,63 @@ test("the landmarks: on dry land, each its own place, and water where the source
   assert.ok(SITES.find((s) => s.key === "naracoorte").big.includes("wonambi"));
 });
 
+test("knowledge lives in people: far water rests on the eldest, dies with them, and is kept by walking it", () => {
+  const far = (st) => { const out = []; for (let i = 0; i < st.known.length; i++) if ((st.known[i] & 16) && Math.hypot(i % L.W - st.x, ((i / L.W) | 0) - st.y) > 14) out.push(i); return out; };
+  const s = B.newGame(land, () => 0.5), home = s.y * L.W + s.x;
+  assert.deepEqual(B.ages(s).slice(0, 3), [62, 55, 48]); assert.equal(B.ages(s).length, 24);
+  // Three far places, resting on one, two and three people, beyond a season's walk.
+  const few = B.few(s);
+  assert.deepEqual(few.map((f) => f.n), [1, 2, 3]);
+  assert.deepEqual(few.map((f) => f.years), [49, 41, 36]);
+  for (const f of few) assert.ok(Math.hypot(f.x - s.x, f.y - s.y) > 16);
+  const cells = far(s), mine = cells.filter((i) => B.carried(s, i).n === 1);
+  assert.ok(mine.length > 20);
+  for (const i of mine) assert.equal(s.known[i] & 15, 15);
+  assert.ok(B.carried(s, home).n >= 19);
+  // No one dies of age in the first seasons, whatever the luck.
+  for (const luck of [() => 0, () => 0.999]) assert.ok(B.newGame(land, luck).folk.every((v, k) => k % 2 === 0 || v >= 8));
+  // The eldest dies: what only they had walked is forgotten, and the shape of the land stays.
+  s.folk[1] = 1;
+  const told = B.camp(s, land, home, B.reach(s, land), () => 0.99).join(" ");
+  assert.ok(/The eldest of the band dies, aged about 62\./.test(told), told);
+  assert.ok(/No one now living has walked the country about \d+ kilometres to the /.test(told), told);
+  assert.equal(s.people, 23); assert.equal(B.ages(s).length, 23); assert.equal(s.last.died, 1);
+  for (const i of mine) { assert.equal(s.known[i] & 15, 0); assert.equal(s.known[i] & 16, 16); assert.ok(B.carried(s, i).lost); }
+  assert.equal(B.knownWater(s, land, mine[0] % L.W, (mine[0] / L.W) | 0, 0), "unknown");
+  assert.deepEqual(B.few(s).map((f) => f.n), [1, 2]);
+  assert.equal(B.census(s).died, 1);
+  // Walked again while the eldest lives, the same country is carried by everyone old enough.
+  const t = B.newGame(land, () => 0.5), theirs = far(t).filter((i) => B.carried(t, i).n === 1);
+  t.turns = 1;
+  B.look(t, land, theirs[0] % L.W, (theirs[0] / L.W) | 0, 6);
+  assert.ok(B.carried(t, theirs[0]).n >= 19);
+  t.turns = 0; t.folk[1] = 1;
+  B.camp(t, land, t.y * L.W + t.x, B.reach(t, land), () => 0.99);
+  assert.equal(t.people, 23); assert.equal(t.known[theirs[0]] & 15, 15);
+  // Hardship takes people from the list as well as from the count, and a birth adds one.
+  const u = B.newGame(land, () => 0.5), found = B.reach(u, land);
+  let dry = -1;
+  for (const i of found.cost.keys()) if (!B.hasWater(land, i % L.W, (i / L.W) | 0, 1)) { dry = i; break; }
+  assert.ok(dry >= 0);
+  B.camp(u, land, dry, found, () => 0.5);
+  assert.equal(u.folk.length, u.people * 2); assert.equal(u.died, 24 - u.people); assert.ok(u.people < 24);
+  // The band and what it carries survive a save.
+  const kept = new Map();
+  globalThis.localStorage = { setItem: (k, v) => kept.set(k, v), getItem: (k) => kept.get(k) || null, removeItem: (k) => kept.delete(k) };
+  B.save(s);
+  const back = B.load();
+  assert.deepEqual(back.folk, s.folk); assert.deepEqual([...back.walked], [...s.walked]);
+  assert.equal(back.born, s.born); assert.equal(back.died, s.died);
+  // A game saved before the band had ages is given them, and carries all it knows.
+  const old = JSON.parse(kept.values().next().value);
+  delete old.folk; delete old.walked; delete old.born; delete old.died;
+  kept.set([...kept.keys()][0], JSON.stringify(old));
+  const older = B.load();
+  assert.equal(older.folk.length, older.people * 2);
+  assert.ok(B.carried(older, home).n >= 1); assert.equal(B.fade(older, land), null);
+  delete globalThis.localStorage;
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }
