@@ -45,8 +45,8 @@ function place(hover) {
 
 // The Dreaming page: the marked places, each with who said what and where.
 function dreaming() {
-  const list = $("told");
   for (const p of PLACES) {
+    const list = $(p.art ? "told-art" : "told");
     const item = document.createElement("article");
     item.id = "told-" + p.key;
     const add = (tag, text, cls) => {
@@ -59,6 +59,10 @@ function dreaming() {
     add("p", p.text);
     const sea = drowned(land, p);
     if (sea && sea.seaToday && sea.dryInGame) add("p", "Where the sea lies here today, the game has dry land.", "whose");
+    if (p.inland) {
+      const km = Math.round(land.coastKm[Land.yOf(p.lat) * Land.W + Land.xOf(p.lon)] / 10) * 10;
+      if (km >= 20) add("p", "Today this is on the coast. In the game the sea is about " + km + " kilometres away.", "whose");
+    }
     add("p", "Source: " + p.src + ".", "src");
     const show = add("button", "Show on the map");
     show.type = "button";

@@ -102,6 +102,72 @@ export function forest(seed) {
   });
 }
 
+// Spinifex: a round hummock of spiky grass.
+export function spinifex(seed) {
+  const r = rng(seed);
+  return sheet(28, 14, (g) => {
+    blob(g, 14, 11, 12, 6, "#b7a866");
+    for (let n = 0; n < 22; n++) {
+      const a = Math.PI * (0.05 + 0.9 * r());
+      line(g, 14, 13, 14 + Math.cos(a) * (9 + r() * 4), 13 - Math.sin(a) * (7 + r() * 5), 1, r() > 0.5 ? "#cdbf7c" : "#9c9054");
+    }
+  });
+}
+
+// Mulga: a small wattle, its grey branches swept upward.
+export function mulga(seed) {
+  const r = rng(seed);
+  return sheet(36, 40, (g) => {
+    line(g, 18, 40, 18, 27, 2.2, "#5a4a3c");
+    for (let n = 0; n < 6; n++) {
+      const x = 5 + n * 5.2 + r() * 2, top = 5 + r() * 8;
+      line(g, 18, 29, x, top + 5, 1.4, "#5a4a3c");
+      blob(g, x, top + 2, 3.6 + r() * 2, 4.5 + r() * 2.5, r() > 0.5 ? "#8a9480" : "#768270");
+    }
+  });
+}
+
+// Saltbush: a low, spreading, blue-grey shrub.
+export function saltbush(seed) {
+  const r = rng(seed);
+  return sheet(26, 14, (g) => {
+    blob(g, 13, 10, 11, 5, "#8fa0a0");
+    for (let n = 0; n < 7; n++) blob(g, 4 + r() * 18, 4 + r() * 6, 3.2, 2.2, r() > 0.5 ? "#a8b8b6" : "#7b8c8e");
+  });
+}
+
+// Boab: a swollen grey trunk under a thin crown.
+export function boab(seed) {
+  const r = rng(seed);
+  return sheet(48, 56, (g) => {
+    g.fillStyle = "#9a9088";
+    g.beginPath(); g.moveTo(15, 56); g.quadraticCurveTo(8, 36, 19, 20); g.lineTo(29, 20); g.quadraticCurveTo(40, 36, 33, 56); g.closePath(); g.fill();
+    for (let n = 0; n < 6; n++) {
+      const x = 6 + n * 7 + r() * 3, top = 4 + r() * 7;
+      line(g, 24, 21, x, top + 4, 1.8, "#857b73");
+      blob(g, x, top + 1, 4 + r() * 2, 2.6 + r() * 1.6, r() > 0.5 ? "#6f8a4e" : "#5c7642");
+    }
+  });
+}
+
+// A lump of red ochre beside a stone to grind it on.
+export function ochre() {
+  return sheet(32, 32, (g) => {
+    blob(g, 14, 17, 10, 7, "#8d867c"); blob(g, 14, 16, 7, 4.5, "#a09a90");
+    blob(g, 13, 16, 4.5, 2.6, "#a4402a");
+    blob(g, 26, 22, 3.2, 2.6, "#b2452c"); blob(g, 24, 9, 2.4, 2, "#9a3a26");
+  });
+}
+
+// An eagle high overhead, seen from below.
+export function eagle() {
+  return sheet(24, 10, (g) => {
+    line(g, 2, 3, 11, 6, 2.2, "#2c241e"); line(g, 22, 3, 13, 6, 2.2, "#2c241e");
+    blob(g, 12, 6, 2, 2.6, "#2c241e");
+    g.fillStyle = "#2c241e"; g.beginPath(); g.moveTo(12, 6); g.lineTo(10.5, 10); g.lineTo(13.5, 10); g.closePath(); g.fill();
+  });
+}
+
 // Animals face right. Two frames each, and the same two turned around.
 function pair(a, b) { return { right: [a, b], left: [flip(a), flip(b)] }; }
 
@@ -151,6 +217,76 @@ export function genyornis() {
     const a = step ? 3 : 0;
     line(g, 15, 32, 13 - a, 46, 3.4, d); line(g, 20, 32, 22 + a, 46, 3.4, d);
     line(g, 13 - a, 46, 16 - a, 47, 2, d); line(g, 22 + a, 46, 25 + a, 47, 2, d);
+  });
+  return pair(draw(false), draw(true));
+}
+
+// Diprotodon: heavily built and large-bellied, on four legs.
+export function diprotodon() {
+  const draw = (step) => sheet(60, 36, (g) => {
+    const c = "#7a6652", d = "#5f4f40";
+    blob(g, 26, 17, 20, 11, c);                                // body
+    blob(g, 25, 22, 16, 8, c);                                 // belly
+    blob(g, 46, 13, 8.5, 7, c);                                // head
+    blob(g, 54, 16, 4.5, 4.2, d);                              // deep muzzle
+    blob(g, 43, 6.5, 2, 2.2, d);                               // ear
+    blob(g, 49.5, 11.5, 0.9, 0.9, "#1a1410");
+    const a = step ? 2 : 0;
+    line(g, 12, 25, 11 - a, 35, 5, d); line(g, 19, 26, 20 + a, 35, 5, d);
+    line(g, 35, 26, 34 + a, 35, 5, d); line(g, 41, 24, 42 - a, 35, 5, d);
+    line(g, 6, 15, 3, 21, 2.2, d);                             // short tail
+  });
+  return pair(draw(false), draw(true));
+}
+
+// Procoptodon: a very tall kangaroo with a short, flat face and long arms.
+export function procoptodon() {
+  const draw = (leap) => sheet(34, 46, (g) => {
+    const c = "#8c6a48", d = "#6f5238";
+    const y = leap ? -3 : 0;
+    line(g, 3, 40 + y, 13, 30 + y, 4, d);                      // heavy tail
+    g.save(); g.translate(16, 25 + y); g.rotate(-1.0);
+    blob(g, 0, 0, 12, 7, c); g.restore();                      // upright body
+    if (leap) { line(g, 13, 33 + y, 8, 42 + y, 3.4, d); line(g, 8, 42 + y, 3, 43 + y, 2.4, d); }
+    else { line(g, 14, 34, 16, 43, 3.6, d); line(g, 16, 44, 23, 44, 2.6, d); }
+    line(g, 21, 14 + y, 23, 8 + y, 4, c);                      // short neck
+    blob(g, 24.5, 6 + y, 3.6, 3.4, c);                         // round head, flat face
+    line(g, 22.5, 3.5 + y, 22, 0.5 + y, 1.4, d); line(g, 25, 3 + y, 25.5, 0.5 + y, 1.4, d);
+    line(g, 22, 17 + y, 29, 13 + y, 1.6, d); line(g, 29, 13 + y, 31, 9 + y, 1.4, d);   // an arm reaching up
+  });
+  return pair(draw(false), draw(true));
+}
+
+// The thylacine: a dog-like head, a stiff tail, and stripes over the back.
+export function thylacine() {
+  const draw = (step) => sheet(44, 22, (g) => {
+    const c = "#b08a56", d = "#8a6a40", stripe = "#3a2a1c";
+    line(g, 2, 12, 13, 9, 2.6, c);                             // stiff tail
+    blob(g, 21, 10, 10.5, 4.6, c);                             // body
+    blob(g, 34, 8, 4.4, 3.4, c);                               // head
+    line(g, 36, 9, 42, 10, 2.2, c);                            // long muzzle
+    line(g, 33, 5, 32.5, 2.5, 1.6, d);                         // ear
+    for (let n = 0; n < 7; n++) line(g, 12 + n * 2.3, 6.5 + n * 0.1, 12.6 + n * 2.3, 10 + n * 0.25, 1, stripe);
+    const a = step ? 2 : 0;
+    line(g, 14, 13, 13 - a, 21, 1.8, d); line(g, 17, 13, 18 + a, 21, 1.8, d);
+    line(g, 27, 13, 26 + a, 21, 1.8, d); line(g, 30, 13, 31 - a, 21, 1.8, d);
+  });
+  return pair(draw(false), draw(true));
+}
+
+// Thylacoleo: a heavy meat-eater, deep in the chest and thick in the forelimb.
+export function thylacoleo() {
+  const draw = (step) => sheet(46, 26, (g) => {
+    const c = "#9a7e58", d = "#75603f";
+    line(g, 2, 13, 11, 12, 2.6, d);                            // tail
+    blob(g, 20, 12, 12, 6, c);                                 // body
+    blob(g, 29, 11, 7, 7, c);                                  // deep chest
+    blob(g, 37, 8, 5, 4.4, c);                                 // short broad head
+    blob(g, 41, 9.5, 2.4, 2.4, d);
+    blob(g, 35, 4, 1.6, 1.6, d);                               // ear
+    const a = step ? 2 : 0;
+    line(g, 12, 15, 11 - a, 25, 3, d); line(g, 16, 16, 17 + a, 25, 3, d);
+    line(g, 29, 16, 28 + a, 25, 4, d); line(g, 33, 15, 34 - a, 25, 4, d);
   });
   return pair(draw(false), draw(true));
 }

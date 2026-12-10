@@ -4,8 +4,8 @@
 
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
-import { W, H, LAKE, PAN, SEASONS, latOf, describe } from "./land.js";
-import { GENERAL, genyornisAt } from "./sites.js";
+import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
+import { GENERAL, beastsAt, plantsAt } from "./sites.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
 const EYE = 1.62, DAY = 480;         // seconds of play to a day
@@ -73,7 +73,9 @@ function read(land, state, site) {
   const spot = { rain: land.rain[i], relief, season, shape: "plain", wet: false, sea, site,
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
-  spot.geny = genyornisAt(spot.rain, spot.lat, spot.seed, site);
+  spot.lon = lonOf(state.x);
+  spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site);
+  spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   if (site && site.toward) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
   else if (land.kind[i] === PAN) { spot.shape = "pan"; spot.wet = !!(land.water[i] & bit); }
   else if (shore) {
@@ -195,6 +197,36 @@ export function createWalk(canvas, hud) {
     const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
     stars.frustumCulled = false; sc.add(stars);
 
+    // The Milky Way: a band of faint stars with its dark lanes left out, the
+    // dark patch by the Southern Cross at one end. Drawn as the sky is now.
+    const zen = new THREE.Vector3(0, 1, 0), pole = new THREE.Vector3(0.9, 0.3, 0.3).normalize();
+    const ga = new THREE.Vector3().crossVectors(pole, zen).normalize(), gb = new THREE.Vector3().crossVectors(ga, pole).normalize();
+    if (gb.y < 0) gb.negate();
+    const galaxy = (t, d) => new THREE.Vector3().addScaledVector(ga, Math.cos(t) * Math.cos(d))
+      .addScaledVector(gb, Math.sin(t) * Math.cos(d)).addScaledVector(pole, Math.sin(d));
+    const heart = 1.75, sack = heart - 1.31, sackD = -0.035, faint = [];
+    for (let tries = 0; tries < 9000; tries++) {
+      const t = 0.03 + rand() * 3.08, near = Math.exp(-Math.pow((t - heart) / 0.7, 2));
+      if (rand() > 0.3 + 0.7 * near) continue;
+      const d = (rand() + rand() + rand() - 1.5) * 1.15 * (0.09 + 0.07 * Math.exp(-Math.pow((t - heart) / 0.5, 2)));
+      if (Math.hypot(t - sack, d - sackD) < 0.062) continue;                       // the dark patch
+      if (t > sack + 0.08 && t < heart + 0.35
+        && Math.abs(d - 0.03 * Math.sin((t - sack) * 5)) < 0.02 + 0.022 * smooth((t - sack) / 1.2)) continue;   // the dark rift
+      const v = galaxy(t, d);
+      if (v.y > 0.02) faint.push(v.x * 1290, v.y * 1290, v.z * 1290);
+    }
+    const milkyGeo = new THREE.BufferGeometry();
+    milkyGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(faint), 3));
+    const milky = new THREE.Points(milkyGeo, new THREE.PointsMaterial({ color: 0xcfd6ee, size: 1, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
+    milky.frustumCulled = false; sc.add(milky);
+    const brightAt = [[-0.15, 0], [-0.05, 0.01], [-0.105, 0.05], [-0.095, -0.035], [0.13, 0], [0.2, -0.01]]
+      .flatMap(([t, d]) => galaxy(sack + t, sackD + d).multiplyScalar(1280).toArray());
+    const brightGeo = new THREE.BufferGeometry();
+    brightGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(brightAt), 3));
+    const bright = new THREE.Points(brightGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.5, sizeAttenuation: false, fog: false, transparent: true, opacity: 0 }));
+    bright.frustumCulled = false; sc.add(bright);
+    const eye = { up: false };           // looking up at a dark sky
+
     // Plants: how many of each, by how wet the country is.
     const r = spot.rain;
     const want = r < 250 ? { shrub: 260, mallee: 24, grass: 500 }
@@ -202,10 +234,16 @@ export function createWalk(canvas, hud) {
       : r < 900 ? { gum: 520, shrub: 300, grass: 1800 }
       : r < 1500 ? { gum: 900, forest: 320, grass: 1400 }
       : { forest: 1500, grass: 500 };
-    if (spot.shape === "pan") { want.shrub = 60; want.mallee = 0; want.gum = 0; want.grass = 120; }
+    const more = spot.plants;
+    if (more.spinifex) { want.spinifex = r < 250 ? 5000 : 2000; want.grass = Math.round(want.grass * 0.5); }
+    if (more.mulga) { want.mulga = 260; want.mallee = Math.round((want.mallee || 0) * 0.5); }
+    if (more.saltbush) { want.saltbush = 1500; want.shrub = Math.round(want.shrub * 0.5); }
+    if (more.boab) want.boab = 45;
+    if (spot.shape === "pan") { want.shrub = 60; want.mallee = 0; want.gum = 0; want.grass = 120; want.spinifex = 0; want.mulga = 0; if (more.saltbush) want.saltbush = 90; }
     if (spot.wet && !spot.sea && spot.shape !== "pan") want.reeds = 420;
     const KINDS = { gum: [Art.gum, 9, 15, 0.75], mallee: [Art.mallee, 3.5, 6, 1], shrub: [Art.shrub, 0.9, 1.7, 1.5],
-      grass: [Art.grass, 0.45, 0.9, 1.33], reeds: [Art.reeds, 1.5, 2.4, 0.67], forest: [Art.forest, 16, 27, 0.78] };
+      grass: [Art.grass, 0.45, 0.9, 1.33], reeds: [Art.reeds, 1.5, 2.4, 0.67], forest: [Art.forest, 16, 27, 0.78],
+      spinifex: [Art.spinifex, 0.45, 0.85, 2], mulga: [Art.mulga, 3, 5.5, 0.9], saltbush: [Art.saltbush, 0.7, 1.3, 1.85], boab: [Art.boab, 7, 11, 0.86] };
     const cross = crossed(), m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     for (const kind of Object.keys(want)) {
       const [make, lo, hi, wide] = KINDS[kind], total = want[kind];
@@ -284,7 +322,24 @@ export function createWalk(canvas, hud) {
       herd("kangaroo", Art.kangaroo, spot.rain < 250 ? 3 : 6, [1.9, 1.7], dry(30), { hop: 0.55 });
       herd("emu", Art.emu, 3, [1.4, 1.75], dry(30), { run: 11 });
     }
-    if (spot.geny) herd("genyornis", Art.genyornis, 2, [1.95, 2.35], dry(30), { shy: 16, walk: 1.1, run: 7.5 });
+    const BIG = {
+      genyornis: [Art.genyornis, 2, [1.95, 2.35], { shy: 16, walk: 1.1, run: 7.5 }],
+      diprotodon: [Art.diprotodon, 2, [3.9, 2.35], { shy: 0, walk: 0.6, run: 0.6, wade: -0.3 }],
+      procoptodon: [Art.procoptodon, 2, [1.6, 2.2], { shy: 20, walk: 1.2, run: 8, hop: 0.5 }],
+      thylacine: [Art.thylacine, 1, [1.7, 0.85], { shy: 30, walk: 1.6, run: 9 }],
+      thylacoleo: [Art.thylacoleo, 1, [1.9, 1.08], { shy: 0, walk: 0.9, run: 0.9 }]
+    };
+    for (const kind of spot.beasts) {
+      const [make, count, size, opts] = BIG[kind];
+      herd(kind, make, count, size, dry(30), opts);
+    }
+    // An eagle turning high overhead, by day.
+    let eagle = null;
+    if (south) {
+      eagle = new THREE.Sprite(card("eagle", Art.eagle));
+      eagle.scale.set(6, 2.5, 1); sc.add(eagle);
+    }
+    flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
     const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL);
     if (site && (site.big || []).includes("zygomaturus")) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
@@ -295,6 +350,8 @@ export function createWalk(canvas, hud) {
       if (note.at === "fire") made.where = () => [0, 0, 7];
       else if (note.at === "teller") made.where = () => [teller[0], teller[1], 2.6];
       else if (note.at === "shells") made.where = () => [5, 3, 3.5];
+      else if (note.at === "ochre") made.where = () => [1.5, -4.5, 2.2];
+      else if (note.at === "sky") made.near = () => eye.up;
       else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
       else if (note.at === "dune") made.near = (x, z) => ground(x, z) > base + 15;
       else {
@@ -305,7 +362,7 @@ export function createWalk(canvas, hud) {
       notes.push(made);
     }
 
-    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       time: 0.68, clock: 0 };
   }
 
@@ -332,7 +389,15 @@ export function createWalk(canvas, hud) {
     }
     w.disc.position.copy(camera.position).addScaledVector(dir, 1200);
     w.stars.position.copy(camera.position);
-    w.stars.material.opacity = clamp(-y * 5, 0, 1);
+    const dark = clamp(-y * 5, 0, 1);
+    w.stars.material.opacity = dark;
+    w.milky.position.copy(camera.position); w.milky.material.opacity = dark * 0.7;
+    w.bright.position.copy(camera.position); w.bright.material.opacity = dark;
+    w.eye.up = dark > 0.6 && me.pitch > 0.35;
+    if (w.eagle) {
+      w.eagle.visible = y > 0.05;
+      w.eagle.position.set(60 + Math.cos(w.clock * 0.11) * 130, w.base + 95 + Math.sin(w.clock * 0.05) * 12, Math.sin(w.clock * 0.11) * 130);
+    }
     w.glow.intensity = (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * (0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3));
   }
 
@@ -366,6 +431,8 @@ export function createWalk(canvas, hud) {
   }
 
   function nearest(w) {
+    const sky = w.eye.up && w.notes.find((n) => n.at === "sky");
+    if (sky) return sky;                 // looking up at night, the sky comes first
     let best = null, least = 1e9;
     for (const note of w.notes) {
       if (note.near) { if (note.near(me.x, me.z) && least > 50) { best = note; least = 50; } continue; }

@@ -180,6 +180,106 @@ and should be replaced by the primary work when someone has read it.
 - **That the four coastal places are sea today and dry land in the game** is
   worked out from the heights, and `tools/check.mjs` checks it.
 
+## Art, ochre and the sky
+
+- **Why the game imitates no Aboriginal art and draws no Ancestral Beings.**
+  Designs, symbols, stories and sacred material are Indigenous Cultural and
+  Intellectual Property. The guidance is to collaborate with traditional
+  owners and seek their free, prior and informed consent for any use, to
+  keep secret and sacred material out, to credit custodians and to share
+  benefit. The principles named are respect, self-determination, consent and
+  consultation, interpretation, cultural integrity, secrecy and privacy,
+  attribution, benefit sharing, maintaining First Nations culture, and
+  recognition and protection. This is guidance, not law: "Australian law
+  currently does not specifically protect ICIP". The game has no such
+  consent, so it uses none of it. Arts Law Centre of Australia, "Indigenous
+  Cultural and Intellectual Property (ICIP)", reviewed 2024.
+  <https://www.artslaw.com.au/information-sheet/indigenous-cultural-intellectual-property-icip-aitb/>
+- **The harm of imitation.** Indigenous Art Code, "Fake Art Harms Culture":
+  work in an Indigenous style with no connection to a community
+  misappropriates culture and takes income from Aboriginal artists.
+  <https://indigenousartcode.org/fake-art-harms-culture/>
+- **If the game is ever to carry Aboriginal art,** the same guidance says
+  how: commission or license it from Aboriginal artists, with a written
+  agreement, credit and payment. Creative Australia's protocols are the
+  practical guide; its page was not readable by automated fetch.
+- **Dot painting on board began at Papunya in 1971.** **Secondary:**
+  "Papunya Tula", Wikipedia. <https://en.wikipedia.org/wiki/Papunya_Tula>
+- **The X-ray style goes back to 2000-1000 BCE; the oldest firmly dated rock
+  painting is the fragment from Nawarla Gabarnmang at 28,000 years; the
+  oldest painting still in place is a macropod in the Kimberley, about
+  17,300 years, dated in 2021.** **Secondary:** "Indigenous Australian art",
+  Wikipedia. The pages that name the Kimberley site and its custodians
+  could not be read, so the game marks no place for it.
+  <https://en.wikipedia.org/wiki/Indigenous_Australian_art>
+- **Nawarla Gabarnmang: Jawoyn country; the meaning of the name; charcoal
+  from the lowest layer at 45,180 years, give or take 910; "at least 44,000
+  years"; the painted slab with ash dated to 27,631 years, give or take 717;
+  worn hematite crayons from Malakunanja II (Madjedbebe) and Nauwalabila 1
+  in layers 45,000 to 60,000 years old.** **Secondary:** "Gabarnmung",
+  Wikipedia, citing David and others 2011, *Australian Archaeology* 73, and
+  David and others 2013, *Journal of Archaeological Science* 40(5),
+  doi:10.1016/j.jas.2012.08.015. <https://en.wikipedia.org/wiki/Gabarnmung>
+- **Ochre "crayons" in the lowest levels at Madjedbebe.** Clarkson and
+  others in *The Conversation*, 2017 (above).
+- **Murujuga: over a million engravings; the thylacine among them; the five
+  groups and the Murujuga Aboriginal Corporation; "generally estimated" at
+  40,000 to 50,000 years; World Heritage, July 2025.** **Secondary:**
+  "Burrup Peninsula", Wikipedia. No dating method is given there, so the
+  game calls the age an estimate. That the sea is about 90 kilometres away
+  in the game is worked out from the heights.
+  <https://en.wikipedia.org/wiki/Murujuga>
+- **The emu in the dark lanes of the Milky Way: the head is the Coalsack
+  beside the Southern Cross, the body and legs follow the dark rift towards
+  Scorpius; Gugurmin as the Wiradjuri name.** **Secondary:** "Australian
+  Aboriginal astronomy", Wikipedia.
+  <https://en.wikipedia.org/wiki/Australian_Aboriginal_astronomy>
+- **The game's own.** The Milky Way in the game is a likeness: a band of
+  faint stars with a dark patch and a dark rift left out, and six bright
+  stars for the Cross and the Pointers. It is the sky as it is now. The
+  nearer stars stood elsewhere 45,000 years ago, and the game does not
+  work that out. The ochre by every fire is the game's guess outside the
+  north.
+
+## More animals and plants
+
+- **Diprotodon optatum: up to 3.8 metres long, 1.7 at the shoulder, up to
+  2,700 kilograms; semi-arid plains, savannah and open woodland; hundreds
+  trapped at Lake Callabonna; not known from New Guinea, the south-west,
+  the Northern Territory or Tasmania; alongside people "for over 20,000
+  years"; gone about 25,000 years ago.** Australian Museum, "Diprotodon
+  optatum".
+  <https://australian.museum/learn/australia-over-time/extinct-animals/diprotodon-optatum/>
+- **Procoptodon goliah: up to 2 metres tall and 200 kilograms; short, flat
+  face; mainly semi-arid New South Wales and South Australia; Lake Menindee
+  when it was full; gone about 15,000 years ago by this page.** Australian
+  Museum, "Procoptodon goliah".
+  <https://australian.museum/learn/australia-over-time/extinct-animals/procoptodon-goliah/>
+- **The thylacine: once across the continent from New Guinea to Tasmania;
+  15 to 20 stripes; a carcass in a Nullarbor cave 4,000 to 5,000 years old;
+  gone from the mainland "not less than 2000 years ago".** Australian
+  Museum, "The Thylacine".
+  <https://australian.museum/learn/australia-over-time/extinct-animals/the-thylacine/>
+- **Thylacoleo carnifex: 101 to 130 kilograms on average; until around
+  40,000 years ago; the Nullarbor the greatest finding site; "limited
+  evidence of human interaction".** **Secondary:** "Thylacoleo", Wikipedia.
+  <https://en.wikipedia.org/wiki/Thylacoleo>
+- **Wedge-tailed eagle, red kangaroo, emu and saltbush at Mungo today.** NSW
+  National Parks and Wildlife Service, Mungo National Park, "Learn more".
+  <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/mungo-national-park/learn-more>
+- **Spinifex (Triodia) in the arid regions; mulga (Acacia aneura) across the
+  inland of five states, in New South Wales west of Nyngan and Griffith;
+  the boab (Adansonia gregorii) in the Kimberley and east into the Northern
+  Territory.** **Secondary:** Wikipedia, "Triodia (plant)", "Acacia aneura",
+  "Adansonia gregorii".
+- **The game's own.** None of these animals is claimed at Lake Mungo by a
+  source read here. Where each turns up, and how often, is the game's rule
+  (`beastsAt` in `js/sites.js`), drawn loosely from the ranges above. The
+  plants follow where each grows today, not a reconstruction of 45,000
+  years ago. Megalania is left out: its youngest dated remains are about
+  50,000 years old. The Tasmanian devil is left out for now: the page read
+  did not say where it stood on the mainland this early.
+
 ## Languages and ancestry
 
 - **83 genomes of Aboriginal Australians, all speakers of Pama-Nyungan

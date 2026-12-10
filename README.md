@@ -48,6 +48,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    the source. Four are coasts that are sea today and dry land in the game.
    By any fire there is one more thing to look at, on how the Dreaming is
    passed on. The game tells no stories.
+6. **More of the living country.** Diprotodon, Procoptodon, the thylacine
+   and Thylacoleo, each kept to the country its sources give and each with a
+   note. Spinifex, mulga, saltbush and boabs where they grow. An eagle
+   overhead by day.
+7. **Art, ochre and the sky.** Two places where ancient art can be seen
+   today are marked, with whose they are. There is ochre by the fire. At
+   night the Milky Way is drawn with its dark lanes. The game imitates no
+   Aboriginal art and draws no Ancestral Beings; `SOURCES.md` says why.
 
 Not built yet: time on the scale of generations, the climate changing, the
 sea rising, other bands, food, fire, trade.

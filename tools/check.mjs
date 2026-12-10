@@ -10,7 +10,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import * as L from "../js/land.js";
 import * as B from "../js/band.js";
-import { siteAt, SITES, GENERAL, genyornisAt } from "../js/sites.js";
+import { siteAt, SITES, GENERAL, genyornisAt, beastsAt, plantsAt } from "../js/sites.js";
 import { PLACES, cellOf, drowned, placeNear } from "../js/dreaming.js";
 
 const here = new URL("..", import.meta.url);
@@ -122,7 +122,8 @@ test("the band cannot walk on water or across the sea", () => {
 });
 
 test("every marked place names a people and a source, and stands on land in the game", () => {
-  assert.equal(PLACES.length, 7);
+  assert.equal(PLACES.length, 9);
+  assert.equal(PLACES.filter((p) => p.art).length, 2);
   for (const p of PLACES) {
     assert.ok(p.whose && p.text && p.src, p.key);
     assert.equal(land.ocean[cellOf(p)], 0, p.key + " is not under the sea");
@@ -146,6 +147,26 @@ test("every note has a source, and Genyornis keeps to the dry country", () => {
   assert.ok(!genyornisAt(200, -30, 4, null), "not everywhere");
   assert.ok(!genyornisAt(900, -30, 3, null), "not in wet country");
   assert.ok(!genyornisAt(200, -6, 3, null), "not in New Guinea");
+});
+
+test("the big animals and the plants keep to the country their sources give", () => {
+  const callabonna = siteAt(L.xOf(140.1), L.yOf(-29.7));
+  assert.deepEqual(beastsAt(180, -29.7, 140.1, 7, callabonna).sort(), ["diprotodon", "genyornis"]);
+  assert.ok(beastsAt(400, -32, 145, 5, null).includes("diprotodon"));
+  assert.ok(!beastsAt(400, -20, 133, 5, null).includes("diprotodon"), "not in the Territory");
+  assert.ok(!beastsAt(400, -42, 146.5, 5, null).includes("diprotodon"), "not in Tasmania");
+  assert.ok(beastsAt(300, -32, 142, 6, null).includes("procoptodon"));
+  assert.ok(!beastsAt(300, -20, 142, 6, null).includes("procoptodon"), "not in the north");
+  assert.ok(beastsAt(2500, -5, 143, 8, null).includes("thylacine"), "New Guinea has the thylacine");
+  assert.ok(beastsAt(900, -42, 146.5, 8, null).includes("thylacine"), "and so does Tasmania");
+  assert.ok(!beastsAt(2500, -5, 143, 4, null).includes("thylacoleo"));
+  assert.ok(plantsAt(170, -25, 131, 0).spinifex && plantsAt(170, -25, 131).mulga);
+  assert.ok(plantsAt(277, -33.7, 143.1).saltbush && plantsAt(277, -33.7, 143.1).mulga, "Lake Mungo has saltbush");
+  assert.ok(plantsAt(800, -17, 126).boab && !plantsAt(800, -17, 145).boab, "boabs only in the north-west");
+  assert.ok(!plantsAt(2500, -5, 143).spinifex);
+  for (const kind of ["diprotodon", "procoptodon", "thylacine", "thylacoleo", "ochre", "sky"]) {
+    assert.ok(GENERAL.find((n) => n.at === kind), kind + " has a note");
+  }
 });
 
 let failed = 0;

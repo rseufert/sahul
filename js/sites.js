@@ -35,7 +35,7 @@ export const SITES = [
     name: "the lake now called Lake Callabonna",
     title: "The bed of the lake now called Lake Callabonna",
     lon: 140.1, lat: -29.7, km: 30,
-    big: ["genyornis"],
+    big: ["genyornis", "diprotodon"],
     notes: [
       { at: "fire", title: "The lake bed",
         text: "In 2019 a skull of Genyornis was dug from the dry, salty bed of this lake, joined to most of the bird. It has a tall upper jaw shaped like a goose's, a wide gape and a bony crest on the head, and it showed the bird to be kin to waterfowl.",
@@ -53,6 +53,55 @@ export const GENERAL = [
     text: "Genyornis newtoni: a flightless bird more than two metres tall and about 230 kilograms, kin to waterfowl. Its eggshell, scorched in a way that points to people's cooking fires, is dated to between about 54,000 and 44,000 years ago, and no shell is known from after about 45,000. By those dates the bird is near its end in this season. Its colours here are a guess.",
     src: "Miller and others 2016, as reported by the University of Colorado; Flinders University 2024; Genyornis, Wikipedia" }
 ];
+
+GENERAL.push(
+  { at: "diprotodon", title: "Diprotodon",
+    text: "Diprotodon optatum: heavily built and large-bellied, up to 3.8 metres long, 1.7 metres at the shoulder and some 2,700 kilograms. It kept to semi-arid plains, savannah and open woodland. Hundreds were trapped in the bed of Lake Callabonna as it dried. The Australian Museum says it lived alongside people for more than 20,000 years.",
+    src: "Australian Museum, \u201cDiprotodon optatum\u201d" },
+  { at: "procoptodon", title: "Procoptodon",
+    text: "Procoptodon goliah: the most extreme of the short-faced kangaroos, up to two metres tall and 200 kilograms, with a short, flat face. It lived mainly in the semi-arid country of what are now New South Wales and South Australia. Its bones are known from Lake Menindee, from a time when that lake was full.",
+    src: "Australian Museum, \u201cProcoptodon goliah\u201d" },
+  { at: "thylacine", title: "Thylacine",
+    text: "The thylacine: a head like a dog's, a stiff tail, and fifteen to twenty dark stripes from the shoulders to the tail. It once lived across the whole land, from New Guinea to Tasmania. One died in a cave under the Nullarbor 4,000 to 5,000 years ago. On the mainland it was gone by 2,000 years ago.",
+    src: "Australian Museum, \u201cThe Thylacine\u201d" },
+  { at: "thylacoleo", title: "Thylacoleo",
+    text: "Thylacoleo carnifex, called the marsupial lion: a meat-eater of 100 to 130 kilograms, about the weight of a lioness. It lasted until around 40,000 years ago. The greatest finds of its bones are from the Nullarbor Plain. There is little evidence of how people and this animal met.",
+    src: "Thylacoleo, Wikipedia" },
+  { at: "ochre", title: "Ochre",
+    text: "A lump of red ochre and a stone to grind it on. In the north of this land people were grinding ochre into crayons before this season: worn pieces lie in layers 45,000 to 60,000 years old. What they made with it is not known. No painting in Australia has been dated as old as this camp. The game puts ochre by every fire, and for most places that is a guess.",
+    src: "Clarkson and others 2017, in The Conversation; Gabarnmung, Wikipedia" },
+  { at: "sky", title: "The night sky",
+    text: "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. The Wiradjuri name for it is given as Gugurmin. The game draws the Milky Way and its dark lanes as the sky has them now, and leaves the emu to the people whose it is.",
+    src: "Australian Aboriginal astronomy, Wikipedia" }
+);
+
+// Which of the big animals turn up on a walk, by the country. The ranges are
+// the ones the sources give, drawn loosely; how often is the game's rule.
+export function beastsAt(rain, lat, lon, seed, site) {
+  const named = (site && site.big) || [], out = [];
+  const add = (kind, ok) => { if (named.includes(kind) || ok) out.push(kind); };
+  const mainland = lat < -11 && lat > -39.3;
+  add("genyornis", genyornisAt(rain, lat, seed, null));
+  // Semi-arid plains and open woodland; not the far north-west, the south-west, Tasmania or New Guinea.
+  add("diprotodon", mainland && lat < -17 && lon > 129 && !(lon < 138 && lat > -26) && rain > 200 && rain < 800 && seed % 4 === 1);
+  // Mainly the semi-arid country of New South Wales and South Australia.
+  add("procoptodon", lat < -26 && lat > -37 && lon > 129 && lon < 151 && rain > 150 && rain < 520 && seed % 4 === 2);
+  // Once across the whole land, New Guinea to Tasmania.
+  add("thylacine", seed % 5 === 3);
+  add("thylacoleo", mainland && lat < -17 && rain < 900 && seed % 9 === 4);
+  return out;
+}
+
+// Plants beyond the common run, by where each grows today.
+export function plantsAt(rain, lat, lon) {
+  const mainland = lat < -11 && lat > -39.3;
+  return {
+    spinifex: mainland && rain < 320,                                     // hummock grass of the arid country
+    mulga: mainland && lat < -19 && lat > -34.5 && lon < 148 && rain > 140 && rain < 460,
+    saltbush: mainland && lat < -24 && rain < 380,
+    boab: lat < -13.5 && lat > -19.5 && lon > 122 && lon < 132.5 && rain > 450   // the Kimberley and east into the Territory
+  };
+}
 
 // Does the big bird turn up on a walk here? Always at a place that names it.
 // Otherwise in about one place in three of the dry country of the mainland,

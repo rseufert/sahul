@@ -52,6 +52,22 @@ export const PLACES = [
   }
 ];
 
+// Places where the art itself can be seen today. The game draws none of it.
+PLACES.push(
+  {
+    key: "gabarnmang", name: "Nawarla Gabarnmang", lon: 133.83, lat: -12.17, art: true,
+    whose: "Jawoyn country. The name is Jawoyn for the place of the hole in the rock.",
+    text: "People sheltered under this rock at least 44,000 years ago, about the time of this season. A piece of painted rock that fell from its ceiling is about 28,000 years old: the oldest firmly dated rock painting in Australia. What the painting showed is not known.",
+    src: "David and others 2011 and 2013, as given in Gabarnmung, Wikipedia"
+  },
+  {
+    key: "murujuga", name: "Murujuga", lon: 116.8, lat: -20.6, art: true, inland: true,
+    whose: "Cared for by the Ngarluma, Mardudhunera, Yaburara, Yindjibarndi and Wong-Goo-Tt-Oo peoples, through the Murujuga Aboriginal Corporation.",
+    text: "More than a million engravings are cut into the rocks here, the thylacine among them. The oldest are estimated at 40,000 to 50,000 years. That is an estimate and not a measured date. The place joined the World Heritage list in 2025.",
+    src: "Burrup Peninsula, Wikipedia"
+  }
+);
+
 export const cellOf = (p) => yOf(p.lat) * W + xOf(p.lon);
 
 // Is the place's patch of today's sea dry land in the game?
