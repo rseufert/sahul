@@ -10,6 +10,7 @@ import { about, coolAt, rainAt } from "./time.js";
 import { others } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
+import { age as ageOf } from "./life.js";
 import { noteId } from "./book.js";
 import { placeNear, artNote, extraNote, todayOf, made as artMade } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
@@ -127,6 +128,9 @@ function read(land, state, site, record) {
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
   spot.lon = lonOf(state.x);
+  // The one whose life is followed: a child sees from lower down.
+  spot.years = ageOf(state);
+  spot.tall = spot.years < 0 ? 1 : Math.max(0.64, Math.min(1, 0.64 + (spot.years - 5) * 0.033));
   spot.hands = record || null;          // the band's own record of this place
   const place = placeNear(i, 30);
   spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
@@ -1121,7 +1125,9 @@ export function createWalk(canvas, hud, sound, on) {
     w.tinted.push(mesh.material);
     const p = camera.position.clone().addScaledVector(dir, 0.9); p.y -= 0.2;
     w.scene.add(mesh);
-    w.hunt.shots.push({ mesh, p, v: dir.multiplyScalar(w.spot.kit.has("thrower") ? THROW * THROWER : THROW), flying: true, kill: null });
+    // A child under twelve does not throw as far.
+    const arm = w.spot.years >= 0 && w.spot.years < 12 ? 0.7 + Math.max(0, w.spot.years - 5) * 0.04 : 1;
+    w.hunt.shots.push({ mesh, p, v: dir.multiplyScalar((w.spot.kit.has("thrower") ? THROW * THROWER : THROW) * arm), flying: true, kill: null });
     w.hunt.spears -= 1; tally(w);
   }
 
@@ -1315,7 +1321,9 @@ export function createWalk(canvas, hud, sound, on) {
     if (len > 1) { fwd /= len; side /= len; }
     if (len > 0.01 && !open) {
       const creep = me.creep || keys.has("KeyC") || keys.has("ControlLeft");
-      const speed = creep ? 1.8 : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6;
+      // The old walk and run a little slower.
+      const pace = world.spot.years >= 55 ? 0.88 : 1;
+      const speed = (creep ? 1.8 : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6) * pace;
       me.pace = speed * Math.min(1, len) / 4.6;
       const sin = Math.sin(me.yaw), cos = Math.cos(me.yaw);
       const vx = (-sin * fwd + cos * side) * speed * dt, vz = (-cos * fwd - sin * side) * speed * dt;
@@ -1325,7 +1333,7 @@ export function createWalk(canvas, hud, sound, on) {
       else if (ok(me.x, me.z + vz)) me.z += vz;
       me.bob += dt * speed * 1.5;
     } else me.pace = 0;
-    camera.position.set(me.x, w.ground(me.x, me.z) + EYE + Math.sin(me.bob) * 0.035, me.z);
+    camera.position.set(me.x, w.ground(me.x, me.z) + EYE * w.spot.tall + Math.sin(me.bob) * 0.035, me.z);
     camera.rotation.set(me.pitch, me.yaw, 0);
 
     // The fire and its smoke.

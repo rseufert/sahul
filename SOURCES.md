@@ -4159,6 +4159,38 @@ the rains failed them, or how they burnt.
   game's own. Nothing read for the game describes burning in patches, so
   the game does not say that anyone did.
 
+## One life, and going by water (added 10 December 2026)
+
+Neither is a finding. Both are the game's own, and the About page says so.
+
+- **One life.** The player follows one person of the band from about ten
+  years old until they die of age, and then chooses a child to follow. The
+  person has no name, no words and no thoughts in the game, because nothing
+  of the kind is known of anyone of these years, and the rule that people
+  are not interpolated holds. What is kept: an age; the kilometres the band
+  walked while they were followed; and a tally of what the band did then
+  (hunted, read tracks, burnt, met other bands, came through a long dry,
+  walked country back out of song). The lives before are listed by the
+  year of birth and those tallies. A child's lower eye, a child's shorter
+  throw, the slower pace of the old, a life of 58 to 72 years, and the
+  mercy that hardship never takes the one who is followed are all the
+  game's own. The card "One life" cites Bowler and others 2003 only for
+  the age of the Lake Mungo people, as elsewhere.
+- **By water.** A band can cross sea that lies within two cells of some
+  land, so the widest water it crosses is four cells, about 37 kilometres,
+  and it goes faster along a shore than on foot. What is sourced, already
+  under "Across the sea": that people crossed water to reach Sahul (Flood
+  1996 has it never less than 70 kilometres wide), that what they crossed
+  in is not known (Elkin 1938; Flood 1996), and Flood's suggestion of
+  bamboo rafts. The game's own: the 37-kilometre limit, which is far less
+  than the crossing people are known to have made; the speeds; and that a
+  band of these years went along the coast by water at all, for which
+  nothing has been read. No craft is drawn, since none is known. In the
+  game's land of today the limit leaves Tasmania beyond reach of the
+  mainland, and New Guinea too. The second is not true to the record of
+  the Torres Strait, where people have long crossed from island to island;
+  the game's grid is too coarse to hold most of those islands.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago

@@ -43,6 +43,7 @@
     <div class="acts small">
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
+      <button id="life-open" type="button">The life</button>
       <button id="record-open" type="button">The record</button>
       <button id="book-open" type="button">Field book</button>
       <button id="dreaming-open" type="button">The Dreaming</button>
@@ -79,6 +80,8 @@
     <p>About 48,000 years ago the sea stood lower than it does now, somewhere between 60 and 90 metres lower. The game draws it 65 metres lower. Australia, New Guinea and Tasmania were one land, which is now called Sahul.</p>
     <p>You guide one band of people, and you can read its record at any time: how many it has been, and where it has lived. A turn is a season. Choose where the band will camp for the coming season. If there is water there, it is a good season. What the band has seen of a place in a season, it knows. Bright water on the map is water the band has seen in the season to come.</p>
     <p>A camp eats down the country around it, and that country then wants rest. So a band does better on a round of three or more camps through the year than at one water, and the map shows worn country darker. Left for a generation, the band keeps the round it was walking. Now and then the rains fail across a whole country, about 150 kilometres around, and after two seasons&rsquo; warning every water in it is gone for a year and a half. Only water beyond it, or kin beyond it, keeps a band then, and that is what far country is carried for. What the band looks at on foot, it knows: tracks read tell where the game will be next season, and a country looked over is known in every season. Kin a season&rsquo;s walk away come in when there is plenty, and the ties between them are made new. Burns of different ages close together bring more game than one burn. Every one of these rules is the game&rsquo;s own. The game has read no source for how the people of these years moved through a year, how often the rains failed them, or how they burnt.</p>
+    <p>The game follows one person of the band at a time, from childhood to old age, and then a child of the band after them. They are given no name, no words and no thoughts, because nothing of that kind is known of anyone who lived in these years. The game keeps only an age, the country the band walked while they lived, and what the band did. On foot a child sees from lower down and throws less far, and the old walk a little slower. The one who is followed is never taken by thirst or a lean season and always lives to be old. All of it is the game&rsquo;s own device.</p>
+    <p>The band can go by water: along a shore, faster than on foot, or across water of up to about 37 kilometres from one land to the next. That the first people had craft is certain, since they crossed the sea to come here. What the craft were is not known, so the game draws none, and the limit and the speed are its own.</p>
     <p>The people are drawn as plain figures in the flat colours of paint: charcoal, red ochre, yellow ochre and white clay. The colours are not skin, and they are not body paint. They are pigments this land’s people have painted with for as long as there is a record: red and yellow ochre lay in the lowest layers of two of the oldest shelters known. The game makes up no faces and no designs. It shows more of the colours when good seasons follow one another, and that link is the game’s own.</p>
     <p>The land is not empty. A wisp of smoke on the map is another band, put by the game at lasting water. The bands have no names, because no one knows who camped where in these years and the nations of today cannot be read back 48,000 years. Camp near one and the two bands meet. When there is enough to eat they become kin by marriage, and kin take the band in when it is caught without water. Shell from the sea passes inland and red ochre passes to the coast, from band to band. The rules are the game&rsquo;s own. They lean on records of recent times, and on shell beads about 30,000 years old found 500 kilometres from the sea.</p>
     <p>Everyone in the band has an age. A person carries the country they have walked since they were ten, and the oldest carry far water that no one else has seen. While someone lives who walked a country, the band knows it exactly. When the last of them dies it is kept in song: the band knows that there is water there, and in which seasons, but not where, until it walks that country again. This rule is the game&rsquo;s own. It leans on what is told of songlines, which are passed down in families and whose words tell where the landmarks and waterholes are. No song survives from this time. The game makes up no song and gives none any words.</p>
@@ -138,6 +141,25 @@
       <tbody id="record-places"></tbody>
     </table>
     <p class="key">Each of these places has a red hand on the map, and a faint dotted line joins one camp to the next. On foot, the band&rsquo;s hands are on a rock by the camp: one hand for each person. The record and the hands are the game&rsquo;s own. No count of people survives from this time.</p>
+    <form method="dialog"><button type="submit" class="main">Close</button></form>
+  </dialog>
+
+  <dialog id="life">
+    <h2>One life</h2>
+    <p id="life-now"></p>
+    <p id="life-keeps"></p>
+    <div id="life-choose" hidden>
+      <h3>Whom to follow now</h3>
+      <p class="key">Choose a child of the band. The game gives no one a name.</p>
+      <div id="life-heirs" class="heirs"></div>
+    </div>
+    <h3>The lives before</h3>
+    <table id="life-line-table">
+      <thead><tr><th scope="col">Born</th><th scope="col">Lived</th><th scope="col">The band walked</th><th scope="col">In those years the band</th></tr></thead>
+      <tbody id="life-line"></tbody>
+    </table>
+    <p id="life-line-none" hidden>This is the first life you have followed.</p>
+    <p class="key">One person of the band is followed from childhood to old age. They are given no name, no words and no thoughts: only an age, the country the band walked while they lived, and what the band did. They are never taken by thirst or a lean season. All of this is the game&rsquo;s own device.</p>
     <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>
 

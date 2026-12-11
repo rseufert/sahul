@@ -10,6 +10,7 @@ import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned, todayOf, whenOf } from "./dreaming.js";
 import * as Others from "./others.js";
 import * as Time from "./time.js";
+import * as Life from "./life.js";
 
 const $ = (id) => document.getElementById(id);
 const game = $("game");
@@ -54,7 +55,7 @@ function refresh() {
   map.picked = -1;
   map.compose();
   $("when").textContent = Band.when(state);
-  $("band").textContent = state.people + " people";
+  $("band").textContent = state.people + " people" + (state.me ? ". You follow one of about " + Life.age(state) : "");
   label();
   place(-1);
 }
@@ -191,6 +192,38 @@ function dreaming() {
 }
 
 // The band's record: its numbers over the seasons, and where it has lived.
+// The life the player follows, the lives before it, and, when one has ended, whom to follow next.
+function life() {
+  const wait = Life.waiting(state);
+  $("life-now").textContent = wait ? (state.lives.length ? "The one you followed has died. " : "") + "Choose whom to follow." : Life.words(state) || "The band\u2019s time here is over.";
+  // What they keep of the band's country.
+  let mine = 0, all = 0;
+  if (state.me) for (let b = 0; b < state.walked.length; b++) { const s = state.walked[b]; if (s > -9e5) { all++; if (Life.keeps(state, s)) mine++; } }
+  $("life-keeps").textContent = !state.me || !all || Life.age(state) < 10 ? "" : mine === all ? "They keep all of the country the band has walked."
+    : "Of the country the band has walked, they keep about " + Math.round(100 * mine / all) + " parts in a hundred. The rest was walked before they were ten, or before they were born, and rests on those older than they are.";
+  $("life-choose").hidden = !wait;
+  const box = $("life-heirs");
+  box.textContent = "";
+  if (wait) for (const h of Life.heirs(state)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = h.words;
+    b.addEventListener("click", () => { Life.follow(state, h.k); Band.save(state); refresh(); life(); });
+    box.appendChild(b);
+  }
+  const rows = $("life-line"), lives = Life.line(state);
+  rows.textContent = "";
+  for (const v of lives) {
+    const tr = document.createElement("tr");
+    const cells = v.count > 1
+      ? [v.born.toLocaleString("en") + " years ago and after", v.count + " lives, about " + v.age + " years each", "", "was left to itself"]
+      : [v.born.toLocaleString("en") + " years ago", "about " + v.age + " years", v.led ? (v.km < 10 ? "no distance" : "about " + (Math.round(v.km / 10) * 10).toLocaleString("en") + " km") : "", v.led ? (v.did.join(", ") || "kept its camps") : "was left to itself"];
+    for (const text of cells) { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); }
+    rows.appendChild(tr);
+  }
+  $("life-line-table").hidden = !lives.length; $("life-line-none").hidden = !!lives.length;
+  if (!$("life").open) $("life").showModal();
+}
+
 function record() {
   const c = Band.census(state), n = c.people.length;
   const count = (k, one, many) => (k === 1 ? "one " + one : k + " " + many);
@@ -419,7 +452,7 @@ function context() {
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
     mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0,
-    did: state.did || {}, year: state.year, ended: !!state.ended, gen: !!last.years };
+    did: state.did || {}, year: state.year, ended: !!state.ended, gen: !!last.years, age: Life.age(state) };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
@@ -478,6 +511,7 @@ function begin(fresh) {
       + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
       + "A camp eats down the country around it, which then wants rest, so a round of three or more camps through the year keeps a band better than one. "
       + "A wisp of smoke on the map is another band. Rings mark places with a record of their own. "
+      + "You follow one life in the band, a child of about ten: what the band walks from now on, they keep. "
       + "Or leave the band at a place for a generation, or for a thousand years, and the world changes around it.";
   } else $("tell").textContent = "The band is where you left it.";
 }
@@ -498,6 +532,7 @@ function go() {
   Band.save(state);
   refresh();
   keepInView();
+  if (Life.waiting(state)) life();
 }
 
 const seaWords = () => (land.sea < 0 ? -land.sea + " metres below today\u2019s" : "where it is today");
@@ -580,10 +615,10 @@ async function walkIn() {
       hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep")
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
-      seen(id, page) { if (Book.keep(state, id, page)) Band.save(state); },
-      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Band.save(state); },
+      seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); Band.save(state); } },
+      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Life.tally(state, "meat", n); Band.save(state); },
       // Tracks read on foot tell where the game will be next season.
-      read() { Band.sign(state); Band.save(state); }
+      read() { Band.sign(state); Life.tally(state, "tracks"); Band.save(state); }
     });
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
@@ -652,6 +687,13 @@ async function start() {
   $("about-open").addEventListener("click", () => $("about").showModal());
   $("dreaming-open").addEventListener("click", () => openDreaming(""));
   $("record-open").addEventListener("click", record);
+  $("life-open").addEventListener("click", life);
+  // Closed without a choice: the first of the children offered is followed.
+  $("life").addEventListener("close", () => {
+    if (!Life.waiting(state)) return;
+    const h = Life.heirs(state)[0];
+    if (h) { Life.follow(state, h.k); Band.save(state); refresh(); }
+  });
   $("book-open").addEventListener("click", book);
   $("card-shut").addEventListener("click", () => { $("card").hidden = true; });
   $("said").addEventListener("click", () => openDreaming($("said").dataset.key));
@@ -667,7 +709,7 @@ async function start() {
     get world() { return world; },
     get busy() { return busy; },
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, record, book, Book, PLACES, sound, place,
+    go, walkIn, walkOut, begin, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };

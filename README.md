@@ -209,6 +209,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     (`gather`), and burns of different ages bring more game (`patch`). All
     of it is the game's own, and `SOURCES.md` says so.
 
+28. **One life.** `js/life.js`. One person of the band is followed from
+    about ten to old age, then a child chosen by the player. No name, no
+    words, no thoughts: an age, a tally of what the band did in their
+    years, and the line of lives before. Hardship passes them over.
+29. **By water.** `reach` in `js/band.js` lets the band travel sea within
+    two cells of land (`shoals`): along a shore, or across a strait of up to
+    four cells. No craft is drawn.
+
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 

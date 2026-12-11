@@ -130,7 +130,7 @@ export function createMap(canvas, land, state, onPick) {
       } else if (land.ocean[i]) { r = 20; gg = 40; b = 58; }
       else if (land.kind[i] === LAKE) { r = 58; gg = 78; b = 92; }
       else { r = dull[i] * 1.12; gg = dull[i]; b = dull[i] * 0.86; }
-      if (found && found.cost.has(i)) { r += 14; gg += 14; b += 12; }
+      if (found && (found.cost.has(i) || (found.water && found.water.has(i)))) { r += 14; gg += 14; b += 12; }
       if (coast) {
         const x = i % W, t = land.today[i];
         if (((x + ((i / W) | 0)) & 1) === 0
@@ -334,12 +334,25 @@ export function createMap(canvas, land, state, onPick) {
   }
 
   // A sentence or two about a cell, as the band knows it.
+  // How far a place in reach is, and whether part of the way is by water.
+  function way(i) {
+    let long = 0, wet = false;
+    for (let j = i, n = 0; n < 80; n++) {
+      const back = found.from.get(j);
+      if (back === undefined) break;
+      long += Math.hypot(j % W - back % W, ((j / W) | 0) - ((back / W) | 0));
+      if (land.ocean[j] || land.ocean[back]) wet = true;
+      j = back;
+    }
+    return wet ? " About " + Math.max(10, Math.round(long * CELL_KM / 10) * 10) + " kilometres away, part of the way by water."
+      : " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking.";
+  }
+
   function words(i) {
     if (i < 0) return "";
     if (!(state.known[i] & SEEN)) {
       if (land.ocean[i]) return "The sea.";
-      return "Country the band has not seen." + (found && found.cost.has(i)
-        ? " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking." : "");
+      return "Country the band has not seen." + (found && found.cost.has(i) ? way(i) : "");
     }
     let s = describe(land, i);
     s = s.charAt(0).toUpperCase() + s.slice(1) + ".";
@@ -349,20 +362,24 @@ export function createMap(canvas, land, state, onPick) {
       const mask = sungOf(state, land, blockOf(i));
       return "Country kept in song. No one now living has walked it. " + (mask ? "The song tells of water somewhere here in " + seasonWords(mask)
         + ", but not where. Walk it to find the water again." : "The song tells of no water here.")
-        + (found && found.cost.has(i) ? " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking." : " Too far to reach in a season.");
+        + (found && found.cost.has(i) ? way(i) : " Too far to reach in a season.");
     }
     const k = knownWater(state, land, x, y, season);
     s += k === "water" ? " The band has seen water here in " + SEASONS[season] + "."
       : k === "dry" ? " The band has seen it dry in " + SEASONS[season] + "."
       : " The band has not seen it in " + SEASONS[season] + ".";
     if (found && found.cost.has(i) && (x !== state.x || y !== state.y)) {
-      s += " About " + Math.round(found.cost.get(i) * CELL_KM / 10) * 10 + " kilometres of walking.";
+      s += way(i);
     } else if (x !== state.x || y !== state.y) s += " Too far to reach in a season.";
     const c = carried(state, i);
     if (c.n >= 1 && c.n <= 3 && c.n * 2 < state.folk.length) {
       const ago = c.years < 1 ? "this year" : c.years === 1 ? "about a year ago" : "about " + c.years + " years ago";
       s += (c.n === 1 ? " Only the eldest has walked this country, " : " Only the " + (c.n === 2 ? "two" : "three") + " eldest have walked this country, ")
         + ago + ". Unless the band walks it again, it will be kept only in song when they are gone: that there is water here, but not where.";
+    }
+    // The life the player follows: country walked before they were ten is not theirs to keep yet.
+    if (c.n >= 1 && !c.mine && state.me && state.turns - state.me[0] >= 40 && (x !== state.x || y !== state.y)) {
+      s += " The one you follow had not yet begun to keep country when the band last walked here.";
     }
     return s;
   }

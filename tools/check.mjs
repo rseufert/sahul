@@ -13,6 +13,7 @@ import * as B from "../js/band.js";
 import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plantsAt, livingAt, KIT, kitAt, paintsOf } from "../js/sites.js";
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
+import * as Life from "../js/life.js";
 import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
@@ -939,6 +940,133 @@ test("the loops: worn country and its rest, the round, the long dry, country rea
   g.kin[o.id][1] = g.turns - (O.TIE - 8);
   assert.ok(/In two years more/.test(O.thinning(g, land).join(" ")));
   assert.equal(O.refuge(g, land, g.x, g.y, () => false), null, "kin inside a long dry cannot take the band in");
+});
+
+test("one life: a child followed to old age, never taken by hardship, and a child to follow after", () => {
+  const never = () => 0.99, s = B.newGame(land, never), home = s.y * L.W + s.x;
+  assert.equal(Life.age(s), 10); assert.equal(Life.stage(s), "a child"); assert.ok(Life.index(s) >= 0);
+  assert.ok(/about 10, a child/.test(Life.words(s)));
+  // Country walked from the first season is theirs to keep; what the old walked long ago is not.
+  assert.ok(B.carried(s, home).mine);
+  const thin = B.few(s)[0];
+  assert.ok(thin && !B.carried(s, thin.y * L.W + thin.x).mine, "far water rests on the old");
+  // Hardship passes them over: a band worn down by many dry seasons still has them.
+  const t = B.newGame(land, () => 0), f = B.reach(t, land);
+  let dry = -1;
+  for (const i of f.cost.keys()) if ([0, 1, 2, 3].every((q) => !B.hasWater(land, i % L.W, (i / L.W) | 0, q))) { dry = i; break; }
+  assert.ok(dry >= 0);
+  B.camp(t, land, dry, f, () => 0);
+  for (let k = 0; k < 12 && !t.over; k++) B.camp(t, land, dry, B.reach(t, land), () => 0);
+  assert.ok(t.people < 20 && Life.index(t) >= 0, "the followed child is still there at " + t.people);
+  // Milestones are said once, as the years come.
+  const told = [];
+  for (let k = 0; k < 9; k++) told.push(...B.camp(s, land, home, B.reach(s, land), never));
+  assert.equal(told.filter((l) => /about twelve/.test(l)).length, 1);
+  assert.equal(s.life.led, 9); assert.equal(s.life.seasons, 9);
+  Life.tally(s, "meat", 6); Life.tally(s, "tracks", 4);
+  assert.ok(/hunted and read tracks/.test(Life.words(s)), Life.words(s));
+  // A generation left to itself: the life goes on.
+  B.generation(s, land, never, { seasons: 4 });
+  assert.equal(Life.age(s), 37); assert.ok(Life.index(s) >= 0);
+  // The saved game keeps the life.
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+  B.save(s);
+  const back = B.load();
+  assert.deepEqual(back.me, s.me); assert.deepEqual(back.life, s.life);
+  // A game saved before lives were followed is given a child of about ten.
+  const old = JSON.parse(store[Object.keys(store)[0]]);
+  delete old.me; delete old.life; delete old.lives;
+  store[Object.keys(store)[0]] = JSON.stringify(old);
+  const given = B.load();
+  assert.ok(Life.index(given) >= 0 && given.life.led === 0, "the one nearest ten of those there");
+  delete globalThis.localStorage;
+  // They die old, and of age alone; then a child is chosen.
+  let seasons = 0, last = [];
+  while (s.me && seasons < 200) { last = B.camp(s, land, home, B.reach(s, land), never); seasons++; }
+  assert.equal(s.me, null);
+  assert.ok(/The one you followed has died, aged about (5[89]|6\d|7[0-3])\./.test(last.join(" ")), last.join(" "));
+  assert.ok(Life.waiting(s));
+  const heirs = Life.heirs(s);
+  assert.ok(heirs.length >= 1 && heirs.length <= 3, "the youngest there are, when no child is of an age");
+  assert.ok(Life.follow(s, heirs[0].k)); assert.ok(!Life.waiting(s)); assert.equal(Life.age(s), heirs[0].age);
+  const lives = Life.line(s);
+  assert.equal(lives.length, 1); assert.ok(lives[0].led === 8 + seasons && lives[0].did.includes("hunted") && lives[0].count === 1);
+  // Lives that pass in deep time are kept as one line.
+  for (let g = 0; g < 8; g++) B.generation(s, land, never, { seasons: 4 });
+  const after = Life.line(s);
+  assert.ok(Life.index(s) >= 0 && after.length <= 3 && after[0].count >= 2, JSON.stringify(after));
+});
+
+test("by water: along a shore, across a narrow strait, and no farther", () => {
+  const now = L.build(heights, 0), sea = B.shoals(now);
+  // Sea beside land is 1, the next cell out is 2, and beyond that the band does not go.
+  let ones = 0, twos = 0;
+  for (let i = 0; i < sea.length; i++) { if (sea[i] === 1) ones++; if (sea[i] === 2) twos++; if (sea[i]) assert.ok(now.ocean[i]); }
+  assert.ok(ones > 1000 && twos > 1000);
+  // The islands of today's coast: label each piece of land.
+  const piece = new Int32Array(L.W * L.H).fill(-1), size = [];
+  for (let s0 = 0; s0 < piece.length; s0++) {
+    if (now.ocean[s0] || piece[s0] >= 0) continue;
+    const id = size.length, open = [s0]; let n = 0; piece[s0] = id;
+    while (open.length) {
+      const i = open.pop(), x = i % L.W, y = (i / L.W) | 0; n++;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
+        const j = ny * L.W + nx;
+        if (!now.ocean[j] && piece[j] < 0) { piece[j] = id; open.push(j); }
+      }
+    }
+    size.push(n);
+  }
+  // An island that stands off a great land across a narrow water, and the shore facing it.
+  let shore = -1, isle = -1;
+  for (let i = 0; i < piece.length && shore < 0; i++) {
+    if (piece[i] < 0 || size[piece[i]] < 12 || size[piece[i]] > 600) continue;
+    const x = i % L.W, y = (i / L.W) | 0;
+    for (let dy = -4; dy <= 4 && shore < 0; dy++) for (let dx = -4; dx <= 4; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
+      const j = ny * L.W + nx;
+      if (piece[j] >= 0 && size[piece[j]] > 5000 && now.kind[j] !== L.LAKE) { shore = j; isle = piece[i]; break; }
+    }
+  }
+  assert.ok(shore >= 0, "an island near a great land");
+  const s = B.newGame(land, () => 0.99);
+  s.x = shore % L.W; s.y = (shore / L.W) | 0;
+  const f = B.reach(s, now);
+  assert.ok(f.water.size > 20 && [...f.water.keys()].every((i) => now.ocean[i] && sea[i]), "the sea it can cross");
+  assert.ok([...f.cost.keys()].every((i) => !now.ocean[i]), "only ground to camp on");
+  const over = [...f.cost.keys()].filter((i) => piece[i] === isle);
+  assert.ok(over.length > 0, "the island is in reach");
+  const told = B.camp(s, now, over[0], f, () => 0.99).join(" ");
+  assert.ok(/of it by water/.test(told) && s.did.raft === 1, told);
+  assert.equal(piece[s.y * L.W + s.x], isle);
+  // Along a shore the band goes farther in a season than it could on foot.
+  assert.ok(Math.max(...f.water.values()) <= 13 && [...f.cost.keys()].some((i) => Math.hypot(i % L.W - shore % L.W, ((i / L.W) | 0) - ((shore / L.W) | 0)) > 13));
+  // Tasmania today, across the whole of Bass Strait, cannot be reached by any number of such crossings.
+  const tas = piece[L.yOf(-42) * L.W + L.xOf(146.5)], main = piece[L.yOf(-25.5) * L.W + L.xOf(134.4)];
+  assert.ok(tas >= 0 && size[tas] > 400 && main >= 0 && size[main] > 50000 && tas !== main);
+  const seen = new Uint8Array(L.W * L.H), open = [L.yOf(-25.5) * L.W + L.xOf(134.4)];
+  seen[open[0]] = 1;
+  let reached = false;
+  while (open.length && !reached) {
+    const i = open.pop(), x = i % L.W, y = (i / L.W) | 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
+      const j = ny * L.W + nx;
+      if (seen[j] || (now.ocean[j] && !sea[j])) continue;
+      seen[j] = 1; open.push(j);
+      if (piece[j] === tas) reached = true;
+    }
+  }
+  assert.ok(!reached, "Bass Strait is too wide");
+  // The water is no camp.
+  const w = [...f.water.keys()][0], u = B.newGame(land, () => 0.99), was = u.y * L.W + u.x;
+  B.camp(u, land, land.ocean.indexOf(1), B.reach(u, land), () => 0.99);
+  assert.equal(u.y * L.W + u.x, was); assert.ok(w >= 0);
 });
 
 test("the giant goanna and the wide-snouted crocodile: where, until when, and a note for each", () => {
