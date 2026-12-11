@@ -4430,6 +4430,58 @@ What the game leaves out of these books, and why:
 None of this is evidence for the years of the game. Stanner himself
 found the tradition he recorded was remade within living memory.
 
+## Starting places (added 11 December 2026)
+
+A band can begin at one of three places, chosen on the opening screen.
+
+- **What each rests on.** Each has a dated record of people at or before
+  the game's first year, 48,000 years ago. The records are the ones already
+  in this file, and nothing new was read for this section.
+  - Lake Mungo: people at the lake by 50,000 to 46,000 years ago (Bowler
+    and others 2003; see "When the game is set").
+  - Madjedbebe: "possibly by 65,000" and at least by 50,000 years ago
+    (Clarkson and others 2017, abstract, for the older date; the younger
+    bound is **Secondary**, from "Madjedbebe", Wikipedia; see "When the
+    game is set"). The older date is questioned, and the opening screen
+    says so.
+  - Devil's Lair: people "in the area by 48,000" years ago (Turney and
+    others 2001, abstract; see "Devil's Lair", above). The Wikipedia page
+    also gives a start of 31,000, which is **Secondary**. The opening
+    screen gives both figures.
+- **The game's own.** That a band of the game camps at any of these places
+  in that year. No one knows who camped where. What the opening screen
+  says of water and food at each place is read from the game's land, not
+  from any source: the game's rain and rivers are a rough model.
+- **The trial behind those words.** Twelve bands were run for 60 seasons
+  from each place, with the same twelve runs of luck, in two ways: staying
+  at the first camp, and moving each season to the best known ground with
+  water that was not worn. People left at the end, of 24 at the start:
+
+  | Start | Staying at one camp | Keeping a round |
+  |---|---|---|
+  | Lake Mungo | 8 to 37, none lost | 17 to 50, none lost |
+  | Madjedbebe | 11 of 12 bands lost | 15 to 45, none lost |
+  | Devil's Lair | 11 of 12 bands lost | 17 to 50, none lost |
+
+  So Lake Mungo is called the gentlest start, and the other two say that
+  one camp alone will not feed the band.
+- **Left out, and why.**
+  - Warratyi (people from about 49,000 years ago; see "Warratyi", above).
+    The game's rain leaves the place dry, and the game puts one spring
+    there. From that spring the nearest other lasting water in the game's
+    land is about 300 kilometres off, more than two seasons' walk, and the
+    band knows of none. All twelve trial bands that stayed were lost, and
+    all twelve that struck out for water were lost by their eighth season.
+    A start there would say the place could not keep people, against its
+    own record, so none is offered. The fault is the game's land.
+  - Karnatukul: its first dated use, about 47,800 years ago, is after the
+    game begins, and the game's land is as dry there.
+  - New Guinea: the Huon Peninsula's tools are put at about 40,000 to
+    45,000 years, after the game begins. No page on the Ivane Valley was
+    read.
+  - Tasmania: the oldest place people are known to have lived there,
+    Warreen, is at 35,000 years, after the game begins.
+
 ## The two doors and the opening screen (added 11 December 2026)
 
 Nothing here is a claim about the past. It is how the game is entered.

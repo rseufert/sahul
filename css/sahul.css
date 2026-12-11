@@ -257,3 +257,11 @@ a { color: var(--fire); }
 #fold.new::after { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.45em; border-radius: 50%; background: var(--fire); vertical-align: 0.08em; }
 @keyframes nudge { 30% { transform: translateY(-4px); } 60% { transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { #fold.nudge { animation: nudge 0.45s ease-out 2; } }
+/* Where a new band begins: chosen on the opening screen. */
+#starts { margin: -0.5rem 0 1.1rem; }
+#starts label { font-size: 0.9rem; color: var(--dim); margin-right: 0.4rem; text-shadow: 0 1px 3px #000; }
+#starts select { font: inherit; font-size: 0.95rem; max-width: 100%; padding: 0.3rem 0.4rem; }
+#starts .key { margin: 0.45rem 0 0.5rem; }
+#start-go { font-size: 0.95rem; padding: 0.45rem 0.9rem; }
+/* The panel is never taller than the screen: long words scroll inside it, and its Hide button stays in reach. */
+#panel { max-height: calc(100% - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }

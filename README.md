@@ -244,6 +244,13 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+39. **Three starting places.** A new band can begin at Lake Mungo, at
+    Madjedbebe in Arnhem Land or at Devil's Lair in the far south-west,
+    chosen on the opening screen. Each has a dated record of people at or
+    before the game's first year. "Begin again" begins where the band
+    began. SOURCES.md says why Warratyi, New Guinea and Tasmania are not
+    offered.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,

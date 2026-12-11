@@ -544,6 +544,7 @@ function fold(min, keep = true) {
   $("fold").classList.remove("new", "nudge");
   $("fold").textContent = min ? "Show" : "Hide";
   $("fold").setAttribute("aria-expanded", String(!min));
+  $("panel").scrollTop = 0;
   if (keep) { sprung = false; try { localStorage.setItem(FOLD, min ? "min" : "open"); } catch (e) { /* no storage */ } }
 }
 // The band's news. Folded, the panel opens itself for news that should not
@@ -553,7 +554,7 @@ function fold(min, keep = true) {
 let stood = false;                // the standing warning was told last season too
 function news(told, always) {
   $("tell").textContent = told.join(" ");
-  $("tell").scrollTop = 0;
+  $("tell").scrollTop = 0; $("panel").scrollTop = 0;
   const grave = told.some((l) => Band.grave(l) && !(stood && Band.standing(l)));
   stood = told.some(Band.standing);
   if ($("panel").classList.contains("min") && (always || grave)) { fold(false, false); sprung = true; }
@@ -730,6 +731,10 @@ function showTitle() {
   freeRefresh();
   map.whole();
   const going = kept.turns > 0 || kept.year !== Band.BEGINS;
+  $("start-at").value = Band.startOf(kept.from).key;
+  $("start-label").textContent = going ? "Or a new band begins at" : "The band begins at";
+  $("start-go").hidden = !going;
+  startWords();
   $("door-band").textContent = going ? "Go on with your band" : "Lead a band";
   $("door-band-key").textContent = going
     ? "The game. Your band is where you left it, " + Band.when(kept) + ": " + (kept.people === 1 ? "one person." : kept.people + " people.")
@@ -738,6 +743,20 @@ function showTitle() {
   $("title").scrollTop = 0;
   if (sound.context) sound.play();
   soundWords();
+}
+
+// Where a new band begins. With a band already going, a second tap is asked
+// for before the new one takes its place.
+let sure = false;
+function startWords() {
+  sure = false;
+  $("start-go").textContent = "Begin a new band here";
+  $("start-words").textContent = Band.startOf($("start-at").value).words
+    + ($("start-go").hidden ? "" : " A new band takes the place of the one you have.");
+}
+function lead(from) {
+  openDoor("band");
+  if (door === "band") begin(true, from);
 }
 
 function openDoor(which) {
@@ -760,19 +779,22 @@ function wake() {
   soundWords();
 }
 
-function begin(fresh) {
+function begin(fresh, from) {
   if (fresh) {
+    const at = Band.startOf(from || state.from).key;      // begin again where this band began
     setWorld(Band.BEGINS);
     Band.forget();
     for (const k of Object.keys(state)) delete state[k];
-    Object.assign(state, Band.newGame(land)); state.last = null;
+    Object.assign(state, Band.newGame(land, Math.random, at)); state.last = null;
   }
   $("card").hidden = true;
   refresh();
   map.toBand(9);
   $("view").textContent = "All of Sahul";
   if (state.turns === 0) {
-    $("tell").textContent = "Your band is camped on the shore of a lake. Choose where it will spend the "
+    // A new band's first words are how the game is played: a folded panel opens for them.
+    if ($("panel").classList.contains("min")) { fold(false, false); sprung = true; }
+    $("tell").textContent = Band.startOf(state.from).camp + " Choose where it will spend the "
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
       + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
@@ -781,6 +803,7 @@ function begin(fresh) {
       + "You follow one life in the band, a child of about ten: what the band walks from now on, they keep. "
       + "Or leave the band at a place for a generation, or for a thousand years, and the world changes around it.";
   } else $("tell").textContent = "The band is where you left it.";
+  $("panel").scrollTop = 0;
 }
 
 function go() {
@@ -1080,7 +1103,16 @@ async function start() {
   // Folded, the words are cut to two lines: a tap on them opens the panel again.
   for (const id of ["tell", "place"]) $(id).addEventListener("click", () => { if ($("panel").classList.contains("min")) fold(false); });
   // The two doors, and the way back to them.
-  $("door-band").addEventListener("click", () => openDoor("band"));
+  for (const s of Band.STARTS) {
+    const o = document.createElement("option"); o.value = s.key; o.textContent = s.name; $("start-at").append(o);
+  }
+  $("start-at").addEventListener("change", startWords);
+  // With no band going, the first door begins one at the place chosen.
+  $("door-band").addEventListener("click", () => ($("start-go").hidden ? lead($("start-at").value) : openDoor("band")));
+  $("start-go").addEventListener("click", () => {
+    if (!sure) { sure = true; $("start-go").textContent = "Tap again: this replaces your band"; return; }
+    lead($("start-at").value);
+  });
   $("door-explore").addEventListener("click", () => openDoor("explore"));
   $("title-open").addEventListener("click", showTitle);
   $("title-about").addEventListener("click", () => { $("again").hidden = true; openPage($("about")); });
@@ -1134,7 +1166,7 @@ async function start() {
     go, walkIn, walkOut, walkNow, nowWords, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
     // The band's game from anywhere, for tests written before there were two doors.
     begin(fresh) { if (door !== "band") { if (game.dataset.mode !== "title") showTitle(); openDoor("band"); } begin(fresh); },
-    showTitle, openDoor, setTourYear, setTourSeason, standAt, tour,
+    showTitle, openDoor, lead, setTourYear, setTourSeason, standAt, tour,
     get exploring() { return exploring; },
     get door() { return door; },
     get lived() { return lived; },

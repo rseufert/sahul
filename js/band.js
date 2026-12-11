@@ -30,7 +30,26 @@ const HOME = 9 * GRAIN;          // how much country it knows at the start
 const KEY = "sahul.save.1";
 export { BEGINS };                   // years ago: 48,000, set in js/time.js
 
-const START = { lon: 143.1, lat: -33.72 };   // Lake Mungo
+// Where a band can begin. Each is a place with a dated record of people at
+// or before the game's first year: the record and its sources are in that
+// place's note in js/sites.js, and in SOURCES.md. That a band of the game
+// camps there in that year is the game's own, and so is what `words` says of
+// water and food, which is read from the game's land and not from any source.
+// Warratyi (about 49,000 years) is not offered: the game's land gives it one
+// spring and no other lasting water within 300 kilometres, and a band set
+// there is lost. SOURCES.md, "Starting places", has the trial.
+export const STARTS = [
+  { key: "mungo", lon: 143.1, lat: -33.72, name: "Lake Mungo, the inland lakes",
+    camp: "Your band is camped on the shore of a lake.",
+    words: "A full lake in the dry inland. People were at this lake by 50,000 to 46,000 years ago. In the game\u2019s country there is water in every season and plenty to eat. The gentlest start." },
+  { key: "madjedbebe", lon: 132.88, lat: -12.52, name: "Madjedbebe, Arnhem Land",
+    camp: "Your band is camped by a rock shelter in the north, in what is now Arnhem Land.",
+    words: "The north, by the rock shelter now called Madjedbebe. People were here at least by 50,000 years ago, and possibly by 65,000, a date some researchers question. In the game\u2019s country it is wet: water is easy to find, and there is enough to eat for a band that keeps a round of camps. One camp alone will not feed it." },
+  { key: "devilslair", lon: 115.107, lat: -34.068, name: "Devil\u2019s Lair, the far south-west",
+    camp: "Your band is camped by a limestone cave in the far south-west.",
+    words: "The far south-west, by the cave now called Devil\u2019s Lair. One dating puts people here as early as 48,000 years ago; the same page also gives 31,000. In the game\u2019s country there is water in every season, with fish, game and roots: enough to eat for a band that keeps a round of camps. One camp alone will not feed it." },
+];
+export const startOf = (key) => STARTS.find((s) => s.key === key) || STARTS[0];
 export const GEN = 100;          // seasons in a generation of twenty-five years
 const RANGE = 6 * GRAIN;         // the country a band keeps to through a generation, in cells
 const AROUND = GRAIN;            // a camp draws on the water and food this many cells around it: about nine kilometres
@@ -55,11 +74,12 @@ function lifeEnds(birth, now, random) {
   return birth + span;
 }
 
-export function newGame(land, random = Math.random) {
-  // Camp on dry ground on the east shore of the lake.
+export function newGame(land, random = Math.random, from) {
+  // Camp on dry ground: at Lake Mungo, on the east shore of the lake.
+  const START = startOf(from);
   let x = xOf(START.lon), y = yOf(START.lat);
   for (let n = 0; n < 12 && land.kind[y * W + x] === LAKE; n++) x++;
-  const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
+  const state = { x, y, from: START.key, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
     kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, sign: null, round: [], read: null,
@@ -1001,7 +1021,7 @@ export function save(state) {
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, sign: state.sign || null,
     round: state.round || [], read: state.read || null, me: state.me || null, life: state.life || null, lives: state.lives || [], warned: Number.isInteger(state.warned) ? state.warned : null,
-    gathered: Number.isInteger(state.gathered) ? state.gathered : null,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null, from: startOf(state.from).key,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -1040,7 +1060,7 @@ export function load() {
     d.year = moved(d.year, d.start);
     if (!whole(d.x, 0, W - 1) || !whole(d.y, 0, H - 1) || !whole(d.people, 0, 99)
       || !whole(d.year, 0, BEGINS) || !whole(d.season, 0, 3)) return null;
-    const state = { x: d.x, y: d.y, people: d.people, year: d.year, season: d.season,
+    const state = { x: d.x, y: d.y, from: startOf(d.from).key, people: d.people, year: d.year, season: d.season,
       turns: whole(d.turns, 0, 1e7) ? d.turns : 0, over: d.over === true, known, regrid: coarse,
       log: Array.isArray(d.log) && d.log.length % 3 === 0 && d.log.length <= 9000
         && d.log.every((v, k) => whole(v, 0, k % 3 === 0 ? W * H - 1 : k % 3 === 1 ? 99 : 3)) ? d.log : [],

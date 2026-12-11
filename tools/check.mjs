@@ -1314,6 +1314,7 @@ test("the two doors: the reference view opens everything, earns nothing and is n
   // The panel can be folded away, and keeps its main buttons when it is.
   const css = fs.readFileSync(new URL("css/sahul.css", here), "utf8");
   assert.ok(page.includes('id="fold"') && page.includes('id="acts-main"'));
+  assert.match(css, /#panel \{ max-height: calc\(100% - 2rem/);      // never taller than the screen
   assert.match(css, /#panel\.min > \*:not\(#fold\):not\(#tell\):not\(#place\):not\(#acts-main\) \{ display: none; \}/);
   // The year slider runs from the game's first year to its last.
   assert.ok(page.includes('max="' + (T.BEGINS - T.ENDS) + '"'));
@@ -1326,6 +1327,37 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   assert.equal(main.split("showModal(").length - 1, 1, "showModal is called in one place");
   assert.match(main.split("function openPage(")[1].split("\n}")[0], /showModal\(\)[\s\S]*scrollTop = 0[\s\S]*requestAnimationFrame\(settle\)/);
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
+});
+
+test("starting places: three, each a recorded site with water and enough to eat, and Warratyi not offered", () => {
+  assert.deepEqual(B.STARTS.map((s) => s.key), ["mungo", "madjedbebe", "devilslair"]);
+  assert.equal(B.startOf("nowhere").key, "mungo");
+  assert.equal(B.newGame(land, () => 0.5).from, "mungo");
+  const dated = { mungo: ["50,000 to 46,000"], madjedbebe: ["65,000", "50,000"], devilslair: ["48,000", "31,000"] };
+  for (const st of B.STARTS) {
+    // The place is one the game has a sourced note for, and the chooser gives the note's own figures.
+    const site = SITES.find((s) => s.key === st.key);
+    assert.ok(site && site.lon === st.lon && site.lat === st.lat, st.key);
+    for (const figure of dated[st.key]) assert.ok(site.notes[0].text.includes(figure) && st.words.includes(figure), st.key + " " + figure);
+    assert.match(st.words, /In the game\u2019s country/);
+    // A band begins there on dry ground, with water in every season and enough to eat.
+    const s = B.newGame(land, () => 0.5, st.key), i = s.y * L.W + s.x;
+    assert.equal(s.from, st.key);
+    assert.ok(!land.ocean[i] && land.kind[i] !== L.LAKE);
+    assert.ok(Math.hypot(s.x - L.xOf(st.lon), s.y - L.yOf(st.lat)) <= 12);
+    for (let q = 0; q < 4; q++) { assert.ok(B.hasWater(land, s.x, s.y, q), st.key + " water " + q); assert.ok(B.foodAt(land, s.x, s.y, q).total >= 4, st.key + " food " + q); }
+    assert.equal(s.people, 24); assert.ok(s.me && s.life);
+  }
+  // Where a band began is saved with it, and a save from before there was a choice began at Lake Mungo.
+  const kept = new Map();
+  globalThis.localStorage = { setItem: (k, v) => kept.set(k, v), getItem: (k) => kept.get(k) || null, removeItem: (k) => kept.delete(k) };
+  B.save(B.newGame(land, () => 0.5, "devilslair"));
+  assert.equal(B.load().from, "devilslair");
+  const [k0, v0] = [...kept][0], old = JSON.parse(v0); delete old.from; kept.set(k0, JSON.stringify(old));
+  assert.equal(B.load().from, "mungo");
+  delete globalThis.localStorage;
+  const main = fs.readFileSync(new URL("js/main.js", here), "utf8"), page = fs.readFileSync(new URL("index.html", here), "utf8");
+  assert.ok(page.includes('id="start-at"') && main.includes("Band.newGame(land, Math.random, at)") && main.includes("Band.startOf(state.from).camp"));
 });
 
 test("grave news: the folded panel opens for deaths and warnings, and for nothing routine", () => {
