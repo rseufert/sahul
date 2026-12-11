@@ -4455,6 +4455,76 @@ What the game leaves out of these books, and why:
 None of this is evidence for the years of the game. Stanner himself
 found the tradition he recorded was remade within living memory.
 
+## Four papers on the first peopling (read 11 December 2026)
+
+Read from copies the game's maker supplied. Each was read for what bears
+on the game, not line by line: the passages named were read closely and
+the rest searched.
+
+- **O'Connell and Allen 2004**, "Dating the colonization of Sahul
+  (Pleistocene Australia–New Guinea): a review of recent research",
+  *Journal of Archaeological Science* 31: 835–853 (abstract, sections 5.1,
+  5.2, 6 and 7 read). It concludes that 45,000 years "is the best outside
+  date" for first arrival, and finds a presence of 45,000 to 40,000 years
+  shown at eight sites.
+  - *Devil's Lair.* People there "somewhere in the 41–46 ka range", with
+    the case for earlier "equivocal".
+    **Differs:** the game has people there "as early as 48,000", from the
+    abstract of Turney and others 2001. The game keeps that and now gives
+    this reading beside it, in the note, on the opening screen and on the
+    About page. By this reading the record at Devil's Lair is later than
+    the game's first year. The start is kept, and says so.
+  - *Huon Peninsula.* The waisted axes are "more than 44 ka", and no upper
+    limit below the 52,000 to 61,000 years of their terrace can be set.
+    Added to the note, which had about 40,000 and about 45,000.
+  - *The argument.* The same two authors, with others, argued in 2018 for
+    48,000 to 50,000 (above). The About page now gives both reviews.
+- **O'Connor and Hiscock 2014**, "The Peopling of Sahul and Near
+  Oceania", in *The Oxford Handbook of Prehistoric Oceania*, online
+  October 2014, doi:10.1093/oxfordhb/9780199925070.013.002 (read from the
+  routes into Sahul to the end of Near Oceania). A handbook chapter, so
+  **Secondary** for the studies it reports, which were not read. The game
+  says "a handbook chapter of 2014" each time.
+  - Cards "Which way, and on what wind" and "Not one way of living", and
+    the timeline entries at 44,000 (the Ivane Valley) and 42,000 (New
+    Ireland and Timor), are from it alone.
+  - *The Ivane Valley.* The chapter prints "between 45 ka and 39 cal BP",
+    which the game reads as 45,000 to 39,000 years. Until now the game had
+    no source for the valley.
+  - *Warreen Cave.* "At ~40,000" the falling sea joined Tasmania, and the
+    first people are at Warreen "at about this time".
+    **Differs:** the game has 35,000 years, from Wikipedia. Both figures
+    are now given, in the card "No one yet" and the timeline.
+  - *Axes.* Hafted, ground-edge axes in the north, waisted axes in New
+    Guinea, none in the south. Added to the card on axes.
+  - *Devil's Lair.* It gives "about 46,000‒47,000 years ago", citing
+    Turney and others 2001, a third reading of the same dates.
+  - *Not used.* What it says of the build and health of one of the people
+    buried at Lake Mungo. The game says the burials are there and shows and
+    describes no one's remains. Its note that boomerangs are not reliably
+    dated before 10,000 to 15,000 years ago was checked against the game's
+    boomerang note, which makes no older claim.
+- **Salles, Joannes-Boyau, Moffat, Husson and Lorcery 2024**,
+  "Physiography, foraging mobility, and the first peopling of Sahul",
+  *Nature Communications* 15: 3430, doi:10.1038/s41467-024-47662-1
+  (abstract, results on speeds, and discussion read). A model, not a dig.
+  Card "Along the rivers and the coasts". The card says the model starts
+  its walkers 75,000 years ago, which is an input the authors take from
+  other models and not a dated site, and the game does not build on it.
+  The camp-moving figures for the Anbarra and for "Ngadadjara foragers"
+  are **Secondary**, as the paper reports them from other work; the game
+  keeps the paper's spelling of the second name and says so.
+- **Westaway, Durband and Lambert 2015**, "Human evolution in Sunda and
+  Sahul and the continuing contributions of Professor Colin Groves", in
+  *Taxonomic Tapestries*, ANU Press (searched, and the passages on descent
+  and the conclusion read). **Nothing in the game is taken from it.** It
+  is about the measurement and comparison of ancestral remains, which the
+  game does not show or describe. It thanks the Elders of the Willandra
+  Lakes World Heritage Area for their support of that research.
+- **Also corrected while here.** The card "Kangaroo" and the card on axes still cited the Warratyi paper's abstract and Wikipedia.
+  They now follow the full paper, which says nothing of axes and gives the
+  bone as mostly medium-sized macropods.
+
 ## The great inland lake (added 11 December 2026)
 
 Until 45,000 years ago the game's land has one great lake east of the
@@ -4502,8 +4572,9 @@ A band can begin at one of four places, chosen on the opening screen.
     says so.
   - Devil's Lair: people "in the area by 48,000" years ago (Turney and
     others 2001, abstract; see "Devil's Lair", above). The Wikipedia page
-    also gives a start of 31,000, which is **Secondary**. The opening
-    screen gives both figures.
+    also gives a start of 31,000, which is **Secondary**. O'Connell and
+    Allen 2004 read the dates as 46,000 to 41,000 (see "Four papers on the
+    first peopling", above). The opening screen gives all three.
   - Warratyi: people "by around 49 ka" (Hamm and others 2016, read in
     full; see "Warratyi", above). The paper says the use was repeated but
     ephemeral, and the opening screen says "in visits and not for long".
@@ -4547,8 +4618,9 @@ A band can begin at one of four places, chosen on the opening screen.
   - Karnatukul: its first dated use, about 47,800 years ago, is after the
     game begins, and the game's land is as dry there.
   - New Guinea: the Huon Peninsula's tools are put at about 40,000 to
-    45,000 years, after the game begins. No page on the Ivane Valley was
-    read.
+    45,000 years, after the game begins; a review of 2004 says more than
+    44,000. The Ivane Valley is put at 45,000 to 39,000 years (O'Connor and
+    Hiscock 2014, above), also after the game begins.
   - Tasmania: the oldest place people are known to have lived there,
     Warreen, is at 35,000 years, after the game begins.
 

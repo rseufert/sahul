@@ -543,7 +543,7 @@ test("deep time: the sea falls and rises, the lakes dry, the plains go under, an
     assert.ok(e.title && e.text.length > 80 && e.src, e.id);
     assert.ok(e.year < 48000 && e.year > T.ENDS && (!k || e.year < T.CHRONICLE[k - 1].year), e.id);
   }
-  assert.deepEqual(T.passed(48000, 43000).map((e) => e.id), ["greatlake", "southwest"]);
+  assert.deepEqual(T.passed(48000, 43000).map((e) => e.id), ["greatlake", "highvalleys", "southwest"]);
   assert.equal(T.passed(48000, 250).length, T.CHRONICLE.length);
   assert.ok(K.catalogue().some((p) => p.id === "time/lowest" && p.group === "time"));
 });
