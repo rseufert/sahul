@@ -1263,6 +1263,20 @@ test("the country at its true size: a metre to the metre, water where the map ha
   assert.equal(Far.whereFrom(0, 25000).words, "about 25 kilometres south");
 });
 
+test("the Dreaming cards: each is marked as one man's, and none tells a rite or a story", () => {
+  const cards = K.CARDS.filter((c) => c.group === "dreaming");
+  assert.equal(cards.length, 7);
+  assert.ok(K.GROUPS.some((g) => g[0] === "dreaming"));
+  for (const c of cards) {
+    assert.ok(/Stanner/.test(c.text) && /Stanner (1979|2014)/.test(c.src), c.id);
+    assert.ok(!/Aborigines|blackfellow|tribe|primitive|Dreamtime/.test(c.text), c.id);
+    assert.ok(!/Punj|Karwadi|Kunmanggur|Mutjingga|Kukpi|Rainbow/.test(c.text), c.id);
+    assert.ok(c.text.length < 1100, c.id);
+  }
+  const own = cards.filter((c) => /one outsider|one region/.test(c.text)).length;
+  assert.ok(own >= 5, "said to be one reading: " + own);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }

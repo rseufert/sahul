@@ -689,7 +689,7 @@ holds the lines below. Read on 10 December 2026.
 ## The Dreaming
 
 - **What the Dreaming is; the word and its translation; Jukurrpa (Warlpiri)
-  and Manguny (Martu Wangka); "everywhen" and W. E. H. Stanner's 1956 essay;
+  and Manguny (Martu Wangka); "everywhen" and W. E. H. Stanner's essay (written 1953, printed 1956; see "Stanner on the Dreaming" below);
   that it is passed on by telling and carries law and knowledge of Country;
   that it is not a religion and Ancestral Beings are not gods.** Common
   Ground, "The Dreaming", written by the Common Ground team, published
@@ -4237,6 +4237,92 @@ cell of the map was cut into four.
   is worked out again each time the sea has moved three metres, when the
   rain or the old lakes change, and for the last generation of the turn.
   A turn of one generation is exact. This is for speed only.
+
+## Stanner on the Dreaming (added 10 December 2026)
+
+Two books Rick supplied on 10 December 2026, read from their text and
+each line below checked against the page:
+
+- W. E. H. Stanner, *White Man Got No Dreaming: Essays 1938-1973*,
+  Australian National University Press, Canberra, 1979, in the ANU's
+  open-access digitisation. Page numbers are the printed ones. The book
+  is in copyright; the game paraphrases it and quotes four short phrases.
+- W. E. H. Stanner, *On Aboriginal Religion*, Sydney University Press,
+  2014, a reprint of articles in *Oceania*, 1959 to 1963, with
+  introductions by Francesca Merlan and L. R. Hiatt. In copyright;
+  paraphrased only.
+
+What the game takes, on the Dreaming page ("What one listener wrote",
+"Not a time long ago") and in seven field-book cards:
+
+- **"Everywhen"; many things in one (account, charter, principle of
+  order); not a golden age looked back on with longing; the name taken
+  from what many Aboriginal people called it in English.** "The Dreaming"
+  (1953), pages 23 to 24. The essay is headed 1953 in the book, whose
+  acknowledgements give its first printing as *Australian Signpost*, ed.
+  T. A. G. Hungerford, 1956. That settles the two dates the game had
+  from Dean, Stockton and Common Ground: both are right.
+- **A person may give the Dreaming as the reason for a custom or law of
+  life, and may call a totem or the place their spirit came from their
+  Dreaming.** The same essay, page 23.
+- **"Follow up the Dreaming", as following a track; not quite a duty and
+  not quite a choice.** "Religion, Totemism and Symbolism" (1962), page
+  140.
+- **Not a landscape but a country full of meanings; a hill, outcrop or
+  deep pool as a sign of a marvel; such places approached with respect.**
+  The same essay, pages 131 and 134.
+- **A place shown by a father to his small son, as his father showed
+  him, with the charge to look after it; tradition kept going by
+  overlapping lifetimes.** The same essay, page 135. The game's rule that
+  country is kept exactly only by those who have walked it is still the
+  game's own. This is a parallel from one region in the last century,
+  not its source.
+- **No English words good enough for the tie of a group to its homeland;
+  a word that may mean camp, hearth, country, everlasting home, totem
+  place and life source.** "After the Dreaming" (the Boyer Lectures,
+  written for the ABC, 1968), page 230.
+- **The tie is of particular people with a particular tract.** "Fictions,
+  Nettles and Freedoms" (1972), page 306.
+- **Histories that left Aboriginal people out, not by absent-mindedness;
+  the window; "a cult of forgetfulness"; a history that would bring
+  Aboriginal people into the main story.** "After the Dreaming" (1968),
+  page 214.
+- **In English people chose the word "dreaming" for totems, totem places
+  and the time of marvels; the everyday word for a dream was not the word
+  used in their own language.** *On Aboriginal Religion*, pages 25 to 26.
+- **Findings put forward for one region only; the tradition constantly
+  adapted.** *On Aboriginal Religion*, pages 169 and 187.
+- **The core observations made in a short time in 1935; the men call the
+  rites work, whose purpose is to make men.** Hiatt's introduction, pages
+  xxxi and xlix. **The tone more Stanner's than recognisably Aboriginal,
+  as some would say.** Merlan's introduction, page xxvi.
+- **Secondary:** the spelling Murrinh-Patha, and that Port Keats is now
+  Wadeye, are Wikipedia's ("Murrinh-Patha", "Wadeye"). Stanner writes
+  Murinbata and Port Keats.
+
+What the game leaves out of these books, and why:
+
+- **The rites.** The men's rite and the others Stanner describes, with
+  their procedure, objects and songs. They are restricted, and not the
+  game's to repeat.
+- **The stories.** Every myth he sets down for the Murrinh-Patha and
+  their neighbours, and his reading of what they mean. Stories belong to
+  the people who hold them.
+- **Words of the language** for spirit, totem and dream, and named
+  spirit beings. They are in an outsider's spelling of the 1960s.
+- **Named people's lives and words**, among them the lines of verse the
+  first book is named for, and every photograph and painting in both
+  books.
+- **What has dated.** Stanner's own figures for how long people have
+  been in Australia (10,000 years, later 30,000), his statements that
+  people left no mark on country, had meagre tools, no history and no
+  word for time, and the words of his day for Aboriginal people. The
+  game uses none of these and does not repeat his wording.
+- **His larger argument** about what the religion means. The two
+  introductions dispute parts of it, and it is one scholar's.
+
+None of this is evidence for the years of the game. Stanner himself
+found the tradition he recorded was remade within living memory.
 
 ## The country at its true size (added 10 December 2026)
 

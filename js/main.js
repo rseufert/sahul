@@ -640,7 +640,7 @@ async function walkIn() {
       seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); Band.save(state); } },
       take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Life.tally(state, "meat", n); Band.save(state); },
       // Tracks read on foot tell where the game will be next season.
-      read() { Band.sign(state); Life.tally(state, "tracks"); Band.save(state); },
+      read() { Band.sign(state); state.did.signs = 1; Life.tally(state, "tracks"); Band.save(state); },
       // The night sky, once looked at, gives the band its bearings by night.
       sky() { state.did.sky = 1; Band.save(state); }
     });
@@ -732,6 +732,7 @@ function walkOut() {
     for (const c of crossed) if (c !== camp) Band.look(state, land, c % Land.W, (c / Land.W) | 0, Land.GRAIN);
     $("tell").textContent = "On foot you went " + whereFrom(at.dx, at.dz).words + " of the fire. The band has seen the country you crossed.";
     $("card").hidden = true;
+    state.did.far = 1;
     Band.save(state);
     reached = at.cell;
   }

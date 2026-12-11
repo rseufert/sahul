@@ -244,6 +244,12 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+34. **The Dreaming, as one listener wrote of it.** A section of the
+    Dreaming page and seven field-book cards from W. E. H. Stanner's
+    essays, each marked as one outsider's reading of one region in the
+    last century. The rites and stories he recorded are left out
+    (`SOURCES.md`, "Stanner on the Dreaming").
+
 Not built yet: a far skyline drawn from the real heights, glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 
