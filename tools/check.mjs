@@ -1340,6 +1340,7 @@ test("starting places: three, each a recorded site with water and enough to eat,
     assert.ok(site && site.lon === st.lon && site.lat === st.lat, st.key);
     for (const figure of dated[st.key]) assert.ok(site.notes[0].text.includes(figure) && st.words.includes(figure), st.key + " " + figure);
     assert.match(st.words, /In the game\u2019s country/);
+    assert.equal(st.grade, st.key === "mungo" ? "Easier" : "Harder"); assert.ok(st.why.length > 20);
     // A band begins there on dry ground, with water in every season and enough to eat.
     const s = B.newGame(land, () => 0.5, st.key), i = s.y * L.W + s.x;
     assert.equal(s.from, st.key);

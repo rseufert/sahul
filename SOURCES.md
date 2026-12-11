@@ -4463,8 +4463,10 @@ A band can begin at one of three places, chosen on the opening screen.
   | Madjedbebe | 11 of 12 bands lost | 15 to 45, none lost |
   | Devil's Lair | 11 of 12 bands lost | 17 to 50, none lost |
 
-  So Lake Mungo is called the gentlest start, and the other two say that
-  one camp alone will not feed the band.
+  So the opening screen marks Lake Mungo "Easier" and the other two
+  "Harder", and says why: at the lake one camp can feed the band, and at
+  the others it must keep a round of camps. The marks are the game's own,
+  and say nothing of how people lived at these places.
 - **Left out, and why.**
   - Warratyi (people from about 49,000 years ago; see "Warratyi", above).
     The game's rain leaves the place dry, and the game puts one spring

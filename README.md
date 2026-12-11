@@ -246,7 +246,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 
 39. **Three starting places.** A new band can begin at Lake Mungo, at
     Madjedbebe in Arnhem Land or at Devil's Lair in the far south-west,
-    chosen on the opening screen. Each has a dated record of people at or
+    chosen on the opening screen and marked easier or harder from a trial
+    of the game's own rules. Each has a dated record of people at or
     before the game's first year. "Begin again" begins where the band
     began. SOURCES.md says why Warratyi, New Guinea and Tasmania are not
     offered.

@@ -35,19 +35,21 @@ export { BEGINS };                   // years ago: 48,000, set in js/time.js
 // place's note in js/sites.js, and in SOURCES.md. That a band of the game
 // camps there in that year is the game's own, and so is what `words` says of
 // water and food, which is read from the game's land and not from any source.
+// `grade` is how hard the start is, from the trial in SOURCES.md: easier
+// where a band that stays at one camp lives, harder where it is lost.
 // Warratyi (about 49,000 years) is not offered: the game's land gives it one
 // spring and no other lasting water within 300 kilometres, and a band set
 // there is lost. SOURCES.md, "Starting places", has the trial.
 export const STARTS = [
-  { key: "mungo", lon: 143.1, lat: -33.72, name: "Lake Mungo, the inland lakes",
+  { key: "mungo", lon: 143.1, lat: -33.72, name: "Lake Mungo, the inland lakes", grade: "Easier", why: "one camp can feed the band, though a round of camps keeps it better.",
     camp: "Your band is camped on the shore of a lake.",
-    words: "A full lake in the dry inland. People were at this lake by 50,000 to 46,000 years ago. In the game\u2019s country there is water in every season and plenty to eat. The gentlest start." },
-  { key: "madjedbebe", lon: 132.88, lat: -12.52, name: "Madjedbebe, Arnhem Land",
+    words: "A full lake in the dry inland. People were at this lake by 50,000 to 46,000 years ago. In the game\u2019s country there is water in every season and plenty to eat." },
+  { key: "madjedbebe", lon: 132.88, lat: -12.52, name: "Madjedbebe, Arnhem Land", grade: "Harder", why: "one camp alone will not feed the band. It must keep a round of camps.",
     camp: "Your band is camped by a rock shelter in the north, in what is now Arnhem Land.",
-    words: "The north, by the rock shelter now called Madjedbebe. People were here at least by 50,000 years ago, and possibly by 65,000, a date some researchers question. In the game\u2019s country it is wet: water is easy to find, and there is enough to eat for a band that keeps a round of camps. One camp alone will not feed it." },
-  { key: "devilslair", lon: 115.107, lat: -34.068, name: "Devil\u2019s Lair, the far south-west",
+    words: "The north, by the rock shelter now called Madjedbebe. People were here at least by 50,000 years ago, and possibly by 65,000, a date some researchers question. In the game\u2019s country it is wet: water is easy to find, and there is enough to eat." },
+  { key: "devilslair", lon: 115.107, lat: -34.068, name: "Devil\u2019s Lair, the far south-west", grade: "Harder", why: "one camp alone will not feed the band. It must keep a round of camps.",
     camp: "Your band is camped by a limestone cave in the far south-west.",
-    words: "The far south-west, by the cave now called Devil\u2019s Lair. One dating puts people here as early as 48,000 years ago; the same page also gives 31,000. In the game\u2019s country there is water in every season, with fish, game and roots: enough to eat for a band that keeps a round of camps. One camp alone will not feed it." },
+    words: "The far south-west, by the cave now called Devil\u2019s Lair. One dating puts people here as early as 48,000 years ago; the same page also gives 31,000. In the game\u2019s country there is water in every season, with fish, game and roots: enough to eat." },
 ];
 export const startOf = (key) => STARTS.find((s) => s.key === key) || STARTS[0];
 export const GEN = 100;          // seasons in a generation of twenty-five years

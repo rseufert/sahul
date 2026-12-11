@@ -265,3 +265,5 @@ a { color: var(--fire); }
 #start-go { font-size: 0.95rem; padding: 0.45rem 0.9rem; }
 /* The panel is never taller than the screen: long words scroll inside it, and its Hide button stays in reach. */
 #panel { max-height: calc(100% - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+#start-grade { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--fire); text-shadow: 0 1px 3px #000; }
+#starts #start-grade + .key { margin-top: 0.25rem; }

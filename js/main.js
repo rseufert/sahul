@@ -751,7 +751,9 @@ let sure = false;
 function startWords() {
   sure = false;
   $("start-go").textContent = "Begin a new band here";
-  $("start-words").textContent = Band.startOf($("start-at").value).words
+  const at = Band.startOf($("start-at").value);
+  $("start-grade").textContent = at.grade + ": " + at.why;
+  $("start-words").textContent = at.words
     + ($("start-go").hidden ? "" : " A new band takes the place of the one you have.");
 }
 function lead(from) {
@@ -1104,7 +1106,7 @@ async function start() {
   for (const id of ["tell", "place"]) $(id).addEventListener("click", () => { if ($("panel").classList.contains("min")) fold(false); });
   // The two doors, and the way back to them.
   for (const s of Band.STARTS) {
-    const o = document.createElement("option"); o.value = s.key; o.textContent = s.name; $("start-at").append(o);
+    const o = document.createElement("option"); o.value = s.key; o.textContent = s.name + " (" + s.grade.toLowerCase() + ")"; $("start-at").append(o);
   }
   $("start-at").addEventListener("change", startWords);
   // With no band going, the first door begins one at the place chosen.
