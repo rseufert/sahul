@@ -18,12 +18,15 @@ const $ = (id) => document.getElementById(id);
 // button in a page as it opens, and scrolls to it: on the About page that is
 // near the bottom. So the scroll is put back, now and once the browser has
 // done its own.
-function openPage(d) {
-  if (d.open) return;
-  d.showModal();
-  if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur();
-  d.scrollTop = 0;
-  requestAnimationFrame(() => { d.scrollTop = 0; });
+// `item` is a part of the page to open at instead of the top.
+function openPage(d, item) {
+  if (!d.open) {
+    d.showModal();
+    if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur();
+  }
+  const settle = () => { if (item) item.scrollIntoView({ block: "start" }); else d.scrollTop = 0; };
+  settle();
+  requestAnimationFrame(settle);
 }
 const game = $("game");
 
@@ -255,7 +258,7 @@ function life() {
     rows.appendChild(tr);
   }
   $("life-line-table").hidden = !lives.length; $("life-line-none").hidden = !!lives.length;
-  openPage($("life"));
+  if (!$("life").open) openPage($("life"));
 }
 
 function record() {
@@ -470,9 +473,7 @@ function book() {
   }
   $("book-sum").textContent = exploring ? "The field book holds " + all + " pages, and all of them are open here."
     : "The band’s field book holds " + have + " of " + all + " pages.";
-  const d = $("book");
-  if (!d.open) d.showModal();
-  d.scrollTop = 0;
+  openPage($("book"));
 }
 
 // What just happened, for choosing a card.
@@ -517,10 +518,7 @@ function tellCard(event) {
 }
 
 function openDreaming(key) {
-  const d = $("dreaming");
-  if (!d.open) d.showModal();
-  const item = key && $("told-" + key);
-  if (item) item.scrollIntoView({ block: "start" }); else d.scrollTop = 0;
+  openPage($("dreaming"), (key && $("told-" + key)) || null);
 }
 
 function onPick(kind, i) {
@@ -606,6 +604,7 @@ function freeRefresh() {
   $("burn").hidden = true; $("card").hidden = true;
   $("walk-in").disabled = false;
   $("tell").textContent = worldWords();
+  $("tell").scrollTop = 0;
   placeFree(-1);
 }
 
@@ -694,6 +693,7 @@ function showTitle() {
     ? "The game. Your band is where you left it, " + Band.when(kept) + ": " + (kept.people === 1 ? "one person." : kept.people + " people.")
     : "The game. Guide one band season by season from 48,000 years ago. Water, food and what the old remember decide how it fares.";
   $("title").hidden = false;
+  $("title").scrollTop = 0;
   if (sound.context) sound.play();
   soundWords();
 }

@@ -1315,6 +1315,15 @@ test("the two doors: the reference view opens everything, earns nothing and is n
   assert.ok(page.includes('max="' + (T.BEGINS - T.ENDS) + '"'));
 });
 
+test("every page opens at its top: one way to open a dialog, and each dialog goes through it", () => {
+  const page = fs.readFileSync(new URL("index.html", here), "utf8"), main = fs.readFileSync(new URL("js/main.js", here), "utf8");
+  const ids = [...page.matchAll(/<dialog id="([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ["about", "record", "life", "book", "dreaming"]);
+  assert.equal(main.split("showModal(").length - 1, 1, "showModal is called in one place");
+  assert.match(main.split("function openPage(")[1].split("\n}")[0], /showModal\(\)[\s\S]*scrollTop = 0[\s\S]*requestAnimationFrame\(settle\)/);
+  for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }
