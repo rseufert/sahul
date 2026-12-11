@@ -28,7 +28,8 @@ export function others(land) {
     let best = -1, low = 2, n = 0;
     for (let y = gy * GRID; y < Math.min(H, (gy + 1) * GRID); y++) for (let x = gx * GRID; x < Math.min(W, (gx + 1) * GRID); x++) {
       const i = y * W + x;
-      if (land.ocean[i] || land.kind[i] === LAKE || (land.water[i] & 15) !== 15) continue;
+      // Lakes, rivers and creeks that last: a rock hole or a lone waterhole keeps no band of its own.
+      if (land.ocean[i] || land.kind[i] === LAKE || (land.water[i] & 15) !== 15 || (land.hole && land.hole[i])) continue;
       n++;
       const h = ((i * 2654435761) >>> 0) / 4294967296;
       if (h < low) { low = h; best = i; }

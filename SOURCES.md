@@ -4525,6 +4525,87 @@ the rest searched.
   They now follow the full paper, which says nothing of axes and gives the
   bone as mostly medium-sized macropods.
 
+## Small waters (added 11 December 2026)
+
+Rock holes in hill country and deep waterholes in creek beds, with water in
+every season. Read from copies the game's maker supplied.
+
+- **The survey the game is counted against.** Bird, O'Grady and Ulm 2016,
+  "Humans, water, and the colonization of Australia", *Proceedings of the
+  National Academy of Sciences*, doi:10.1073/pnas.1608470113 (read: the
+  abstract, the results on sites and on distance from water, and the
+  discussion of small waters; the rest searched). It maps standing water
+  from satellite records together with springs, gnammas, native wells,
+  waterholes and rock holes from the 1:250,000 map sheets. Its findings
+  the game uses: 84% of archaeological sites older than 30,000 years (46
+  of 55, leaving aside four in the Willandra) are within 20 kilometres of
+  modern permanent water and all within 40; of 1,049 younger sites 65% are
+  within 20 and 20% beyond 40, which it says is like the spread of the
+  land itself; and about 818,000 square kilometres, "∼11% of the total
+  mainland area", is more than 50 kilometres from permanent water. It
+  argues that small waters in bedrock and springs keep to the same kinds
+  of place over time, so that today's spread is broadly that of the past.
+  It also says that for the first spread of people these small, lone
+  waters probably mattered less than waters joined in times of flood.
+- **What the game had.** Measured the same way, 48.2% of the game's
+  mainland was more than 50 kilometres from water in every season, and
+  56.2% more than 20. Its dry inland could not be crossed.
+- **The rule.** A rock hole in one of every eight cells whose ground rises
+  or falls 37 metres or more to a neighbouring cell; a waterhole that
+  lasts in one of every twelve cells of a creek. Which cells is settled by
+  a fixed scramble of the cell's number, so a rock hole is in the same
+  place in every year and a creek's waterholes go with the creek. (The
+  first scramble tried left the rock holes in straight lines down the
+  map; it was replaced before release.) The four numbers were chosen so that the game's count comes out near the
+  survey's: 11.2% of today's mainland beyond 50 kilometres and 34.0%
+  beyond 20. At 48,000 years ago the same rule gives 12.1%, and at the
+  driest, 21,000 years ago, 19.5%. **Differs:** the survey measures the
+  easiest way over the ground between waters; the game measures a
+  straight line, which is shorter, so the game's country is a little
+  drier than its count says.
+- **The game's own.** Where each small water lies; that hill country and
+  creek beds are where they are; that they hold in every year, the driest
+  included; and that a waterhole in a creek has the fish and mussels the
+  game gives any creek. No source gives the place of any one of them, and
+  the survey's own map was not used. Other bands still keep only to
+  lakes, rivers and creeks that last.
+- **What is recorded of wells, soaks and rock holes** (cards "Water that
+  is not a river", "Finding water" and "Mound springs"):
+  - Moggridge 2020, "Aboriginal People and Groundwater", *Proceedings of
+    The Royal Society of Queensland* 126 (the sections on groundwater
+    resources and mound springs read; the rest searched). The author
+    writes of his heritage from the Kamilaroi nation. Soaks and native
+    wells, wells "up to 7 metres" and averaging 1.5, filled or capped
+    (reporting Bayly); mound springs as "semi-permanent oases in the
+    desert". **Not used:** the Dreaming accounts of water places it
+    retells, among them those of the Kamilaroi and Baakantji. They are
+    published, and the game's rule is to tell no story beyond a marked
+    place with its own source and people; none of these was made a marked
+    place here. They could be, on Rick's word.
+  - Bandler 2007, "Water Retention in Prehistory on a Dry Continent –
+    Australia", *Schriften der DWhG* 11 (searched, and the passages on
+    rock wells, native wells and dams read). A rock well of about 110
+    litres; wells half a metre to six metres deep, wider at the bottom;
+    clay dams seen by Giles in the Great Victoria Desert. It says the
+    dams have not been dated, and the game does not show one.
+  - **Secondary:** "How did Aboriginal peoples manage their water
+    resources", a three-page fact sheet whose copy names no publisher,
+    reporting Bayly 1999, *Journal of the Royal Society of Western
+    Australia* 82: 17–25, and others (read in full). Rock holes deepened
+    and covered; mallee roots; dew; claypans; birds as signs; the chain of
+    waters taught while walking. Bayly was not read.
+  - None of these practices is dated to the game's years, and the cards
+    say so. The game shows no one digging or covering a well.
+- **Read, and nothing taken.**
+  - Hanson 2014, "Blood for Water: The Aboriginal Story of Water in the
+    Goldfields", Goldfields Aboriginal Languages Project (searched). It
+    is the history of water taken from Aboriginal people of the Western
+    Australian goldfields after the 1880s, which is after the game ends,
+    250 years ago.
+  - Frangos, Moggridge, Webb, Bassani and Duncan 2020, "The Original
+    Water Industry" (searched). Its examples the game has from other
+    sources, and its argument is about the water industry today.
+
 ## The great inland lake (added 11 December 2026)
 
 Until 45,000 years ago the game's land has one great lake east of the
@@ -4601,19 +4682,17 @@ A band can begin at one of four places, chosen on the opening screen.
   Warratyi is marked hardest for three reasons the trial and the land
   give: the first camp is lean in every season, so the band must move at
   once; the food is a walk away at the lake; and the lake falls 45,000
-  years ago, after which the game's land there is as it was in the earlier
-  trial without the lake (twelve of twelve bands lost, staying or walking
-  out). The marks are the game's own, and say nothing of how
+  years ago, after which the band has only the small waters of the ranges
+  (see "After the lake, at Warratyi", below). The marks are the game's own, and say nothing of how
   people lived at these places.
-- **Where the game falls short at Warratyi.** The shelter's record runs
-  from about 49,000 to about 24,000 years ago, and the paper calls it a
-  refuge when the plains were too dry. In the game the ranges are the
-  poorer country and the lake the richer, and once the lake falls a band
-  can barely live there. In one run through the game, a band of 31 that
-  kept the springs in its round fell to 18 over the next thousand years,
-  and then, staying on the dry lake bed season by season, was lost in six
-  seasons. The About page says this is the game's land and not the
-  place.
+- **After the lake, at Warratyi.** The shelter's record runs from about
+  49,000 to about 24,000 years ago, and the paper calls it a refuge when
+  the plains were too dry. When this section was first written the game's
+  ranges could barely keep a band once the lake fell. With the small
+  waters added the same day (below), twelve bands begun at the springs
+  with the lake already dry, each keeping a round of camps, all lived 60
+  seasons, 17 to 48 people at the end; twelve that stayed at one camp were
+  all lost.
 - **Left out, and why.**
   - Karnatukul: its first dated use, about 47,800 years ago, is after the
     game begins, and the game's land is as dry there.

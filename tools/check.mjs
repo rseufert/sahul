@@ -334,7 +334,8 @@ test("the landmarks: on dry land, each its own place, and water where the source
   }
   const dry = LANDMARKS.filter((s) => s.well);
   assert.deepEqual(dry.map((s) => s.key), ["warratyi", "karnatukul"]);
-  for (const s of dry) assert.ok(!B.hasWater(land, L.xOf(s.lon), L.yOf(s.lat), 0), s.key + " is dry by the game's rain");
+  // No lake or lasting river of the game's rain is there: the placed water is what makes each a sure camp.
+  for (const s of dry) { const i = L.yOf(s.lat) * L.W + L.xOf(s.lon); assert.ok(land.kind[i] !== L.LAKE && land.stream[i] !== 2, s.key + " has no lake or river by the game's rain"); }
   wells(land);
   for (const s of dry) for (let q = 0; q < 4; q++) assert.ok(B.hasWater(land, L.xOf(s.lon), L.yOf(s.lat), q), s.key + " has its water");
   // The snake is at the caves it was named from, and the walk's rule for that holds.
@@ -1330,6 +1331,52 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   assert.equal(main.split("showModal(").length - 1, 1, "showModal is called in one place");
   assert.match(main.split("function openPage(")[1].split("\n}")[0], /showModal\(\)[\s\S]*scrollTop = 0[\s\S]*requestAnimationFrame\(settle\)/);
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
+});
+
+test("small waters: rock holes and waterholes that last, counted against the survey, and no band of their own", () => {
+  const today = now250(), N = L.W * L.H;
+  assert.deepEqual(L.HOLES, { rock: 37, rockOneIn: 8, creek: 420, creekOneIn: 12 });
+  let rock = 0, creek = 0;
+  for (let i = 0; i < N; i++) {
+    if (!today.hole[i]) continue;
+    assert.equal(today.water[i], 15); assert.ok(!today.ocean[i] && today.kind[i] !== L.LAKE);
+    if (today.hole[i] === L.ROCKHOLE) rock++; else { creek++; assert.equal(today.stream[i], 1); }
+  }
+  assert.ok(rock > 5000 && creek > 200, rock + " rock holes, " + creek + " waterholes");
+  // How much of today's mainland is far from water that lasts. Bird and others 2016: about 11% beyond 50 km;
+  // and 65% of its later sites within 20 km, which it says is like the land itself, so about 35% beyond 20.
+  const d = new Float32Array(N).fill(1e9);
+  for (let i = 0; i < N; i++) if (!today.ocean[i] && today.water[i] === 15) d[i] = 0;
+  const sweep = (x0, x1, dx, y0, y1, dy) => {
+    for (let y = y0; y !== y1; y += dy) for (let x = x0; x !== x1; x += dx) {
+      let v = d[y * L.W + x];
+      for (const [ax, ay, c] of [[-dx, 0, 1], [0, -dy, 1], [-dx, -dy, 1.414], [dx, -dy, 1.414]]) {
+        const nx = x + ax, ny = y + ay;
+        if (nx >= 0 && ny >= 0 && nx < L.W && ny < L.H) v = Math.min(v, d[ny * L.W + nx] + c);
+      }
+      d[y * L.W + x] = v;
+    }
+  };
+  sweep(0, L.W, 1, 0, L.H, 1); sweep(L.W - 1, -1, -1, L.H - 1, -1, -1);
+  let all = 0, far50 = 0, far20 = 0;
+  for (let y = 0; y < L.H; y++) {
+    const lat = L.latOf(y); if (lat > -10.8 || lat < -39.3) continue;
+    const a = Math.cos(lat * Math.PI / 180);
+    for (let x = 0; x < L.W; x++) { const i = y * L.W + x; if (today.ocean[i]) continue; all += a; if (d[i] * L.CELL_KM > 50) far50 += a; if (d[i] * L.CELL_KM > 20) far20 += a; }
+  }
+  assert.ok(far50 / all > 0.09 && far50 / all < 0.14, "beyond 50 km: " + (100 * far50 / all).toFixed(1) + "%");
+  assert.ok(far20 / all > 0.30 && far20 / all < 0.40, "beyond 20 km: " + (100 * far20 / all).toFixed(1) + "%");
+  // Rock holes are in the same places from year to year: one of the first year is a hole or better water today.
+  // (A creek's waterholes go with the creek.)
+  let moved = 0, first = 0;
+  for (let i = 0; i < N; i++) if (land.hole[i] === L.ROCKHOLE && !today.ocean[i]) { first++; if (!today.hole[i] && today.water[i] !== 15) moved++; }
+  assert.ok(first > 5000 && moved === 0, moved + " of " + first + " moved");
+  // Named in the place words, and no other band lives on one.
+  const one = land.hole.indexOf(L.ROCKHOLE), two = land.hole.indexOf(L.WATERHOLE);
+  assert.match(L.describe(land, one), /rock hole that holds water/); assert.match(L.describe(land, two), /waterhole that lasts/);
+  for (const o of O.others(land)) assert.equal(land.hole[o.y * L.W + o.x], 0);
+  for (const id of ["smallwaters", "findwater", "daywalk", "moundsprings"]) assert.ok(K.CARDS.find((c) => c.id === id && c.src.length > 20), id);
+  assert.match(K.CARDS.find((c) => c.id === "daywalk").text, /11\.2 parts in a hundred/);
 });
 
 test("the great inland lake: full at 15 metres until 45,000 years ago, about the size its sources give, then a dry bed", () => {

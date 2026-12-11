@@ -259,6 +259,15 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     bed dry, and the timeline says so. The height and the size are from
     the sources; the single step is the game's own.
 
+41. **Small waters.** Rock holes in hill country and deep waterholes in
+    creek beds hold water in every season, so the dry inland can be
+    crossed from one to the next. They are scattered by a rule and counted
+    against Bird and others 2016: 11.2 parts in a hundred of the game's
+    mainland is now more than 50 kilometres from lasting water, where the
+    study found about 11, and where the game before had 48. Four cards
+    tell what is recorded of wells, soaks, rock holes, mound springs and
+    the finding of water.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,

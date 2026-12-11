@@ -16,6 +16,12 @@ export const CELL_KM = 4.63;  // a cell from north to south
 export const GRAIN = PER / 12;
 
 export const OCEAN = 0, LAND = 1, LAKE = 2, PAN = 3;
+export const ROCKHOLE = 1, WATERHOLE = 2;
+// How the small waters are scattered: a rock hole in one of `rockOneIn`
+// cells whose ground rises or falls `rock` metres to a neighbour, and a
+// lasting waterhole in one of `creekOneIn` cells of a creek that carries
+// `creek` or more.
+export const HOLES = { rock: 37, rockOneIn: 8, creek: 420, creekOneIn: 12 };
 export const SEASONS = ["summer", "autumn", "winter", "spring"];
 
 export const lonOf = (x) => LON0 + (x + 0.5) / PER;
@@ -402,7 +408,26 @@ export function build(heights, sea, opts) {
     }
   }
 
-  return { sea, heights, kind, ocean, today, coastKm, rain, level, down, flow, stream, water };
+  // Small waters that last: rock holes in hill country and deep waterholes
+  // in the beds of creeks. The heights and the rain cannot show them, so
+  // the game scatters them by a rule and counts the result against a
+  // survey (SOURCES.md, "Small waters"). A rock hole is in the same place in
+  // every year; a creek's waterholes go with the creek.
+  const hole = new Uint8Array(N);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = here(x, y);
+    if (ocean[i] || kind[i] === LAKE || water[i] === 15) continue;
+    // A full scramble of the cell's number: a plain multiply leaves the
+    // low bits in step with the columns, and the holes fall in lines.
+    let h = Math.imul(i ^ (i >>> 15), 2246822519); h ^= h >>> 13; h = Math.imul(h, 3266489917); h = (h ^ (h >>> 16)) >>> 0;
+    let relief = 0;
+    for (let k = 0; k < 8; k++) relief = Math.max(relief, Math.abs(heights[i] - heights[here(x + DX[k], y + DY[k])]));
+    if (relief >= HOLES.rock && h % HOLES.rockOneIn === 0) hole[i] = ROCKHOLE;
+    else if (stream[i] === 1 && flow[i] >= HOLES.creek && (h >>> 11) % HOLES.creekOneIn === 0) hole[i] = WATERHOLE;
+    if (hole[i]) water[i] = 15;
+  }
+
+  return { sea, heights, kind, ocean, today, coastKm, rain, level, down, flow, stream, water, hole };
 }
 
 // What the heights alone settle about the sea, for every cell at once:
@@ -478,6 +503,8 @@ export function describe(land, i) {
   const h = land.heights[i], r = land.rain[i];
   if (land.ocean[i]) return "the sea";
   if (land.kind[i] === LAKE) return h < 0 ? "a lake on the low plain" : "a lake";
+  if (land.hole && land.hole[i] === ROCKHOLE) return "rocky country, with a rock hole that holds water";
+  if (land.hole && land.hole[i] === WATERHOLE) return "a creek bed, with a deep waterhole that lasts";
   if (land.kind[i] === PAN) {
     // A pan beside standing water is the flat shore of that lake.
     const x = i % W, y = (i / W) | 0;

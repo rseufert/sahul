@@ -125,9 +125,10 @@ export function createMap(canvas, land, state, onPick) {
         // Country that rests on one person is drawn lighter.
         if (!land.ocean[i] && land.kind[i] !== LAKE && rest[blockOf(i)] === 1) { r += (255 - r) * 0.34; gg += (232 - gg) * 0.34; b += (176 - b) * 0.34; }
         if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
-          // Bright where the water is a river, a creek or a pan; a faint
-          // wash where it is only that the rain is falling.
-          const t = land.stream[i] || land.kind[i] === PAN ? 0.78 : land.kind[i] === LAKE ? 0.45 : 0.1;
+          // Bright where the water is a river, a creek, a pan or a small
+          // water that lasts; a faint wash where it is only that the rain
+          // is falling.
+          const t = land.stream[i] || land.kind[i] === PAN || (land.hole && land.hole[i]) ? 0.78 : land.kind[i] === LAKE ? 0.45 : 0.1;
           r += (120 - r) * t; gg += (226 - gg) * t; b += (255 - b) * t;
         }
       } else if (land.ocean[i]) { r = 20; gg = 40; b = 58; }
