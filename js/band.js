@@ -551,6 +551,8 @@ const GRAVE = [
   /^Too few are left to keep a camp/, /^The game stops here/,
 ];
 export const grave = (line) => GRAVE.some((r) => r.test(line));
+// News worth a look that is not grave: the folded panel does not open for it, but its button is marked.
+export const notable = (line) => /It is a lean season\.$/.test(line) || /^Two bands are on one water/.test(line);
 // A warning that is told again every season the band stays: news the first time only.
 export const standing = (line) => /^The band has camped in this country too long/.test(line);
 

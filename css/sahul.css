@@ -252,3 +252,8 @@ a { color: var(--fire); }
 #panel.min #tell, #panel.min #place { max-height: 2.9em; overflow: hidden; margin-bottom: 0.4rem; min-height: 0; }
 #panel.min #tell, #panel.min #place { cursor: pointer; }
 #game[data-door="explore"] #panel.min #tell { display: none; }
+/* Something waits behind the folded panel: a dot on its button, and for news two small nudges. */
+#fold.new { border-color: var(--fire); }
+#fold.new::after { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.45em; border-radius: 50%; background: var(--fire); vertical-align: 0.08em; }
+@keyframes nudge { 30% { transform: translateY(-4px); } 60% { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { #fold.nudge { animation: nudge 0.45s ease-out 2; } }

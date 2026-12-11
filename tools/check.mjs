@@ -1346,6 +1346,11 @@ test("grave news: the folded panel opens for deaths and warnings, and for nothin
   for (const line of ["The band stays where it is for the spring.", "There is water here, and enough to eat: fish and game.", "A child is born.",
     "There is water here but little to eat. It is a lean season.", "The band was in this country not long ago, and food near the camp is harder to find.",
     "The rains have come back. Water stands again in the country the long dry took.", "Another band keeps to water near here. The two bands meet."]) assert.ok(!B.grave(line), line);
+  // News worth a look that is not grave marks the folded panel's button.
+  for (const o of ["It is a lean season.", "Two bands are on one water"]) assert.ok(src.includes(o), "the game no longer says: " + o);
+  assert.ok(B.notable("There is water here but little to eat: game. It is a lean season.") && B.notable("Two bands are on one water, and there is less for each."));
+  assert.ok(!B.notable("A child is born.") && !B.notable("One person dies.") && !B.grave("Two bands are on one water, and there is less for each."));
+  assert.match(fs.readFileSync(new URL("css/sahul.css", here), "utf8"), /#fold\.new::after/);
   // The season's news and a generation's both go through the one teller.
   const main = fs.readFileSync(new URL("js/main.js", here), "utf8");
   assert.match(main, /Band\.grave\(l\) && !\(stood && Band\.standing\(l\)\)/);

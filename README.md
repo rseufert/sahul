@@ -249,6 +249,9 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     or a tap on the words, opens it again. The choice is remembered. Folded,
     the panel opens itself for a death or a warning, and for all that a
     generation or more brings, and folds again when the player moves on.
+    For a fact card, a lean season or two bands on one water it stays
+    folded, and its button is marked with a dot and reads "Show card" or
+    "Show news". For the news it also moves a little, twice.
 
 37. **Two doors, and an opening screen.** "Lead a band" is the game.
     "Explore the country" is a reference view: the whole map known, any

@@ -531,7 +531,7 @@ function onPick(kind, i) {
     } else placeFree(i);
     return;
   }
-  if (kind === "pick") { settle(); label(); $("card").hidden = true; }
+  if (kind === "pick") { settle(); unflag(); label(); $("card").hidden = true; }
   place(i);
 }
 
@@ -541,6 +541,7 @@ const FOLD = "sahul.panel";
 let sprung = false;               // the panel opened itself for news, and will fold again
 function fold(min, keep = true) {
   $("panel").classList.toggle("min", min);
+  $("fold").classList.remove("new", "nudge");
   $("fold").textContent = min ? "Show" : "Hide";
   $("fold").setAttribute("aria-expanded", String(!min));
   if (keep) { sprung = false; try { localStorage.setItem(FOLD, min ? "min" : "open"); } catch (e) { /* no storage */ } }
@@ -558,6 +559,23 @@ function news(told, always) {
   if ($("panel").classList.contains("min") && (always || grave)) { fold(false, false); sprung = true; }
 }
 function settle() { if (sprung) { sprung = false; fold(true, false); } }
+// Folded and left folded, the Show button is marked when something waits
+// behind it: a card, or news worth a look that is not grave. For the news
+// the button also moves a little, twice; cards come most seasons, so for a
+// card alone it keeps still. The mark goes when the panel is opened or the
+// player moves on.
+function flag(told, card) {
+  const stir = told.some(Band.notable);
+  if (!$("panel").classList.contains("min") || (!card && !stir)) return;
+  const b = $("fold");
+  b.textContent = stir ? "Show news" : "Show card";
+  b.classList.remove("nudge"); void b.offsetWidth;      // so the nudge plays again each time
+  b.classList.add("new"); b.classList.toggle("nudge", stir);
+}
+function unflag() {
+  $("fold").classList.remove("new", "nudge");
+  $("fold").textContent = $("panel").classList.contains("min") ? "Show" : "Hide";
+}
 
 // ---- The reference view ----
 
@@ -775,10 +793,11 @@ function go() {
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
   settle();
+  unflag();
   news(told);
   lived = Band.stays(state);
   for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
-  tellCard(events[0]);
+  flag(told, tellCard(events[0]));
   save();
   refresh();
   keepInView();
