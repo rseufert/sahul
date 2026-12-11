@@ -1031,7 +1031,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);

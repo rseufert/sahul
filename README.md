@@ -217,6 +217,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     two cells of land (`shoals`): along a shore, or across a strait of up to
     four cells. No craft is drawn.
 
+30. **The night as a compass and a clock.** `crossAt` and `clock` in
+    `js/sky.js`. On foot the game says which way you face, by the sun or,
+    once the night sky has been looked at, by the stars; draws a ring at
+    the south pole of the sky; and tells where the Southern Cross stands at
+    nightfall in each season of the year. "Wait for night" turns the clock.
+31. **Then and now.** "This ground today" on foot rebuilds the walk on the
+    land of the game's last year with no camp and no people (`walkNow` and
+    `nowWords` in `js/main.js`, `spot.now` in `js/walk.js`). What the band
+    left and what is recorded of the place stay on the ground.
+
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 

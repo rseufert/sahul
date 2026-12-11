@@ -137,3 +137,28 @@ export function words(years, lat) {
   s += " The heart of the Milky Way and its dark lanes ride highest on " + SEASON[r.season] + " evenings" + (r.season === now.season ? ", as they do today." : ", against " + SEASON[now.season] + " today.");
   return s + " This is computed, not observed: the Earth’s axis is turned at a steady rate, about 25,772 years to a turn, and each star is moved in a straight line by its measured drift. It grows rougher the further back it goes. Only the Cross, the Pointers and the Milky Way are placed; the other stars are scattered for show.";
 }
+
+// The sky as a clock and a calendar. Facing south, the stars turn about one
+// point, the south pole of the sky, which stands as many degrees above the
+// horizon as the place is south of the equator. Where the Southern Cross
+// stands about that point at nightfall tells the season: 0 above it, 1 to
+// the right (west), 2 below, 3 to the left (east). `up` is how high the
+// Cross is, in degrees. Geometry only.
+export function crossAt(years, lat, season, time = 0.875) {
+  const then = (key) => precess(starAt(star(key), years).at, years);
+  const top = then("gacrux"), foot = then("acrux");
+  const sum = [0, 1, 2].map((k) => top[k] + foot[k]), len = Math.hypot(sum[0], sum[1], sum[2]), mid = sum.map((v) => v / len);
+  const turn = turnAt(season, time), whole = 2 * Math.PI;
+  const h = (((turn - raOf(mid)) % whole) + whole) % whole;
+  return { side: Math.round(h / (Math.PI / 2)) % 4, up: Math.asin(Math.max(-1, Math.min(1, toGround(mid, lat, turn)[1]))) / RAD };
+}
+const STANDS = ["stands upright above it", "lies on its side to the right of it, toward the west", "hangs upside down below it", "lies on its side to the left of it, toward the east"];
+export function clock(years, lat, season) {
+  const SEASON = ["summer", "autumn", "winter", "spring"], high = Math.round(Math.abs(lat));
+  const say = (s) => { const c = crossAt(years, lat, s); return c.up < 2 ? "is below the horizon" : STANDS[c.side]; };
+  let s = "The sky is a compass and a clock. Face south, and the stars turn about one point, " + (high < 3 ? "which from this camp lies on the horizon"
+    : "which from this camp stands about " + high + " degrees above the horizon") + ". No star marks it in the game\u2019s years, and none does today. Once you have looked, the game draws a faint ring there. ";
+  s += "At nightfall in this season, " + SEASON[season] + ", the Southern Cross " + say(season) + ". ";
+  s += "In " + [1, 2, 3].map((k) => SEASON[(season + k) % 4] + " it " + say((season + k) % 4)).join("; in ") + ". ";
+  return s + "Through one night it turns the same way, a quarter of the way round in six hours. All of this is worked out from the turning of the Earth, not observed.";
+}

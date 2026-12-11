@@ -612,25 +612,93 @@ async function walkIn() {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
       note: $("walk-note"), noteTitle: $("walk-note-title"), noteText: $("walk-note-text"),
       noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut"),
-      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep")
+      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), bearing: $("walk-bearing"), wait: $("walk-wait")
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
       seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); Band.save(state); } },
       take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Life.tally(state, "meat", n); Band.save(state); },
       // Tracks read on foot tell where the game will be next season.
-      read() { Band.sign(state); Life.tally(state, "tracks"); Band.save(state); }
+      read() { Band.sign(state); Life.tally(state, "tracks"); Band.save(state); },
+      // The night sky, once looked at, gives the band its bearings by night.
+      sky() { state.did.sky = 1; Band.save(state); }
     });
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";
+  nowView = false; $("walk-now").textContent = "This ground today";
+  walk.enter(land, state, siteAt(state.x, state.y), campRecord());
+}
+
+// The band's own record of the place where it is camped, for the walk.
+function campRecord() {
   const st = lived.get(state.y * Land.W + state.x);
-  walk.enter(land, state, siteAt(state.x, state.y),
-    st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns, old: Math.min(3, Math.floor(st.seasons / Band.GEN)) } : null);
+  return st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns, old: Math.min(3, Math.floor(st.seasons / Band.GEN)) } : null;
+}
+
+// Then and now. The land as it is today, built once; what has changed at a
+// camp between the band's year and today, by the game's own sums; and the
+// walk shown on today's ground, with no camp and no people.
+let todayLand = null, nowView = false;
+function groundToday() {
+  if (!todayLand) { const w = Time.worldAt(Time.ENDS); todayLand = wells(Land.build(heights, w.sea, w)); }
+  return todayLand;
+}
+function nowWords(x, y) {
+  const i = y * Land.W + x, now = groundToday(), W = Land.W, H = Land.H;
+  const on = state.year >= 1000 ? "about " + years(Math.round(state.year / 100) * 100) : years(state.year);
+  if (now.ocean[i] || now.kind[i] === Land.LAKE) {
+    let near = 0;
+    for (let r = 1; r < 80 && !near; r++) for (let dy = -r; dy <= r && !near; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && !now.ocean[ny * W + nx]) { near = Math.hypot(dx, dy); break; }
+    }
+    const deep = Math.round(now.sea - now.heights[i]);
+    return { under: now.ocean[i] ? "Today, " + on + " on, this ground lies under the sea" + (deep >= 2 ? ", about " + deep + " metres down" : "")
+      + (near ? " and about " + Math.max(10, Math.round(near * 0.926) * 10) + " kilometres from the shore" : "") + ". It cannot be walked."
+      : "Today this ground lies under the water of a lake. It cannot be walked." };
+  }
+  let s = "This is the same ground as it is today, " + on + " on. No camp and no people are drawn: the game shows the ground, not the people whose Country it is. ";
+  const k1 = Math.round(land.coastKm[i] / 10) * 10, k2 = Math.round(now.coastKm[i] / 10) * 10;
+  if (land.sea < now.sea) {
+    s += "In the band\u2019s year the sea stood " + (now.sea - land.sea) + " metres lower than today"
+      + (k1 !== k2 && k1 < 2000 ? ", and its shore was about " + k1 + " kilometres from here. Today the shore is about " + k2 + " kilometres away. " : ". ");
+  }
+  let was = 0, is = 0, lake = false, dry = true;
+  for (let q = 0; q < 4; q++) { if (Band.hasWater(land, x, y, q)) was |= 1 << q; if (Band.hasWater(now, x, y, q)) is |= 1 << q; }
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+    if (land.kind[ny * W + nx] === Land.LAKE) lake = true;
+    if (now.kind[ny * W + nx] === Land.LAKE) dry = false;
+  }
+  if (lake && dry) s += "The lake that stood beside this camp is dry ground today. ";
+  if (was !== is) s += (was ? "Then there was water here in " + Band.seasonWords(was) : "Then there was no water here") + ". "
+    + (is ? "In the game\u2019s model of today there is water in " + Band.seasonWords(is) + ". " : "In the game\u2019s model of today there is none. ");
+  const st = lived.get(i);
+  if (st && st.seasons >= 2) s += "Your band lived here for " + (st.seasons >= 100 ? "about " + years(Math.round(st.seasons / 4)) : st.seasons + " seasons")
+    + ". The chips of stone, the burnt bone and the old hearths on the ground are what it left. They are the game\u2019s picture of the kind of thing a dig finds. The game does not claim that any one camp lasts so long. ";
+  if (siteAt(x, y)) s += "What has been found and dated at this place is set out on the ground around you. ";
+  return { title: "This ground today", text: s.trim(), src: "the game\u2019s own sums: its heights, its sea level and its model of water, as the About page describes" };
+}
+function walkNow() {
+  if (!walk || !walk.active) return;
+  if (nowView) {
+    nowView = false; $("walk-now").textContent = "This ground today";
+    walk.enter(land, state, siteAt(state.x, state.y), campRecord());
+    return;
+  }
+  const words = nowWords(state.x, state.y);
+  if (words.under) { walk.say(words.under); return; }
+  nowView = true; $("walk-now").textContent = "Back to the band\u2019s time";
+  const ghost = Object.assign({}, state, { year: Time.ENDS, today: true, burnt: {} });
+  walk.enter(groundToday(), ghost, siteAt(state.x, state.y), campRecord(), { now: words });
 }
 
 function walkOut() {
   // What was looked at on foot is what the band has read of this country.
-  const notes = walk && walk.active && walk.world ? walk.world.notes : [];
+  const notes = walk && walk.active && walk.world && !nowView ? walk.world.notes : [];
+  nowView = false;
   const line = Band.scout(state, land, notes.filter((n) => n.seen).length, notes.length);
   if (line) { $("tell").textContent = line; $("card").hidden = true; state.did.read = 1; Band.save(state); }
   if (walk) walk.leave();
@@ -673,6 +741,7 @@ async function start() {
   $("age").addEventListener("click", () => pass(40));
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);
+  $("walk-now").addEventListener("click", walkNow);
   $("walk-sound").addEventListener("click", () => { sound.start(); sound.muted = !sound.muted; soundWords(); });
   soundWords();
   $("view").addEventListener("click", () => {
@@ -709,7 +778,7 @@ async function start() {
     get world() { return world; },
     get busy() { return busy; },
     get walk() { return walk; },
-    go, walkIn, walkOut, begin, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
+    go, walkIn, walkOut, walkNow, nowWords, begin, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };

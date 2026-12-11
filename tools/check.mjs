@@ -1069,6 +1069,26 @@ test("by water: along a shore, across a narrow strait, and no farther", () => {
   assert.equal(u.y * L.W + u.x, was); assert.ok(w >= 0);
 });
 
+test("the sky as a clock: where the Cross stands at nightfall, today and in the game's years", () => {
+  // Today from Lake Mungo: rising in the east on summer evenings, high and upright in autumn, west in winter, low in spring.
+  const now = [0, 1, 2, 3].map((q) => Sky.crossAt(0, -33.7, q));
+  assert.deepEqual(now.map((c) => c.side), [3, 0, 1, 2]);
+  assert.ok(Math.abs(now[1].up - 63.7) < 1.5, "it culminates about 64 degrees up: " + now[1].up);
+  // The four seasons are always a quarter turn apart, in any year.
+  for (const year of [48000, 30000, 12000]) {
+    const sides = [0, 1, 2, 3].map((q) => Sky.crossAt(year, -33.7, q).side);
+    assert.deepEqual(sides.map((v) => (v - sides[0] + 4) % 4), [0, 1, 2, 3], year + ": " + sides);
+  }
+  // 48,000 years back the axis has turned most of twice round, and the calendar has slipped.
+  assert.notEqual(Sky.crossAt(48000, -33.7, 1).side, 0);
+  // Through a night it turns a quarter of the way in six hours.
+  assert.equal((Sky.crossAt(0, -33.7, 1, 0.875 + 0.25).side - Sky.crossAt(0, -33.7, 1, 0.875).side + 4) % 4, 1);
+  const words = Sky.clock(48000, -33.7, 0);
+  assert.ok(/about 34 degrees above the horizon/.test(words) && /At nightfall in this season, summer/.test(words) && /not observed/.test(words));
+  assert.ok(/lies on the horizon/.test(Sky.clock(0, -1, 0)));
+  assert.ok(GENERAL.find((n) => n.at === "sky").text({ year: 48000, lat: -33.7, season: 2 }).startsWith("The sky is a compass and a clock."));
+});
+
 test("the giant goanna and the wide-snouted crocodile: where, until when, and a note for each", () => {
   const has = (r, kind) => r.beasts.includes(kind), creek = { wet: true, sea: false, big: false, high: 90, season: 2 };
   let east = 0, croc = 0;

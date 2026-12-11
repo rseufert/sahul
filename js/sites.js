@@ -1,7 +1,7 @@
 // Places the walk knows something about. Every line a note says has an
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
-import { words as skyWords } from "./sky.js";
+import { words as skyWords, clock as skyClock } from "./sky.js";
 import { W, latOf, lonOf, xOf, yOf } from "./land.js";
 import { about, DINGO, BEGINS } from "./time.js";
 
@@ -234,7 +234,7 @@ GENERAL.push(
     src: "Oktaviana and others 2026, Nature; First Peoples - State Relations, Victoria, \u201cAboriginal rock art\u201d; Flood 1996, \u201cCulture in Early Aboriginal Australia\u201d" },
   { at: "sky", title: "The night sky",
     text: (spot) => (spot.year === undefined ? "On foot at night, this note gives the game’s sums for the sky of the year: where the Southern Cross stands, how long its bar is, and in which season the Milky Way rides highest. They are computed, not observed. "
-      : skyWords(spot.year, spot.lat) + " ") + "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. Kamilaroi and Euahlayi people, of what is now northern New South Wales, look to those dark spaces more than to the stars. The Kamilaroi name for the Emu is Gawarrgay, and how it sits through the year tells when to gather emu eggs and when to leave them. The Wiradjuri name is given as Gugurmin. The game draws the Milky Way and its dark lanes, and leaves the emu to the people whose it is. That reading is of the sky of later times. How the sky of the game’s years was read, the game does not guess.",
+      : skyClock(spot.year, spot.lat, spot.season || 0) + " " + skyWords(spot.year, spot.lat) + " ") + "Some Aboriginal peoples see an emu in the dark lanes of the Milky Way. Its head is the dark patch beside the Southern Cross, and its body and legs trail along the dark rift towards Scorpius. Kamilaroi and Euahlayi people, of what is now northern New South Wales, look to those dark spaces more than to the stars. The Kamilaroi name for the Emu is Gawarrgay, and how it sits through the year tells when to gather emu eggs and when to leave them. The Wiradjuri name is given as Gugurmin. The game draws the Milky Way and its dark lanes, and leaves the emu to the people whose it is. That reading is of the sky of later times. How the sky of the game’s years was read, the game does not guess.",
     src: "Star Stories of the Dreaming, Macquarie University 2014, from stories shared by their Kamilaroi and Euahlayi owners; Norris and Hamacher 2009, “The Astronomy of Aboriginal Australia”, IAU Symposium 260; Australian Aboriginal astronomy, Wikipedia; for the sums, NASA 2020, “Milankovitch (Orbital) Cycles and Their Role in Earth’s Climate”, and SIMBAD (CDS, Strasbourg) for the stars’ places and drifts; Axial precession and the pages of the six stars, Wikipedia" }
 );
 

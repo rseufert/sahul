@@ -96,8 +96,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--fire); outline-
   text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.7);
 }
 #walk-top p { margin: 0 0 0.3rem; }
-#walk-help, #walk-hunt { color: var(--dim); font-size: 0.88rem; }
-#walk-hunt:empty { display: none; }
+#walk-help, #walk-hunt, #walk-bearing { color: var(--dim); font-size: 0.88rem; }
+#walk-hunt:empty, #walk-bearing:empty { display: none; }
 
 #walk-prompt {
   position: absolute; left: 50%; bottom: 5.4rem; transform: translateX(-50%);
@@ -208,3 +208,8 @@ a { color: var(--fire); }
 
 /* Whose Country a named place is today. */
 #whose, #tide { margin: 0.35rem 0 0; font-size: 0.82rem; font-style: italic; color: #d9b98a; }
+
+/* On a narrow screen the walk's buttons take three rows: the prompt sits above them. */
+@media (max-width: 640px) {
+  #walk-prompt { bottom: calc(11.2rem + env(safe-area-inset-bottom)); }
+}

@@ -4191,6 +4191,35 @@ Neither is a finding. Both are the game's own, and the About page says so.
   the Torres Strait, where people have long crossed from island to island;
   the game's grid is too coarse to hold most of those islands.
 
+## The night as a compass and a clock, and "This ground today" (added 10 December 2026)
+
+- **Which way you face, the ring at the turning point, and the Cross as a
+  clock.** Geometry only, from the same sums as "The night sky": the axis
+  turned at a steady rate (Axial precession, Wikipedia; NASA 2020), the
+  Sun's place among the stars in the middle of each season, and the place
+  of the Southern Cross from SIMBAD. The south pole of the sky stands as
+  many degrees above the horizon as the camp is south of the equator. The
+  check `the sky as a clock` holds the sums to today's sky from Lake Mungo:
+  the Cross rising in the east on summer evenings and culminating about 64
+  degrees up in autumn. "Nightfall" is three hours before midnight. The
+  ring is the game's mark; no star stands there.
+- **What is not claimed.** That anyone in the game's years steered by the
+  stars or told the season by them. The card says so, and gives the one
+  sourced reading of later times already in the game: the Emu in the Milky
+  Way and the season for emu eggs (Star Stories of the Dreaming, Macquarie
+  University 2014).
+- **This ground today.** The game's land of its last year, 250 years ago,
+  which has today's sea level and the game's model of today's rain, shown
+  as "today". No people, camp or made thing is drawn there. The note that
+  stands where the fire was is worked out from the game's heights, its sea
+  level and its model of water, and says so. That a lake "is dry ground
+  today" is the game's model; for Lake Mungo it agrees with the sources
+  under "Lake Mungo". The chips of stone, bone and hearths are the same
+  invented leavings as in the band's year, and the note says the game does
+  not claim any one camp lasts. Notes on what was found and dated at a
+  named place are the same sourced notes as in the band's year, moved onto
+  the ground.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago

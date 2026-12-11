@@ -112,7 +112,7 @@ function crossed() {
 }
 
 // What the map says about the place where the band is camped.
-function read(land, state, site, record) {
+function read(land, state, site, record, extra) {
   const i = state.y * W + state.x, season = state.season, bit = 1 << season;
   let relief = 0, tx = 0, ty = 0, sea = false, shore = false;
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -128,6 +128,7 @@ function read(land, state, site, record) {
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
   spot.lon = lonOf(state.x);
+  spot.skyRead = !!(state.did && state.did.sky);      // the night sky has been looked at before
   // The one whose life is followed: a child sees from lower down.
   spot.years = ageOf(state);
   spot.tall = spot.years < 0 ? 1 : Math.max(0.64, Math.min(1, 0.64 + (spot.years - 5) * 0.033));
@@ -188,12 +189,20 @@ function read(land, state, site, record) {
   spot.foods = new Set(foodAt(land, state.x, state.y, season).list.map((f) => f[0]));
   spot.well = state.well || 0;                    // good seasons one after another
   spot.kit = kitAt(state.year, spot.lat, spot.lon, { rain: spot.rain, sea: spot.sea && spot.shape === "shore" });   // made things, each from its own year
+  // The same ground today: no camp, no band, nothing made by hand but what a dig would find.
+  if (state.today) {
+    spot.now = extra && extra.now ? extra.now : { title: "This ground today", text: "", src: "" };
+    spot.other = null; spot.burnt = 0; spot.kit = new Set(); spot.living.fire = false;
+    spot.living.beasts = spot.living.beasts.filter((k) => k !== "dingo");
+  }
   return spot;
 }
 
 // What a spear can bring down, and the big animals it will not.
 const GAME = { kangaroo: "a kangaroo", emu: "an emu", fish: "a fish" };
 const TOO_BIG = new Set(["diprotodon", "zygomaturus", "genyornis", "procoptodon", "thylacoleo"]);
+// Notes that belong to the camp and the band, left out when the ground is shown as it is today.
+const CAMP_NOTES = new Set(["fire", "people", "teller", "spears", "hands", "ochre", "shells", "fishing", "etracks", "ktracks", "othersmoke", "burnt", "grassfire", "dingo", "cold"]);
 const THROW = 19;                 // metres a second: the game's guess, see SOURCES.md
 const THROWER = 1.4;              // and how much faster from a spear-thrower: a guess again
 
@@ -373,6 +382,24 @@ export function createWalk(canvas, hud, sound, on) {
     starGeo.setAttribute("position", new THREE.BufferAttribute(scatter, 3));
     const stars = new THREE.Points(starGeo, dots(1.5, 0xffffff));
     stars.frustumCulled = false; stars.renderOrder = -3; heavens.add(stars);
+    // The point the sky turns about: a faint ring, and a line down to the
+    // horizon due south of it. Drawn only once the night sky has been looked
+    // at. East is +x, up is +y and south is +z.
+    const tilt = Math.abs(spot.lat) * Math.PI / 180, px = 0, py = Math.sin(tilt), pz = Math.cos(tilt), ring = [];
+    for (let k = 0; k < 24; k++) {
+      for (const t of [k, k + 1]) {
+        const a = t / 24 * 6.283, r = 0.028;
+        ring.push((px + Math.cos(a) * r) * 1250, (py + Math.sin(a) * r * pz) * 1250, (pz - Math.sin(a) * r * py) * 1250);
+      }
+    }
+    for (let k = 0; k < 9; k += 2) {
+      const a = (1 - (k + 0.3) / 9) * tilt, b = (1 - (k + 1.3) / 9) * tilt;
+      ring.push(0, Math.sin(a) * 1250, Math.cos(a) * 1250, 0, Math.max(0.02, Math.sin(Math.max(0, b))) * 1250, Math.cos(Math.max(0, b)) * 1250);
+    }
+    const poleGeo = new THREE.BufferGeometry();
+    poleGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(ring), 3));
+    const pole = new THREE.LineSegments(poleGeo, new THREE.LineBasicMaterial({ color: 0xdfe6f2, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+    pole.frustumCulled = false; pole.renderOrder = -2; sc.add(pole);
 
     // The Milky Way: a band of faint stars with its dark lanes left out, and
     // the dark patch by the Southern Cross. `t` runs along the band from its heart.
@@ -452,6 +479,7 @@ export function createWalk(canvas, hud, sound, on) {
     // The camp: a fire, its smoke, and the band around it.
     const flames = [0, 1, 2].map((f) => new THREE.SpriteMaterial({ map: texture("fire" + f, () => Art.fire(f)), alphaTest: 0.5, fog: false }));
     const fire = new THREE.Sprite(flames[0]);
+    const campOnly = [fire];              // hidden when the ground is shown as it is today
     fire.center.set(0.5, 0); fire.scale.set(1.1, 1.4, 1); fire.position.set(0, base, 0); sc.add(fire);
     const glow = new THREE.PointLight(0xff8a3a, 30, 45, 2);
     glow.position.set(0, base + 1, 0); sc.add(glow);
@@ -462,16 +490,16 @@ export function createWalk(canvas, hud, sound, on) {
       lit.push([m.material, 1.5 / (1 + (x * x + z * z) / 12)]);
       m.position.set(x, ground(x, z) + 0.04, z); sc.add(m); return m;
     };
-    flat("ash", Art.ash, 0, 0, 2.2);
+    campOnly.push(flat("ash", Art.ash, 0, 0, 2.2));
     const puffs = [];
     for (let p = 0; p < 6; p++) {
       const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.3, transparent: true, opacity: 0.5 }));
-      s.userData.t = p / 6; sc.add(s); puffs.push(s);
+      s.userData.t = p / 6; sc.add(s); puffs.push(s); campOnly.push(s);
     }
     const column = [];                    // the smoke higher up, seen from far off
     for (let p = 0; p < 10; p++) {
       const s = new THREE.Sprite(card("smoke", Art.smoke, { alphaTest: 0.02, transparent: true, opacity: 0, fog: false, depthWrite: false }));
-      s.userData.t = p / 10; sc.add(s); column.push(s);
+      s.userData.t = p / 10; sc.add(s); column.push(s); campOnly.push(s);
     }
     let teller = [2.5, 1.5];              // someone sitting by the fire
     let stander = [2.5, -1.5];            // and someone standing
@@ -485,7 +513,7 @@ export function createWalk(canvas, hud, sound, on) {
       const tall = sit ? 0.95 : 1.55 + rand() * 0.2;
       s.center.set(0.5, 0); s.scale.set(tall * (sit ? 0.9 : 0.35), tall, 1);
       s.position.set(Math.cos(a) * d, ground(Math.cos(a) * d, Math.sin(a) * d), Math.sin(a) * d);
-      sc.add(s); shadowOf(s);
+      sc.add(s); shadowOf(s); campOnly.push(s);
       lit.push([s.material, 4 / (1 + d * d / 10)]);
     }
 
@@ -680,7 +708,7 @@ export function createWalk(canvas, hud, sound, on) {
           carry: { phase: "wait", t: 14 + rand() * 12, kite: null, from: null, to: null, s: 0 } };
       }
     }
-    flat("ochre", Art.ochre, 1.5, -4.5, 1.5);
+    campOnly.push(flat("ochre", Art.ochre, 1.5, -4.5, 1.5));
     // What the camp leaves. The longer the band has lived here, the more
     // lies on the ground: chips of stone, burnt bone, shell, cold hearths.
     const lived = spot.hands ? spot.hands.seasons : 0;
@@ -721,8 +749,7 @@ export function createWalk(canvas, hud, sound, on) {
         return;
       }
     };
-    trail("kangaroo", "ktrack", Art.ktrack, 1, 2, 12);
-    trail("emu", "etrack", Art.etrack, 0.6, 1.05, 18);
+    if (!spot.now) { trail("kangaroo", "ktrack", Art.ktrack, 1, 2, 12); trail("emu", "etrack", Art.etrack, 0.6, 1.05, 18); }
     const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
     const readTrail = (tr) => {
       const name = tr.kind === "kangaroo" ? "kangaroos" : "emus", live = beasts.filter((b) => b.kind === tr.kind && !b.dead);
@@ -742,7 +769,7 @@ export function createWalk(canvas, hud, sound, on) {
       return s;
     };
     // The band's hands, on a slab of rock by the camp.
-    if (spot.hands) {
+    if (spot.hands && !spot.now) {
       const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97) + "-" + (spot.hands.old || 0), () => Art.handrock(spot.hands.people, spot.seed % 97, spot.hands.old || 0)));
       slab.center.set(0.5, 0); slab.scale.set(3.6, 2.4, 1);
       slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
@@ -783,7 +810,7 @@ export function createWalk(canvas, hud, sound, on) {
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
     rack.center.set(0.5, 0); rack.scale.set(0.95, 2.2, 1);
-    rack.position.set(-3.2, ground(-3.2, -3.4) - 0.05, -3.4); sc.add(rack); shadowOf(rack);
+    rack.position.set(-3.2, ground(-3.2, -3.4) - 0.05, -3.4); sc.add(rack); shadowOf(rack); campOnly.push(rack);
     lit.push([rack.material, 0.8]);
     const kit = spot.kit, kitAtCamp = {};
     if (kit.has("thrower")) {
@@ -840,9 +867,28 @@ export function createWalk(canvas, hud, sound, on) {
     if (site && (site.big || []).includes("zygomaturus") && about("zygomaturus", spot.year, spot.seed, true)) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
-    if (told.some((note) => note.at === "shells")) flat("shells", Art.shells, 5, 3, 2.4);
+    if (told.some((note) => note.at === "shells")) campOnly.push(flat("shells", Art.shells, 5, 3, 2.4));
+    if (spot.now) {
+      for (const o of campOnly) o.visible = false;
+      glow.intensity = 0;
+      // One note where the fire was: what has changed here, by the game's own sums.
+      notes.push({ seen: false, at: "now", title: spot.now.title, text: spot.now.text, src: spot.now.src, prompt: "this ground today", where: () => [0, 0, 8] });
+    }
+    let dug = 0;
     for (const note of told) {
       const made = Object.assign({ seen: false, from: note }, note);
+      if (spot.now) {
+        // What is recorded of the place stays, set out on the ground; what belongs to the camp does not.
+        const ofPlace = !!site && site.notes.includes(note);
+        if (!ofPlace && CAMP_NOTES.has(note.at)) continue;
+        if (ofPlace) {
+          for (const part of ["title", "text", "src"]) if (typeof note[part] === "function") made[part] = note[part](spot);
+          const a = 0.9 + dug * 1.3, d = 9 + dug * 2; dug++;
+          made.where = () => [Math.cos(a) * d, Math.sin(a) * d, 5];
+          notes.push(made);
+          continue;
+        }
+      }
       if (note.at === "hands" && !spot.hands) continue;
       if (note.at === "leavings" && lived < 2) continue;
       if (note.at in KIT && !kitAtCamp[note.at]) continue;
@@ -897,7 +943,7 @@ export function createWalk(canvas, hud, sound, on) {
       notes.push(made);
     }
 
-    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails, fish,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
@@ -961,7 +1007,7 @@ export function createWalk(canvas, hud, sound, on) {
     w.air.color.setRGB(lerp(1, 0.5, blue), lerp(1, 0.62, blue), 1);
     const dim = (0.3 + 0.7 * lightness) * (1 - over * 0.2) + moonlight * 0.3;
     for (const m of w.tinted) m.color.setRGB(light[0] * dim, light[1] * dim, light[2] * dim);
-    const flicker = 0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3), warm = clamp(0.5 - y * 2, 0, 1) * flicker;
+    const flicker = 0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3), warm = w.spot.now ? 0 : clamp(0.5 - y * 2, 0, 1) * flicker;
     for (const [m, k] of w.lit) { m.color.r += k * warm; m.color.g += 0.5 * k * warm; m.color.b += 0.18 * k * warm; }
     if (w.water) {
       const base = colour(w.wash[0], w.wash[1], w.wash[2]);
@@ -983,11 +1029,25 @@ export function createWalk(canvas, hud, sound, on) {
     w.milky.material.opacity = seen * 0.7;
     w.bright.material.opacity = seen;
     w.eye.up = dark > 0.6 && over < 0.5 && me.pitch > 0.35;
+    w.pole.position.copy(eyeAt); w.pole.material.opacity = w.spot.skyRead ? seen * 0.7 : 0;
+    // Which way you face, by the sun or by the stars.
+    if (hud.bearing) {
+      const facing = camera.getWorldDirection(new THREE.Vector3());
+      const way = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][((Math.round(Math.atan2(facing.x, -facing.z) / (Math.PI / 4)) % 8) + 8) % 8];
+      const text = y > -0.08 ? (over < 0.9 ? "By the sun, you face " + way + "." : "The sky is covered. There is nothing to steer by.")
+        : seen > 0.25 ? (w.spot.skyRead ? "By the stars, you face " + way + "." : "Look up at the night sky to find south.")
+          : "The sky is covered. There is nothing to steer by.";
+      if (text !== w.bearing) { w.bearing = text; hud.bearing.textContent = text; }
+    }
+    if (hud.wait) {
+      const text = y > 0 ? "Wait for night" : "Wait for morning";
+      if (text !== w.waits) { w.waits = text; hud.wait.textContent = text; }
+    }
     if (w.eagle) {
       w.eagle.visible = y > 0.05 && wx.kind !== "rain";
       w.eagle.position.set(60 + Math.cos(w.clock * 0.11) * 130, w.base + 95 + Math.sin(w.clock * 0.05) * 12, Math.sin(w.clock * 0.11) * 130);
     }
-    w.glow.intensity = (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * flicker;
+    w.glow.intensity = w.spot.now ? 0 : (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * flicker;
     w.sunY = y;
     w.dusk = (w.time > 0.56 && w.time < 0.8) || (w.time > 0.2 && w.time < 0.32);
     const yaw = Math.atan2(ld.x, ld.z);
@@ -1108,6 +1168,7 @@ export function createWalk(canvas, hud, sound, on) {
 
   function tally(w) {
     if (!hud.hunt) return;
+    if (w.spot.now) { hud.hunt.textContent = ""; return; }
     const h = w.hunt, n = h.spears;
     hud.hunt.textContent = (n === 1 ? "One spear" : n ? n + " spears" : "No spear") + " in hand."
       + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "")
@@ -1118,6 +1179,7 @@ export function createWalk(canvas, hud, sound, on) {
   function cast() {
     const w = world;
     if (!active || !w || open) return;
+    if (w.spot.now) { say(w, "This is the ground as it is today. No one hunts here."); return; }
     if (w.hunt.spears < 1) { say(w, "No spear in hand. Walk to one and pick it up."); return; }
     const a = me.pitch + 0.19, cp = Math.cos(a);      // thrown a little high, so the dot is true at a dozen metres
     const dir = new THREE.Vector3(-Math.sin(me.yaw) * cp, Math.sin(a), -Math.cos(me.yaw) * cp);
@@ -1285,7 +1347,7 @@ export function createWalk(canvas, hud, sound, on) {
     sound.frame(dt, {
       wind: w.gust, leaves: clamp(w.spot.rain / 900, 0.15, 1),
       water: Math.pow(clamp(1 - w.wet / 75, 0, 1), 2), rain: raining ? 1 : 0,
-      fire: Math.max(0.9 / (1 + Math.pow(far / 7, 2)), w.blaze ? 1.2 / (1 + Math.pow(Math.hypot(w.blaze.at[0] - me.x, w.blaze.at[1] - me.z) / 30, 2)) : 0), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
+      fire: w.spot.now ? 0 : Math.max(0.9 / (1 + Math.pow(far / 7, 2)), w.blaze ? 1.2 / (1 + Math.pow(Math.hypot(w.blaze.at[0] - me.x, w.blaze.at[1] - me.z) / 30, 2)) : 0), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
       birds: clamp(y * 4 + 0.3, 0, 1) * (w.time > 0.22 && w.time < 0.34 ? 1.6 : 1) * (raining ? 0.15 : 1) * clamp(w.spot.rain / 500, 0.35, 1),
       insects: clamp(-y * 6, 0, 1) * [1, 0.7, 0.25, 0.7][w.spot.season] * (raining ? 0.2 : 1) * 0.45
     });
@@ -1409,10 +1471,11 @@ export function createWalk(canvas, hud, sound, on) {
     const note = world && world.near;
     if (!note) return;
     open = note; note.seen = true;
+    if (note.at === "sky" && !world.spot.skyRead) { world.spot.skyRead = true; if (on && on.sky) on.sky(); }
     let more = "";
     const lead = note.read ? note.read() : "";      // a trail is read afresh each time
     if (lead) tally(world);
-    if (note.gather && !note.gathered) {
+    if (note.gather && !note.gathered && !world.spot.now) {
       note.gathered = true; world.hunt.taken.push(note.gather);
       if (on) on.take(1);
       more = " You gather some for the camp."; tally(world);
@@ -1434,6 +1497,7 @@ export function createWalk(canvas, hud, sound, on) {
     const w = world;
     let s = w.spot.words.charAt(0).toUpperCase() + w.spot.words.slice(1) + ", " + SEASONS[w.spot.season] + ".";
     if (w.spot.site) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
+    if (w.spot.now) s = "Today. " + s;
     if (w.spot.today) s += " " + w.spot.today;
     if (w.spot.snow) s += " Snow on the ground."; else if (w.spot.frost) s += " Frost at first light.";
     if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
@@ -1442,9 +1506,9 @@ export function createWalk(canvas, hud, sound, on) {
     hud.where.textContent = s;
   }
 
-  function enter(land, state, site, record) {
+  function enter(land, state, site, record, extra) {
     leave();
-    const spot = read(land, state, site, record);
+    const spot = read(land, state, site, record, extra);
     world = build(spot); scene = world.scene;
     // Stand back from the fire and face it, with the water beyond if there is a shore.
     const face = spot.shape === "shore" ? spot.toward : [0, -1];
@@ -1518,8 +1582,10 @@ export function createWalk(canvas, hud, sound, on) {
   canvas.addEventListener("pointercancel", lift);
   hud.look.addEventListener("click", look);
   if (hud.throw) hud.throw.addEventListener("click", cast);
+  // Sit out the day, or the night.
+  if (hud.wait) hud.wait.addEventListener("click", () => { if (active && world) { world.time = (world.sunY || 0) > 0 ? 0.86 : 0.27; close(); } });
   if (hud.creep) hud.creep.addEventListener("click", () => { me.creep = !me.creep; hud.creep.setAttribute("aria-pressed", String(me.creep)); });
   hud.noteShut.addEventListener("click", close);
 
-  return { enter, leave, step, look, cast, me, keys, get active() { return active; }, get world() { return world; } };
+  return { enter, leave, step, look, cast, me, keys, say: (words) => { if (world) say(world, words); }, get active() { return active; }, get world() { return world; } };
 }
