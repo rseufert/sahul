@@ -268,6 +268,11 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     tell what is recorded of wells, soaks, rock holes, mound springs and
     the finding of water.
 
+42. **Four cards on food.** The earth oven; roots as the staple of the
+    south; what was eaten on the way and what was carried back to share;
+    and food that is poison until it is worked. Each says its accounts
+    are of recent centuries. No rule of the game changed.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,

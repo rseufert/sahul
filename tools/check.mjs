@@ -1376,6 +1376,9 @@ test("small waters: rock holes and waterholes that last, counted against the sur
   assert.match(L.describe(land, one), /rock hole that holds water/); assert.match(L.describe(land, two), /waterhole that lasts/);
   for (const o of O.others(land)) assert.equal(land.hole[o.y * L.W + o.x], 0);
   for (const id of ["smallwaters", "findwater", "daywalk", "moundsprings"]) assert.ok(K.CARDS.find((c) => c.id === id && c.src.length > 20), id);
+  // The food cards of the same day: each says its accounts are recent, and the game makes no claim to their age.
+  for (const id of ["oven", "staple", "carried", "madesafe"]) { const c = K.CARDS.find((k) => k.id === id); assert.ok(c && c.src.length > 20, id); assert.match(c.text, /game/); }
+  assert.match(K.CARDS.find((c) => c.id === "oven").text, /do not call ovens/);
   assert.match(K.CARDS.find((c) => c.id === "daywalk").text, /11\.2 parts in a hundred/);
 });
 

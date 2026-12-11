@@ -4525,6 +4525,69 @@ the rest searched.
   They now follow the full paper, which says nothing of axes and gives the
   bone as mostly medium-sized macropods.
 
+## Six papers on food (read 11 December 2026)
+
+Read from copies the game's maker supplied. Four cards were added and no
+rule of the game changed.
+
+- **Morrison, Roberts, McNaughton, Westell, Jones, Napranum Aboriginal
+  Shire Council and River Murray and Mallee Aboriginal Corporation 2022**,
+  "Earth oven cookery and cuisines in Aboriginal Australia", *Australian
+  Archaeology* 88(3): 245–267, doi:10.1080/03122417.2022.2089395 (the
+  abstract, the introduction and the sections on technique read; the rest
+  searched). Card "The earth oven": the pit, the heated stones, clay or
+  termite mound, the wrapping and the cover of earth, from Eyre's account
+  of 1845 at Moorundie and from Roth and Thomson on Cape York; pit hearths
+  in the lowest layers at Madjedbebe, which the paper says their diggers
+  do not call ovens; four pits at Riwi "dated to after 34 kya" read as
+  ground ovens; and the paper's view that the practice may have come with
+  the first people. **Not used:** the two communities' own accounts of
+  particular foods and flavourings, beyond what the abstract says of
+  herbs, wrappings and water.
+- **Hodgson and Wahlqvist 1993**, "Nutrition and health of Victorian
+  Aborigines (Kooris)", *Asia Pacific Journal of Clinical Nutrition* 2:
+  43–57 (a scan; pages 43 to 45 read as images, the rest not read).
+  **Secondary** for Gott's work on roots, which it reports and the game
+  has not read. Card "Roots, not seed": roots as the staple in Victoria
+  where seed was elsewhere; that they could be dug all year; their kinds;
+  and the table's mark of ducks, swans, turkey, malleefowl and fish as
+  not eaten in the breeding season. **Not used:** its figures for length
+  of life before 1788, and everything on health today.
+- **O'Dea 1991**, the discussion printed after "Traditional diet and food
+  preferences of Australian Aboriginal hunter-gatherers" (a scan of pages
+  240 and 241 only, read as images). The paper itself was not supplied
+  and has not been read. The copy's file name gives the meeting as
+  "Foraging strategies and natural diet of monkeys, apes and humans",
+  1991; the journal's name is not on the pages. Cards "Eaten on the way,
+  and carried back" and "Made safe to eat": what went back to camp and
+  what was eaten where found; that some food was always carried back to
+  share; that movement within a group's country followed the fatness of
+  its game; and an estimate that in one region of the north more than
+  half the plant foods need cooking or other work. It also says severe
+  shortages of food came with long droughts in the arid inland, on
+  records since Europeans came, which bears on the game's long dry and is
+  not yet told on a card. **Not used:** the exchanges about body build
+  and metabolism.
+- **Northern Agricultural Catchments Council**, "Sharing Noongar
+  Knowledge", part 4, "Bush Food", an education resource (read in full).
+  Card "Made safe to eat", shown in the far south-west: by-yu, the zamia
+  nut, soaked "for at least a week"; quandong; the bush potato and the
+  small ones put back; women finding turtles in drying swamps. The
+  Noongar names it gives are marked Yued. The game uses one, by-yu.
+  **Not used:** the medicines.
+- **Read, and nothing taken.**
+  - Cook, Saunders and Jackson 2025, "Wetland Grasses, Ancient Grains,
+    and Indigenous Food Production", final report for the Murray–Darling
+    Basin Authority (the notices and contents read; the rest searched).
+    Its custodians' notice says the cultural knowledge in it was shared
+    by Kamilaroi participants and that "No further reuse is permitted"
+    without their free, prior and informed consent. The game takes
+    nothing from it. Its card on native millet stands on its earlier
+    sources.
+  - "Traditional food sources for Aboriginal and Torres Strait Islander
+    communities", a Year 9 geography handout (read in full). It is about
+    health and food since 1788.
+
 ## Small waters (added 11 December 2026)
 
 Rock holes in hill country and deep waterholes in creek beds, with water in
