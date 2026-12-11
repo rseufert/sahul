@@ -235,7 +235,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     (`drain` in `js/land.js`), and a thousand-year turn rebuilds it for
     every three metres of sea (`pass` in `js/main.js`).
 
-Not built yet: glaciers, plants that change by anything but the game's
+33. **The country at its true size.** Past the camp the walk goes on, a
+    metre to the metre (`js/far.js`): the ground is laid again under the
+    walker, the plants come round again, rivers can be waded, and every
+    kilometre and a half the plants and animals are set out again for
+    the country reached (`settle`, `around` and `reseat` in `js/walk.js`).
+    "Stride" (T) is a day's walk, 24 kilometres, in the game's day. Country
+    crossed is seen, and a place reached can be picked as the next camp
+    (`walkOut` in `js/main.js`).
+
+Not built yet: a far skyline drawn from the real heights, glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 
 Dated things the game tells, each in `SOURCES.md`:

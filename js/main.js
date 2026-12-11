@@ -11,6 +11,7 @@ import { PLACES, placeNear, drowned, todayOf, whenOf } from "./dreaming.js";
 import * as Others from "./others.js";
 import * as Time from "./time.js";
 import * as Life from "./life.js";
+import { whereFrom } from "./far.js";
 
 const $ = (id) => document.getElementById(id);
 const game = $("game");
@@ -633,7 +634,7 @@ async function walkIn() {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
       note: $("walk-note"), noteTitle: $("walk-note-title"), noteText: $("walk-note-text"),
       noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut"),
-      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), bearing: $("walk-bearing"), wait: $("walk-wait")
+      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), stride: $("walk-stride"), bearing: $("walk-bearing"), wait: $("walk-wait")
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
       seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); Band.save(state); } },
@@ -718,14 +719,30 @@ function walkNow() {
 
 function walkOut() {
   // What was looked at on foot is what the band has read of this country.
-  const notes = walk && walk.active && walk.world && !nowView ? walk.world.notes : [];
+  const live = walk && walk.active && walk.world && !nowView;
+  const notes = live && !walk.world.spot.away ? walk.world.notes : [];
+  const at = live ? walk.where() : null, crossed = live ? walk.walked() : [];
   nowView = false;
   const line = Band.scout(state, land, notes.filter((n) => n.seen).length, notes.length);
   if (line) { $("tell").textContent = line; $("card").hidden = true; state.did.read = 1; Band.save(state); }
+  // Country crossed on foot is country seen, and a place walked to can be where the band goes next.
+  const camp = state.y * Land.W + state.x;
+  let reached = -1;
+  if (at && at.d > 1500) {
+    for (const c of crossed) if (c !== camp) Band.look(state, land, c % Land.W, (c / Land.W) | 0, Land.GRAIN);
+    $("tell").textContent = "On foot you went " + whereFrom(at.dx, at.dz).words + " of the fire. The band has seen the country you crossed.";
+    $("card").hidden = true;
+    Band.save(state);
+    reached = at.cell;
+  }
   if (walk) walk.leave();
   $("walk").hidden = true; $("hud").hidden = true; $("map").hidden = false;
   game.dataset.mode = "map";
   refresh();
+  if (reached >= 0 && reached !== camp && found.cost.has(reached)) {
+    map.picked = reached; label(); place(reached);
+    $("tell").textContent += " The place you reached is marked: the band can go there.";
+  }
   $("walk-in").disabled = false;
 }
 

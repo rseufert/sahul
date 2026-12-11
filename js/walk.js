@@ -1,13 +1,21 @@
 // The country on foot. A patch of ground about a kilometre across is made
 // from what the map knows of the place: how rough it is, how wet, and whether
 // there is a shore, a river or a pan. It is a likeness, not a survey.
+//
+// The country does not end at the edge of that patch. Past it the ground is
+// the map's own, a metre to the metre (js/far.js): the ground under the
+// walker is laid again as they go, the plants come round again ahead, and
+// every kilometre and a half the animals and plants are those of the
+// country they have reached. It is about 4,000 kilometres from one side
+// of the continent to the other.
 
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
-import { W, H, LAKE, PAN, SEASONS, CELL_KM, latOf, lonOf, describe } from "./land.js";
-import { GENERAL, KIT, kitAt, paintsOf, beastsAt, plantsAt, livingAt } from "./sites.js";
+import { W, H, LAKE, PAN, SEASONS, CELL_KM, GRAIN, latOf, lonOf, describe } from "./land.js";
+import { GENERAL, KIT, kitAt, paintsOf, beastsAt, plantsAt, livingAt, siteAt } from "./sites.js";
+import { country, reliefOf, whereFrom, wave, CELL_M, STRIDE, DAY } from "./far.js";
 import { about, coolAt, rainAt } from "./time.js";
-import { others, NEAR } from "./others.js";
+import { others, NEAR as SMOKE } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { age as ageOf } from "./life.js";
@@ -16,8 +24,13 @@ import { placeNear, artNote, extraNote, todayOf, made as artMade } from "./dream
 import { weatherAt, moonAt } from "./weather.js";
 import * as Sky from "./sky.js";
 
-const SIZE = 1200, SEGS = 120, HALF = SIZE / 2;
-const EYE = 1.62, DAY = 480;         // seconds of play to a day
+const SIZE = 1200, SEGS = 120, HALF = SIZE / 2, STEP = SIZE / SEGS;
+const EYE = 1.62;
+// The camp's own made-up ground runs to NEAR metres from the fire and has
+// given way to the map's ground by FAR. LEAVE metres from where the plants
+// and animals were last set out, they are set out again for the country
+// reached; within BACK metres of the fire, the camp is there again.
+const NEAR = 330, FAR = 530, LEAVE = 1500, BACK = 500;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -112,18 +125,31 @@ function crossed() {
 }
 
 // What the map says about the place where the band is camped.
-function read(land, state, site, record, extra) {
-  const i = state.y * W + state.x, season = state.season, bit = 1 << season;
-  let relief = 0, tx = 0, ty = 0, sea = false, shore = false;
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-    const nx = state.x + dx, ny = state.y + dy;
-    if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-    const j = ny * W + nx;
-    if (land.ocean[j] || land.kind[j] === LAKE) {
-      shore = true; if (land.ocean[j]) sea = true;
-      const d = Math.hypot(dx, dy); tx += dx / d; ty += dy / d;
-    } else relief = Math.max(relief, Math.abs(land.heights[j] - land.heights[i]));
+function read(land, state, site, record, extra, away) {
+  // Away from the camp: the ground about a point the walker has reached.
+  if (away) {
+    state = Object.assign({}, state, { x: clamp(Math.round(away.u), 0, W - 1), y: clamp(Math.round(away.v), 0, H - 1) });
+    site = siteAt(state.x, state.y); record = null;
+    if (site === away.skip) site = null;          // the camp's own place is told at the camp
   }
+  const i = state.y * W + state.x, season = state.season, bit = 1 << season;
+  // Water beside the camp: which way it lies, the nearer the more.
+  const beside = (r) => {
+    let tx = 0, ty = 0, any = false, salt = false;
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const nx = state.x + dx, ny = state.y + dy;
+      if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const j = ny * W + nx;
+      if (!land.ocean[j] && land.kind[j] !== LAKE) continue;
+      any = true; if (land.ocean[j]) salt = true;
+      const d = Math.hypot(dx, dy); tx += dx / (d * d * d); ty += dy / (d * d * d);
+    }
+    return any ? { tx, ty, salt } : null;
+  };
+  // In the next cell, or failing that within the nine kilometres a camp draws its water from.
+  let by = beside(1);
+  if (!by && GRAIN > 1 && !land.stream[i] && land.kind[i] !== PAN) by = beside(GRAIN);
+  const shore = !!by, sea = !!(by && by.salt), relief = reliefOf(land, state.x, state.y);
   const spot = { rain: land.rain[i], relief, season, shape: "plain", wet: false, sea, site,
     lat: latOf(state.y), words: describe(land, i), toward: [1, 0], big: land.stream[i] === 2,
     seed: (i * 2654435761) >>> 0 };
@@ -138,7 +164,7 @@ function read(land, state, site, record, extra) {
   spot.artMade = !!spot.art && artMade(spot.art, state.year);                          // is it on its rock yet?
   spot.art2Made = !!(spot.art && spot.art.extra) && artMade(spot.art.extra, state.year);
   spot.today = todayOf(site, place);    // whose Country this named place is today, where a source says
-  spot.weather = weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
+  spot.weather = away && away.weather ? away.weather : weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
   spot.year = state.year;               // the big animals thin out and go, as the years pass
   // The cold of the early years: frost, snow on high country, and bare dunes in the dry.
@@ -150,7 +176,7 @@ function read(land, state, site, record, extra) {
   spot.other = null;
   for (const o of others(land)) {
     const d = Math.hypot(o.x - state.x, o.y - state.y);
-    if (d >= 1 && d <= NEAR && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * CELL_KM / 10) * 10) };
+    if (d >= 1 && d <= SMOKE && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * CELL_KM / 10) * 10) };
   }
   // Country the band has burnt: 1 while it is black, 2 while it is green with new growth.
   const lit = state.burnt ? state.burnt[i] : undefined, since = lit === undefined ? 99 : state.turns - lit;
@@ -159,15 +185,15 @@ function read(land, state, site, record, extra) {
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   // A named lake shore, while the lake holds water.
   let lakeNear = false;
-  for (let dy = -4; dy <= 4 && !lakeNear; dy++) for (let dx = -4; dx <= 4; dx++) {
+  for (let dy = -4 * GRAIN; dy <= 4 * GRAIN && !lakeNear; dy++) for (let dx = -4 * GRAIN; dx <= 4 * GRAIN; dx++) {
     const nx = state.x + dx, ny = state.y + dy;
     if (nx >= 0 && ny >= 0 && nx < W && ny < H && land.kind[ny * W + nx] === LAKE) { lakeNear = true; break; }
   }
   if (site && site.toward && lakeNear) { spot.shape = "shore"; spot.toward = site.toward; spot.wet = true; spot.sea = false; }
   else if (land.kind[i] === PAN) { spot.shape = "pan"; spot.wet = !!(land.water[i] & bit); }
   else if (shore) {
-    const d = Math.hypot(tx, ty) || 1;
-    spot.shape = "shore"; spot.toward = [tx / d, ty / d]; spot.wet = true;
+    const d = Math.hypot(by.tx, by.ty) || 1;
+    spot.shape = "shore"; spot.toward = [by.tx / d, by.ty / d]; spot.wet = true;
   } else if (land.stream[i]) {
     const d = land.down[i];
     let fx = 1, fy = 0;
@@ -175,6 +201,28 @@ function read(land, state, site, record, extra) {
     const n = Math.hypot(fx, fy) || 1;
     spot.shape = "river"; spot.toward = [fx / n, fy / n]; spot.wet = !!(land.water[i] & bit);
   }
+  // Where the camp stands in the country at its true size (js/far.js). The
+  // band camps in a cell of the map; on foot its fire is put where that
+  // cell's water really is: seventy metres from the waterline, or sixty
+  // from the river. (u0, v0) is the fire, in cells and parts of a cell.
+  const F = country(land, season), k = F.scale(state.y);
+  let u0 = state.x, v0 = state.y;
+  if (spot.shape === "shore") {
+    const m = F.shoreAlong(u0, v0, spot.toward[0], spot.toward[1], (site && site.toward ? 2.5 : GRAIN + 1.5) * CELL_M);
+    if (m >= 0) { u0 += spot.toward[0] * (m - 70) / (k * CELL_M); v0 += spot.toward[1] * (m - 70) / CELL_M; }
+  } else if (spot.shape === "river") { u0 += 60 * spot.toward[1] / (k * CELL_M); v0 -= 60 * spot.toward[0] / CELL_M; }
+  if (away) {
+    // No camp here: the ground is the map's own, and water is where the map has it.
+    spot.away = away; spot.shape = "plain"; spot.toward = [1, 0]; spot.wet = false; spot.sea = false;
+    u0 = away.u; v0 = away.v;
+    spot.lay = (spot.seed ^ (Math.floor(away.u * 16) * 7919 + Math.floor(away.v * 16) * 104729)) >>> 0;
+    const near = F.water(u0, v0, 480);
+    if (near) {
+      spot.wet = true; spot.toward = near.toward;
+      spot.sea = F.salt(u0 + near.toward[0] * near.d / (k * CELL_M), v0 + near.toward[1] * near.d / CELL_M);
+    }
+  }
+  spot.far = { F, u0, v0, k };
   spot.living = livingAt(spot.rain, spot.lat, spot.lon, spot.seed, { wet: spot.wet, sea: spot.sea, big: spot.big,
     high: land.heights[i] - land.sea, season, raining: spot.weather.kind === "rain", year: spot.year });
   // At a place with a record of its own, the animals that are gone are only the ones that record names.
@@ -195,6 +243,11 @@ function read(land, state, site, record, extra) {
     spot.other = null; spot.burnt = 0; spot.kit = new Set(); spot.living.fire = false;
     spot.living.beasts = spot.living.beasts.filter((k) => k !== "dingo");
   }
+  if (away) {
+    spot.kit = new Set(); spot.living.fire = false; spot.hands = null;
+    spot.living.beasts = spot.living.beasts.filter((k) => k !== "dingo");
+  }
+  spot.bare = !!(spot.now || spot.away);          // no camp is drawn
   return spot;
 }
 
@@ -232,7 +285,13 @@ export function createWalk(canvas, hud, sound, on) {
   camera.rotation.order = "YXZ";
 
   let scene = null, world = null, active = false;
-  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0, pace: 0, creep: false };
+  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0, pace: 0, creep: false, stride: false };
+  // The walk as it was entered, where the fire stands in the country, the
+  // camp's own weather and hunt (kept while the walker is away from it), and
+  // the cells of the map the walker has crossed.
+  let args = null, home = { u: 0, v: 0 }, campWeather = null, campHunt = null;
+  const walked = new Set();
+  const TILE = SIZE * 4 / 700;                   // one tile of the water's ripple, in metres
   const keys = new Set();
   const stick = { x: 0, y: 0 };
   let open = null;                  // the note being read
@@ -246,7 +305,7 @@ export function createWalk(canvas, hud, sound, on) {
 
   function build(spot) {
     const sc = new THREE.Scene();
-    const rand = rng(spot.seed), fb = noise(spot.seed % 9973), dune = spot.site && spot.site.dune;
+    const rand = rng(spot.lay || spot.seed), fb = noise(spot.seed % 9973), dune = !spot.away && spot.site && spot.site.dune;
     const [dx, dz] = spot.toward;
     const sand = spot.dunes && spot.shape === "plain";
     const amp = clamp(spot.relief / 25, 2.5, 60);
@@ -271,45 +330,95 @@ export function createWalk(canvas, hud, sound, on) {
       if (sand) h += 11 * Math.pow(0.5 + 0.5 * Math.sin(x / 30 + z / 170 + 1.6 * fb(x / 320, z / 320)), 4);   // ridges running north and south
       return h;
     };
-    const base = raw(0, 0);
-    const ground = (x, z) => lerp(raw(x, z), base, smooth(1 - Math.hypot(x, z) / 18));   // a flat place for the camp
+    // Beyond the camp the ground is the map's own (js/far.js): one rule for
+    // the whole continent, so it joins up wherever the walker goes. A point
+    // x metres east and z metres south of the fire is at (toU(x), toV(z)).
+    const { F, u0, v0, k } = spot.far, mx = k * CELL_M;
+    const toU = (x) => u0 + x / mx, toV = (z) => v0 + z / CELL_M;
+    // Bare ridges of sand in the dry years, running north and south: how high one stands at a point.
+    const ridged = (x, z) => {
+      if (!spot.dunes) return 0;
+      const u = toU(x), v = toV(z);
+      if (F.rain(u, v) >= 190 || F.pan(u, v) > 0.3) return 0;
+      const ax = u * CELL_M, az = v * CELL_M;
+      return 11 * Math.pow(0.5 + 0.5 * Math.sin(ax / 30 + az / 170 + 1.6 * wave(ax / 320, az / 320)), 4);
+    };
+    const wild = (x, z) => {
+      const h = F.height(toU(x), toV(z));
+      return h > 0.9 && spot.dunes ? h + ridged(x, z) * smooth((h - 0.9) / 2) : h;
+    };
+    const base = spot.away ? wild(0, 0) : raw(0, 0);
+    const camp = (x, z) => lerp(raw(x, z), base, smooth(1 - Math.hypot(x, z) / 18));   // a flat place for the camp
+    const ground = spot.away ? wild : (x, z) => {
+      const r = Math.hypot(x, z);
+      return r <= NEAR ? camp(x, z) : r >= FAR ? wild(x, z) : lerp(camp(x, z), wild(x, z), smooth((r - NEAR) / (FAR - NEAR)));
+    };
 
-    // The ground.
+    // The ground: a square of it, laid again under the walker as they go.
     const n = SEGS + 1, pos = new Float32Array(n * n * 3), col = new Float32Array(n * n * 3), idx = [];
     const BIOME = [[140, [196, 120, 72]], [260, [190, 150, 98]], [380, [172, 160, 100]], [600, [128, 140, 84]],
       [950, [80, 112, 66]], [1600, [50, 92, 58]], [3300, [40, 80, 52]]];
-    let earth = BIOME[BIOME.length - 1][1];
-    for (let k = 1; k < BIOME.length; k++) if (spot.rain <= BIOME[k][0]) {
-      const t = clamp((spot.rain - BIOME[k - 1][0]) / (BIOME[k][0] - BIOME[k - 1][0]), 0, 1);
-      earth = BIOME[k - 1][1].map((v, q) => lerp(v, BIOME[k][1][q], t)); break;
-    }
-    if (spot.rain <= BIOME[0][0]) earth = BIOME[0][1];
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const x = -HALF + i * SIZE / SEGS, z = -HALF + j * SIZE / SEGS, h = ground(x, z), o = (j * n + i) * 3;
+    const earthOf = (rain) => {
+      if (rain <= BIOME[0][0]) return BIOME[0][1];
+      for (let b = 1; b < BIOME.length; b++) if (rain <= BIOME[b][0]) {
+        const t = clamp((rain - BIOME[b - 1][0]) / (BIOME[b][0] - BIOME[b - 1][0]), 0, 1);
+        return BIOME[b - 1][1].map((v, q) => lerp(v, BIOME[b][1][q], t));
+      }
+      return BIOME[BIOME.length - 1][1];
+    };
+    const homeEarth = earthOf(spot.rain), tone = new THREE.Color();
+    const fill = (o, x, z) => {
+      const h = ground(x, z), r = spot.away ? 1e9 : Math.hypot(x, z), out = r > NEAR;
       pos[o] = x; pos[o + 1] = h; pos[o + 2] = z;
-      let c = earth;
-      if (spot.shape === "pan") c = [232, 224, 206];
+      let c = homeEarth, pan = spot.shape === "pan" ? 1 : 0;
+      if (out) {
+        const u = toU(x), v = toV(z), t = smooth((r - NEAR) / (FAR - NEAR));
+        c = earthOf(lerp(spot.rain, F.rain(u, v), t)); pan = lerp(pan, F.pan(u, v), t);
+      }
+      if (pan > 0.5) c = [232, 224, 206];
       else if (h < 0.9) c = h < 0 ? [150, 150, 124] : [214, 198, 160];           // bed and beach
-      else if (dune && h > base + 4) c = [228, 214, 182];
-      else if (sand && h > base + 2.4) c = [228, 160, 100];
-      if (spot.burnt === 1 && h > 0.9 && Math.hypot(x, z) > 9 && fb(x / 38 + 3, z / 38 - 2) > -0.6) c = [52, 44, 38];      // this noise runs about -0.9 to -0.1: most of the ground, in patches
+      else if (dune && r < FAR && h > base + 4) c = [228, 214, 182];
+      else if (out ? ridged(x, z) > 2.4 : sand && h > base + 2.4) c = [228, 160, 100];
+      if (spot.burnt === 1 && h > 0.9 && r > 9 && fb(x / 38 + 3, z / 38 - 2) > -0.6) c = [52, 44, 38];      // this noise runs about -0.9 to -0.1: most of the ground, in patches
       else if (spot.burnt === 2 && h > 0.9) c = [c[0] * 0.72, Math.min(255, c[1] * 1.1 + 16), c[2] * 0.66];
       if (spot.snow && h > 0.3) c = [232, 236, 240];
       const v = 1 + 0.1 * fb(x / 14, z / 14) + 0.1 * fb(x / 70 + 4, z / 70 - 9);
-      const q = colour(c[0] * v, c[1] * v, c[2] * v);
-      col[o] = q.r; col[o + 1] = q.g; col[o + 2] = q.b;
-      if (i < SEGS && j < SEGS) { const a = j * n + i; idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); }
-    }
+      tone.setRGB(c[0] * v / 255, c[1] * v / 255, c[2] * v / 255, THREE.SRGBColorSpace);
+      col[o] = tone.r; col[o + 1] = tone.g; col[o + 2] = tone.b;
+    };
+    for (let j = 0; j < SEGS; j++) for (let i = 0; i < SEGS; i++) { const a = j * n + i; idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    geo.setIndex(idx); geo.computeVertexNormals();
+    geo.setIndex(idx);
+    // `settle(x, z)` lays the square about a point. Ground already laid is
+    // kept and moved along; only the new edge is worked out.
+    let gi = null, gj = 0;
+    const settle = (x, z) => {
+      const ni = Math.round(x / STEP) - SEGS / 2, nj = Math.round(z / STEP) - SEGS / 2;
+      if (gi !== null && ni === gi && nj === gj) return false;
+      const di = gi === null ? n : ni - gi, dj = gi === null ? n : nj - gj;
+      const was = Math.abs(di) < n && Math.abs(dj) < n ? [pos.slice(), col.slice()] : null;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const o = (j * n + i) * 3, si = i + di, sj = j + dj;
+        if (was && si >= 0 && si < n && sj >= 0 && sj < n) {
+          const f = (sj * n + si) * 3;
+          pos[o] = was[0][f]; pos[o + 1] = was[0][f + 1]; pos[o + 2] = was[0][f + 2];
+          col[o] = was[1][f]; col[o + 1] = was[1][f + 1]; col[o + 2] = was[1][f + 2];
+        } else fill(o, (ni + i) * STEP, (nj + j) * STEP);
+      }
+      gi = ni; gj = nj;
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+      return true;
+    };
+    settle(0, 0);
+    geo.computeVertexNormals();
     const earthMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-    earthMesh.receiveShadow = true; sc.add(earthMesh);
+    earthMesh.receiveShadow = true; earthMesh.frustumCulled = false; sc.add(earthMesh);
 
-    // The water, where there is any this season.
+    // The water. It lies at nought everywhere, under the ground where the country is dry.
     let water = null;
-    if (spot.wet) {
+    {
       water = new THREE.Mesh(new THREE.PlaneGeometry(SIZE * 4, SIZE * 4).rotateX(-Math.PI / 2),
         new THREE.MeshBasicMaterial({ color: spot.sea ? colour(52, 110, 140) : colour(72, 128, 150), transparent: true, opacity: 0.86,
           map: tiled("ripple", Art.ripple) }));
@@ -449,6 +558,44 @@ export function createWalk(canvas, hud, sound, on) {
       grass: [Art.grass, 0.45, 0.9, 1.33], reeds: [Art.reeds, 1.5, 2.4, 0.67], forest: [Art.forest, 16, 27, 0.78],
       spinifex: [Art.spinifex, 0.45, 0.85, 2], mulga: [Art.mulga, 3, 5.5, 0.9], saltbush: [Art.saltbush, 0.7, 1.3, 1.85], boab: [Art.boab, 7, 11, 0.86] };
     const cross = crossed(), m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    // Can a plant of this kind stand here? `home` is where it was first set out.
+    const fits = (kind, x, z, h, home) => {
+      if (kind === "reeds" ? (h > 0.35 || h < -0.5) : h < 0.6) return false;
+      const r = spot.away ? 1e9 : Math.hypot(x, z);
+      if (r < 14) return false;
+      if (dune && r < FAR && kind !== "grass" && kind !== "shrub" && h > base + 8) return false;
+      if (r > NEAR ? ridged(x, z) > 2.4 : sand && h > base + 2.4) return false;      // the ridges are bare
+      return true;
+    };
+    // Farther on, fewer where the country is drier than where they were set out, and few on a pan.
+    const thin = (x, z, q) => {
+      const u = toU(x), v = toV(z);
+      if (F.pan(u, v) > 0.5 && q % 9) return false;
+      return (q * 0.618034) % 1 < clamp(Math.pow(F.rain(u, v) / Math.max(120, spot.rain), 1.3), 0.06, 1);
+    };
+    const spread = [], p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+    const plant = (sp, q, h, shown) => {
+      const t = shown ? sp.T[q] : 0;
+      q4.setFromAxisAngle(up, sp.R[q]);
+      sp.mesh.setMatrixAt(q, m4.compose(p3.set(sp.X[q], h - 0.05, sp.Z[q]), q4, s3.set(t * sp.wide, t, t * sp.wide)));
+    };
+    // The plants come round again: one that falls more than half the square
+    // behind the walker stands a square farther on, if it can stand there.
+    const around = (cx, cz) => {
+      for (const sp of spread) {
+        let moved = false;
+        for (let q = 0; q < sp.n; q++) {
+          let x = sp.X[q], z = sp.Z[q];
+          if (x - cx > HALF) x -= SIZE * Math.ceil((x - cx - HALF) / SIZE); else if (cx - x > HALF) x += SIZE * Math.ceil((cx - x - HALF) / SIZE);
+          if (z - cz > HALF) z -= SIZE * Math.ceil((z - cz - HALF) / SIZE); else if (cz - z > HALF) z += SIZE * Math.ceil((cz - z - HALF) / SIZE);
+          if (x === sp.X[q] && z === sp.Z[q]) continue;
+          sp.X[q] = x; sp.Z[q] = z; moved = true;
+          const h = ground(x, z), home = Math.abs(x - sp.X0[q]) < 1 && Math.abs(z - sp.Z0[q]) < 1;
+          plant(sp, q, h, home || (fits(sp.kind, x, z, h, false) && thin(x, z, q)));
+        }
+        if (moved) sp.mesh.instanceMatrix.needsUpdate = true;
+      }
+    };
     for (const kind of Object.keys(want)) {
       const [make, lo, hi, wide] = KINDS[kind], total = want[kind];
       for (let v = 0; v < 3; v++) {
@@ -459,18 +606,16 @@ export function createWalk(canvas, hud, sound, on) {
         if (BEND[kind]) sway(mat, BEND[kind]);
         const mesh = new THREE.InstancedMesh(cross, mat, count);
         mesh.castShadow = SHADES.has(kind);
+        const sp = { mesh, kind, wide, X: new Float32Array(count), Z: new Float32Array(count), X0: new Float32Array(count), Z0: new Float32Array(count),
+          T: new Float32Array(count), R: new Float32Array(count), n: 0 };
         let placed = 0;
         for (let tries = 0; placed < count && tries < count * 30; tries++) {
-          const x = (rand() - 0.5) * (SIZE - 20), z = (rand() - 0.5) * (SIZE - 20), h = ground(x, z);
-          if (kind === "reeds" ? (h > 0.35 || h < -0.5) : h < 0.6) continue;
-          if (Math.hypot(x, z) < 14) continue;
-          if (dune && kind !== "grass" && kind !== "shrub" && h > base + 8) continue;
-          if (sand && h > base + 2.4) continue;               // the ridges are bare
-          const tall = lerp(lo, hi, rand());
-          q4.setFromAxisAngle(up, rand() * 3.1416);
-          m4.compose(new THREE.Vector3(x, h - 0.05, z), q4, new THREE.Vector3(tall * wide, tall, tall * wide));
-          mesh.setMatrixAt(placed++, m4);
+          const x = (rand() - 0.5) * SIZE, z = (rand() - 0.5) * SIZE, h = ground(x, z);
+          if (!fits(kind, x, z, h, true)) continue;
+          sp.X[placed] = sp.X0[placed] = x; sp.Z[placed] = sp.Z0[placed] = z; sp.T[placed] = lerp(lo, hi, rand()); sp.R[placed] = rand() * 3.1416;
+          plant(sp, placed++, h, true);
         }
+        sp.n = placed; spread.push(sp);
         mesh.count = placed; mesh.instanceMatrix.needsUpdate = true; mesh.frustumCulled = false;
         sc.add(mesh);
       }
@@ -749,7 +894,7 @@ export function createWalk(canvas, hud, sound, on) {
         return;
       }
     };
-    if (!spot.now) { trail("kangaroo", "ktrack", Art.ktrack, 1, 2, 12); trail("emu", "etrack", Art.etrack, 0.6, 1.05, 18); }
+    if (!spot.bare) { trail("kangaroo", "ktrack", Art.ktrack, 1, 2, 12); trail("emu", "etrack", Art.etrack, 0.6, 1.05, 18); }
     const COMPASS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
     const readTrail = (tr) => {
       const name = tr.kind === "kangaroo" ? "kangaroos" : "emus", live = beasts.filter((b) => b.kind === tr.kind && !b.dead);
@@ -769,7 +914,7 @@ export function createWalk(canvas, hud, sound, on) {
       return s;
     };
     // The band's hands, on a slab of rock by the camp.
-    if (spot.hands && !spot.now) {
+    if (spot.hands && !spot.bare) {
       const slab = new THREE.Sprite(card("hands" + spot.hands.people + "-" + (spot.seed % 97) + "-" + (spot.hands.old || 0), () => Art.handrock(spot.hands.people, spot.seed % 97, spot.hands.old || 0)));
       slab.center.set(0.5, 0); slab.scale.set(3.6, 2.4, 1);
       slab.position.set(-7.5, ground(-7.5, 6) - 0.1, 6); sc.add(slab); shadowOf(slab);
@@ -797,6 +942,7 @@ export function createWalk(canvas, hud, sound, on) {
       }
     }
     // A great landform, far off: a plain shape against the sky.
+    let form = null;
     if (spot.site && spot.site.form) {
       const [wide, high, far] = { uluru: [225, 25.6, 232], katatjuta: [245, 44.5, 245], karlukarlu: [84, 18, 120],
         purnululu: [270, 40.5, 236], kandimalal: [290, 13.2, 228], ikara: [310, 49.3, 250],
@@ -806,6 +952,7 @@ export function createWalk(canvas, hud, sound, on) {
       shape.center.set(0.5, 0); shape.scale.set(wide, high, 1);
       const lows = Math.min(ground(40, -far), ground(-60, -far), ground(140, -far));
       shape.position.set(40, (lows > base - 3 ? lows : Math.max(base - 3, ground(40, -far))) - 1.5, -far); sc.add(shape);   // in hill country, stood on the ground straight ahead
+      form = { shape, far };             // it stays as far off as the walker goes: a likeness, not a thing to walk up to
     }
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
@@ -868,16 +1015,18 @@ export function createWalk(canvas, hud, sound, on) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }
     if (told.some((note) => note.at === "shells")) campOnly.push(flat("shells", Art.shells, 5, 3, 2.4));
-    if (spot.now) {
+    if (spot.bare) {
       for (const o of campOnly) o.visible = false;
       glow.intensity = 0;
+    }
+    if (spot.now) {
       // One note where the fire was: what has changed here, by the game's own sums.
       notes.push({ seen: false, at: "now", title: spot.now.title, text: spot.now.text, src: spot.now.src, prompt: "this ground today", where: () => [0, 0, 8] });
     }
     let dug = 0;
     for (const note of told) {
       const made = Object.assign({ seen: false, from: note }, note);
-      if (spot.now) {
+      if (spot.bare) {
         // What is recorded of the place stays, set out on the ground; what belongs to the camp does not.
         const ofPlace = !!site && site.notes.includes(note);
         if (!ofPlace && CAMP_NOTES.has(note.at)) continue;
@@ -943,11 +1092,11 @@ export function createWalk(canvas, hud, sound, on) {
       notes.push(made);
     }
 
-    return { scene: sc, spot, ground, base, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, settle, around, form, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails, fish,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
-      time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0 };
+      time: 0.68, clock: 0, gust: 0, dusk: false, startled: -9, wet: 99, heard: 0, strides: 0, said: 0 };
   }
 
   // The sky at a time of day: 0.25 is sunrise, 0.5 noon, 0.75 sunset.
@@ -1007,7 +1156,7 @@ export function createWalk(canvas, hud, sound, on) {
     w.air.color.setRGB(lerp(1, 0.5, blue), lerp(1, 0.62, blue), 1);
     const dim = (0.3 + 0.7 * lightness) * (1 - over * 0.2) + moonlight * 0.3;
     for (const m of w.tinted) m.color.setRGB(light[0] * dim, light[1] * dim, light[2] * dim);
-    const flicker = 0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3), warm = w.spot.now ? 0 : clamp(0.5 - y * 2, 0, 1) * flicker;
+    const flicker = 0.85 + 0.15 * Math.sin(w.clock * 17) * Math.sin(w.clock * 5.3), warm = w.spot.bare ? 0 : clamp(0.5 - y * 2, 0, 1) * flicker;
     for (const [m, k] of w.lit) { m.color.r += k * warm; m.color.g += 0.5 * k * warm; m.color.b += 0.18 * k * warm; }
     if (w.water) {
       const base = colour(w.wash[0], w.wash[1], w.wash[2]);
@@ -1047,7 +1196,7 @@ export function createWalk(canvas, hud, sound, on) {
       w.eagle.visible = y > 0.05 && wx.kind !== "rain";
       w.eagle.position.set(60 + Math.cos(w.clock * 0.11) * 130, w.base + 95 + Math.sin(w.clock * 0.05) * 12, Math.sin(w.clock * 0.11) * 130);
     }
-    w.glow.intensity = w.spot.now ? 0 : (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * flicker;
+    w.glow.intensity = w.spot.bare ? 0 : (18 + 60 * clamp(0.5 - y * 2, 0, 1)) * flicker;
     w.sunY = y;
     w.dusk = (w.time > 0.56 && w.time < 0.8) || (w.time > 0.2 && w.time < 0.32);
     const yaw = Math.atan2(ld.x, ld.z);
@@ -1168,11 +1317,27 @@ export function createWalk(canvas, hud, sound, on) {
 
   function tally(w) {
     if (!hud.hunt) return;
-    if (w.spot.now) { hud.hunt.textContent = ""; return; }
+    if (w.spot.now) { hud.hunt.textContent = fromFire(w, true); return; }
+    if (w.spot.away) { hud.hunt.textContent = fromFire(w, false); return; }
     const h = w.hunt, n = h.spears;
     hud.hunt.textContent = (n === 1 ? "One spear" : n ? n + " spears" : "No spear") + " in hand."
       + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "")
-      + (w.trails.length && !w.trails.some((t) => t.read) ? " Tracks lead off from the fire." : "");
+      + (w.trails.length && !w.trails.some((t) => t.read) ? " Tracks lead off from the fire." : "")
+      + fromFire(w, false, " ");
+  }
+
+  // Where the walker is in the country: the fire stands at `home`, and
+  // `far` says where the square of ground they stand on lies (js/far.js).
+  function whereAmI(w) {
+    const f = w.spot.far, u = f.u0 + me.x / (f.k * CELL_M), v = f.v0 + me.z / CELL_M;
+    const k = f.F.scale(v), dx = (u - home.u) * k * CELL_M, dz = (v - home.v) * CELL_M;
+    return { u, v, cell: f.F.at(u, v), dx, dz, d: Math.hypot(dx, dz) };
+  }
+  // How far the walker has come from the fire, in words. Nothing is said close by.
+  function fromFire(w, today, lead) {
+    const at = whereAmI(w);
+    if (at.d < 250) return "";
+    return (lead || "") + "You are " + whereFrom(at.dx, at.dz).words + " of " + (today ? "where the fire was." : "the fire.");
   }
 
   // Throw a spear the way you are looking, a little above the line of sight.
@@ -1180,6 +1345,7 @@ export function createWalk(canvas, hud, sound, on) {
     const w = world;
     if (!active || !w || open) return;
     if (w.spot.now) { say(w, "This is the ground as it is today. No one hunts here."); return; }
+    if (w.spot.away) { say(w, "The spears are back at the fire."); return; }
     if (w.hunt.spears < 1) { say(w, "No spear in hand. Walk to one and pick it up."); return; }
     const a = me.pitch + 0.19, cp = Math.cos(a);      // thrown a little high, so the dot is true at a dozen metres
     const dir = new THREE.Vector3(-Math.sin(me.yaw) * cp, Math.sin(a), -Math.cos(me.yaw) * cp);
@@ -1347,7 +1513,7 @@ export function createWalk(canvas, hud, sound, on) {
     sound.frame(dt, {
       wind: w.gust, leaves: clamp(w.spot.rain / 900, 0.15, 1),
       water: Math.pow(clamp(1 - w.wet / 75, 0, 1), 2), rain: raining ? 1 : 0,
-      fire: w.spot.now ? 0 : Math.max(0.9 / (1 + Math.pow(far / 7, 2)), w.blaze ? 1.2 / (1 + Math.pow(Math.hypot(w.blaze.at[0] - me.x, w.blaze.at[1] - me.z) / 30, 2)) : 0), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
+      fire: w.spot.bare ? 0 : Math.max(0.9 / (1 + Math.pow(far / 7, 2)), w.blaze ? 1.2 / (1 + Math.pow(Math.hypot(w.blaze.at[0] - me.x, w.blaze.at[1] - me.z) / 30, 2)) : 0), pan: (me.z * Math.sin(me.yaw) - me.x * Math.cos(me.yaw)) / far,
       birds: clamp(y * 4 + 0.3, 0, 1) * (w.time > 0.22 && w.time < 0.34 ? 1.6 : 1) * (raining ? 0.15 : 1) * clamp(w.spot.rain / 500, 0.35, 1),
       insects: clamp(-y * 6, 0, 1) * [1, 0.7, 0.25, 0.7][w.spot.season] * (raining ? 0.2 : 1) * 0.45
     });
@@ -1385,17 +1551,29 @@ export function createWalk(canvas, hud, sound, on) {
       const creep = me.creep || keys.has("KeyC") || keys.has("ControlLeft");
       // The old walk and run a little slower.
       const pace = world.spot.years >= 55 ? 0.88 : 1;
-      const speed = (creep ? 1.8 : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6) * pace;
-      me.pace = speed * Math.min(1, len) / 4.6;
+      // At a stride the walker covers a day's walk in the game's day (js/far.js). In water, a wade.
+      const wading = w.ground(me.x, me.z) < 0.15;
+      const speed = Math.min(wading ? 3 : 99, (creep ? 1.8 : me.stride ? STRIDE : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6) * pace);
+      me.pace = Math.min(2, speed * Math.min(1, len) / 4.6);
       const sin = Math.sin(me.yaw), cos = Math.cos(me.yaw);
       const vx = (-sin * fwd + cos * side) * speed * dt, vz = (-cos * fwd - sin * side) * speed * dt;
-      const ok = (x, z) => w.ground(x, z) > -1.15 && Math.abs(x) < HALF - 25 && Math.abs(z) < HALF - 25;
+      // No one walks into deep water, but a river or a creek can be waded: it is water with land beyond it.
+      const far = w.spot.far;
+      const ok = (x, z) => w.ground(x, z) > -1.15 || far.F.inland(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M) > 80;
       if (ok(me.x + vx, me.z + vz)) { me.x += vx; me.z += vz; }
       else if (ok(me.x + vx, me.z)) me.x += vx;
       else if (ok(me.x, me.z + vz)) me.z += vz;
       me.bob += dt * speed * 1.5;
     } else me.pace = 0;
-    camera.position.set(me.x, w.ground(me.x, me.z) + EYE * w.spot.tall + Math.sin(me.bob) * 0.035, me.z);
+    // Away from where the plants and animals were set out, they are set out
+    // again for the country reached; near the fire again, the camp is there.
+    if (!w.spot.now && (Math.hypot(me.x, me.z) > LEAVE || (w.spot.away && whereAmI(w).d < BACK))) { reseat(); return; }
+    w.settle(me.x, me.z); w.around(me.x, me.z);
+    w.water.position.x = Math.round(me.x / TILE) * TILE; w.water.position.z = Math.round(me.z / TILE) * TILE;
+    if (w.form) { w.form.shape.position.x = me.x + 40; w.form.shape.position.z = me.z - w.form.far; }
+    w.said -= dt;
+    if (w.said <= 0) { w.said = 0.5; tally(w); const c = whereAmI(w).cell; if (c >= 0) walked.add(c); }
+    camera.position.set(me.x, Math.max(w.ground(me.x, me.z), -0.85) + EYE * w.spot.tall + Math.sin(me.bob) * 0.035, me.z);
     camera.rotation.set(me.pitch, me.yaw, 0);
 
     // The fire and its smoke.
@@ -1475,7 +1653,7 @@ export function createWalk(canvas, hud, sound, on) {
     let more = "";
     const lead = note.read ? note.read() : "";      // a trail is read afresh each time
     if (lead) tally(world);
-    if (note.gather && !note.gathered && !world.spot.now) {
+    if (note.gather && !note.gathered && !world.spot.bare) {
       note.gathered = true; world.hunt.taken.push(note.gather);
       if (on) on.take(1);
       more = " You gather some for the camp."; tally(world);
@@ -1496,8 +1674,9 @@ export function createWalk(canvas, hud, sound, on) {
   function count() {
     const w = world;
     let s = w.spot.words.charAt(0).toUpperCase() + w.spot.words.slice(1) + ", " + SEASONS[w.spot.season] + ".";
-    if (w.spot.site) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
+    if (w.spot.site && !w.spot.away) s = w.spot.site.title + ", " + SEASONS[w.spot.season] + ".";
     if (w.spot.now) s = "Today. " + s;
+    if (w.spot.away) s += " No camp here: the band's fire is behind you.";
     if (w.spot.today) s += " " + w.spot.today;
     if (w.spot.snow) s += " Snow on the ground."; else if (w.spot.frost) s += " Frost at first light.";
     if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
@@ -1506,9 +1685,40 @@ export function createWalk(canvas, hud, sound, on) {
     hud.where.textContent = s;
   }
 
+  // The plants and animals set out again about the walker, for the country
+  // they have reached: the camp itself, if the fire is near, and otherwise
+  // open country with no camp in it. The ground is the same ground.
+  function reseat() {
+    const w = world, at = whereAmI(w), a = args, back = at.d < BACK + 150;
+    if (!w.spot.away) { campHunt = w.hunt; campHunt.shots = []; }
+    const spot = back ? read(a.land, a.state, a.site, a.record, a.extra)
+      : read(a.land, a.state, null, null, a.extra, { u: at.u, v: at.v, weather: campWeather, skip: a.site });
+    clear();
+    world = build(spot); scene = world.scene;
+    world.time = w.time; world.clock = w.clock;
+    if (back) {
+      if (campHunt) world.hunt = campHunt;
+      me.x = (at.u - home.u) * spot.far.k * CELL_M; me.z = (at.v - home.v) * CELL_M;
+    } else { me.x = 0; me.z = 0; }
+    open = null; hud.note.hidden = true;
+    // A blink, so that the change of plants is not a jolt.
+    canvas.style.transition = "none"; canvas.style.opacity = "0.2"; void canvas.offsetWidth;
+    canvas.style.transition = "opacity 0.7s"; canvas.style.opacity = "1";
+    count(); tally(world); step(0);
+  }
+
+  function setStride(on) {
+    me.stride = !!on;
+    if (hud.stride) hud.stride.setAttribute("aria-pressed", String(me.stride));
+    if (world && me.stride) say(world, "At a stride: a day's walk in a day.");
+  }
+
   function enter(land, state, site, record, extra) {
     leave();
+    args = { land, state, site, record, extra };
     const spot = read(land, state, site, record, extra);
+    home = { u: spot.far.u0, v: spot.far.v0 }; campWeather = spot.weather; campHunt = null; walked.clear();
+    setStride(false);
     world = build(spot); scene = world.scene;
     // Stand back from the fire and face it, with the water beyond if there is a shore.
     const face = spot.shape === "shore" ? spot.toward : [0, -1];
@@ -1524,6 +1734,10 @@ export function createWalk(canvas, hud, sound, on) {
     if (hud.told) hud.told.hidden = true;
     if (sound) sound.hush();
     if (document.pointerLockElement === canvas) document.exitPointerLock();
+    clear();
+  }
+
+  function clear() {
     if (!scene) return;
     scene.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
@@ -1538,6 +1752,7 @@ export function createWalk(canvas, hud, sound, on) {
     if (!active) return;
     if (e.code === "KeyE" || e.code === "Enter" || e.code === "Space") { e.preventDefault(); if (!e.repeat) look(); return; }
     if (e.code === "KeyF") { if (!e.repeat) cast(); return; }
+    if (e.code === "KeyT") { if (!e.repeat) setStride(!me.stride); return; }
     if (e.code.startsWith("Arrow")) e.preventDefault();
     keys.add(e.code);
   });
@@ -1585,7 +1800,10 @@ export function createWalk(canvas, hud, sound, on) {
   // Sit out the day, or the night.
   if (hud.wait) hud.wait.addEventListener("click", () => { if (active && world) { world.time = (world.sunY || 0) > 0 ? 0.86 : 0.27; close(); } });
   if (hud.creep) hud.creep.addEventListener("click", () => { me.creep = !me.creep; hud.creep.setAttribute("aria-pressed", String(me.creep)); });
+  if (hud.stride) hud.stride.addEventListener("click", () => setStride(!me.stride));
   hud.noteShut.addEventListener("click", close);
 
-  return { enter, leave, step, look, cast, me, keys, say: (words) => { if (world) say(world, words); }, get active() { return active; }, get world() { return world; } };
+  return { enter, leave, step, look, cast, me, keys, say: (words) => { if (world) say(world, words); }, get active() { return active; }, get world() { return world; },
+    // Where the walker stands in the country, and the cells of the map they have crossed on this walk.
+    where: () => (world ? whereAmI(world) : null), walked: () => [...walked], stride: setStride };
 }

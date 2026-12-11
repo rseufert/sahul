@@ -19,6 +19,7 @@ import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
 import * as Sky from "../js/sky.js";
 import * as D from "../js/dreaming.js";
+import * as Far from "../js/far.js";
 
 const here = new URL("..", import.meta.url);
 const buf = fs.readFileSync(new URL("data/elevation.png", here));
@@ -1201,6 +1202,65 @@ test("the finer grid: cells of about 4.6 kilometres, the rules still in nine, an
   const again = B.load();
   assert.ok(again && !again.regrid); assert.equal(again.x, back.x); assert.deepEqual(again.log, back.log);
   delete globalThis.localStorage;
+});
+
+test("the country at its true size: a metre to the metre, water where the map has it, and a day's walk in a day", () => {
+  const land = L.build(heights, -65), F = Far.country(land, 0), at = (lon, lat) => [L.xOf(lon), L.yOf(lat)];
+  // A cell is 2.5 minutes of arc: about 4.6 kilometres north to south, and less east to west the farther south.
+  assert.ok(Math.abs(Far.CELL_M - 4630) < 5);
+  assert.ok(Math.abs(F.scale(L.yOf(-25)) - Math.cos(25 * Math.PI / 180)) < 0.002 && F.scale(L.yOf(-42)) < F.scale(L.yOf(-12)));
+  // Across the mainland at 25 degrees south: about 4,000 kilometres.
+  const y = L.yOf(-25); let x0 = -1, x1 = -1;
+  for (let x = L.xOf(110); x < L.xOf(156); x++) if (!land.ocean[y * L.W + x]) { if (x0 < 0) x0 = x; x1 = x; }
+  const across = (x1 - x0) * F.scale(y) * Far.CELL_M / 1000;
+  assert.ok(across > 3900 && across < 4300, "across at 25 south, in kilometres: " + Math.round(across));
+  // At a stride, a day's walk in the game's day: 24 kilometres, so about 170 days across.
+  assert.equal(Far.STRIDE, 50); assert.equal(Far.STRIDE * Far.DAY, Far.DAY_WALK * 1000);
+  assert.ok(Math.abs(across / Far.DAY_WALK - 171) < 8);
+  // The sea is under water and the middle of the continent is not.
+  const [sx, sy] = at(155, -40), [ux, uy] = at(131.04, -25.34);
+  assert.ok(F.height(sx, sy) < -5 && F.inland(sx, sy) < -1000);
+  assert.ok(F.height(ux, uy) >= 0.7 && F.inland(ux, uy) > 1000);
+  // A shore lies between a cell of land and a cell of water beside it, and no more than a cell out of place.
+  let shores = 0;
+  for (let yy = 700; yy < 900 && shores < 40; yy += 3) for (let xx = 700; xx < 1100; xx++) {
+    const i = yy * L.W + xx;
+    if (land.ocean[i] || land.kind[i] === L.LAKE || !land.ocean[i + 1]) continue;
+    const m = F.shoreAlong(xx, yy, 1, 0, 2 * Far.CELL_M);
+    assert.ok(m >= 0 && m <= 1.5 * Far.CELL_M, "a shore " + m + " metres east of " + xx + "," + yy);
+    shores++;
+  }
+  assert.ok(shores >= 10);
+  // A river runs from the middle of its cell to the middle of the next one down: water in it, dry ground beside it.
+  let r = -1;
+  for (let i = 0; i < land.stream.length && r < 0; i++) {
+    const d = land.down[i];
+    if (land.stream[i] === 2 && (land.water[i] & 1) && d >= 0 && !land.ocean[d] && land.kind[i] !== L.LAKE && land.kind[d] !== L.LAKE && i % L.W > 800 && L.latOf((i / L.W) | 0) < -30) r = i;
+  }
+  assert.ok(r >= 0);
+  const rx = r % L.W, ry = (r / L.W) | 0, d = land.down[r];
+  assert.ok(F.stream(rx, ry).d < 120 && F.stream(rx, ry).big);
+  let low = 9;
+  for (let t = 0.2; t <= 0.8; t += 0.02) {
+    const u = rx + ((d % L.W) - rx) * t, v = ry + (((d / L.W) | 0) - ry) * t;
+    for (let o = -0.03; o <= 0.03; o += 0.003) low = Math.min(low, F.height(u + o, v + o * 0.7));
+  }
+  assert.ok(low < -2.5, "the river's bed: " + low);
+  // The ground has no cliffs in it: never more than a quarter of a metre in a metre.
+  let steep = 0;
+  for (let q = 0; q < 3000; q++) {
+    const u = 900 + (q % 63) * 0.37, v = 840 + ((q * 7) % 61) * 0.41;
+    steep = Math.max(steep, Math.abs(F.height(u, v) - F.height(u + 1 / Far.CELL_M, v)));
+  }
+  assert.ok(steep < 0.25, "the steepest metre: " + steep);
+  // The same ground every time it is asked for, in any season's country that has the same water.
+  assert.equal(F.height(917.31, 856.4), Far.country(land, 0).height(917.31, 856.4));
+  // How rough a cell is: counted over nine kilometres, as it was on the coarser grid.
+  assert.ok(Far.reliefOf(land, ...at(148.3, -36.4)) > 150 && Far.reliefOf(land, ...at(131.04, -25.34)) < 150);
+  // In words.
+  assert.equal(Far.whereFrom(3000, -3000).words, "about 4.2 kilometres north-east");
+  assert.equal(Far.whereFrom(300, 0).words, "about 300 metres east");
+  assert.equal(Far.whereFrom(0, 25000).words, "about 25 kilometres south");
 });
 
 let failed = 0;

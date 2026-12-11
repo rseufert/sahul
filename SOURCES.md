@@ -4238,6 +4238,43 @@ cell of the map was cut into four.
   rain or the old lakes change, and for the last generation of the turn.
   A turn of one generation is exact. This is for speed only.
 
+## The country at its true size (added 10 December 2026)
+
+Nothing here is a claim about the past. It is how the game draws its own
+map on foot.
+
+- **Scale.** A cell of the map is 2.5 minutes of arc, so about 4.63
+  kilometres from north to south, and that times the cosine of its
+  latitude from east to west. On foot the game uses those lengths as they
+  are. By the game's map the mainland is about 4,100 kilometres across at
+  25 degrees south. Geometry, not a source.
+- **The ground between.** The map holds one height, one kind and one way
+  down for each cell. Everything finer on foot is drawn by rule in
+  `js/far.js`: the waterline half way between a cell of land and a cell of
+  water, wandering by a few hundred metres; a river from the middle of
+  its cell to the middle of the next; rises and hollows sized by how much
+  the map's heights differ over nine kilometres. It is the same every
+  time, and it is no survey. A real shore, bank or hill is not where the
+  game puts it.
+- **The camp's place.** The band camps in a cell. On foot its fire is put
+  seventy metres from that cell's waterline, or sixty from its river, so
+  the made-up ground of the camp and the map's ground agree.
+- **Stride.** 24 kilometres in the game's day of eight minutes, which is 50
+  metres a second of play. The 24 kilometres is the game's own round
+  figure for a day's walk. No source read gives a day's walk for the
+  people of these years, and the game does not say they walked that far
+  or at one pace.
+- **Wading.** Any river or creek can be waded in the game. That is for
+  play. A real river in flood could not be.
+- **What the walk tells the band.** Cells crossed on foot are marked as
+  seen for the season, and the cell reached can be chosen as the next
+  camp if it is within the band's reach. The game's own.
+- **Away from the camp.** No camp, people or made things are drawn, and
+  the spears stay at the fire. The plants and animals are those the
+  game's rules give the cell reached. At another named place reached
+  on foot, what is recorded of it is set out on the ground, as in "This
+  ground today".
+
 ## The night as a compass and a clock, and "This ground today" (added 10 December 2026)
 
 - **Which way you face, the ring at the turning point, and the Cross as a
