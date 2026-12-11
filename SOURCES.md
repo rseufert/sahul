@@ -4313,9 +4313,36 @@ words only, no picture, and no more than the page gives.
   Not used: Bunjil and the painted shelter near Stawell. No page of the
   Traditional Owners that was read tells of them.
 
-Looked at and left out of this batch: Tagai, the stars of Torres Strait
-Islanders. The one page read is an astronomer's, not Islanders' own, and
-no page read says that Islanders call their law the Dreaming.
+### The Torres Strait (added later the same day)
+
+Rick supplied the Britannica page on 10 December 2026, and with it the
+place went in.
+
+- **Torres Strait Islander peoples are one of Australia's two distinct
+  Indigenous groups, with their own practices, languages and beliefs;
+  the islands, reefs and waters are theirs by tradition; culture and
+  spirituality are tied to the stars and to the stories of Tagai, a
+  great fisherman and spirit being held to have made the world, shown by
+  stars in the southern sky; law, customs and practices are shaped by
+  those stories.** **Secondary:** "Torres Strait Islander peoples",
+  Britannica, read in a browser 10 December 2026.
+  <https://www.britannica.com/topic/Torres-Strait-Islander-people>
+- **Tagai stands in a canoe in the Milky Way; his left hand is the
+  Southern Cross, holding a spear; when it dips into the sea the wet
+  season, Kuki, is near; stars rising in mid-November tell of turtle and
+  dugong mating and of planting.** **Secondary:** Duane Hamacher, "A shark
+  in the stars: astronomy and culture in the Torres Strait", The
+  Conversation, 9 July 2013, read the same day.
+  <https://theconversation.com/a-shark-in-the-stars-astronomy-and-culture-in-the-torres-strait-15850>
+- Neither page is Islanders' own, and the entry says so. Neither calls
+  Islanders' law "the Dreaming", so the game does not, though the place
+  is listed on that page. Left out: the story of Tagai and his crew,
+  which the article tells, and the shark in the stars. Not drawn: Tagai.
+  A page by Islanders, such as the Torres Strait Regional Authority's,
+  is still wanted.
+- That the strait is dry land when the game begins is the game's own
+  map. The place's position is a point in the middle of the strait,
+  chosen for the game.
 
 ## Stanner on the Dreaming (added 10 December 2026)
 

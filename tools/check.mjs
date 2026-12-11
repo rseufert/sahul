@@ -131,7 +131,10 @@ test("the band cannot walk on water or across the sea", () => {
 });
 
 test("every marked place names a people and a source, and stands on land in the game", () => {
-  assert.equal(PLACES.length, 20);
+  assert.equal(PLACES.length, 21);
+  // The Torres Strait: said to be a people apart, in words that are not Islanders' own, and never called the Dreaming's.
+  const torres = PLACES.find((q) => q.key === "torres");
+  assert.ok(/people apart/.test(torres.whose) && /not Islanders/.test(torres.whose) && !/Dreaming/.test(torres.text) && /draws no Tagai/.test(torres.text));
   // The seven places added from custodians' and parks' own pages: words only, each saying whose words they are.
   for (const key of ["nitmiluk", "burrungkuy", "kandimalal", "ikara", "kgari", "gulaga", "gariwerd"]) {
     const p = PLACES.find((q) => q.key === key);

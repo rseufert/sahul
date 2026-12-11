@@ -121,6 +121,19 @@ PLACES.push(
   }
 );
 
+// The Torres Strait. Islanders are a people apart, and "the Dreaming" is
+// not their word. The page lists the place because the game's country
+// and its night sky take it in, and says whose words these are.
+PLACES.push(
+  {
+    key: "torres", name: "The Torres Strait", lon: 142.6, lat: -10.2,
+    today: "Today, the islands and waters of the Torres Strait Islander peoples.",
+    whose: "Torres Strait Islander peoples are a people apart from Aboriginal peoples, with their own languages and beliefs. No page read calls their law the Dreaming, and the game does not. The words here are an encyclopedia’s and an astronomer’s, not Islanders’ own.",
+    text: "Britannica says that Torres Strait Islander culture and spirituality are closely tied to the stars and to the stories of Tagai, a great fisherman and spirit being who, Islanders hold, created the world, and that their law, customs and practices are shaped by those stories. Tagai is a figure of stars in the southern sky. The astronomer Duane Hamacher writes that Tagai stands in a canoe in the Milky Way, and that his left hand is the Southern Cross, holding a spear. When that hand dips into the sea, the article says, Islanders know the wet season, Kuki, is about to begin, and stars rising in mid-November tell that turtle and dugong are mating and that it is time to plant gardens. When the game begins there is no strait here. The islands are hills on dry land, and the sea comes long after. The game draws the Southern Cross where the sums put it in each year. It draws no Tagai and tells none of his stories.",
+    src: "Britannica, “Torres Strait Islander peoples”; Hamacher 2013, “A shark in the stars: astronomy and culture in the Torres Strait”, The Conversation"
+  }
+);
+
 // Places where ancient art is known. Where the people it belongs to, or a
 // park that works with them, show it to the public, `pic` names a likeness
 // drawn for the game in js/art.js. `from` is the year, in years ago, from

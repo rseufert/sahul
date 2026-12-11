@@ -244,6 +244,10 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+36. **The Torres Strait.** One more marked place, for Tagai and the stars,
+    from Britannica and an astronomer's article: said to be a people
+    apart, and not called the Dreaming's.
+
 35. **Seven more marked places.** Nitmiluk, Burrungkuy, Kandimalal, Ikara,
     K'gari, Gulaga and Gariwerd, each from a page of its own people or of
     a park that works with them: words only, and no more than the page
