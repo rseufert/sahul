@@ -10,14 +10,13 @@
 //
 // The device, its ages and its numbers are the game's own.
 
-import { W } from "./land.js";
+import { W, CELL_KM, GRAIN } from "./land.js";
 
-const CELL_KM = 9.26;
 export const KEEPS = 40;        // seasons: country is kept from a person's tenth year, as in band.js
 const SAID = { keeps: 1, hunts: 2, grown: 4, old: 8, eldest: 16, far: 32, farther: 64, alone: 128 };
 // What a life did most, as flags, in the order they are said.
 const DID = [
-  [1, "walked far", (l) => l.km >= 900 || l.far >= 32],
+  [1, "walked far", (l) => l.km >= 900 || l.far >= 32 * GRAIN],
   [128, "walked country back out of song", (l) => l.sung >= 1],
   [64, "came through a long dry", (l) => l.dries >= 1],
   [2, "hunted", (l) => l.meat >= 6],
@@ -104,7 +103,7 @@ export function words(state) {
   return "The one you follow is about " + a + ", " + stage(state) + "."
     + (l.seasons ? " You have followed them for " + (followed < 1 ? (led === 1 ? "one season" : led + " seasons") : followed === 1 ? "a year" : followed + " years")
       + ", and in that time the band has walked about " + (Math.round(l.km / 10) * 10).toLocaleString("en") + " kilometres"
-      + (l.far >= 4 ? ", as far as " + Math.round(l.far * CELL_KM / 10) * 10 + " kilometres from where you began" : "") + "." : "")
+      + (l.far >= 4 * GRAIN ? ", as far as " + Math.round(l.far * CELL_KM / 10) * 10 + " kilometres from where you began" : "") + "." : "")
     + (did.length ? " In these years the band has " + list(did) + "." : "")
     + (a < 10 ? " They are too young yet to keep the country the band walks: that begins at about ten." : "");
 }
@@ -125,8 +124,8 @@ export function season(state, info) {
   if (a >= 16) say(SAID.grown, "The one you follow is grown.");
   if (a >= 45) say(SAID.old, "The one you follow is one of the old of the band now. What they have walked, the young keep only if they walk it too.");
   if (index(state) === 0 && a >= 40) say(SAID.eldest, "The one you follow is the eldest of the band now.");
-  if (l.far >= 11) say(SAID.far, "The band is farther from where you began to follow this life than it has yet been: about " + Math.round(l.far * CELL_KM / 10) * 10 + " kilometres.");
-  if (l.far >= 32) say(SAID.farther, "The one you follow has now walked country some 300 kilometres from where you began.");
+  if (l.far >= 11 * GRAIN) say(SAID.far, "The band is farther from where you began to follow this life than it has yet been: about " + Math.round(l.far * CELL_KM / 10) * 10 + " kilometres.");
+  if (l.far >= 32 * GRAIN) say(SAID.farther, "The one you follow has now walked country some 300 kilometres from where you began.");
   return told;
 }
 

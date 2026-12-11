@@ -20,14 +20,23 @@ let heights, world, worldYear, tide, busy = false;
 
 // The land as it is in a year: worked out again only when the sea, the rain
 // or the old lakes have changed.
-function setWorld(year) {
+// `quiet` leaves the map as it was drawn, for `showWorld` to catch up later:
+// painting the whole map is slow, and deep time changes the world often.
+let stale = false;
+function setWorld(year, quiet) {
   const w = Time.worldAt(year);
   worldYear = year;
   if (world && w.key === world.key) return false;
   world = w;
   land = wells(Land.build(heights, w.sea, w));
-  if (map) { map.land = land; dreaming(); }
+  stale = true;
+  if (!quiet) showWorld();
   return true;
+}
+function showWorld() {
+  if (!stale || !map) return;
+  stale = false;
+  map.land = land; dreaming();
 }
 const years = (n) => n.toLocaleString("en") + (n === 1 ? " year" : " years");
 
@@ -130,7 +139,7 @@ function place(hover) {
   const whose = todayOf(site, p);
   $("place").textContent = words;
   $("whose").textContent = whose; $("whose").hidden = !whose;
-  const tideLine = tide ? Time.seaWords(Land.fate(tide, i, site || p ? 3 : 0), state.year) : "";
+  const tideLine = tide ? Time.seaWords(Land.fate(tide, i, site || p ? 3 * Land.GRAIN : 0), state.year) : "";
   $("tide").textContent = tideLine; $("tide").hidden = !tideLine;
   said.hidden = !p;
   if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
@@ -445,7 +454,7 @@ function context() {
   const i = state.y * Land.W + state.x, last = state.last || {};
   const lat = Land.latOf(state.y), lon = Land.lonOf(state.x);
   let sea = false;
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+  for (let dy = -Land.GRAIN; dy <= Land.GRAIN; dy++) for (let dx = -Land.GRAIN; dx <= Land.GRAIN; dx++) {
     const nx = state.x + dx, ny = state.y + dy;
     if (nx >= 0 && ny >= 0 && nx < Land.W && ny < Land.H && land.ocean[ny * Land.W + nx]) sea = true;
   }
@@ -549,23 +558,35 @@ async function pass(gens) {
   // The walk to another place is a season, as always.
   if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
-  let born = 0, died = 0, done = 0, event = null, lastTold = [];
+  let born = 0, died = 0, done = 0, event = null, lastTold = [], shown = performance.now();
   while (done < gens && !state.over) {
     const from = state.year, was = { seasons: Band.outlook(state, land).seasons };
-    const changed = setWorld(Math.max(Time.ENDS, from - Band.GEN / 4));
+    // A thousand years at a time, the land is worked out again only when the
+    // sea has moved three metres, or the rain or the old lakes have changed,
+    // and for the last generation. One generation at a time, it is exact.
+    const next = Math.max(Time.ENDS, from - Band.GEN / 4), w = Time.worldAt(next);
+    const due = gens === 1 || done === gens - 1 || !world || Math.abs(w.sea - world.sea) >= 3 || w.rain !== world.rain || w.lakes !== world.lakes;
+    const changed = due ? setWorld(next, true) : false;
+    worldYear = next;
     const r = Band.generation(state, land, Math.random, was);
     born += r.born; died += r.died; done += 1; lastTold = r.told;
     const events = Time.passed(from, state.year);
     for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
     event = events[0] || null;
-    if (changed && gens > 1) {
-      // Show the world as it changes.
+    if (changed && gens > 1 && performance.now() - shown > 350) {
+      // Show the world as it changes, a few times a second at most.
+      showWorld();
       $("when").textContent = Band.when(state);
       map.found = Band.reach(state, land); map.compose(); map.draw(performance.now());
       await new Promise((ok) => setTimeout(ok, 0));
+      shown = performance.now();
     }
     if (r.stop || event) break;
   }
+  // Stopped early on a land a little out of date: make it exact, and if the
+  // sea of the true year stands over the camp, the band is on dry ground.
+  if (done && setWorld(state.year, true)) { const said = Band.ashore(state, land); if (said) lastTold = [...lastTold, said]; }
+  showWorld();
   if (done === 1) told.push(...lastTold);
   else if (done > 1) {
     told.push(years(year0 - state.year).replace(/^./, (c) => c.toUpperCase()) + " pass.");
@@ -648,14 +669,14 @@ function nowWords(x, y) {
   const on = state.year >= 1000 ? "about " + years(Math.round(state.year / 100) * 100) : years(state.year);
   if (now.ocean[i] || now.kind[i] === Land.LAKE) {
     let near = 0;
-    for (let r = 1; r < 80 && !near; r++) for (let dy = -r; dy <= r && !near; dy++) for (let dx = -r; dx <= r; dx++) {
+    for (let r = 1; r < 80 * Land.GRAIN && !near; r++) for (let dy = -r; dy <= r && !near; dy++) for (let dx = -r; dx <= r; dx++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
       const nx = x + dx, ny = y + dy;
       if (nx >= 0 && ny >= 0 && nx < W && ny < H && !now.ocean[ny * W + nx]) { near = Math.hypot(dx, dy); break; }
     }
     const deep = Math.round(now.sea - now.heights[i]);
     return { under: now.ocean[i] ? "Today, " + on + " on, this ground lies under the sea" + (deep >= 2 ? ", about " + deep + " metres down" : "")
-      + (near ? " and about " + Math.max(10, Math.round(near * 0.926) * 10) + " kilometres from the shore" : "") + ". It cannot be walked."
+      + (near ? " and about " + Math.max(10, Math.round(near * Land.CELL_KM / 10) * 10) + " kilometres from the shore" : "") + ". It cannot be walked."
       : "Today this ground lies under the water of a lake. It cannot be walked." };
   }
   let s = "This is the same ground as it is today, " + on + " on. No camp and no people are drawn: the game shows the ground, not the people whose Country it is. ";
@@ -666,7 +687,7 @@ function nowWords(x, y) {
   }
   let was = 0, is = 0, lake = false, dry = true;
   for (let q = 0; q < 4; q++) { if (Band.hasWater(land, x, y, q)) was |= 1 << q; if (Band.hasWater(now, x, y, q)) is |= 1 << q; }
-  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+  for (let dy = -2 * Land.GRAIN; dy <= 2 * Land.GRAIN; dy++) for (let dx = -2 * Land.GRAIN; dx <= 2 * Land.GRAIN; dx++) {
     const nx = x + dx, ny = y + dy;
     if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
     if (land.kind[ny * W + nx] === Land.LAKE) lake = true;
@@ -721,6 +742,7 @@ async function start() {
   tide = Land.tides(heights);
   const saved = Band.load();
   setWorld(saved ? saved.year : Band.BEGINS);
+  if (saved) Band.settle(saved, land);
   state = saved || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
   game.dataset.mode = "map";

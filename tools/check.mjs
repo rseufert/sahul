@@ -59,7 +59,7 @@ test("the sea is lower: Torres Strait and Bass Strait are land or lake", () => {
 });
 
 test("there is a lake in the Gulf of Carpentaria, and today it is sea", () => {
-  const i = at(139, -13);
+  const i = at(139.7, -14.9);          // the largest of the pools the heights hold on the gulf floor
   assert.equal(land.kind[i], L.LAKE);
   assert.equal(land.today[i], 1);
 });
@@ -333,14 +333,14 @@ test("the landmarks: on dry land, each its own place, and water where the source
 });
 
 test("knowledge lives in people: far water rests on the eldest, goes into song when they die, and is made exact by walking it", () => {
-  const far = (st) => { const out = []; for (let i = 0; i < st.known.length; i++) if ((st.known[i] & 16) && Math.hypot(i % L.W - st.x, ((i / L.W) | 0) - st.y) > 14) out.push(i); return out; };
+  const far = (st) => { const out = []; for (let i = 0; i < st.known.length; i++) if ((st.known[i] & 16) && Math.hypot(i % L.W - st.x, ((i / L.W) | 0) - st.y) > 14 * L.GRAIN) out.push(i); return out; };
   const s = B.newGame(land, () => 0.5), home = s.y * L.W + s.x;
   assert.deepEqual(B.ages(s).slice(0, 3), [62, 55, 48]); assert.equal(B.ages(s).length, 24);
   // Three far places, resting on one, two and three people, beyond a season's walk.
   const few = B.few(s);
   assert.deepEqual(few.map((f) => f.n), [1, 2, 3]);
   assert.deepEqual(few.map((f) => f.years), [49, 41, 36]);
-  for (const f of few) assert.ok(Math.hypot(f.x - s.x, f.y - s.y) > 16);
+  for (const f of few) assert.ok(Math.hypot(f.x - s.x, f.y - s.y) > 16 * L.GRAIN);
   const cells = far(s), mine = cells.filter((i) => B.carried(s, i).n === 1);
   assert.ok(mine.length > 20);
   for (const i of mine) assert.equal(s.known[i] & 15, 15);
@@ -367,10 +367,11 @@ test("knowledge lives in people: far water rests on the eldest, goes into song w
   v.folk[1] = 1;
   B.camp(v, land, v.y * L.W + v.x, B.reach(v, land), () => 0.99);
   assert.equal(B.songs(v, land).length, 1);
-  v.x = wet % L.W - 9; v.y = (wet / L.W) | 0;
+  const song = B.songs(v, land)[0];
+  v.x = song.x - 9 * L.GRAIN; v.y = song.y;
   const near = B.reach(v, land);
-  let goal = -1;
-  for (const i of near.cost.keys()) if (Math.hypot(i % L.W - wet % L.W, ((i / L.W) | 0) - ((wet / L.W) | 0)) < 3) { goal = i; break; }
+  let goal = -1, least = 3 * L.GRAIN;
+  for (const i of near.cost.keys()) { const d = Math.hypot(i % L.W - song.x, ((i / L.W) | 0) - song.y); if (d < least) { least = d; goal = i; } }
   assert.ok(goal >= 0);
   const back2 = B.camp(v, land, goal, near, () => 0.99).join(" ");
   assert.ok(/finds it as the song has it/.test(back2), back2);
@@ -380,7 +381,7 @@ test("knowledge lives in people: far water rests on the eldest, goes into song w
   // Walked again while the eldest lives, the same country is carried by everyone old enough.
   const t = B.newGame(land, () => 0.5), theirs = far(t).filter((i) => B.carried(t, i).n === 1);
   t.turns = 1;
-  B.look(t, land, theirs[0] % L.W, (theirs[0] / L.W) | 0, 6);
+  B.look(t, land, theirs[0] % L.W, (theirs[0] / L.W) | 0, 6 * L.GRAIN);
   assert.ok(B.carried(t, theirs[0]).n >= 19);
   t.turns = 0; t.folk[1] = 1;
   B.camp(t, land, t.y * L.W + t.x, B.reach(t, land), () => 0.99);
@@ -424,7 +425,7 @@ test("other bands: at lasting water, met by camping near, kin when there is enou
   assert.equal(first.ochre, 1); assert.equal(first.shell, -1);
   // An inland band with enough to eat by its water in autumn, and dry ground a short walk off in winter and spring.
   const luck = () => 0.5, cellOfBand = (o) => o.y * L.W + o.x;
-  const dryNear = (s, o, q) => { const f = B.reach(s, land); for (const [i, c] of f.cost) if (c > 3 && c < 9 && !B.hasWater(land, i % L.W, (i / L.W) | 0, q) && Math.hypot(i % L.W - o.x, ((i / L.W) | 0) - o.y) > O.NEAR + 1 && all.every((b) => Math.hypot(b.x - i % L.W, b.y - ((i / L.W) | 0)) > O.NEAR + 1)) return [i, f]; return null; };
+  const dryNear = (s, o, q) => { const f = B.reach(s, land); for (const [i, c] of f.cost) if (c > 3 * L.GRAIN && c < 9 * L.GRAIN && !B.hasWater(land, i % L.W, (i / L.W) | 0, q) && Math.hypot(i % L.W - o.x, ((i / L.W) | 0) - o.y) > O.NEAR + 1 && all.every((b) => Math.hypot(b.x - i % L.W, b.y - ((i / L.W) | 0)) > O.NEAR + 1)) return [i, f]; return null; };
   let done = false;
   for (const o of all) {
     if (o.sea || B.foodAt(land, o.x, o.y, 1).total < 5) continue;
@@ -451,7 +452,7 @@ test("other bands: at lasting water, met by camping near, kin when there is enou
     assert.ok(/goes thirsty/.test(told), told);
     if (s.over) continue;
     // A gift of shell from the sea makes it good.
-    s.shell = cellOfBand(o) - 60;
+    s.shell = cellOfBand(o) - 60 * L.GRAIN;
     const home = B.reach(s, land);
     if (!home.cost.has(cellOfBand(o))) continue;
     told = B.camp(s, land, cellOfBand(o), home, luck).join(" ");
@@ -664,7 +665,9 @@ test("named places: a line on whose Country each is today, said of today and onl
   assert.equal(T.CHRONICLE.find((e) => e.id === "gardens").year, 9000);
   // The sea takes Wadjemup and the reef's ground, and leaves K'gari.
   const late = L.build(heights, T.seaAt(250)), at = (k) => { const s = SITES.find((m) => m.key === k); return L.yOf(s.lat) * L.W + L.xOf(s.lon); };
-  assert.equal(late.ocean[at("wadjemup")], 1); assert.equal(late.ocean[at("reef")], 1); assert.equal(late.ocean[at("kgari")], 0);
+  assert.equal(late.ocean[at("reef")], 1); assert.equal(late.ocean[at("kgari")], 0);
+  // Wadjemup is an island by then, as it is: the finer heights hold it, where the coarser ones drowned it.
+  assert.equal(late.ocean[at("wadjemup")], 0); assert.ok(L.tides(heights).bridge[at("wadjemup")] < 0);
 });
 
 function now250() { const w = T.worldAt(250); return wells(L.build(heights, w.sea, w)); }
@@ -723,8 +726,9 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   assert.equal(year(146.25, -18.37), null);                          // Hinchinbrook: never parted in these heights
   assert.equal(year(130.8, -11.6), null);                            // the Tiwi Islands: parted by water too shallow to tell
   assert.equal(year(131.04, -25.34, 3), null);                       // Uluru: the sea never comes
-  const wadj = SITES.find((s) => s.key === "wadjemup"), w = year(wadj.lon, wadj.lat);
-  assert.ok(w[0] === "under" && w[1] > 5500 && w[1] < 7000, String(w));
+  const wadj = SITES.find((s) => s.key === "wadjemup");
+  assert.equal(year(wadj.lon, wadj.lat), null);                       // Wadjemup: parted by water too shallow to tell
+  assert.equal(year(137.2, -35.8)[0], "island");                     // Kangaroo Island, which the coarser heights joined to the mainland
   assert.equal(T.seaComes(5), undefined); assert.equal(T.seaComes(-90), undefined); assert.equal(T.seaComes(-60), T.seaComes(-60));
   const line = T.seaWords({ what: "island", level: -23 }, 48000), after = T.seaWords({ what: "island", level: -23 }, 5000);
   assert.ok(/^In the game the sea cuts this ground off from the mainland about 8,[0-9]00 years ago: /.test(line) && /not a survey\.$/.test(line), line);
@@ -735,18 +739,25 @@ test("the sky of a year, the sea's arrival and the lake in the gulf: worked out,
   // The lake in the gulf is the hollow the heights hold, and the note gives its numbers as they are.
   const start = L.build(heights, T.seaAt(48000)), gulf = SITES.find((s) => s.key === "carpentaria");
   let cells = 0, km2 = 0, rim = -999, floor = 0, inRing = 0;
-  for (let y = L.yOf(-12.3); y <= L.yOf(-14.2); y++) for (let x = L.xOf(138.5); x <= L.xOf(139.8); x++) {
-    const i = y * L.W + x;
-    if (start.kind[i] !== L.LAKE) continue;
+  const pool = [cell(139.7, -14.9)], inPool = new Set(pool);        // the largest pool, cell by cell
+  for (let n = 0; n < pool.length; n++) {
+    const i = pool[n], x = i % L.W, y = (i / L.W) | 0;
+    assert.equal(start.kind[i], L.LAKE);
     cells++; km2 += L.CELL_KM * L.CELL_KM * Math.cos(L.latOf(y) * Math.PI / 180);
     rim = Math.max(rim, start.level[i]); floor = Math.min(floor, heights[i]);
     if (siteAt(x, y) === gulf) inRing++;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const j = (y + dy) * L.W + x + dx;
+      if (!inPool.has(j) && start.kind[j] === L.LAKE) { inPool.add(j); pool.push(j); }
+    }
   }
   assert.ok(inRing > cells * 0.6, "most of the lake lies inside the ring that tells of it: " + inRing + " of " + cells);
-  assert.ok(cells > 95 && km2 > 8400 && km2 < 9000 && rim === -36 && floor === -38, [cells, km2, rim, floor].join(" "));
-  assert.equal(Math.round(T.seaComes(-37) / 100) * 100, 9700);     // the rim of the larger hollow
+  assert.ok(cells > 45 && km2 > 1000 && km2 < 1200 && rim === -34 && floor === -44, [cells, km2, rim, floor].join(" "));
+  // The floor of the gulf is flat in these heights, and the sea comes over it in one stretch of years.
+  const floorOf = tide.drown[cell(139.5, -14)];
+  assert.equal(floorOf, -37); assert.equal(Math.round(T.seaComes(floorOf) / 100) * 100, 9700);
   const told = gulf.notes[0].text;
-  assert.ok(/8,700 square kilometres/.test(told) && /9,700 years ago/.test(told) && /37 metres/.test(told) && /not a survey/.test(told));
+  assert.ok(/1,100 square kilometres/.test(told) && /9,700 years ago/.test(told) && /37 metres/.test(told) && /holds no such lake/.test(told) && /not a survey/.test(told));
   // The hills that are islands in later times: land at the start, each with its page.
   for (const key of ["king", "aru", "torres", "hinchinbrook"]) {
     const s = LANDMARKS.find((m) => m.key === key);
@@ -839,12 +850,12 @@ test("people are drawn in the colours of paint, and more of them after good seas
 
 test("the loops: worn country and its rest, the round, the long dry, country read on foot, patch burns, a gathering", () => {
   const never = () => 0.99, cheb = (i, j) => Math.max(Math.abs(i % L.W - j % L.W), Math.abs(((i / L.W) | 0) - ((j / L.W) | 0)));
-  // Three camps with water all year, each three cells or more from the others.
+  // Three camps with water all year, each beyond the wear of the others.
   const s = B.newGame(land, never), home = s.y * L.W + s.x, lasting = [];
   const first = B.reach(s, land);
   for (const i of first.cost.keys()) {
-    if (first.cost.get(i) > 6 || lasting.length === 3) continue;
-    if ([0, 1, 2, 3].every((q) => B.hasWater(land, i % L.W, (i / L.W) | 0, q)) && lasting.every((j) => cheb(i, j) >= 3)) lasting.push(i);
+    if (first.cost.get(i) > 6 * L.GRAIN || lasting.length === 3) continue;
+    if ([0, 1, 2, 3].every((q) => B.hasWater(land, i % L.W, (i / L.W) | 0, q)) && lasting.every((j) => cheb(i, j) > B.NEARBY)) lasting.push(i);
   }
   assert.equal(lasting.length, 3, "three waters near the lake");
   // A round of three stays fresh.
@@ -872,7 +883,7 @@ test("the loops: worn country and its rest, the round, the long dry, country rea
   // The saved game keeps the new things.
   const store = {};
   globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
-  s.dry = [s.x, s.y, s.turns + 3, s.turns + 8]; s.wear = [home, 2, s.turns]; s.sign = [home, s.turns]; s.read = [home, 6]; s.warned = 5; s.gathered = 7;
+  s.dry = [s.x, s.y, s.turns + 3, s.turns + 8]; s.wear = [home, 2, s.turns]; s.sign = [home, s.turns]; s.read = [home, 6 * L.GRAIN]; s.warned = 5; s.gathered = 7;
   B.save(s);
   const back = B.load();
   for (const k of ["dry", "wear", "sign", "read", "round", "warned", "gathered"]) assert.deepEqual(back[k], s[k], k);
@@ -906,7 +917,7 @@ test("the loops: worn country and its rest, the round, the long dry, country rea
   const w = B.newGame(land, never), f = B.reach(w, land);
   let tgt = -1, most = 0;
   for (const i of f.cost.keys()) { const far = Math.hypot(i % L.W - w.x, ((i / L.W) | 0) - w.y); if (far > most) { most = far; tgt = i; } }
-  assert.ok(most > 10);
+  assert.ok(most > 10 * L.GRAIN);
   B.camp(w, land, tgt, f, never);
   assert.notEqual(w.known[tgt] & 15, 15, "a new camp is known in one season only");
   assert.equal(B.scout(w, land, 2, 13), "", "two things looked at is not a reading");
@@ -926,14 +937,14 @@ test("the loops: worn country and its rest, the round, the long dry, country rea
 
   // Burns of different ages close together.
   const p = B.newGame(land, never), ph = p.y * L.W + p.x;
-  p.turns = 10; p.burnt = { [ph]: 8, [ph + 3]: 5 };
+  p.turns = 10; p.burnt = { [ph]: 8, [ph + 3 * L.GRAIN]: 5 };
   assert.equal(B.green(p, ph), 1); assert.equal(B.patch(p, ph), 1);
-  p.burnt = { [ph]: 8, [ph + 3]: 8 }; assert.equal(B.patch(p, ph), 0, "one age");
-  p.burnt = { [ph]: 8, [ph + 9]: 5 }; assert.equal(B.patch(p, ph), 0, "too far apart");
+  p.burnt = { [ph]: 8, [ph + 3 * L.GRAIN]: 8 }; assert.equal(B.patch(p, ph), 0, "one age");
+  p.burnt = { [ph]: 8, [ph + 9 * L.GRAIN]: 5 }; assert.equal(B.patch(p, ph), 0, "too far apart");
 
   // A gathering renews the ties of kin a season's walk off, and a thinning tie is told.
-  const g = B.newGame(land, never), o = O.others(land).find((c) => c.x + 8 < L.W);
-  g.x = o.x + 8; g.y = o.y; g.turns = 60; g.kin = { [o.id]: [0, 30, 0, 1] };
+  const g = B.newGame(land, never), o = O.others(land).find((c) => c.x + 8 * L.GRAIN < L.W);
+  g.x = o.x + 8 * L.GRAIN; g.y = o.y; g.turns = 60; g.kin = { [o.id]: [0, 30, 0, 1] };
   assert.deepEqual(O.gather(g, land, false), []);
   assert.equal(O.gather(g, land, true).length, 1); assert.equal(g.kin[o.id][1], 60);
   assert.deepEqual(O.gather(g, land, true), [], "not again so soon");
@@ -1023,13 +1034,13 @@ test("by water: along a shore, across a narrow strait, and no farther", () => {
   // An island that stands off a great land across a narrow water, and the shore facing it.
   let shore = -1, isle = -1;
   for (let i = 0; i < piece.length && shore < 0; i++) {
-    if (piece[i] < 0 || size[piece[i]] < 12 || size[piece[i]] > 600) continue;
+    if (piece[i] < 0 || size[piece[i]] < 48 || size[piece[i]] > 2400) continue;
     const x = i % L.W, y = (i / L.W) | 0;
-    for (let dy = -4; dy <= 4 && shore < 0; dy++) for (let dx = -4; dx <= 4; dx++) {
+    for (let dy = -8; dy <= 8 && shore < 0; dy++) for (let dx = -8; dx <= 8; dx++) {
       const nx = x + dx, ny = y + dy;
       if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
       const j = ny * L.W + nx;
-      if (piece[j] >= 0 && size[piece[j]] > 5000 && now.kind[j] !== L.LAKE) { shore = j; isle = piece[i]; break; }
+      if (piece[j] >= 0 && size[piece[j]] > 20000 && now.kind[j] !== L.LAKE) { shore = j; isle = piece[i]; break; }
     }
   }
   assert.ok(shore >= 0, "an island near a great land");
@@ -1044,7 +1055,7 @@ test("by water: along a shore, across a narrow strait, and no farther", () => {
   assert.ok(/of it by water/.test(told) && s.did.raft === 1, told);
   assert.equal(piece[s.y * L.W + s.x], isle);
   // Along a shore the band goes farther in a season than it could on foot.
-  assert.ok(Math.max(...f.water.values()) <= 13 && [...f.cost.keys()].some((i) => Math.hypot(i % L.W - shore % L.W, ((i / L.W) | 0) - ((shore / L.W) | 0)) > 13));
+  assert.ok(Math.max(...f.water.values()) <= 13 * L.GRAIN && [...f.cost.keys()].some((i) => Math.hypot(i % L.W - shore % L.W, ((i / L.W) | 0) - ((shore / L.W) | 0)) > 13 * L.GRAIN));
   // Tasmania today, across the whole of Bass Strait, cannot be reached by any number of such crossings.
   const tas = piece[L.yOf(-42) * L.W + L.xOf(146.5)], main = piece[L.yOf(-25.5) * L.W + L.xOf(134.4)];
   assert.ok(tas >= 0 && size[tas] > 400 && main >= 0 && size[main] > 50000 && tas !== main);
@@ -1063,6 +1074,13 @@ test("by water: along a shore, across a narrow strait, and no farther", () => {
     }
   }
   assert.ok(!reached, "Bass Strait is too wide");
+  // New Guinea today can be: the finer heights hold enough of the islands of Torres Strait to cross from one to the next.
+  const png = piece[L.yOf(-6) * L.W + L.xOf(143)];
+  assert.ok(png >= 0 && png !== main && size[png] > 20000);
+  assert.ok([...seen.keys()].some((j) => seen[j] && piece[j] === png), "Torres Strait can be crossed from island to island");
+  let isles = 0;
+  for (let y = L.yOf(-9.2); y <= L.yOf(-10.8); y++) for (let x = L.xOf(141.8); x <= L.xOf(143.9); x++) { const q = piece[y * L.W + x]; if (q >= 0 && q !== main && q !== png) isles++; }
+  assert.ok(isles >= 40, "islands in the strait: " + isles);
   // The water is no camp.
   const w = [...f.water.keys()][0], u = B.newGame(land, () => 0.99), was = u.y * L.W + u.x;
   B.camp(u, land, land.ocean.indexOf(1), B.reach(u, land), () => 0.99);
@@ -1115,10 +1133,84 @@ test("the giant goanna and the wide-snouted crocodile: where, until when, and a 
   assert.equal(T.BEGINS, 48000); assert.equal(T.seaAt(T.BEGINS), T.seaAt(45000)); assert.equal(T.worldAt(T.BEGINS).key, T.worldAt(45000).key);
 });
 
+test("the finer grid: cells of about 4.6 kilometres, the rules still in nine, and an older save carried over", () => {
+  assert.equal(L.W, 1320); assert.equal(L.H, 1128); assert.equal(L.GRAIN, 2); assert.ok(Math.abs(L.CELL_KM - 111.2 / L.PER) < 0.01);
+  assert.equal(B.BLOCK, 16); assert.equal(B.NEARBY, 4); assert.equal(B.DRY, 32); assert.equal(O.NEAR, 12);
+  // A season's reach is still about 120 kilometres on open ground.
+  const s = B.newGame(land, () => 0.5), f = B.reach(s, land);
+  let far = 0;
+  for (const i of f.cost.keys()) far = Math.max(far, Math.hypot(i % L.W - s.x, ((i / L.W) | 0) - s.y) * L.CELL_KM);
+  assert.ok(far > 100 && far < 180, "reach in kilometres: " + far);
+  // Lakes, rivers and creeks: about as much as the coarser grid had, counted in its cells
+  // (158,393 of land, 3,276 of lake, 13,399 of river, 51,360 of creek).
+  let lake = 0, river = 0, creek = 0, dry = 0, lost = 0, farthest = 0;
+  for (let i = 0; i < land.kind.length; i++) {
+    if (land.ocean[i]) continue;
+    dry++; if (land.kind[i] === L.LAKE) lake++; if (land.stream[i] === 2) river++; if (land.stream[i] === 1) creek++;
+    if (land.coastKm[i] > 1e8) lost++; else farthest = Math.max(farthest, land.coastKm[i]);
+  }
+  assert.ok(dry / 4 > 150000 && dry / 4 < 165000 && lake / 4 > 2600 && lake / 4 < 3600 && river / 2 > 12000 && river / 2 < 16500 && creek / 2 > 46000 && creek / 2 < 62000, [dry, lake, river, creek].join(" "));
+  // Every cell of land knows how far the sea is, to the middle of the continent.
+  assert.equal(lost, 0); assert.ok(farthest > 1200 && farthest < 1800, "the farthest ground from the sea, in kilometres: " + farthest);
+  assert.ok(Math.abs(land.coastKm[at(131.04, -25.34)] - 740) < 60, "Uluru from the sea of that time");
+  // No pool smaller than the old cell.
+  const seen = new Uint8Array(L.W * L.H);
+  for (let s0 = 0; s0 < seen.length; s0++) {
+    if (seen[s0] || land.kind[s0] !== L.LAKE) continue;
+    const open = [s0]; seen[s0] = 1; let n = 0, old = false;
+    while (open.length) {
+      const i = open.pop(), x = i % L.W, y = (i / L.W) | 0; n++;
+      if (land.level[i] > 0 || land.level[i] - heights[i] < 1) old = true;      // one of the named old lakes
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= L.W || ny >= L.H) continue;
+        const j = ny * L.W + nx;
+        if (!seen[j] && land.kind[j] === L.LAKE) { seen[j] = 1; open.push(j); }
+      }
+    }
+    assert.ok(old || n >= 4, "a pool of " + n);
+  }
+  // A game saved on the coarser grid: every cell it names is carried to the finer one.
+  const w0 = 660, h0 = 564, cx = 458, cy = 428, c0 = cy * w0 + cx, known = new Uint8Array(w0 * h0);
+  for (let y = cy - 9; y <= cy + 9; y++) for (let x = cx - 9; x <= cx + 9; x++) known[y * w0 + x] = 31;
+  const runs = [];
+  for (let i = 0, k = 0; i < known.length; i = k) { while (k < known.length && known[k] === known[i]) k++; runs.push(known[i], k - i); }
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+  B.save(s);
+  const key = Object.keys(store)[0], d = JSON.parse(store[key]);
+  delete d.grid;
+  Object.assign(d, { x: cx, y: cy, runs, turns: 40, year: 47990, season: 0, log: [c0, 24, 0, c0 + 3, 24, 1], round: [c0, c0 + 3], wear: [c0, 2, 39], ways: [c0, c0 + 3],
+    dry: [cx, cy, 50, 55], read: [c0, 6], sign: [c0, 40], shell: c0 - 60, burnt: [c0 + 1, 38], old: [c0, 4, 0, 3, 24], walked: undefined });
+  d.life = Object.assign({}, d.life, { at: c0, far: 5 });
+  store[key] = JSON.stringify(d);
+  const back = B.load(), up = (c) => ((c / w0) | 0) * 2 * L.W + (c % w0) * 2;
+  assert.ok(back && back.regrid, "the old save loads");
+  assert.equal(back.x, cx * 2); assert.equal(back.y, cy * 2);
+  let seenCells = 0; for (let i = 0; i < back.known.length; i++) if (back.known[i] & 16) seenCells++;
+  assert.equal(seenCells, 19 * 19 * 4);
+  assert.deepEqual(back.log, [up(c0), 24, 0, up(c0 + 3), 24, 1]); assert.deepEqual(back.round, [up(c0), up(c0 + 3)]); assert.deepEqual(back.wear, [up(c0), 2, 39]);
+  assert.deepEqual(back.dry, [cx * 2, cy * 2, 50, 55]); assert.deepEqual(back.read, [up(c0), 12]); assert.equal(back.shell, up(c0 - 60));
+  assert.equal(back.burnt[up(c0 + 1)], 38); assert.deepEqual(back.old[up(c0)], [4, 0, 3, 24]); assert.equal(back.life.at, up(c0)); assert.equal(back.life.far, 10);
+  B.settle(back, land);
+  const camp = back.y * L.W + back.x;
+  assert.ok(!land.ocean[camp] && land.kind[camp] !== L.LAKE && !back.regrid, "the camp stands on dry ground");
+  assert.ok(Math.hypot(back.x - cx * 2, back.y - cy * 2) <= 6); assert.equal(back.log[0], camp); assert.equal(back.round[0], camp); assert.equal(back.life.at, camp);
+  // Saved again, it is a save of the finer grid and loads as it is.
+  B.save(back);
+  const again = B.load();
+  assert.ok(again && !again.regrid); assert.equal(again.x, back.x); assert.deepEqual(again.log, back.log);
+  delete globalThis.localStorage;
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }
-  catch (e) { failed++; console.log("FAIL " + name + "\n     " + e.message); }
+  catch (e) {
+    failed++;
+    const where = /check\.mjs:(\d+)/.exec(e.stack || "");
+    console.log("FAIL " + name + (where ? " (line " + where[1] + ")" : "") + "\n     " + e.message);
+  }
 }
 console.log(failed ? failed + " failed" : "all " + tests.length + " pass");
 process.exit(failed ? 1 : 0);

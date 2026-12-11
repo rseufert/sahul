@@ -5,12 +5,15 @@
 // worked out from them, and the rain is the game's own approximation, not a
 // reconstruction: see SOURCES.md.
 
-export const W = 660;
-export const H = 564;
+export const W = 1320;
+export const H = 1128;
 export const LON0 = 105;      // the left edge, degrees east
 export const LAT0 = 2;        // the top edge, degrees north
-export const PER = 12;        // cells to a degree
-export const CELL_KM = 9.26;  // a cell from north to south
+export const PER = 24;        // cells to a degree
+export const CELL_KM = 4.63;  // a cell from north to south
+// The rules of the game were first counted in cells of nine kilometres. They
+// still are, times this: the number of cells to those nine kilometres.
+export const GRAIN = PER / 12;
 
 export const OCEAN = 0, LAND = 1, LAKE = 2, PAN = 3;
 export const SEASONS = ["summer", "autumn", "winter", "spring"];
@@ -52,37 +55,43 @@ export async function loadHeights(url) {
   return out;
 }
 
-// A small binary heap of cell numbers, least key first.
-function Heap(key) {
-  const a = [];
+// A queue of cells by a whole-number key from `lo` to `hi`, least first, and
+// first in, first out among cells of one key. Heights are whole metres, so
+// this does the work of a heap in a fraction of the time. Each cell goes in
+// once.
+function Queue(lo, hi, cells) {
+  const head = new Int32Array(hi - lo + 1).fill(-1), tail = new Int32Array(hi - lo + 1).fill(-1), next = new Int32Array(cells);
+  let at = hi - lo, size = 0;
   return {
-    get size() { return a.length; },
-    push(v) {
-      let i = a.length; a.push(v);
-      while (i > 0) {
-        const p = (i - 1) >> 1;
-        if (key[a[p]] <= key[v]) break;
-        a[i] = a[p]; i = p;
-      }
-      a[i] = v;
+    get size() { return size; },
+    push(i, key) {
+      const b = key - lo;
+      next[i] = -1;
+      if (tail[b] < 0) head[b] = i; else next[tail[b]] = i;
+      tail[b] = i; size++;
+      if (b < at) at = b;
     },
     pop() {
-      const top = a[0], v = a.pop();
-      const n = a.length;
-      if (n) {
-        let i = 0;
-        for (;;) {
-          let k = i * 2 + 1;
-          if (k >= n) break;
-          if (k + 1 < n && key[a[k + 1]] < key[a[k]]) k++;
-          if (key[a[k]] >= key[v]) break;
-          a[i] = a[k]; i = k;
-        }
-        a[i] = v;
-      }
-      return top;
+      while (head[at] < 0) at++;
+      const i = head[at];
+      head[at] = next[i];
+      if (head[at] < 0) tail[at] = -1;
+      size--;
+      return i;
     }
   };
+}
+
+// The lowest and highest of the heights, found once.
+const SPAN = new WeakMap();
+function span(heights) {
+  let s = SPAN.get(heights);
+  if (!s) {
+    let lo = 32767, hi = -32768;
+    for (let i = 0; i < heights.length; i++) { if (heights[i] < lo) lo = heights[i]; if (heights[i] > hi) hi = heights[i]; }
+    SPAN.set(heights, s = { lo, hi });
+  }
+  return s;
 }
 
 const DX = [1, 1, 0, -1, -1, -1, 0, 1];
@@ -113,6 +122,84 @@ function seasonShare(lat) {
   return s;
 }
 
+// How far each cell is from the sea, in kilometres, counted in steps to the
+// four sides. Ground with no sea anywhere is a long way off.
+function coastOf(ocean) {
+  const N = W * H, steps = new Int32Array(N).fill(-1), q = new Int32Array(N), last = N - W;
+  let head = 0, tail = 0;
+  for (let i = 0; i < N; i++) {
+    if (!ocean[i]) continue;
+    steps[i] = 0;
+    const x = i % W;       // only the sea beside land has anywhere to go
+    if ((x > 0 && !ocean[i - 1]) || (x < W - 1 && !ocean[i + 1]) || (i >= W && !ocean[i - W]) || (i < last && !ocean[i + W])) q[tail++] = i;
+  }
+  while (head < tail) {
+    const i = q[head++], x = i % W, d = steps[i] + 1;
+    if (x > 0 && steps[i - 1] < 0) { steps[i - 1] = d; q[tail++] = i - 1; }
+    if (x < W - 1 && steps[i + 1] < 0) { steps[i + 1] = d; q[tail++] = i + 1; }
+    if (i >= W && steps[i - W] < 0) { steps[i - W] = d; q[tail++] = i - W; }
+    if (i < last && steps[i + W] < 0) { steps[i + W] = d; q[tail++] = i + W; }
+  }
+  const km = new Float32Array(N);
+  for (let i = 0; i < N; i++) km[i] = steps[i] < 0 ? 1e9 : steps[i] * CELL_KM;
+  return km;
+}
+
+// Fill the hollows so that every cell has a way down to the sea, and note
+// which way that is: `level` is how high water would stand at a cell,
+// `down` the cell it runs to, and `order` the cells from the sea upward.
+// (Priority flood. Heights are whole metres, so the cells wait in one line
+// for each metre, first come first served, which sends water across a flat
+// by the shortest way.)
+function drain(heights, ocean, sea) {
+  const N = W * H, s = span(heights), lo = Math.min(sea, s.lo), size = Math.max(sea, s.hi) - lo + 1;
+  const level = new Float32Array(N), down = new Int32Array(N).fill(-1), order = new Int32Array(N), done = new Uint8Array(N);
+  const head = new Int32Array(size).fill(-1), tail = new Int32Array(size).fill(-1), next = new Int32Array(N);
+  let count = 0, waiting = 0, at = size - 1;
+  const push = (i, key) => {
+    const b = key - lo;
+    next[i] = -1;
+    if (tail[b] < 0) head[b] = i; else next[tail[b]] = i;
+    tail[b] = i; waiting++;
+    if (b < at) at = b;
+  };
+  for (let i = 0; i < N; i++) {
+    if (ocean[i]) { done[i] = 1; level[i] = sea; continue; }
+    const x = i % W, y = (i / W) | 0;
+    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { level[i] = heights[i]; done[i] = 1; push(i, heights[i]); }
+  }
+  for (let i = 0; i < N; i++) {
+    if (!ocean[i]) continue;
+    const x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k++) {
+      const nx = x + DX[k], ny = y + DY[k];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx;
+      if (done[n]) continue;
+      const l = heights[n] > sea ? heights[n] : sea;
+      done[n] = 1; level[n] = l; down[n] = i; push(n, l);
+    }
+  }
+  while (waiting) {
+    while (head[at] < 0) at++;
+    const i = head[at], li = at + lo;
+    head[at] = next[i];
+    if (head[at] < 0) tail[at] = -1;
+    waiting--;
+    order[count++] = i;
+    const x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k++) {
+      const nx = x + DX[k], ny = y + DY[k];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx;
+      if (done[n]) continue;
+      const l = heights[n] > li ? heights[n] : li;
+      done[n] = 1; level[n] = l; down[n] = i; push(n, l);
+    }
+  }
+  return { level, down, order, count };
+}
+
 // Everything that follows from the heights and a sea level (metres, negative
 // for a lower sea).
 // `opts.rain` scales the rain, and `opts.lakes` is false once the old lakes
@@ -123,51 +210,16 @@ export function build(heights, sea, opts) {
   const kind = new Uint8Array(N);
   const here = (x, y) => y * W + x;
 
-  // The ocean is whatever lies below the sea and reaches the edge of the map.
-  const stack = [];
-  const wet = (i) => heights[i] < sea;
-  const seed = (i) => { if (wet(i) && kind[i] !== 99) { kind[i] = 99; stack.push(i); } };
-  for (let x = 0; x < W; x++) { seed(here(x, 0)); seed(here(x, H - 1)); }
-  for (let y = 0; y < H; y++) { seed(here(0, y)); seed(here(W - 1, y)); }
-  while (stack.length) {
-    const i = stack.pop(), x = i % W, y = (i / W) | 0;
-    if (x > 0) seed(i - 1);
-    if (x < W - 1) seed(i + 1);
-    if (y > 0) seed(i - W);
-    if (y < H - 1) seed(i + W);
-  }
+  // The ocean is whatever lies below the sea and reaches the edge of the
+  // map: every cell the sea can get to once it stands above the cell's
+  // `drown` (see `tides`). Today's ocean, the same way, for today's coast.
+  const tide = tides(heights);
   const ocean = new Uint8Array(N);
-  for (let i = 0; i < N; i++) { ocean[i] = kind[i] === 99 ? 1 : 0; kind[i] = ocean[i] ? OCEAN : LAND; }
-
-  // Today's ocean, the same way, for drawing today's coast.
-  const today = new Uint8Array(N);
-  {
-    const s2 = [];
-    const seed2 = (i) => { if (heights[i] < 0 && !today[i]) { today[i] = 1; s2.push(i); } };
-    for (let x = 0; x < W; x++) { seed2(here(x, 0)); seed2(here(x, H - 1)); }
-    for (let y = 0; y < H; y++) { seed2(here(0, y)); seed2(here(W - 1, y)); }
-    while (s2.length) {
-      const i = s2.pop(), x = i % W, y = (i / W) | 0;
-      if (x > 0) seed2(i - 1);
-      if (x < W - 1) seed2(i + 1);
-      if (y > 0) seed2(i - W);
-      if (y < H - 1) seed2(i + W);
-    }
-  }
+  for (let i = 0; i < N; i++) { ocean[i] = tide.drown[i] < sea ? 1 : 0; kind[i] = ocean[i] ? OCEAN : LAND; }
+  const today = tide.today;
 
   // How far each cell is from the sea, and from the sea to its east.
-  const coastKm = new Float32Array(N).fill(1e9);
-  {
-    const q = new Int32Array(N); let head = 0, tail = 0;
-    for (let i = 0; i < N; i++) if (ocean[i]) { coastKm[i] = 0; q[tail++] = i; }
-    while (head < tail) {
-      const i = q[head++], x = i % W, y = (i / W) | 0, d = coastKm[i] + CELL_KM;
-      if (x > 0 && coastKm[i - 1] > d) { coastKm[i - 1] = d; q[tail++] = i - 1; }
-      if (x < W - 1 && coastKm[i + 1] > d) { coastKm[i + 1] = d; q[tail++] = i + 1; }
-      if (y > 0 && coastKm[i - W] > d) { coastKm[i - W] = d; q[tail++] = i - W; }
-      if (y < H - 1 && coastKm[i + W] > d) { coastKm[i + W] = d; q[tail++] = i + W; }
-    }
-  }
+  const coastKm = coastOf(ocean);
   const rain = new Float32Array(N);
   for (let y = 0; y < H; y++) {
     const lat = latOf(y), wide = CELL_KM * Math.cos(lat * Math.PI / 180);
@@ -182,47 +234,31 @@ export function build(heights, sea, opts) {
 
   // Fill the hollows so that every cell has a way down to the sea, and note
   // which way that is. (Priority flood.)
-  const level = new Float32Array(N);
-  const down = new Int32Array(N).fill(-1);
-  const order = new Int32Array(N); let count = 0;
-  const done = new Uint8Array(N);
-  const heap = Heap(level);
-  for (let i = 0; i < N; i++) {
-    const x = i % W, y = (i / W) | 0;
-    const edge = x === 0 || y === 0 || x === W - 1 || y === H - 1;
-    if (ocean[i]) { done[i] = 1; level[i] = sea; continue; }
-    if (edge) { level[i] = heights[i]; done[i] = 1; heap.push(i); }
-  }
-  for (let i = 0; i < N; i++) {
-    if (!ocean[i]) continue;
-    const x = i % W, y = (i / W) | 0;
-    for (let k = 0; k < 8; k++) {
-      const nx = x + DX[k], ny = y + DY[k];
-      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-      const n = here(nx, ny);
-      if (done[n]) continue;
-      done[n] = 1; level[n] = Math.max(heights[n], sea); down[n] = i; heap.push(n);
-    }
-  }
-  while (heap.size) {
-    const i = heap.pop(), x = i % W, y = (i / W) | 0;
-    order[count++] = i;
-    for (let k = 0; k < 8; k++) {
-      const nx = x + DX[k], ny = y + DY[k];
-      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-      const n = here(nx, ny);
-      if (done[n]) continue;
-      done[n] = 1;
-      level[n] = Math.max(heights[n], level[i]);
-      down[n] = i;
-      heap.push(n);
-    }
-  }
+  const { level, down, order, count } = drain(heights, ocean, sea);
 
   // A hollow whose water would stand below today's sea is a lake on the old
   // shelf.
   for (let i = 0; i < N; i++) {
     if (!ocean[i] && level[i] - heights[i] >= 1 && level[i] <= 0) kind[i] = LAKE;
+  }
+  // A pool smaller than nine kilometres or so across is finer than the
+  // rules count, and a flat sea floor is full of such dimples: dry ground.
+  if (GRAIN > 1) {
+    const seen = new Uint8Array(N);
+    for (let s = 0; s < N; s++) {
+      if (seen[s] || kind[s] !== LAKE) continue;
+      const cells = [s]; seen[s] = 1;
+      for (let n = 0; n < cells.length; n++) {
+        const i = cells[n], x = i % W, y = (i / W) | 0;
+        for (let k = 0; k < 8; k++) {
+          const nx = x + DX[k], ny = y + DY[k];
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const j = here(nx, ny);
+          if (!seen[j] && kind[j] === LAKE) { seen[j] = 1; cells.push(j); }
+        }
+      }
+      if (cells.length < GRAIN * GRAIN) for (const i of cells) kind[i] = LAND;
+    }
   }
 
   // A big hollow in dry country is a basin with no way out: its water runs
@@ -248,7 +284,7 @@ export function build(heights, sea, opts) {
           if (!seen[j] && hollow(j)) { seen[j] = 1; cells.push(j); }
         }
       }
-      if (cells.length >= 6 && deepest >= 6 && wetness / cells.length < 240) {
+      if (cells.length >= 6 * GRAIN * GRAIN && deepest >= 6 && wetness / cells.length < 240) {
         for (const i of cells) basin[i] = 1;
       }
     }
@@ -266,11 +302,11 @@ export function build(heights, sea, opts) {
   // Water running off: little where it is dry, more where it is wet. It is
   // added up down the slope, and dry country drinks some of it on the way.
   const flow = new Float32Array(N);
-  const keep = (i) => Math.min(1, 0.88 + rain[i] / 2500);
+  const keep = (i) => Math.pow(Math.min(1, 0.88 + rain[i] / 2500), 1 / GRAIN);
   for (let n = count - 1; n >= 0; n--) {
     const i = order[n];
     const r = rain[i];
-    flow[i] += r < 320 ? r * 0.012 : 3.8 + (r - 320) * 0.45;
+    flow[i] += (r < 320 ? r * 0.012 : 3.8 + (r - 320) * 0.45) / (GRAIN * GRAIN);
     if (basin[i]) continue;
     const d = down[i];
     if (d >= 0 && !ocean[d]) flow[d] += flow[i] * keep(i);
@@ -293,7 +329,7 @@ export function build(heights, sea, opts) {
       if (low >= 0) { flow[low] += flow[i] * keep(i); continue; }
       // The floor: a pan, and the flat ground around it.
       const pan = [i]; kind[i] = PAN;
-      for (let n = 0; n < pan.length && pan.length < 120; n++) {
+      for (let n = 0; n < pan.length && pan.length < 120 * GRAIN * GRAIN; n++) {
         const c = pan[n], cx = c % W, cy = (c / W) | 0;
         for (let k = 0; k < 8; k += 2) {
           const nx = cx + DX[k], ny = cy + DY[k];
@@ -343,12 +379,15 @@ export function build(heights, sea, opts) {
 //   middle of the mainland, the lowest saddle on its best way there by land.
 // A cell is sea when the sea stands above its `drown`, and an island when
 // the sea stands above its `bridge`. js/time.js says in which year that is.
+const TIDES = new WeakMap();
 export function tides(heights) {
-  const N = W * H, drown = new Int16Array(N), bridge = new Int16Array(N), done = new Uint8Array(N);
-  let heap = Heap(drown);
+  const made = TIDES.get(heights);
+  if (made) return made;
+  const N = W * H, drown = new Int16Array(N), bridge = new Int16Array(N), done = new Uint8Array(N), { lo, hi } = span(heights);
+  let heap = Queue(lo, hi, N);
   for (let i = 0; i < N; i++) {
     const x = i % W, y = (i / W) | 0;
-    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { drown[i] = heights[i]; done[i] = 1; heap.push(i); }
+    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) { drown[i] = heights[i]; done[i] = 1; heap.push(i, drown[i]); }
   }
   while (heap.size) {
     const i = heap.pop(), x = i % W, y = (i / W) | 0;
@@ -357,12 +396,12 @@ export function tides(heights) {
       if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
       const n = ny * W + nx;
       if (done[n]) continue;
-      done[n] = 1; drown[n] = Math.max(heights[n], drown[i]); heap.push(n);
+      done[n] = 1; drown[n] = Math.max(heights[n], drown[i]); heap.push(n, drown[n]);
     }
   }
-  const low = new Int16Array(N), start = yOf(-25) * W + xOf(134);       // the red centre
-  done.fill(0); heap = Heap(low);
-  bridge[start] = heights[start]; low[start] = -heights[start]; done[start] = 1; heap.push(start);
+  const start = yOf(-25) * W + xOf(134);                // the red centre
+  done.fill(0); heap = Queue(-hi, -lo, N);
+  bridge[start] = heights[start]; done[start] = 1; heap.push(start, -bridge[start]);
   while (heap.size) {
     const i = heap.pop(), x = i % W, y = (i / W) | 0;
     for (let k = 0; k < 8; k++) {                       // land holds by a corner too
@@ -370,10 +409,15 @@ export function tides(heights) {
       if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
       const n = ny * W + nx;
       if (done[n]) continue;
-      done[n] = 1; bridge[n] = Math.min(heights[n], bridge[i]); low[n] = -bridge[n]; heap.push(n);
+      done[n] = 1; bridge[n] = Math.min(heights[n], bridge[i]); heap.push(n, -bridge[n]);
     }
   }
-  return { drown, bridge };
+  // Today's ocean: what the sea reaches when it stands at nought.
+  const today = new Uint8Array(N);
+  for (let i = 0; i < N; i++) today[i] = drown[i] < 0 ? 1 : 0;
+  const out = { drown, bridge, today };
+  TIDES.set(heights, out);
+  return out;
 }
 
 // Water shallower than this is finer than the heights can tell, and the

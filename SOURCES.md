@@ -8,8 +8,13 @@ and should be replaced by the primary work when someone has read it.
 
 - **Heights and depths.** Terrarium terrain tiles from the AWS Open Data
   registry (`elevation-tiles-prod`), made by Mapzen from ETOPO1, GEBCO, SRTM
-  and other open data. `tools/heightmap.py` turns 36 tiles into
-  `data/elevation.png`, one cell to five minutes of arc.
+  and other open data. `tools/heightmap.py` turns 110 tiles at zoom 6 into
+  `data/elevation.png`, one cell to two and a half minutes of arc, about
+  4.6 kilometres. Until 10 December 2026 the cells were twice that size,
+  from 36 tiles at zoom 5. The rules of play are still counted in the old
+  nine kilometres (`GRAIN` in `js/land.js`), so distances, reach and sight
+  are what they were. What the finer heights changed is listed under "The
+  finer grid" below.
   <https://registry.opendata.aws/terrain-tiles/>
 - **The sea level.** The game draws the sea 65 metres below today's. During
   the period this falls in (Marine Isotope Stage 3) sea level ranged between
@@ -3563,15 +3568,15 @@ below names it and says which figures it carries; the rest are unchanged.
   | Place | The game | Published, and where |
   |---|---|---|
   | Tasmania cut off | 8,400 | about 8,000, and about 14,000 ("Bass Strait", "Prehistory of Australia") |
-  | King Island | 8,400 | the bridge "submerged around 12,000 years ago" ("King Island (Tasmania)") |
-  | New Guinea cut off | 6,100 | "around 8,000 years ago" ("Cape York Peninsula"); "approximately 12,000 years ago" ("Torres Strait Islands") |
+  | King Island | 8,700 | the bridge "submerged around 12,000 years ago" ("King Island (Tasmania)") |
+  | New Guinea cut off | 6,700 | "around 8,000 years ago" ("Cape York Peninsula"); "approximately 12,000 years ago" ("Torres Strait Islands") |
   | The Aru Islands | 9,600 | no date on the page |
-  | Wadjemup covered or cut off | 6,100 | about 7,000 and about 6,500 ("Rottnest Island") |
-  | Spencer Gulf, at the marked spot | 7,700 | 9,550 to 12,450 (Nunn and Reid, for the account) |
-  | Off Fitzroy Island, at the marked spot | 9,400 | 10,000 to 13,000 (Nunn and Reid) |
-  | Off Kangaroo Island, at the marked spot | 10,100 | 9,800 to 10,650 (Nunn and Reid) |
-  | Between the Tiwi Islands and the mainland, at the marked spot | 7,500 | 8,200 to 9,650 (Nunn and Reid) |
-  | Kangaroo Island cut off | never parted in these heights | "around 10,000 years ago" ("Kangaroo Island") |
+  | Wadjemup covered or cut off | no year given: the finer heights hold it as an island, parted by water too shallow to tell | about 7,000 and about 6,500 ("Rottnest Island") |
+  | Spencer Gulf, at the marked spot | 7,900 | 9,550 to 12,450 (Nunn and Reid, for the account) |
+  | Off Fitzroy Island, at the marked spot | 9,200 | 10,000 to 13,000 (Nunn and Reid) |
+  | Off Kangaroo Island, at the marked spot | 9,400 | 9,800 to 10,650 (Nunn and Reid) |
+  | Between the Tiwi Islands and the mainland, at the marked spot | 7,700 | 8,200 to 9,650 (Nunn and Reid) |
+  | Kangaroo Island cut off | 8,600 | "around 10,000 years ago" ("Kangaroo Island") |
   | The Tiwi Islands cut off | no year given | "an estimated 8,200 to 9,650 years ago" ("Tiwi Islands") |
   | Hinchinbrook Island | never parted in these heights | parted only "at times of high sea-level such as the present" |
 
@@ -3675,15 +3680,15 @@ below names it and says which figures it carries; the rest are unchanged.
   "18,000 years ago" and does not say whether the water was fresh.
   **Differs:** Wikipedia gave no size or end; the primary gives both, and
   the game's note at the gulf now gives the size (changed 10 December 2026).
-- **The game's own.** The map draws the hollows the heights hold in the
-  middle of the gulf: about 8,700 square kilometres, a metre or two deep,
-  with a rim 37 metres under today's sea, which the game's sea tops about
-  9,700 years ago. The game's rule fills a hollow to its rim, so this is
-  the most those heights could hold, in every year until the sea comes. It
-  is not a reconstruction. With the true floor some 20 to 30 metres lower,
-  the real lake was likely deeper and wider and was reached sooner. The
-  note at the place says all of this. Before this date the note wrongly
-  said the map did not draw the lake.
+- **The game's own.** On the finer heights (10 December 2026) the floor of
+  the gulf is almost flat, 36 to 38 metres under today's sea, and holds no
+  single hollow: only scattered pools, the largest about 1,100 square
+  kilometres, with the game's sea coming over the floor about 9,700 years
+  ago. The coarser heights had made one shallow hollow of about 8,700
+  square kilometres there, and the note said so until this date. Neither
+  is a reconstruction. With the true floor some 20 to 30 metres lower, the
+  real lake was far wider and deeper and was reached sooner. The note at
+  the place says the map holds no such lake, and why.
 ## Four documents read on 10 December 2026
 
 Four documents were supplied as PDFs. Each was read, and every line the
@@ -4187,9 +4192,51 @@ Neither is a finding. Both are the game's own, and the About page says so.
   band of these years went along the coast by water at all, for which
   nothing has been read. No craft is drawn, since none is known. In the
   game's land of today the limit leaves Tasmania beyond reach of the
-  mainland, and New Guinea too. The second is not true to the record of
-  the Torres Strait, where people have long crossed from island to island;
-  the game's grid is too coarse to hold most of those islands.
+  mainland. Since the grid was made finer (10 December 2026) it holds
+  enough of the islands of Torres Strait that a band can cross to New
+  Guinea from island to island, as people have long done there; the check
+  `by water` holds both.
+
+## The finer grid (10 December 2026)
+
+Nothing here is a new claim about the past. It is what changed when each
+cell of the map was cut into four.
+
+- **Same source, next level down.** The heights are the same Terrarium
+  tiles, read at zoom 6 and not zoom 5. Cell for cell, the mean of the
+  four new cells is within a metre of the old one on average.
+- **Islands and straits.** Kangaroo Island now parts from the mainland
+  (about 8,600 years ago in the game; "around 10,000" on its Wikipedia
+  page). Wadjemup stands as an island today, where the coarser heights
+  drowned it; the water that parts it is too shallow for the heights to
+  date. Some islands of Torres Strait now hold. Hinchinbrook still never
+  parts: its channel is narrower than a cell.
+- **Pools.** A flat sea floor in whole metres is full of dimples. A pool
+  smaller than about nine kilometres across is drawn as dry ground, which
+  is the smallest lake the coarser grid could draw.
+- **The gulf.** See "The game's own" under the Gulf of Carpentaria: the
+  one shallow lake of the coarser heights is scattered pools in the finer
+  ones. The source's lake was far larger than either.
+- **Rivers and rain.** The same rules, with the run-off of a cell divided
+  by four and the loss along a river halved per cell, so a river carries
+  what it did. Counted in old cells, the game has about as much river,
+  creek and lake as before.
+- **Saved games.** A game saved on the coarser grid is carried over: each
+  cell it names becomes the first of the four in its place, and a camp
+  that lands on water is moved to the nearest dry ground.
+- **A fault mended: how far the sea is.** Until this change the game lost
+  count of the distance to the sea beyond about 130 kilometres, and treated
+  all ground past that as endlessly far inland. Its own rain rule was
+  therefore cut off sharply at that line. The distance is now counted to
+  the middle of the continent (about 1,500 kilometres at the farthest),
+  and the rule runs smoothly: the far inland is a little less dry in the
+  game than it was (Lake Mungo about 340 millimetres a year, where the
+  game had about 280). The rain is still the game's own rough picture of
+  today's pattern, not a record of the past.
+- **A thousand years at a time.** In a turn of a thousand years the land
+  is worked out again each time the sea has moved three metres, when the
+  rain or the old lakes change, and for the last generation of the turn.
+  A turn of one generation is exact. This is for speed only.
 
 ## The night as a compass and a clock, and "This ground today" (added 10 December 2026)
 

@@ -214,8 +214,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     words, no thoughts: an age, a tally of what the band did in their
     years, and the line of lives before. Hardship passes them over.
 29. **By water.** `reach` in `js/band.js` lets the band travel sea within
-    two cells of land (`shoals`): along a shore, or across a strait of up to
-    four cells. No craft is drawn.
+    about 18 kilometres of land (`shoals`): along a shore, or across a strait
+    of up to about 37. No craft is drawn.
 
 30. **The night as a compass and a clock.** `crossAt` and `clock` in
     `js/sky.js`. On foot the game says which way you face, by the sun or,
@@ -226,6 +226,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     land of the game's last year with no camp and no people (`walkNow` and
     `nowWords` in `js/main.js`, `spot.now` in `js/walk.js`). What the band
     left and what is recorded of the place stay on the ground.
+
+32. **A finer grid.** Each cell is about 4.6 kilometres, half what it was
+    (`PER`, `W`, `H` in `js/land.js`; zoom 6 tiles in `tools/heightmap.py`).
+    The rules still count in the old nine kilometres through `GRAIN`, and
+    an older saved game is carried over (`load` and `settle` in
+    `js/band.js`). The land is built with a queue by whole metres
+    (`drain` in `js/land.js`), and a thousand-year turn rebuilds it for
+    every three metres of sea (`pass` in `js/main.js`).
 
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.

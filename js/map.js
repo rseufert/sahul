@@ -1,8 +1,8 @@
 // The country from above: draws the map and takes the pointer.
 
-import { W, H, LAKE, PAN, SEASONS, CELL_KM, describe, latOf } from "./land.js";
+import { W, H, LAKE, PAN, SEASONS, CELL_KM, GRAIN, describe, latOf } from "./land.js";
 import { share } from "./weather.js";
-import { SEEN, knownWater, pathTo, nextSeason, carried, resting, blockOf, songMap, sungOf, seasonWords } from "./band.js";
+import { SEEN, BLOCK, NEARBY, knownWater, pathTo, nextSeason, carried, resting, blockOf, songMap, sungOf, seasonWords } from "./band.js";
 
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -49,8 +49,9 @@ export function createMap(canvas, land, state, onPick) {
       // The hills, lit from the north-west: the near slopes, and the broad
       // rise of a range behind them.
       const at = (px, py) => Math.max(land.sea, land.heights[clamp(py, 0, H - 1) * W + clamp(px, 0, W - 1)]);
-      const near = at(x + 1, y) - at(x - 1, y) + at(x, y + 1) - at(x, y - 1);
-      const wide = at(x + 3, y) - at(x - 3, y) + at(x, y + 3) - at(x, y - 3);
+      const n1 = GRAIN, n3 = 3 * GRAIN;
+      const near = at(x + n1, y) - at(x - n1, y) + at(x, y + n1) - at(x, y - n1);
+      const wide = at(x + n3, y) - at(x - n3, y) + at(x, y + n3) - at(x, y - n3);
       const shade = clamp(1 + near / 520 + wide / 2600, 0.6, 1.32);
       dull[i] = 82 * clamp(shade, 0.72, 1.22);
       lit[i] = shade;
@@ -110,7 +111,7 @@ export function createMap(canvas, land, state, onPick) {
         // where the song tells of water next season. Not where: only that.
         r = dull[i] * 1.2 + 10; gg = dull[i] * 1.02 + 6; b = dull[i] * 0.84;
         if (song[blockOf(i)] & next) {
-          const far = Math.hypot((i % W) % 8 - 3.5, ((i / W) | 0) % 8 - 3.5), t = 0.5 * Math.max(0.25, 1 - far / 5.5);
+          const far = Math.hypot((i % W) % BLOCK - (BLOCK - 1) / 2, ((i / W) | 0) % BLOCK - (BLOCK - 1) / 2) / GRAIN, t = 0.5 * Math.max(0.25, 1 - far / 5.5);
           r += (120 - r) * t; gg += (214 - gg) * t; b += (240 - b) * t;
         }
       } else if (seen) {
@@ -164,7 +165,7 @@ export function createMap(canvas, land, state, onPick) {
 
   function goTo(x, y, scale) {
     size();
-    view.scale = (scale || 9) * Math.min(2, window.devicePixelRatio || 1);
+    view.scale = (scale || 9) / GRAIN * Math.min(2, window.devicePixelRatio || 1);
     view.x = x + 0.5 - canvas.width / view.scale / 2;
     view.y = y + 0.5 - canvas.height / view.scale / 2;
     bound();
@@ -172,7 +173,7 @@ export function createMap(canvas, land, state, onPick) {
 
   function toBand(scale) {
     size();
-    view.scale = (scale || 9) * Math.min(2, window.devicePixelRatio || 1);
+    view.scale = (scale || 9) / GRAIN * Math.min(2, window.devicePixelRatio || 1);
     view.x = state.x + 0.5 - canvas.width / view.scale / 2;
     view.y = state.y + 0.5 - canvas.height / view.scale / 2;
     bound();
@@ -213,7 +214,7 @@ export function createMap(canvas, land, state, onPick) {
       g.setLineDash([]);
       const px = sx((picked % W) + 0.5), py = sy(((picked / W) | 0) + 0.5);
       g.beginPath();
-      g.arc(px, py, Math.max(6 * u, view.scale * 0.9), 0, Math.PI * 2);
+      g.arc(px, py, Math.max(6 * u, view.scale * 0.9 * GRAIN), 0, Math.PI * 2);
       g.stroke();
     }
 
@@ -221,7 +222,7 @@ export function createMap(canvas, land, state, onPick) {
     const x0 = Math.max(0, Math.floor(view.x)), x1 = Math.min(W, Math.ceil(view.x + canvas.width / view.scale));
     const y0 = Math.max(0, Math.floor(view.y)), y1 = Math.min(H, Math.ceil(view.y + canvas.height / view.scale));
     const skip = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (y1 - y0) / 14000))), next = 1 << nextSeason(state);
-    const long = Math.max(2 * u, view.scale * skip * 0.45), thick = Math.max(u, view.scale * 0.07);
+    const long = Math.max(2 * u, view.scale * Math.max(skip, GRAIN) * 0.45), thick = Math.max(u, view.scale * 0.07 * GRAIN);
     g.fillStyle = "#ffffff";
     for (let y = y0 - (y0 % skip); y < y1; y += skip) for (let x = x0 - (x0 % skip); x < x1; x += skip) {
       if (x < 0 || y < 0) continue;
@@ -240,7 +241,7 @@ export function createMap(canvas, land, state, onPick) {
     // Country the band has eaten down: a faint dark patch, darker the more it is worn.
     for (const p of worn) {
       g.fillStyle = "rgba(46, 32, 22, " + (0.1 + 0.07 * p.level) + ")";
-      g.fillRect(sx(p.x - 2), sy(p.y - 2), sx(p.x + 3) - sx(p.x - 2), sy(p.y + 3) - sy(p.y - 2));
+      g.fillRect(sx(p.x - NEARBY), sy(p.y - NEARBY), sx(p.x + NEARBY + 1) - sx(p.x - NEARBY), sy(p.y + NEARBY + 1) - sy(p.y - NEARBY));
     }
     // A long dry: a dusty ring, filled once the water has gone.
     if (dry) {
@@ -253,7 +254,7 @@ export function createMap(canvas, land, state, onPick) {
     // Burnt country: black at first, then green with new growth.
     for (const p of burnt) {
       g.fillStyle = p.age < 1 ? "rgba(30, 22, 18, 0.72)" : "rgba(126, 182, 84, 0.6)";
-      g.fillRect(sx(p.x - 1), sy(p.y - 1), sx(p.x + 2) - sx(p.x - 1), sy(p.y + 2) - sy(p.y - 1));
+      g.fillRect(sx(p.x - GRAIN), sy(p.y - GRAIN), sx(p.x + GRAIN + 1) - sx(p.x - GRAIN), sy(p.y + GRAIN + 1) - sy(p.y - GRAIN));
     }
 
     // The band's tracks, camp to camp: faint, in the red of the hands.
@@ -266,7 +267,7 @@ export function createMap(canvas, land, state, onPick) {
     }
 
     // Where the band has lived: a hand in red ochre. From far off, a red dot.
-    const hs = Math.max(2.5 * u, Math.min(11 * u, view.scale * 0.8));
+    const hs = Math.max(2.5 * u, Math.min(11 * u, view.scale * 0.8 * GRAIN));
     for (const p of hands) {
       const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
       // A hand where the sea has since come in is drawn pale.
@@ -282,7 +283,7 @@ export function createMap(canvas, land, state, onPick) {
     }
 
     // Other bands: a pale wisp of smoke over a small fire. Kin have a warm ring.
-    const os = Math.max(3.2 * u, Math.min(7 * u, view.scale * 0.6));
+    const os = Math.max(3.2 * u, Math.min(7 * u, view.scale * 0.6 * GRAIN));
     for (const p of others) {
       const px = sx(p.x + 0.5), py = sy(p.y + 0.5), sway = Math.sin(pulse * 0.9 + p.x) * os * 0.5;
       g.strokeStyle = "rgba(226, 232, 234, 0.85)"; g.lineWidth = Math.max(1.2 * u, os * 0.5); g.lineCap = "round";
@@ -293,7 +294,7 @@ export function createMap(canvas, land, state, onPick) {
     }
 
     // Landmarks, places with a dated record: a ring, filled once the band has been.
-    const r = Math.max(3.5 * u, Math.min(7 * u, view.scale * 0.6));
+    const r = Math.max(3.5 * u, Math.min(7 * u, view.scale * 0.6 * GRAIN));
     g.lineWidth = 1.5 * u;
     for (const p of sites) {
       const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
@@ -303,7 +304,7 @@ export function createMap(canvas, land, state, onPick) {
     }
 
     // Places where something has been said in public: a plain diamond.
-    const m = Math.max(4.5 * u, Math.min(9 * u, view.scale * 0.8));
+    const m = Math.max(4.5 * u, Math.min(9 * u, view.scale * 0.8 * GRAIN));
     g.lineWidth = 1.5 * u;
     for (const p of marks) {
       const px = sx(p.x + 0.5), py = sy(p.y + 0.5);
@@ -337,7 +338,7 @@ export function createMap(canvas, land, state, onPick) {
   // How far a place in reach is, and whether part of the way is by water.
   function way(i) {
     let long = 0, wet = false;
-    for (let j = i, n = 0; n < 80; n++) {
+    for (let j = i, n = 0; n < 80 * GRAIN; n++) {
       const back = found.from.get(j);
       if (back === undefined) break;
       long += Math.hypot(j % W - back % W, ((j / W) | 0) - ((back / W) | 0));

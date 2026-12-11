@@ -2,7 +2,7 @@
 // entry in SOURCES.md; the letters in `src` are the keys there.
 
 import { words as skyWords, clock as skyClock } from "./sky.js";
-import { W, latOf, lonOf, xOf, yOf } from "./land.js";
+import { W, GRAIN, latOf, lonOf, xOf, yOf } from "./land.js";
 import { about, DINGO, BEGINS } from "./time.js";
 
 export const SITES = [
@@ -92,7 +92,7 @@ export const LANDMARKS = [
     "Where Dry Creek meets the Maribyrnong River, three terraces have been made out in the river’s banks. A fireplace dug out here in 1971 gave charcoal about 31,000 years old, some 17,000 years after the game begins. The page read gives the place a name, Murrup Tamboore. The page for the suburb of Keilor says the Wurundjeri people lived in this area for about 40,000 years.",
     "Keilor archaeological site and Keilor, Victoria, Wikipedia", { today: "In later times, the country of the Wurundjeri people." }),
   mark("carpentaria", "the plain that is now the Gulf of Carpentaria", 139.5, -14, 130, "land",
-    "This flat country is the floor of what is now the Gulf of Carpentaria. Wikipedia says that when the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times, and that at the height of the cold a large, shallow lake filled the centre of the gulf. A study of 2001 found that before the sea last came back the lake was near full, approaching 600 kilometres by 300 and about 15 metres deep. The lake on the game’s map is only the hollow that the game’s heights hold here: about 8,700 square kilometres of water a metre or two deep, whose rim the game’s sea tops about 9,700 years ago. Those heights put the floor some 37 metres under today’s sea, where Wikipedia has the gulf mostly 55 to 66 metres deep, so the real lake was far wider and deeper than the game’s, and the sea likely reached it sooner. The game’s heights, not a survey.",
+    "This flat country is the floor of what is now the Gulf of Carpentaria. Wikipedia says that when the sea was low and land joined Arnhem Land to New Guinea, an enormous freshwater lake lay in the middle of it at times, and that at the height of the cold a large, shallow lake filled the centre of the gulf. A study of 2001 found that before the sea last came back the lake was near full, approaching 600 kilometres by 300 and about 15 metres deep. The game’s map holds no such lake. Its heights make the floor of the gulf almost flat, some 37 metres under today’s sea, and the only water they hold on it is a few scattered pools, the largest about 1,100 square kilometres. The game’s sea comes in over that floor about 9,700 years ago. Wikipedia has the gulf mostly 55 to 66 metres deep, so the real lake was far wider and deeper than anything the game shows, and the sea likely reached it sooner. The game’s heights, not a survey.",
     "Chivas and others 2001, Quaternary International, abstract; Cape York Peninsula and Gulf of Carpentaria, Wikipedia"),
   mark("bassian", "the plain between the mainland and Tasmania", 148, -40, 70, "land",
     "This is the Bassian Plain, dry land that joins Tasmania to the mainland while the sea is low. People are thought to have reached Tasmania across it about 40,000 years ago. At the height of the cold, about 18,000 years ago, a large shallow lake lay in its middle. The sea covered the plain about 8,000 years ago and made Bass Strait. The high ground here is Flinders Island in later times: A study of 1998 has people in these islands from at least 23,000 years ago, and on Flinders Island until about 4,500 years ago. Wikipedia says from at least 35,000.",
@@ -182,7 +182,7 @@ export function wells(land) {
   for (const s of LANDMARKS) {
     if (!s.well) continue;
     const x = xOf(s.lon), y = yOf(s.lat);
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) land.water[(y + dy) * W + x + dx] |= 15;
+    for (let dy = -GRAIN; dy <= GRAIN; dy++) for (let dx = -GRAIN; dx <= GRAIN; dx++) land.water[(y + dy) * W + x + dx] |= 15;
   }
   return land;
 }

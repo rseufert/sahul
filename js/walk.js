@@ -4,10 +4,10 @@
 
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
-import { W, H, LAKE, PAN, SEASONS, latOf, lonOf, describe } from "./land.js";
+import { W, H, LAKE, PAN, SEASONS, CELL_KM, latOf, lonOf, describe } from "./land.js";
 import { GENERAL, KIT, kitAt, paintsOf, beastsAt, plantsAt, livingAt } from "./sites.js";
 import { about, coolAt, rainAt } from "./time.js";
-import { others } from "./others.js";
+import { others, NEAR } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { age as ageOf } from "./life.js";
@@ -150,7 +150,7 @@ function read(land, state, site, record, extra) {
   spot.other = null;
   for (const o of others(land)) {
     const d = Math.hypot(o.x - state.x, o.y - state.y);
-    if (d >= 1 && d <= 6 && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * 0.926) * 10) };
+    if (d >= 1 && d <= NEAR && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * CELL_KM / 10) * 10) };
   }
   // Country the band has burnt: 1 while it is black, 2 while it is green with new growth.
   const lit = state.burnt ? state.burnt[i] : undefined, since = lit === undefined ? 99 : state.turns - lit;

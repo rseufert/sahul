@@ -10,12 +10,12 @@
 // drought relied on their ties with other groups, and that shell and ochre
 // passed from group to group over hundreds of kilometres.
 
-import { W, H, LAKE, CELL_KM } from "./land.js";
+import { W, H, LAKE, CELL_KM, GRAIN } from "./land.js";
 
-const GRID = 16;            // one band at most to each square of this many cells
-export const NEAR = 6;      // bands camped within this many cells of each other meet
-export const SMOKE = 14;    // how far off another band's smoke is seen
-export const HELP = 13;     // how far off kin can be and still take the band in: a season's walk
+const GRID = 16 * GRAIN;            // one band at most to each square of this many cells
+export const NEAR = 6 * GRAIN;      // bands camped within this many cells of each other meet
+export const SMOKE = 14 * GRAIN;    // how far off another band's smoke is seen
+export const HELP = 13 * GRAIN;     // how far off kin can be and still take the band in: a season's walk
 export const TIE = 40;      // seasons a tie of kin lasts without a meeting: ten years
 
 // Every other band: { id, x, y, sea }. `sea` is true for a band within
@@ -33,7 +33,7 @@ export function others(land) {
       const h = ((i * 2654435761) >>> 0) / 4294967296;
       if (h < low) { low = h; best = i; }
     }
-    if (n >= 3) out.push({ id: gy * 64 + gx, x: best % W, y: (best / W) | 0, sea: land.coastKm[best] < 140 });
+    if (n >= 3 * GRAIN) out.push({ id: gy * 64 + gx, x: best % W, y: (best / W) | 0, sea: land.coastKm[best] < 140 });
   }
   return (land.others = out);
 }

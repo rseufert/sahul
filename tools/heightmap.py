@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Make data/elevation.png: the height of the land and the depth of the sea
-around Sahul, one cell to five minutes of arc (about nine kilometres).
+around Sahul, one cell to two and a half minutes of arc (about 4.6 kilometres).
 
     python3 -I tools/heightmap.py TILE_DIR data/elevation.png
 
 TILE_DIR is an empty folder to keep the downloaded tiles in. The tiles are
 the Terrarium terrain tiles from the AWS Open Data registry (Mapzen's
-blend of ETOPO1, GEBCO, SRTM and others; see SOURCES.md). Thirty-six of
-them at zoom 5 cover the map.
+blend of ETOPO1, GEBCO, SRTM and others; see SOURCES.md). A hundred and
+ten of them at zoom 6 cover the map.
 
 A cell's height in metres is (R * 256 + G) - 32768 in the PNG.
 """
@@ -18,15 +18,15 @@ import sys
 import urllib.request
 import zlib
 
-ZOOM = 5
-XS = range(25, 31)
-YS = range(15, 21)
+ZOOM = 6
+XS = range(50, 61)
+YS = range(31, 41)
 URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png"
 
 # The map. js/land.js holds the same numbers.
 LON0, LAT0 = 105.0, 2.0     # top left corner
-PER = 12                    # cells to a degree
-W, H = 660, 564             # to 160 E, 45 S
+PER = 24                    # cells to a degree
+W, H = 1320, 1128           # to 160 E, 45 S
 
 
 def fetch(folder):
