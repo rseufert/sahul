@@ -4238,6 +4238,85 @@ cell of the map was cut into four.
   rain or the old lakes change, and for the last generation of the turn.
   A turn of one generation is exact. This is for speed only.
 
+## Seven more marked places (added 10 December 2026)
+
+Each was read in a browser on 10 December 2026, on a page of the people
+the place belongs to or of a park that works with them. The game gives
+words only, no picture, and no more than the page gives.
+
+- **Nitmiluk: Buwurr and Law; Buwurr is of today as well as the past;
+  Bolung rests in the deep water of the second gorge, gives life and may
+  destroy, is not spoken to or disturbed; no fishing in those pools and no
+  drinking water taken from them.** Jawoyn Association, "Our Culture:
+  Dreaming". <https://www.jawoyn.org.au/culture/dreaming/>
+  Left out: the same page's account of the ancestor Bula and his wives,
+  and the rules for pregnant women and new initiates.
+- **Burrungkuy (Nourlangie): Namarrkon and the lightning storms; his
+  journey from the northern coast to the Arnhem Land plateau; the alyurr
+  (Leichhardt's grasshopper) calling in the build-up; the Rainbow Serpent
+  as Almudj (Kundjeyhmi) and Bolung (Jawoyn), who made waterholes and rock
+  passages and is still here, resting; the Warradjan Aboriginal Cultural
+  Centre's words on the creation ancestors.** Parks Australia, Kakadu
+  National Park, "Stories".
+  <https://kakadu.gov.au/discover/culture/stories/>
+  Left out: how the painting shows Namarrkon, and what he did at the
+  place called Lightning Dreaming. The page writes "Coburg Peninsula"; the
+  game says only "the northern coast". The place's position is the
+  game's, from the outcrop's place on a map, not from the page.
+- **Kandimalal (Wolfe Creek Crater): that Jaru Elders refer to several
+  stories; the two rainbow snakes, Wolfe Creek and Sturt Creek, and the
+  one that came out of the ground; Jack Jugarie's account of the evening
+  star, recorded in 1999 by John Goldsmith.** Western Australia Parks and
+  Wildlife Service, "Wolfe Creek Crater".
+  <https://exploreparks.dbca.wa.gov.au/site/wolfe-creek-crater>
+  Left out: the page's third story, of a man in the sinkholes. The game
+  does not say what any of the accounts remembers; the crater's ages are
+  under "Landforms".
+- **Ikara (Wilpena Pound): a key landmark in Adnyamathanha stories and a
+  meeting place for ceremony; the journey of Yurlu the old kingfisher man;
+  places tied to stories matter as much as painted ones, and a damaged one
+  can break a link in the story lines; the story is the important part.**
+  Alan Harbour, an Adnyamathanha man and the park's ranger in charge, in
+  the Department for Environment and Water's "Discover Ikara-Flinders
+  Ranges National Park from a new perspective" (the address is dated July
+  2021; the page shows 14 October 2024).
+  <https://www.environment.sa.gov.au/goodliving/posts/2021/07/ikara-flinders-ranges-adnyamathanha-perspective>
+  Left out: the flood story he mentions. Not used: that two serpents form
+  the walls of the pound. That is in a search summary of a government
+  media kit, which was not read.
+- **K'gari: the three lores; children taught the proper way through
+  stories, told by the fire or drawn in coloured sands; Boorangoora as a
+  place for decisions, and no swimming in drinking water; Aunty Olga
+  Miller and Uncle Wilf Reeves wrote the stories down so that they would
+  not be forgotten.** Queensland Parks and Forests, K'gari, Great Sandy
+  National Park, "Butchulla culture".
+  <https://parks.qld.gov.au/parks/kgari-fraser/about/butchulla/culture>
+  Not told: how K'gari was made. The state's page of Butchulla stories
+  has been taken down, and the story is in the elders' own books.
+- **Gulaga: Mother Mountain, a women's place linked to ceremony,
+  childbirth and storytelling; Patricia Ellis (Yuin Elder) on the camel
+  and the woman lying down; Cheryl Davison (Walbunja/Ngarigo) on Gulaga
+  and her two sons; the handback of May 2006.** National Museum of
+  Australia, "Gulaga - Mount Dromedary", and NSW National Parks and
+  Wildlife Service, "Gulaga National Park".
+  <https://www.nma.gov.au/exhibitions/endeavour-voyage/gulaga-mount-dromedary>
+  <https://www.nationalparks.nsw.gov.au/visit-a-park/parks/gulaga-national-park>
+  Left out: the sons' names, and which places they are. The museum's page
+  is not the Yuin people's own; it gives their words under their names.
+- **Gariwerd: a member of the family, the return of a stolen family
+  member, "a beating heart of Aboriginal spirituality", a place of
+  healing, the welcome and the request to care for it.** A joint
+  statement of Barengi Gadjin Land Council Aboriginal Corporation, Eastern
+  Maar Aboriginal Corporation and Gunditj Mirring Traditional Owners
+  Aboriginal Corporation, in a Parks Victoria release of 21 December 2021.
+  <https://www.parks.vic.gov.au/news/2021/12/21/01/58/greater-gariwerd-traditional-owners-invite-you-to-learn-visit-and-respect-country>
+  Not used: Bunjil and the painted shelter near Stawell. No page of the
+  Traditional Owners that was read tells of them.
+
+Looked at and left out of this batch: Tagai, the stars of Torres Strait
+Islanders. The one page read is an astronomer's, not Islanders' own, and
+no page read says that Islanders call their law the Dreaming.
+
 ## Stanner on the Dreaming (added 10 December 2026)
 
 Two books Rick supplied on 10 December 2026, read from their text and

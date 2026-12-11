@@ -131,7 +131,12 @@ test("the band cannot walk on water or across the sea", () => {
 });
 
 test("every marked place names a people and a source, and stands on land in the game", () => {
-  assert.equal(PLACES.length, 13);
+  assert.equal(PLACES.length, 20);
+  // The seven places added from custodians' and parks' own pages: words only, each saying whose words they are.
+  for (const key of ["nitmiluk", "burrungkuy", "kandimalal", "ikara", "kgari", "gulaga", "gariwerd"]) {
+    const p = PLACES.find((q) => q.key === key);
+    assert.ok(p && !p.art && !p.pic && /words here|accounts here/.test(p.whose) && p.today && p.text.length < 1300, key);
+  }
   assert.equal(PLACES.filter((p) => p.art).length, 5);
   // A picture is drawn only where the art is shown to the public, and each says how far it is from the game's season.
   const drawn = PLACES.filter((p) => p.pic);

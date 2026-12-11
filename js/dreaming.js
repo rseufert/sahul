@@ -66,6 +66,61 @@ PLACES.push(
   }
 );
 
+// Places where the people a place belongs to, or a park that works with
+// them, have put something before the public on a page of their own. The
+// game gives no more than the page does, and says whose words they are.
+PLACES.push(
+  {
+    key: "nitmiluk", name: "Nitmiluk", lon: 132.42, lat: -14.32,
+    today: "Today, the Country of the Jawoyn people.",
+    whose: "Country of the Jawoyn people. The words here are from the Jawoyn Association’s own page.",
+    text: "The gorge also called Katherine Gorge. Jawoyn people call the Dreaming Buwurr. Their association writes that in Buwurr they were given Law, which guides their beliefs, their traditions and how they care for Country, and that Buwurr is not only of the past: it matters as much today. It writes that Bolung, whom many know as the Rainbow Serpent, rests in the deep water of the second gorge, a giver of life who may also destroy. Bolung is not to be spoken to or disturbed, and Jawoyn people do not fish in those pools or take drinking water from them. The game puts nothing in that water.",
+    src: "Jawoyn Association, “Our Culture: Dreaming”, jawoyn.org.au"
+  },
+  {
+    key: "burrungkuy", name: "Burrungkuy", lon: 132.81, lat: -12.86,
+    today: "Today, the country of Bininj/Mungguy, as Kakadu National Park names its people.",
+    whose: "In Kakadu National Park. The park names the people of this country as Bininj/Mungguy. The words here are from the park’s own page.",
+    text: "A rock outcrop also called Nourlangie, whose galleries the park opens to walkers. The park’s page tells of Namarrkon, a creation ancestor who makes the violent lightning storms of every tropical summer, and whose journey ran from the northern coast to the stone country of the Arnhem Land plateau, where he remains. In the build-up to the wet, it says, his children the alyurr, Leichhardt’s grasshoppers, call to him, and he answers with storms. The same page says the Rainbow Serpent is Almudj to Kundjeyhmi speakers in the north of the park and Bolung to Jawoyn speakers in the south, that she made waterholes and passages in the rock, and that she is still here, resting, and should never be disturbed. It quotes the Warradjan Aboriginal Cultural Centre: the creation ancestors taught people how to live with the land, and from then on Aboriginal people became keepers of their Country. The park shows a painting of Namarrkon here. The game draws no Ancestral Being, so it gives the words alone.",
+    src: "Parks Australia, Kakadu National Park, “Stories”, kakadu.gov.au"
+  },
+  {
+    key: "kandimalal", name: "Kandimalal", lon: 127.796, lat: -19.172,
+    today: "Today, the Country of the Jaru people.",
+    whose: "Country of the Jaru people. The accounts here are as the state’s parks page gives them.",
+    text: "The crater also called Wolfe Creek. The parks page says Jaru Elders refer to several stories of it. One tells of two rainbow snakes whose passage across the desert formed Wolfe Creek and Sturt Creek, and of one that came out of the ground and made the round crater. Another was recorded in 1999 from the Jaru Elder Jack Jugarie: the evening star passed close to the crescent moon, grew so hot that it fell, and struck with a great flash, dust and noise, and a long time went by before people came near. The crater was here when the game begins. The game draws it as a far rim and puts nothing in it.",
+    src: "Western Australia Parks and Wildlife Service, “Wolfe Creek Crater”, exploreparks.dbca.wa.gov.au"
+  },
+  {
+    key: "ikara", name: "Ikara", lon: 138.574, lat: -31.559,
+    today: "Today, the Country of the Adnyamathanha people.",
+    whose: "Country of the Adnyamathanha people. The words here are those of Alan Harbour, an Adnyamathanha man and the park’s ranger in charge.",
+    text: "The ring of mountains also called Wilpena Pound. Alan Harbour says that for Adnyamathanha people it is a key landmark in their stories and an important meeting place for ceremony, and that the journey of Yurlu, the old kingfisher man, to Ikara is an extremely important part of their culture. He says the places tied to stories matter as much as the painted ones, if not more: if one is damaged, a link in the story lines can be broken. The art was made to tell a story, he says, and the story is the important part. The stories are told in the park by Adnyamathanha guides and rangers. The game does not tell them.",
+    src: "Department for Environment and Water, South Australia, “Discover Ikara-Flinders Ranges National Park from a new perspective”"
+  },
+  {
+    key: "kgari", name: "K’gari", lon: 153.13, lat: -25.22,
+    today: "Today, the Country of the Butchulla people.",
+    whose: "Country of the Butchulla people. The words here are from the park’s pages on Butchulla culture.",
+    text: "The park’s pages give three lores that Butchulla people have lived by since creation: what is good for the land comes first; do not take or touch anything that does not belong to you; if you have plenty, you must share. Children learnt the proper way to live through stories, told by the fire or drawn in coloured sands. Boorangoora, the lake also called Lake McKenzie, was a place for decisions, and people did not swim in the waters they drank. Elders, among them Aunty Olga Miller and Uncle Wilf Reeves, wrote the creation stories down so that they would not be forgotten. The stories are in their books, and the game leaves them there.",
+    src: "Queensland Parks and Forests, K’gari, Great Sandy National Park, “Butchulla culture”"
+  },
+  {
+    key: "gulaga", name: "Gulaga", lon: 150.03, lat: -36.3,
+    today: "Today, the Country of the Yuin people.",
+    whose: "Country of the Yuin people. The words here are those of Aboriginal people of this coast, as the National Museum of Australia gives them.",
+    text: "A mountain on the south coast of New South Wales, which James Cook named Mount Dromedary in 1770. Yuin people know it as Mother Mountain, an important women’s place linked to ceremony, childbirth and storytelling. Patricia Ellis, a Yuin Elder, says that where Cook saw a camel, Aboriginal people see a woman lying down. Cheryl Davison, who is Walbunja and Ngarigo, says of Gulaga: “she’s always been here.” Cheryl Davison tells of Gulaga and her two sons: the elder went out to sea against her word and lies in the water still, and the younger she keeps beside her, within arm’s reach. The park was handed back to its Aboriginal owners in 2006.",
+    src: "National Museum of Australia, “Gulaga – Mount Dromedary”; NSW National Parks and Wildlife Service, “Gulaga National Park”"
+  },
+  {
+    key: "gariwerd", name: "Gariwerd", lon: 142.5, lat: -37.2,
+    today: "Today, the Country of Traditional Owners whom three corporations speak for: Barengi Gadjin, Eastern Maar and Gunditj Mirring.",
+    whose: "The words here are a joint statement of the three corporations that speak for Gariwerd’s Traditional Owners: Barengi Gadjin Land Council, Eastern Maar and Gunditj Mirring.",
+    text: "The ranges also called the Grampians, in western Victoria. In 2021 the three corporations said together that Gariwerd is a member of their family, like a grandmother, a mother, a sister, a daughter, and that sharing in its care is the return of a stolen family member. They call it “a beating heart of Aboriginal spirituality” and a place of healing. They welcome everyone to learn about their culture and Country, its seasons, its stories and the spirits of the creation, and they ask visitors to care for it.",
+    src: "Parks Victoria, “Greater Gariwerd Traditional Owners invite you to learn, visit and respect Country”, 21 December 2021"
+  }
+);
+
 // Places where ancient art is known. Where the people it belongs to, or a
 // park that works with them, show it to the public, `pic` names a likeness
 // drawn for the game in js/art.js. `from` is the year, in years ago, from

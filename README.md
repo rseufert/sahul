@@ -244,6 +244,11 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+35. **Seven more marked places.** Nitmiluk, Burrungkuy, Kandimalal, Ikara,
+    K'gari, Gulaga and Gariwerd, each from a page of its own people or of
+    a park that works with them: words only, and no more than the page
+    gives (`js/dreaming.js`).
+
 34. **The Dreaming, as one listener wrote of it.** A section of the
     Dreaming page and seven field-book cards from W. E. H. Stanner's
     essays, each marked as one outsider's reading of one region in the
