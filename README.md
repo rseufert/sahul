@@ -199,6 +199,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     running and white clay after eight, or after a generation that fared
     well. A note at the fire says what the colours are and are not.
 
+27. **Loops.** A camp wears the country around it and the country rests
+    slowly, so a round of three or more camps pays (`tired`, `rest`). A band
+    left for a generation keeps its round (`round`, `countryOf`). A long dry
+    takes the water for about 150 kilometres around, with two seasons'
+    warning (`parched`, `failing`, `waterBeyond`). Tracks read on foot help
+    the next season, and things looked at on foot show the country's water
+    in every season (`sign`, `scout`). Kin gather in a season of plenty
+    (`gather`), and burns of different ages bring more game (`patch`). All
+    of it is the game's own, and `SOURCES.md` says so.
+
 Not built yet: glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 

@@ -19,7 +19,7 @@
 
 import { W, H, LAKE, SEASONS, CELL_KM, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share } from "./weather.js";
-import { notice, refuge, meet } from "./others.js";
+import { notice, refuge, meet, gather, thinning } from "./others.js";
 import { ENDS, BEGINS } from "./time.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
@@ -59,7 +59,7 @@ export function newGame(land, random = Math.random) {
   const state = { x, y, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
-    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [],
+    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, sign: null, round: [], read: null,
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
   notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
@@ -243,6 +243,111 @@ export function burn(state, land) {
 // 1 where a burn of the last year has come up green.
 export const green = (state, cell) => { const lit = state.burnt ? state.burnt[cell] : undefined; return lit !== undefined && state.turns - lit >= 1 && state.turns - lit <= 4 ? 1 : 0; };
 
+// A patchwork: 1 where the green ground at a camp has, within about 45
+// kilometres, another burn made at least two seasons apart from it. New feed
+// beside older cover brings more game than either alone. The game's own.
+export function patch(state, cell) {
+  if (!green(state, cell)) return 0;
+  const lit = state.burnt[cell], x = cell % W, y = (cell / W) | 0;
+  for (const k of Object.keys(state.burnt)) {
+    const j = Number(k);
+    if (j !== cell && state.turns - state.burnt[k] <= 8 && Math.abs(state.burnt[k] - lit) >= 2 && Math.hypot(j % W - x, ((j / W) | 0) - y) <= 5) return 1;
+  }
+  return 0;
+}
+
+// Worn country. A season's camp eats down the country around it, out to two
+// cells, and a longer stay eats it further. Rest brings it back one step in
+// three seasons, so a round of three or more camps a year keeps each one
+// fresh, and sitting at one water does not. `state.wear` holds cell, level
+// and the turn of the last camp, three numbers to a camp. The game's own.
+const NEARBY = 2, REST = 3, WORN = 4;
+function wearOf(state, cell, turn) {
+  const x = cell % W, y = (cell / W) | 0, w = state.wear || [];
+  let most = 0;
+  for (let k = 0; k < w.length; k += 3) {
+    if (Math.abs(w[k] % W - x) > NEARBY || Math.abs(((w[k] / W) | 0) - y) > NEARBY) continue;
+    most = Math.max(most, w[k + 1] - Math.floor(Math.max(0, turn - w[k + 2]) / REST));
+  }
+  return most;
+}
+// How much less there is to eat at a cell for being worn, 0 to 3, in the coming season or at `turn`.
+export const tired = (state, cell, turn = state.turns + 1) => Math.min(3, wearOf(state, cell, turn));
+// How many seasons of rest the country at a cell wants before it is fresh, counted from the coming season.
+export function rest(state, cell) {
+  let n = 0;
+  while (n < WORN * REST && wearOf(state, cell, state.turns + 1 + n) > 0) n++;
+  return n;
+}
+function wear(state, cell) {
+  const level = Math.min(WORN, wearOf(state, cell, state.turns) + 1), w = state.wear || (state.wear = []);
+  for (let k = w.length - 3; k >= 0; k -= 3) {
+    if (w[k] === cell || w[k + 1] - Math.floor((state.turns - w[k + 2]) / REST) <= 0) w.splice(k, 3);
+  }
+  w.push(cell, level, state.turns);
+  if (w.length > 90) w.splice(0, 3);
+}
+
+// The long dry. Now and then the rains fail across a whole country, about
+// 150 kilometres around, and after two seasons' warning every water in it
+// is gone for a year and a half. Only water beyond it, or kin beyond it,
+// keeps a band then, which is what far country is carried for. `state.dry`
+// is [x, y, first turn without water, last turn]. The game's own.
+export const DRY = 16;
+const DRY_WARNS = 2, DRY_LASTS = 6;
+export function parched(state, x, y, turn = state.turns) {
+  const d = state.dry;
+  return !!d && turn >= d[2] && turn <= d[3] && Math.hypot(x - d[0], y - d[1]) <= DRY;
+}
+// The turn the water at a cell will fail, if a dry is coming and has not begun; else -1.
+export function failing(state, x, y) {
+  const d = state.dry;
+  return d && state.turns + 1 < d[2] && Math.hypot(x - d[0], y - d[1]) <= DRY ? d[2] : -1;
+}
+
+// Lasting water beyond the reach of a long dry, as far as the band knows:
+// 2 if someone living has walked some, 1 if it is kept only in song, else 0.
+export function waterBeyond(state, land, x, y) {
+  let best = 0;
+  for (let ny = Math.max(0, y - 45); ny <= Math.min(H - 1, y + 45) && best < 2; ny++) for (let nx = Math.max(0, x - 45); nx <= Math.min(W - 1, x + 45); nx++) {
+    const i = ny * W + nx, d = Math.hypot(nx - x, ny - y);
+    if (d <= DRY || d > 45 || land.ocean[i] || land.kind[i] === LAKE || (land.water[i] & 15) !== 15 || (state.known[i] & 15) !== 15) continue;
+    if (inSong(state, land, i)) best = Math.max(best, 1); else { best = 2; break; }
+  }
+  return best;
+}
+
+// Reading country on foot. A band that has looked at three things at its
+// camp knows where water stands there in every season, for about 55
+// kilometres around; one that has looked at everything the camp shows, for
+// about 85. Returns the words, or "" if nothing new came of it. The game's own.
+export function scout(state, land, seen, all) {
+  const here = state.y * W + state.x, r = all > 0 && seen >= all ? HOME : seen >= 3 ? SIGHT + 2 : 0;
+  if (!r || state.over || (state.read && state.read[0] === here && state.read[1] >= r)) return "";
+  const season = state.season;
+  for (let s = 0; s < 4; s++) { state.season = s; look(state, land, state.x, state.y, r); }
+  state.season = season; state.read = [here, r];
+  return r === HOME ? "The band has looked at everything this camp has to show. It knows where water stands in every season for about 85 kilometres around."
+    : "On foot the band has read this country. It knows where water stands in every season for about 55 kilometres around.";
+}
+
+// The tracks read on foot tell where the game will be in the coming season.
+export function sign(state) { state.sign = [state.y * W + state.x, state.turns]; }
+
+// The band's round: the camps with water of its last two years, nearest in
+// time first, the camp it is at now leading. At most six, and none farther
+// than two seasons' walk. A band left for a generation keeps this round.
+export function round(state, land) {
+  const here = state.y * W + state.x, out = [here];
+  const add = (i) => {
+    if (out.length < 6 && !out.includes(i) && !land.ocean[i] && land.kind[i] !== LAKE
+      && Math.hypot(i % W - state.x, ((i / W) | 0) - state.y) <= REACH * 2) out.push(i);
+  };
+  for (let k = state.log.length - 3, n = 0; k >= 0 && n < 8; k -= 3, n++) if (state.log[k + 2] !== 0) add(state.log[k]);
+  if (state.log.length < 24) for (const i of state.round || []) add(i);
+  return out;
+}
+
 // Spend the coming season at a cell. Returns the words for what happened.
 export function camp(state, land, target, found, random = Math.random) {
   if (state.over) return [];
@@ -274,30 +379,40 @@ export function camp(state, land, target, found, random = Math.random) {
   if (old) gone(state, land, told);
   // No water at the camp: kin within a season's walk take the band in.
   let at = target, guest = null;
-  if (!hasWater(land, state.x, state.y, state.season)) {
-    guest = refuge(state, land, state.x, state.y);
+  const wet = (x, y) => hasWater(land, x, y, state.season) && !parched(state, x, y);
+  const taken = hasWater(land, state.x, state.y, state.season) && parched(state, state.x, state.y);
+  if (!wet(state.x, state.y)) {
+    guest = refuge(state, land, state.x, state.y, (o) => !parched(state, o.x, o.y));
     if (guest) {
-      told.push("There is no water here in the " + season + ". The band walks on to its kin at the water to the "
+      told.push((taken ? "The long dry has taken the water here" : "There is no water here in the " + season) + ". The band walks on to its kin at the water to the "
         + compass(guest.x - state.x, guest.y - state.y) + ", and they take it in.");
       state.x = guest.x; state.y = guest.y; at = guest.y * W + guest.x;
       look(state, land, state.x, state.y, SIGHT + 2);
       state.kin[guest.id][2] = 1; state.did.guest = 1;
     }
   }
-  const good = hasWater(land, state.x, state.y, state.season);
+  const good = wet(state.x, state.y);
   // Food: what the country gives, less what a long stay has used up, plus
   // what was brought in from the hunt on foot last season.
-  const food = foodAt(land, state.x, state.y, state.season), long = stayed(state, at);
-  const worn = Math.min(3, Math.max(0, long - 1)), fed = Math.min(2, state.meat || 0);
-  const grown = green(state, at);
-  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown;      // two bands on one water
+  const food = foodAt(land, state.x, state.y, state.season);
+  const worn = tired(state, at, state.turns), fed = Math.min(2, state.meat || 0);
+  wear(state, at);
+  const patched = patch(state, at), grown = green(state, at) + patched;
+  // The tracks read on foot last season, at this camp or beside it.
+  const read = state.sign && state.sign[1] === state.turns - 1 && Math.abs(state.sign[0] % W - state.x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - state.y) <= 2 ? 1 : 0;
+  state.sign = null;
+  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read;      // two bands on one water
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
   state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0, guest: guest ? 1 : 0 };
   let hard = 0;
   if (guest) told.push("Two bands are on one water, and there is less for each.");
-  if (grown) told.push("New growth on the ground the band burnt has brought grass-eaters to it.");
+  if (worn >= 2) told.push("The band has camped in this country too long. Food near the camp is hard to find, and the country wants rest.");
+  else if (worn) told.push("The band was in this country not long ago, and food near the camp is harder to find.");
+  if (patched) told.push("The country near the camp was burnt at different times: new feed lies beside older cover, and it has brought more game than one burn would.");
+  else if (grown) told.push("New growth on the ground the band burnt has brought grass-eaters to it.");
+  if (read && good) told.push("The band had read the tracks here, and knew where the game would be.");
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
@@ -315,7 +430,7 @@ export function camp(state, land, target, found, random = Math.random) {
     const lost = Math.max(1, Math.round(state.people * 0.15));
     for (let n = 0; n < lost; n++) take(state, random);
     hard = lost;
-    told.push("There is no water here in the " + season + ". The band digs for it and goes thirsty.");
+    told.push((taken ? "The long dry has taken the water here" : "There is no water here in the " + season) + ". The band digs for it and goes thirsty.");
     told.push(lost === 1 ? "One person dies." : lost + " people die.");
   }
   if (hard) gone(state, land, told);
@@ -326,6 +441,24 @@ export function camp(state, land, target, found, random = Math.random) {
   }
   // Another band near the camp: the two meet.
   for (const line of meet(state, land, good && total >= 4, !!guest)) told.push(line);
+  for (const line of gather(state, land, good && total >= 6 && !guest)) told.push(line);
+  for (const line of thinning(state, land)) told.push(line);
+  // Far country that rests on the eldest alone: said once for each stretch.
+  const thin = few(state)[0];
+  if (thin && thin.n === 1 && state.warned !== thin.stamp && state.people > 6) {
+    state.warned = thin.stamp;
+    const km = Math.round(Math.hypot(thin.x - state.x, thin.y - state.y) * CELL_KM / 10) * 10;
+    told.push("Only the eldest, who is about " + ages(state)[0] + ", has walked the country about " + km + " kilometres to the "
+      + compass(thin.x - state.x, thin.y - state.y) + ". Walk it again while the eldest lives, or the band will know it only from song.");
+  }
+  // The long dry: its end, and now and then a new one, told two seasons ahead.
+  if (state.dry && state.turns === state.dry[3] + 1) told.push("The rains have come back. Water stands again in the country the long dry took.");
+  if (state.people > 6 && state.turns >= 16 && (!state.dry || state.turns > state.dry[3] + 24) && random() < 1 / 30) {
+    state.dry = [state.x, state.y, state.turns + 1 + DRY_WARNS, state.turns + DRY_WARNS + DRY_LASTS];
+    state.did.dry = 1; state.last.dry = 1;
+    told.push("The rains have failed. Water is falling across this country, for about 150 kilometres around the camp. By the "
+      + SEASONS[(state.season + 1 + DRY_WARNS) % 4] + " it will be gone, and the dry will last a year and a half. The band must walk to water beyond it, or to kin beyond it.");
+  }
   if (state.people <= 6) {
     state.over = true;
     told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
@@ -371,8 +504,13 @@ function fold(state, count) {
 // How well the country around a camp would keep a band through a year: in
 // how many seasons there is water within its range, and what there is to
 // eat by that water, at the best place in each season.
-export function country(land, x, y) {
-  let seasons = 0, food = 0;
+const BESTS = new WeakMap();
+function bests(land, x, y) {
+  let made = BESTS.get(land);
+  if (!made) BESTS.set(land, made = new Map());
+  const key = y * W + x;
+  if (made.has(key)) return made.get(key);
+  const out = [];
   for (let s = 0; s < 4; s++) {
     let best = -1;
     for (let dy = -RANGE; dy <= RANGE; dy++) for (let dx = -RANGE; dx <= RANGE; dx++) {
@@ -383,10 +521,24 @@ export function country(land, x, y) {
       const t = foodAt(land, nx, ny, s).total;
       if (t > best) best = t;
     }
+    out.push(best);
+  }
+  made.set(key, out);
+  return out;
+}
+// The same for a round of camps: in each season the band is at the best of them.
+export function countryOf(land, cells) {
+  let seasons = 0, food = 0;
+  const each = cells.map((i) => bests(land, i % W, (i / W) | 0));
+  for (let s = 0; s < 4; s++) {
+    const best = Math.max(...each.map((b) => b[s]));
     if (best >= 0) { seasons += 1; food += best; }
   }
   return { seasons, food: seasons ? food / seasons : 0 };
 }
+export const country = (land, x, y) => countryOf(land, [y * W + x]);
+// What the country of the band's round would keep through a year.
+export const outlook = (state, land) => countryOf(land, round(state, land));
 
 // How many people that country keeps: the game's own figures.
 export const keeps = (c) => (c.seasons === 4 ? (c.food >= 6 ? 40 : c.food >= 4.5 ? 30 : 20) : c.seasons === 3 ? 14 : 0);
@@ -410,8 +562,11 @@ export function generation(state, land, random = Math.random, was) {
   const out = { told: [], born: 0, died: 0, stop: false };
   if (state.over) return out;
   const told = out.told, before = state.people, season = state.season;
+  // The round the band keeps, and what it knows of water beyond a long dry, as the years begin.
+  const kept = round(state, land), beyond = waterBeyond(state, land, state.x, state.y);
   fold(state);
   state.turns += GEN; state.year -= GEN / 4; state.meat = 0; state.burnt = {};
+  state.wear = []; state.dry = null; state.sign = null; state.read = null;
   let x = state.x, y = state.y;
   const from = y * W + x, dry = (i) => !land.ocean[i] && land.kind[i] !== LAKE;
   const km = (i) => Math.round(Math.hypot(i % W - x, ((i / W) | 0) - y) * CELL_KM / 10) * 10;
@@ -427,7 +582,8 @@ export function generation(state, land, random = Math.random, was) {
     x = to % W; y = (to / W) | 0; state.last.moved = true; out.stop = true;
   }
   // Water in too few seasons: the band walks until it finds water that lasts.
-  let c = country(land, x, y), failed = false;
+  let ring = [y * W + x, ...kept.filter((i) => i !== from && i !== y * W + x && dry(i))];
+  let c = countryOf(land, ring), failed = false;
   if (c.seasons < 3) {
     const all = (i, nx, ny) => dry(i) && [0, 1, 2, 3].every((s) => hasWater(land, nx, ny, s));
     const to = nearest(x, y, 45, all);
@@ -442,14 +598,24 @@ export function generation(state, land, random = Math.random, was) {
     told.push("In these years the water near the camp failed. The band walked about " + Math.max(10, km(to)) + " kilometres to the "
       + compass(to % W - x, ((to / W) | 0) - y) + ", to water that lasts. It was a hard crossing.");
     x = to % W; y = (to / W) | 0; failed = true; state.last.moved = true; state.did.failed = 1;
-    c = country(land, x, y);
+    ring = [to]; c = country(land, x, y);
   } else if (was && was.seasons === 4 && c.seasons === 3) {
     told.push("Water can no longer be found near here in every season of the year."); out.stop = true;
   } else if (was && was.seasons === 3 && c.seasons === 4) told.push("There is water near here in every season now.");
   state.x = x; state.y = y;
+  if (ring.length > 1) told.push("The band kept its round of " + ["two", "three", "four", "five", "six"][ring.length - 2] + " camps, and the country of all of them fed it.");
   // People: the old die, and the country decides how many the band can be.
   let want = failed ? Math.round(before * 0.67) : before + Math.max(-10, Math.min(6, keeps(c) - before)) + Math.floor(random() * 3) - 1;
   want = Math.max(0, Math.min(50, want));
+  // A long dry comes in most generations. What the band knows of water beyond it decides the cost.
+  if (!failed && before > 6 && random() < 0.6) {
+    const toll = beyond === 2 ? 0 : beyond === 1 ? 1 : Math.max(2, Math.round(before * 0.12));
+    want = Math.max(0, want - toll);
+    state.last.dry = 1; state.did.dry = 1;
+    told.push("A long dry came in those years. " + (beyond === 2 ? "The band walked to water it knew beyond it, and came through whole."
+      : beyond === 1 ? "The band had only a song to follow to water beyond it. It found the water, and lost one person on the way."
+        : "The band knew of no water beyond it, and " + toll + " people died."));
+  }
   let died = 0, born = 0;
   for (let k = 0; k < state.folk.length;) {
     if (state.folk[k + 1] > state.turns) { k += 2; continue; }
@@ -470,13 +636,20 @@ export function generation(state, land, random = Math.random, was) {
   told.push("In that time " + count(died, "person has", "people have") + " died and " + count(born, "child has", "children have")
     + " been born. The band is " + state.people + " people" + (keeps(c) < before - 3 && !failed ? ", and this country keeps fewer than it did." : "."));
   // The band knows its own country in every season; the rest rests on who is left.
-  for (let s = 0; s < 4; s++) { state.season = s; look(state, land, x, y, HOME); }
+  // The camps of its round stay walked country too.
+  for (let s = 0; s < 4; s++) { state.season = s; ring.forEach((i, k) => look(state, land, i % W, (i / W) | 0, k ? SIGHT + 2 : HOME)); }
   state.season = season;
   gone(state, land, told);
   notice(state, land);
   // The hands: a hundred seasons more at this place.
-  const at = y * W + x, s = state.old[at] || (state.old[at] = [0, state.turns - GEN + 1, state.turns, state.people]);
-  s[0] += GEN - 1; s[2] = state.turns - 1; s[3] = state.people;
+  // Shared among the camps of the round, the most at the camp the band is left at.
+  const at = y * W + x, each = Math.floor((GEN - 1) / ring.length);
+  ring.forEach((i, k) => {
+    const s = state.old[i] || (state.old[i] = [0, state.turns - GEN + 1, state.turns, state.people]);
+    s[0] += k ? each : GEN - 1 - each * (ring.length - 1); s[2] = state.turns - 1; s[3] = state.people;
+    if (k && state.ways.length < 1200) state.ways.push(ring[k - 1], i);
+  });
+  state.round = ring.slice();
   state.past.most = Math.max(state.past.most, state.people); state.past.least = Math.min(state.past.least, state.people);
   if (from !== at && state.ways.length < 1200) state.ways.push(from, at);
   state.log = [at, state.people, 3];
@@ -644,7 +817,7 @@ export function few(state) {
     const s = state.walked[b];
     if (s <= LOST) continue;
     let g = groups.get(s);
-    if (!g) groups.set(s, g = { n: carriers(state, s), years: Math.round((state.turns - s) / 4), squares: 0, x: 0, y: 0 });
+    if (!g) groups.set(s, g = { n: carriers(state, s), years: Math.round((state.turns - s) / 4), squares: 0, x: 0, y: 0, stamp: s });
     g.squares++; g.x += (b % BW) * BLOCK + BLOCK / 2; g.y += ((b / BW) | 0) * BLOCK + BLOCK / 2;
   }
   return [...groups.values()].filter((g) => g.n <= 3 && g.n < state.folk.length / 2)
@@ -739,7 +912,9 @@ export function save(state) {
     meat: state.meat || 0, well: state.well || 0, book: state.book || {}, folk: state.folk, walked, born: state.born, died: state.died,
     kin: state.kin || {}, shell: state.shell, ochre: state.ochre, did: state.did || {},
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
-    past: state.past, ended: state.ended ? 1 : 0,
+    past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, sign: state.sign || null,
+    round: state.round || [], read: state.read || null, warned: Number.isInteger(state.warned) ? state.warned : null,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -796,7 +971,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -813,6 +988,16 @@ export function load() {
       ? { seasons: t.seasons, good: t.good, dry: t.dry, lean: t.lean, most: t.most, least: t.least }
       : { seasons: 0, good: 0, dry: 0, lean: 0, most: state.people, least: state.people };
     if (d.ended === 1) state.ended = 1;
+    // Worn country, a long dry, tracks read, the round, and what has been said already.
+    const turnOk = (v) => whole(v, -1e6, 2e7);
+    state.wear = Array.isArray(d.wear) && d.wear.length % 3 === 0 && d.wear.length <= 90
+      && d.wear.every((v, k) => (k % 3 === 0 ? cellOk(v) : k % 3 === 1 ? whole(v, 1, 4) : turnOk(v))) ? d.wear : [];
+    state.dry = Array.isArray(d.dry) && d.dry.length === 4 && whole(d.dry[0], 0, W - 1) && whole(d.dry[1], 0, H - 1) && turnOk(d.dry[2]) && turnOk(d.dry[3]) ? d.dry : null;
+    state.sign = Array.isArray(d.sign) && d.sign.length === 2 && cellOk(d.sign[0]) && turnOk(d.sign[1]) ? d.sign : null;
+    state.read = Array.isArray(d.read) && d.read.length === 2 && cellOk(d.read[0]) && whole(d.read[1], 0, 99) ? d.read : null;
+    state.round = Array.isArray(d.round) && d.round.length <= 6 && d.round.every(cellOk) ? d.round : [];
+    if (turnOk(d.warned)) state.warned = d.warned;
+    if (turnOk(d.gathered)) state.gathered = d.gathered;
     state.burnt = {};
     if (Array.isArray(d.burnt) && d.burnt.length % 2 === 0 && d.burnt.length <= 400) {
       for (let k = 0; k < d.burnt.length; k += 2) if (cellOk(d.burnt[k]) && whole(d.burnt[k + 1], 0, 1e7)) state.burnt[d.burnt[k]] = d.burnt[k + 1];

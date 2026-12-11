@@ -836,6 +836,111 @@ test("people are drawn in the colours of paint, and more of them after good seas
   delete globalThis.localStorage;
 });
 
+test("the loops: worn country and its rest, the round, the long dry, country read on foot, patch burns, a gathering", () => {
+  const never = () => 0.99, cheb = (i, j) => Math.max(Math.abs(i % L.W - j % L.W), Math.abs(((i / L.W) | 0) - ((j / L.W) | 0)));
+  // Three camps with water all year, each three cells or more from the others.
+  const s = B.newGame(land, never), home = s.y * L.W + s.x, lasting = [];
+  const first = B.reach(s, land);
+  for (const i of first.cost.keys()) {
+    if (first.cost.get(i) > 6 || lasting.length === 3) continue;
+    if ([0, 1, 2, 3].every((q) => B.hasWater(land, i % L.W, (i / L.W) | 0, q)) && lasting.every((j) => cheb(i, j) >= 3)) lasting.push(i);
+  }
+  assert.equal(lasting.length, 3, "three waters near the lake");
+  // A round of three stays fresh.
+  for (let k = 0; k < 12; k++) {
+    const f = B.reach(s, land);
+    assert.ok(f.cost.has(lasting[k % 3]));
+    B.camp(s, land, lasting[k % 3], f, never);
+    assert.equal(s.last.worn, 0, "a round of three stays fresh");
+  }
+  assert.equal(B.round(s, land).length, 3);
+  // Sitting at one water wears it down, and a short absence is not rest enough.
+  for (let k = 0; k < 5; k++) B.camp(s, land, lasting[0], B.reach(s, land), never);
+  assert.equal(s.last.worn, 3);
+  assert.equal(B.tired(s, lasting[0]), 3); assert.ok(B.rest(s, lasting[0]) >= 9, "years to come back from a long stay");
+  assert.equal(B.tired(s, 5), 0, "country far off is not worn");
+  B.camp(s, land, lasting[1], B.reach(s, land), never); B.camp(s, land, lasting[2], B.reach(s, land), never);
+  assert.ok(B.tired(s, lasting[0]) >= 2 && B.tired(s, lasting[0] + 1) >= 2, "and a camp beside it shares the wear");
+  // Left for a generation, the band keeps its round: hands at each camp, and the round into the next generation.
+  assert.ok(B.outlook(s, land).food >= B.country(land, s.x, s.y).food);
+  const r = B.generation(s, land, never, { seasons: 4 });
+  assert.ok(/kept its round of three camps/.test(r.told.join(" ")), r.told.join(" "));
+  const lived = B.stays(s);
+  for (const i of lasting) assert.ok(lived.get(i).seasons >= 33, "hands at each camp of the round");
+  assert.equal(s.wear.length, 0); assert.equal(B.round(s, land).length, 3);
+  // The saved game keeps the new things.
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+  s.dry = [s.x, s.y, s.turns + 3, s.turns + 8]; s.wear = [home, 2, s.turns]; s.sign = [home, s.turns]; s.read = [home, 6]; s.warned = 5; s.gathered = 7;
+  B.save(s);
+  const back = B.load();
+  for (const k of ["dry", "wear", "sign", "read", "round", "warned", "gathered"]) assert.deepEqual(back[k], s[k], k);
+  delete globalThis.localStorage;
+
+  // A long dry in a generation: what the band knows of water beyond it decides the cost.
+  const one = B.newGame(land, never), often = () => 0.3;
+  assert.equal(B.waterBeyond(one, land, one.x, one.y), 2, "the eldest carry far water");
+  assert.ok(/came through whole/.test(B.generation(one, land, often, { seasons: 4 }).told.join(" ")));
+  assert.equal(B.waterBeyond(one, land, one.x, one.y), 1, "and then it is kept in song");
+  assert.ok(/only a song to follow/.test(B.generation(one, land, often, { seasons: 4 }).told.join(" ")));
+  const none = B.newGame(land, never);
+  none.known.fill(0);
+  assert.ok(/knew of no water beyond it, and \d+ people died/.test(B.generation(none, land, often, { seasons: 4 }).told.join(" ")));
+
+  // A long dry season by season: two seasons' warning, then no water for 150 kilometres around.
+  const d = B.newGame(land, never), dh = d.y * L.W + d.x;
+  for (let k = 0; k < 16; k++) B.camp(d, land, dh, B.reach(d, land), never);
+  assert.equal(d.dry, null, "none without the luck of it");
+  assert.ok(/The rains have failed/.test(B.camp(d, land, dh, B.reach(d, land), () => 0).join(" ")));
+  assert.equal(d.dry[2], d.turns + 3); assert.equal(d.dry[3], d.turns + 8);
+  assert.equal(B.failing(d, d.x, d.y), d.dry[2]); assert.equal(B.failing(d, d.x + B.DRY + 1, d.y), -1);
+  assert.ok(!B.parched(d, d.x, d.y, d.turns + 2) && B.parched(d, d.x, d.y, d.turns + 3) && !B.parched(d, d.x + B.DRY + 1, d.y, d.turns + 3));
+  for (let k = 0; k < 2; k++) { B.camp(d, land, dh, B.reach(d, land), never); assert.ok(d.last.good, "water for two seasons more"); }
+  const gone = B.camp(d, land, dh, B.reach(d, land), never).join(" ");
+  assert.ok(/The long dry has taken the water here/.test(gone) && !d.last.good, gone);
+  d.turns = d.dry[3];
+  assert.ok(/The rains have come back/.test(B.camp(d, land, dh, B.reach(d, land), never).join(" ")) && d.last.good);
+
+  // Country read on foot: three things looked at, and then everything.
+  const w = B.newGame(land, never), f = B.reach(w, land);
+  let tgt = -1, most = 0;
+  for (const i of f.cost.keys()) { const far = Math.hypot(i % L.W - w.x, ((i / L.W) | 0) - w.y); if (far > most) { most = far; tgt = i; } }
+  assert.ok(most > 10);
+  B.camp(w, land, tgt, f, never);
+  assert.notEqual(w.known[tgt] & 15, 15, "a new camp is known in one season only");
+  assert.equal(B.scout(w, land, 2, 13), "", "two things looked at is not a reading");
+  assert.ok(/55 kilometres/.test(B.scout(w, land, 3, 13)));
+  assert.equal(w.known[tgt] & 15, 15, "now in every season");
+  assert.equal(B.scout(w, land, 5, 13), "", "said once");
+  assert.ok(/85 kilometres/.test(B.scout(w, land, 13, 13)));
+  // Tracks read on foot help the next season at that camp, and only the next.
+  const z = B.newGame(land, never), zh = z.y * L.W + z.x;
+  B.sign(z);
+  assert.ok(/had read the tracks/.test(B.camp(z, land, zh, B.reach(z, land), never).join(" ")) && z.sign === null);
+  B.sign(z); z.sign[1] -= 1;
+  assert.ok(!/had read the tracks/.test(B.camp(z, land, zh, B.reach(z, land), never).join(" ")));
+  // The eldest alone carries far country, and the band is told so once.
+  assert.ok(/Only the eldest, who is about 6\d, has walked/.test(B.camp(B.newGame(land, never), land, zh, B.reach(z, land), never).join(" ")));
+  assert.ok(!/Only the eldest/.test(B.camp(z, land, zh, B.reach(z, land), never).join(" ")), "once");
+
+  // Burns of different ages close together.
+  const p = B.newGame(land, never), ph = p.y * L.W + p.x;
+  p.turns = 10; p.burnt = { [ph]: 8, [ph + 3]: 5 };
+  assert.equal(B.green(p, ph), 1); assert.equal(B.patch(p, ph), 1);
+  p.burnt = { [ph]: 8, [ph + 3]: 8 }; assert.equal(B.patch(p, ph), 0, "one age");
+  p.burnt = { [ph]: 8, [ph + 9]: 5 }; assert.equal(B.patch(p, ph), 0, "too far apart");
+
+  // A gathering renews the ties of kin a season's walk off, and a thinning tie is told.
+  const g = B.newGame(land, never), o = O.others(land).find((c) => c.x + 8 < L.W);
+  g.x = o.x + 8; g.y = o.y; g.turns = 60; g.kin = { [o.id]: [0, 30, 0, 1] };
+  assert.deepEqual(O.gather(g, land, false), []);
+  assert.equal(O.gather(g, land, true).length, 1); assert.equal(g.kin[o.id][1], 60);
+  assert.deepEqual(O.gather(g, land, true), [], "not again so soon");
+  g.kin[o.id][1] = g.turns - (O.TIE - 8);
+  assert.ok(/In two years more/.test(O.thinning(g, land).join(" ")));
+  assert.equal(O.refuge(g, land, g.x, g.y, () => false), null, "kin inside a long dry cannot take the band in");
+});
+
 test("the giant goanna and the wide-snouted crocodile: where, until when, and a note for each", () => {
   const has = (r, kind) => r.beasts.includes(kind), creek = { wet: true, sea: false, big: false, high: 90, season: 2 };
   let east = 0, croc = 0;

@@ -724,6 +724,7 @@ export function createWalk(canvas, hud, sound, on) {
       const name = tr.kind === "kangaroo" ? "kangaroos" : "emus", live = beasts.filter((b) => b.kind === tr.kind && !b.dead);
       tr.read = true;
       if (!live.length) return "These are the tracks of the " + name + " that were here. ";
+      if (on && on.read) on.read(tr.kind);
       let cx = 0, cz = 0;
       for (const b of live) { cx += b.x / live.length; cz += b.z / live.length; }
       lay(tr, cx, cz, 45);                       // the trail is marked on toward them

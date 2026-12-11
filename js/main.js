@@ -43,6 +43,13 @@ function refresh() {
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
   map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin }));
   map.burnt = Object.keys(state.burnt || {}).map((k) => ({ x: k % Land.W, y: (k / Land.W) | 0, age: state.turns - state.burnt[k] })).filter((p) => p.age <= 4);
+  map.dry = state.dry && state.turns <= state.dry[3] ? { x: state.dry[0], y: state.dry[1], r: Band.DRY, on: state.turns + 1 >= state.dry[2] } : null;
+  const worn = [];
+  for (let k = 0; k < (state.wear || []).length; k += 3) {
+    const level = Band.tired(state, state.wear[k]);
+    if (level) worn.push({ x: state.wear[k] % Land.W, y: (state.wear[k] / Land.W) | 0, level });
+  }
+  map.worn = worn;
   map.sites = LANDMARKS.map((s) => ({ x: Land.xOf(s.lon), y: Land.yOf(s.lat), found: !!state.book[s.key + "/fire"] }));
   map.picked = -1;
   map.compose();
@@ -80,16 +87,24 @@ function place(hover) {
   }
   const x = i % Land.W, y = (i / Land.W) | 0, next = Band.nextSeason(state);
   if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
-    const food = Band.knownFood(state, land, x, y, next);
-    if (food) {
-      const worn = i === here ? Math.min(3, Math.max(0, Band.stayed(state, here) - 1)) : 0, total = Math.max(0, food.total - worn);
+    const food = Band.knownFood(state, land, x, y, next), gone = Band.parched(state, x, y, state.turns + 1), fails = Band.failing(state, x, y);
+    if (gone) words += " The long dry has taken the water here: there will be none in the " + Land.SEASONS[next] + ".";
+    else if (fails >= 0) words += " The rains have failed, and the water here will be gone by the " + Land.SEASONS[(state.season + fails - state.turns) % 4] + ".";
+    if (food && !gone) {
+      const worn = Band.tired(state, i), total = Math.max(0, food.total - worn), wants = Band.rest(state, i);
       const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
       const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
       words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
-        + (worn ? " The band has been here a while, and food near the camp is harder to find." : "");
+        + (worn >= 2 ? " The band has eaten this country down. It wants about " + (wants >= 8 ? Math.round(wants / 4) + " years" : wants + " seasons") + " of rest."
+          : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "");
     }
   }
-  if (Band.green(state, i)) words += " New growth on ground the band burnt brings more game here.";
+  if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
+  if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
+  if (i === here && !state.over) {
+    const camps = Band.round(state, land).length;
+    if (camps > 1) words += " The band\u2019s round is " + ["two", "three", "four", "five", "six"][camps - 2] + " camps. Left for a generation, it keeps them all.";
+  }
   if (i === here && state.meat) words += " What was brought in on foot will help in the coming season.";
   // Another band near this place, and what is between the two.
   const other = Others.otherNear(state, land, x, y);
@@ -99,6 +114,8 @@ function place(hover) {
       words += " The band\u2019s kin keep to water near here." + (Others.owes(state, other)
         ? " They took the band in when it was dry, and are owed a gift of " + want + " before they will again."
         : " If the band is caught without water within a season\u2019s walk of them, they will take it in.");
+      const since = Math.round((state.turns - state.kin[other.id][1]) / 4);
+      if (since >= 5) words += " It is " + since + " years since the two bands met, and a tie lasts ten.";
     } else if (Others.hasMet(state, other)) {
       words += " Another band keeps to water near here. In a season with enough to eat the two could become kin.";
     } else words += " Smoke: another band keeps to water near here. Camp near it and the two will meet.";
@@ -459,6 +476,7 @@ function begin(fresh) {
       + Land.SEASONS[Band.nextSeason(state)] + ": tap a place on the lighter ground, then go. "
       + "Bright water is water the band has seen in that season. Water lets the band stay, and what there is to eat decides how it fares. "
       + "The oldest of the band walked far water when they were young: zoom out to see it. When they are gone it will be kept only in song, and the band will know that there is water there but not where, unless it walks that country again. "
+      + "A camp eats down the country around it, which then wants rest, so a round of three or more camps through the year keeps a band better than one. "
       + "A wisp of smoke on the map is another band. Rings mark places with a record of their own. "
       + "Or leave the band at a place for a generation, or for a thousand years, and the world changes around it.";
   } else $("tell").textContent = "The band is where you left it.";
@@ -498,7 +516,7 @@ async function pass(gens) {
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
   let born = 0, died = 0, done = 0, event = null, lastTold = [];
   while (done < gens && !state.over) {
-    const from = state.year, was = { seasons: Band.country(land, state.x, state.y).seasons };
+    const from = state.year, was = { seasons: Band.outlook(state, land).seasons };
     const changed = setWorld(Math.max(Time.ENDS, from - Band.GEN / 4));
     const r = Band.generation(state, land, Math.random, was);
     born += r.born; died += r.died; done += 1; lastTold = r.told;
@@ -563,7 +581,9 @@ async function walkIn() {
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
       seen(id, page) { if (Book.keep(state, id, page)) Band.save(state); },
-      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Band.save(state); }
+      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Band.save(state); },
+      // Tracks read on foot tell where the game will be next season.
+      read() { Band.sign(state); Band.save(state); }
     });
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
@@ -574,6 +594,10 @@ async function walkIn() {
 }
 
 function walkOut() {
+  // What was looked at on foot is what the band has read of this country.
+  const notes = walk && walk.active && walk.world ? walk.world.notes : [];
+  const line = Band.scout(state, land, notes.filter((n) => n.seen).length, notes.length);
+  if (line) { $("tell").textContent = line; $("card").hidden = true; state.did.read = 1; Band.save(state); }
   if (walk) walk.leave();
   $("walk").hidden = true; $("hud").hidden = true; $("map").hidden = false;
   game.dataset.mode = "map";

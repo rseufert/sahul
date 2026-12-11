@@ -4110,6 +4110,55 @@ paint: charcoal, red ochre, yellow ochre or white clay (`PIGMENTS` in
   down the middle. No source read so far shows where that is from or what
   it marks, so it waits for one.
 
+## Rules of play added on 10 December 2026: the round, the long dry and the rest
+
+None of this section is a finding. Each rule is the game's own, made so
+that a season's choice matters, and the About page says so. No source was
+read for how the people of the game's years moved through a year, how often
+the rains failed them, or how they burnt.
+
+- **Worn country and its rest.** A season's camp takes one step from what
+  there is to eat for two cells around, a longer stay takes up to three,
+  and rest gives a step back every three seasons. The figures are the
+  game's. What it leans on is only what was already here: the card "When
+  there is enough" (Dousset, on small groups in the Western Desert that
+  came together when the country allowed it), and the statement in
+  `js/others.js` that no real band kept to one water all year, for which
+  **no source has been read**. A source on how bands moved through a year
+  is on the list of things to find.
+- **The round.** The camps with water of the last two years, six at most,
+  none more than two seasons' walk off. A band left for a generation is
+  fed by the best of them in each season, keeps them as walked country, and
+  leaves its hands at each. The game's own device.
+- **The long dry.** After the sixteenth season, about one season in thirty
+  begins one: two seasons' warning, then no water within sixteen cells
+  (about 150 kilometres) of where the band was camped, for six seasons.
+  Kin inside it cannot take the band in. In a generation a long dry comes
+  six times in ten, and costs nothing if someone living has walked lasting
+  water beyond it, one person if that water is kept only in song, and about
+  one person in eight otherwise. Every figure is the game's own. It leans
+  on one line already sourced under "Other bands": that people in drought
+  relied on their ties with other groups. Nothing read says how often or
+  how widely the rains failed in these years, and on foot the water is
+  still drawn during a long dry.
+- **Country read on foot.** Three things looked at on foot at a camp show
+  the band where water stands there in every season for six cells around;
+  everything the camp shows, for nine. Tracks read on foot add one to what
+  there is to eat at that camp the next season. The game's own; it rests
+  only on the line, already sourced under "Tracks to read", that tracks
+  tell kind, gait, speed and weight.
+- **The eldest alone.** When one person is the last to have walked a far
+  country the band is told once. The game says "the eldest", as before.
+- **Gatherings and thinning ties.** In a season of plenty, kin camped
+  within a season's walk come in and every tie among them is renewed, not
+  more than once in two years; two years before a tie lapses the band is
+  told. The game's own, leaning on the same card and on the Bunya
+  gatherings already sourced there.
+- **Burns of different ages.** Green ground with another burn within five
+  cells, made two seasons or more apart, brings one more of game. The
+  game's own. Nothing read for the game describes burning in patches, so
+  the game does not say that anyone did.
+
 ## What is left out, and why
 
 - **The burials.** Two people were buried at the lake about 40,000 years ago

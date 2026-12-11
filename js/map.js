@@ -85,6 +85,8 @@ export function createMap(canvas, land, state, onPick) {
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
   let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
+  let dry = null;                            // a long dry: { x, y, r, on }
+  let worn = [];                             // country eaten down: { x, y, level }
   let burnt = [];                            // country the band has burnt, as cells: { x, y, age } in seasons
   let sites = [];                            // landmarks, as cells: { x, y, found }
   let tracks = [];                           // its walks from camp to camp, as line ends
@@ -234,6 +236,19 @@ export function createMap(canvas, land, state, onPick) {
       g.fillRect(sx(x + ((h * 13) % 1)) - long / 2, sy(y + ((h * 29) % 1)), long, thick);
     }
     g.globalAlpha = 1;
+
+    // Country the band has eaten down: a faint dark patch, darker the more it is worn.
+    for (const p of worn) {
+      g.fillStyle = "rgba(46, 32, 22, " + (0.1 + 0.07 * p.level) + ")";
+      g.fillRect(sx(p.x - 2), sy(p.y - 2), sx(p.x + 3) - sx(p.x - 2), sy(p.y + 3) - sy(p.y - 2));
+    }
+    // A long dry: a dusty ring, filled once the water has gone.
+    if (dry) {
+      const cx = sx(dry.x + 0.5), cy = sy(dry.y + 0.5), rr = sx(dry.x + dry.r) - sx(dry.x);
+      g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2);
+      if (dry.on) { g.fillStyle = "rgba(214, 168, 92, 0.16)"; g.fill(); }
+      g.setLineDash([6 * u, 5 * u]); g.strokeStyle = "rgba(236, 196, 120, 0.85)"; g.lineWidth = 1.5 * u; g.stroke(); g.setLineDash([]);
+    }
 
     // Burnt country: black at first, then green with new growth.
     for (const p of burnt) {
@@ -428,6 +443,8 @@ export function createMap(canvas, land, state, onPick) {
     },
     set others(list) { others = list; },
     set burnt(list) { burnt = list; },
+    set dry(d) { dry = d; },
+    set worn(list) { worn = list; },
     // The world has changed: a new land, painted afresh.
     set land(next) { land = next; paint(); },
     get coast() { return coast; },

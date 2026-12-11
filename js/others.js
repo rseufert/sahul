@@ -71,10 +71,10 @@ export function otherNear(state, land, x, y) {
 
 // Kin who would take the band in from a dry camp: the nearest within a
 // season's walk who are not already owed.
-export function refuge(state, land, x, y) {
+export function refuge(state, land, x, y, ok) {
   let best = null;
   for (const o of others(land)) {
-    if (!isKin(state, o) || owes(state, o)) continue;
+    if (!isKin(state, o) || owes(state, o) || (ok && !ok(o))) continue;
     const d = far(o, x, y);
     if (d <= HELP && (!best || d < far(best, x, y))) best = o;
   }
@@ -119,6 +119,35 @@ export function meet(state, land, enough, guest) {
       if (state.last) state.last.kin = 1; state.did.kin = 1;
     }
     t[1] = state.turns;
+  }
+  return told;
+}
+
+// A gathering. In a season of plenty the band's kin within a season's walk
+// come in to share it, and every tie between them is made new. Not more
+// than once in two years. The rule is the game's own.
+export function gather(state, land, plenty) {
+  if (!plenty || (Number.isInteger(state.gathered) && state.turns - state.gathered < 8)) return [];
+  const come = others(land).filter((o) => isKin(state, o) && far(o, state.x, state.y) <= HELP && far(o, state.x, state.y) > NEAR);
+  if (!come.length) return [];
+  for (const o of come) state.kin[o.id][1] = state.turns;
+  state.gathered = state.turns;
+  if (!state.did) state.did = {};
+  state.did.gathered = 1;
+  if (state.last) state.last.gathered = come.length;
+  return ["There is plenty here, and " + (come.length === 1 ? "the band\u2019s kin from a neighbouring water come" : "kin from " + come.length + " neighbouring waters come")
+    + " in to share it. The ties between them are made new."];
+}
+
+// A tie that is wearing thin: two years before it lapses, the band is told.
+export function thinning(state, land) {
+  const told = [];
+  for (const o of others(land)) {
+    const t = tieOf(state, o);
+    if (!t || t[1] < 0 || state.turns - t[1] !== TIE - 8) continue;
+    const km = Math.round(far(o, state.x, state.y) * CELL_KM / 10) * 10;
+    told.push("It is " + Math.round((TIE - 8) / 4) + " years since the band met its kin at the water about " + km
+      + " kilometres off. In two years more the tie will be forgotten, unless the bands meet again.");
   }
   return told;
 }
