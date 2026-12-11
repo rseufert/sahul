@@ -271,11 +271,12 @@ export function nextCard(state, ctx) {
 }
 
 // The book as it stands: each group with its pages, found ones first.
-export function pages(state) {
+// `open` is the reference view: every page, found or not.
+export function pages(state, open) {
   const all = catalogue(), book = state.book || {};
   return GROUPS.map(([key, name]) => {
     const list = all.filter((p) => p.group === key).map((p) => {
-      const kept = book[p.id];
+      const kept = book[p.id] || (open ? 1 : 0);
       return Array.isArray(kept) ? Object.assign({}, p, { title: kept[0], text: kept[1], src: kept[2], found: true }) : Object.assign({}, p, { found: !!kept });
     });
     return { key, name, found: list.filter((p) => p.found), missing: list.filter((p) => !p.found) };

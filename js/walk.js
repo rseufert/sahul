@@ -161,8 +161,10 @@ function read(land, state, site, record, extra, away) {
   spot.hands = record || null;          // the band's own record of this place
   const place = placeNear(i, 30);
   spot.art = place && place.pic ? place : null;   // an ancient picture shown here, if there is one
-  spot.artMade = !!spot.art && artMade(spot.art, state.year);                          // is it on its rock yet?
-  spot.art2Made = !!(spot.art && spot.art.extra) && artMade(spot.art.extra, state.year);
+  // In the reference view every picture is on its rock, whatever the year, and its note gives its year.
+  spot.ahead = !!state.explore;
+  spot.artMade = !!spot.art && (spot.ahead || artMade(spot.art, state.year));          // is it on its rock yet?
+  spot.art2Made = !!(spot.art && spot.art.extra) && (spot.ahead || artMade(spot.art.extra, state.year));
   spot.today = todayOf(site, place);    // whose Country this named place is today, where a source says
   spot.weather = away && away.weather ? away.weather : weatherAt(spot.rain, spot.lat, season, spot.seed, state.turns);
   spot.moon = moonAt(state.turns);
@@ -1010,7 +1012,9 @@ export function createWalk(canvas, hud, sound, on) {
         n.center.set(0.5, 0); n.scale.set(1.5, 0.75, 1); n.position.set(nest[0], ground(nest[0], nest[1]) - 0.05, nest[1]); sc.add(n);
       }
     }
-    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [artNote(spot.art, spot.year)] : [], wall2 ? [extraNote(spot.art, spot.year)] : []);
+    // In the reference view a picture is on its rock before its year, and its note says so.
+    const early = (note, p) => (spot.ahead && !artMade(p, spot.year) ? Object.assign({}, note, { text: note.text + " The reference view shows it in every year, and this year is before its own." }) : note);
+    const notes = [], site = spot.site, told = (site ? site.notes : []).concat(GENERAL, pictured ? [early(artNote(spot.art, spot.ahead ? undefined : spot.year), spot.art)] : [], wall2 ? [early(extraNote(spot.art, spot.ahead ? undefined : spot.year), spot.art.extra)] : []);
     if (site && (site.big || []).includes("zygomaturus") && about("zygomaturus", spot.year, spot.seed, true)) {
       herd("zygomaturus", Art.zygomaturus, 2, [3.1, 1.9], [70 * dx - 150 * dz, 70 * dz + 150 * dx], { shy: 0, walk: 0.55, run: 0.55, wade: -0.5 });
     }

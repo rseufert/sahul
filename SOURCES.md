@@ -4430,6 +4430,38 @@ What the game leaves out of these books, and why:
 None of this is evidence for the years of the game. Stanner himself
 found the tradition he recorded was remade within living memory.
 
+## The two doors and the opening screen (added 11 December 2026)
+
+Nothing here is a claim about the past. It is how the game is entered.
+
+- **The reference view.** "Explore the country" shows the game's own
+  model with nothing held back: the whole map, any year from 48,000 to
+  250 years ago, any season, every named place and every dated turn of
+  the chronicle, and the whole field book. Every fact it shows is one the
+  game already tells, with the same source. Water, food and animals at a
+  place are the game's model there, as on the About page.
+- **What it changes.** It leads no band, keeps no record and saves
+  nothing. On foot it draws a camp of 24 people as the game draws one
+  after sixteen seasons at a place, so that the camp's notes can be read;
+  that camp is an example and not a record of anyone. It shows each
+  ancient picture on its rock in every year, and the note then gives the
+  picture's own year and says the year chosen is before it. The band's
+  game still hides a picture until its year.
+- **The drone.** The opening screen plays the walk's wind, water and
+  birds, and under them a low drone: plain tones at 55 hertz, the fifth
+  above and their octaves, each a pair a fraction of a hertz apart so
+  that it beats, each swelling at its own slow pace. It is made in code
+  in `js/sound.js`. It is not a recording, it is not modelled on the
+  didgeridoo or on any other instrument, and it is not a song. The game
+  still plays no music of any people, and the didgeridoo it draws is
+  still given no sound.
+- **The notice.** The opening screen says that the game may name people
+  who have died, and that it speaks of burials. No guide was read for
+  it: the wording is the game's own, and a cultural adviser should check
+  it. The game names, among others, people quoted on the Dreaming page
+  from public pages, and it speaks of the Lake Mungo burials without
+  showing them.
+
 ## The country at its true size (added 10 December 2026)
 
 Nothing here is a claim about the past. It is how the game draws its own

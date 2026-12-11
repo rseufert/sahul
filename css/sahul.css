@@ -213,3 +213,34 @@ a { color: var(--fire); }
 @media (max-width: 640px) {
   #walk-prompt { bottom: calc(11.2rem + env(safe-area-inset-bottom)); }
 }
+
+/* The opening screen: two doors, over the whole of Sahul. */
+#title {
+  position: absolute; inset: 0; overflow-y: auto;
+  display: grid; place-items: center;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at center, rgba(10, 16, 24, 0.5), rgba(10, 16, 24, 0.86));
+}
+#title .in { width: min(27rem, 100%); text-align: center; }
+#title h1 { margin: 0 0 0.4rem; font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: normal; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; }
+#title .sub { margin: 0 0 1.4rem; font-size: 1.05rem; }
+#title .in > button { display: block; width: 100%; font-size: 1.1rem; padding: 0.7rem 1rem; }
+#title .key { color: var(--dim); font-size: 0.9rem; margin: 0.45rem 0 1.1rem; text-shadow: 0 1px 3px #000; }
+#title .acts { justify-content: center; }
+#game[data-mode="title"] #panel, #game[data-mode="title"] #bar { display: none; }
+
+/* The two doors: what belongs to the band's game, and what to the reference view. */
+#game:not([data-door="explore"]) .free { display: none; }
+#game[data-door="explore"] .led { display: none; }
+#free { margin: 0 0 0.6rem; }
+#free label { display: block; font-size: 0.95rem; }
+#x-year { display: block; width: 100%; margin: 0.35rem 0 0.2rem; accent-color: var(--fire); }
+#free .acts.small { margin-top: 0.35rem; }
+.picks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.picks select {
+  flex: 1 1 8rem; min-width: 0; font: inherit; font-size: 0.88rem; color: var(--ink);
+  background: #1a1410; border: 1px solid var(--edge); border-radius: 4px; padding: 0.3rem 0.4rem;
+}
+@media (max-width: 640px) {
+  #game[data-door="explore"] #tell { max-height: 5.6em; overflow-y: auto; }
+}

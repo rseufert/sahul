@@ -1,6 +1,8 @@
-// The sound of the country on foot. Everything is made here from noise and
-// plain tones; there are no recordings. The bird and insect calls are
-// generic and are not meant as any one species.
+// The sound of the country on foot, and of the opening screen. Everything
+// is made here from noise and plain tones; there are no recordings. The bird
+// and insect calls are generic and are not meant as any one species. The
+// opening screen's drone is plain tones too: it is no instrument, and it is
+// no one's music.
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const KEY = "sahul.sound";
@@ -41,7 +43,8 @@ export function createSound() {
       tag.setAttribute("playsinline", ""); tag.src = silence();
       const p = tag.play(); if (p && p.catch) p.catch(() => {});
     } catch (e) { /* no audio element */ }
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); });
+    // No sound from a tab that is not being looked at.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); else if (ac.state === "running") { try { const p = ac.suspend(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* stays on */ } } });
     for (const ev of ["touchend", "pointerup", "keydown"]) document.addEventListener(ev, resume, { passive: true });
     resume();
 
@@ -91,6 +94,26 @@ export function createSound() {
       o.frequency.value = hz; g.gain.value = amount; pulse.type = "square"; pulse.frequency.value = rate; pg.gain.value = amount;
       pulse.connect(pg); pg.connect(g.gain); o.connect(g); g.connect(insects); o.start(); pulse.start();
       slow(0.09 + rate * 0.004, amount * 0.6, g.gain);
+    }
+    // The opening screen's drone: a low note, the fifth above it and their
+    // octaves. Each is two tones a hair apart, so it beats slowly, and each
+    // swells at its own pace, so the whole rises and falls and never
+    // repeats. A phone cannot play the lowest of it, so there the upper
+    // tones are louder.
+    beds.drone = ac.createGain(); beds.drone.gain.value = 0; beds.drone.connect(bus);
+    const swell = ac.createGain(); swell.gain.value = 0.62; swell.connect(beds.drone);
+    slow(0.043, 0.3, swell.gain);
+    const soft = ac.createBiquadFilter(); soft.type = "lowpass"; soft.frequency.value = 900; soft.Q.value = 0.4; soft.connect(swell);
+    slow(0.031, 260, soft.frequency);
+    for (const [hz, amount, rate, apart] of [[55, 0.5, 0.05, 0.19], [82.5, 0.34, 0.071, 0.27], [110, 0.3, 0.043, 0.23], [165, 0.2, 0.09, 0.31],
+      [220, 0.16, 0.061, 0.37], [330, 0.1, 0.083, 0.29], [440, 0.06, 0.11, 0.41], [660, 0.03, 0.13, 0.33]]) {
+      const loud = amount * (phone && hz >= 300 ? 3 : phone && hz >= 160 ? 1.6 : 1);
+      const g = ac.createGain(); g.gain.value = loud * 0.6; g.connect(soft);
+      slow(rate, loud * 0.4, g.gain);
+      for (const off of [-apart / 2, apart / 2]) {
+        const o = ac.createOscillator(); o.type = hz < 100 ? "sine" : "triangle"; o.frequency.value = hz + off;
+        o.connect(g); o.start();
+      }
     }
     setOn(on);
   }
@@ -143,6 +166,7 @@ export function createSound() {
     set(beds.fireOut.gain, mix.fire);
     if (beds.pan.pan) set(beds.pan.pan, clamp(mix.pan, -1, 1) * 0.8);
     set(insects.gain, mix.insects);
+    beds.drone.gain.setTargetAtTime((mix.drone || 0) * (phone ? 0.075 : 0.07), now, 1.2);
     due.crackle -= dt;
     if (due.crackle <= 0 && mix.fire > 0.02) {
       due.crackle = 0.03 + Math.random() * 0.35;

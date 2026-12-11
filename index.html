@@ -19,8 +19,40 @@
     <p id="band"></p>
   </header>
 
+  <section id="title" aria-label="Sahul: the opening screen" hidden>
+    <div class="in">
+      <h1>Sahul</h1>
+      <p class="sub">Deep time in ancient Australia: one band, its country, and two thousand generations.</p>
+      <button id="door-band" type="button" class="main">Lead a band</button>
+      <p class="key" id="door-band-key">The game. Guide one band season by season from 48,000 years ago. Water, food and what the old remember decide how it fares.</p>
+      <button id="door-explore" type="button">Explore the country</button>
+      <p class="key">The reference view. Every place, any year and any season, with the whole field book open and no band to keep alive. Nothing here is earned, and nothing is saved. The band&rsquo;s game is the other door.</p>
+      <div class="acts small">
+        <button id="title-sound" type="button">Sound is on</button>
+        <button id="title-dreaming" type="button">The Dreaming</button>
+        <button id="title-about" type="button">About</button>
+      </div>
+      <p class="key" id="title-hint" aria-live="polite">Tap, or press a key, for the sound of the country.</p>
+      <p class="key">Aboriginal and Torres Strait Islander people are advised that this game may name people who have died, and that it speaks of burials.</p>
+    </div>
+  </section>
+
   <section id="panel" aria-label="The band">
     <p id="tell" aria-live="polite"></p>
+    <div id="free" class="free">
+      <label for="x-year">The year: <output id="x-year-out" for="x-year"></output></label>
+      <input id="x-year" type="range" min="0" max="47750" step="50" value="0">
+      <div class="acts small" id="x-seasons" role="group" aria-label="The season">
+        <button type="button" data-season="0">Summer</button>
+        <button type="button" data-season="1">Autumn</button>
+        <button type="button" data-season="2">Winter</button>
+        <button type="button" data-season="3">Spring</button>
+      </div>
+      <div class="picks">
+        <select id="x-places" aria-label="Go to a place"><option value="">Go to a place&hellip;</option></select>
+        <select id="x-times" aria-label="Go to a time"><option value="">Go to a time&hellip;</option></select>
+      </div>
+    </div>
     <article id="card" hidden aria-live="polite">
       <h2 id="card-title"></h2>
       <p id="card-text"></p>
@@ -32,22 +64,23 @@
     <p id="tide" hidden></p>
     <button id="said" type="button" hidden></button>
     <div class="acts">
-      <button id="go" type="button" class="main" disabled>&hellip;</button>
+      <button id="go" type="button" class="main led" disabled>&hellip;</button>
       <button id="walk-in" type="button" disabled>Walk this country</button>
       <button id="burn" type="button" hidden>Burn the country here</button>
     </div>
-    <div class="acts small" aria-label="Deep time">
+    <div class="acts small led" aria-label="Deep time">
       <button id="gen" type="button" disabled>A generation here</button>
       <button id="age" type="button" disabled>A thousand years here</button>
     </div>
     <div class="acts small">
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
-      <button id="life-open" type="button">The life</button>
-      <button id="record-open" type="button">The record</button>
+      <button id="life-open" type="button" class="led">The life</button>
+      <button id="record-open" type="button" class="led">The record</button>
       <button id="book-open" type="button">Field book</button>
       <button id="dreaming-open" type="button">The Dreaming</button>
       <button id="about-open" type="button">About</button>
+      <button id="title-open" type="button">Opening screen</button>
     </div>
   </section>
 
@@ -87,6 +120,8 @@
     <p>The game follows one person of the band at a time, from childhood to old age, and then a child of the band after them. They are given no name, no words and no thoughts, because nothing of that kind is known of anyone who lived in these years. The game keeps only an age, the country the band walked while they lived, and what the band did. On foot a child sees from lower down and throws less far, and the old walk a little slower. The one who is followed is never taken by thirst or a lean season and always lives to be old. All of it is the game&rsquo;s own device.</p>
     <p>The band can go by water: along a shore, faster than on foot, or across water of up to about 37 kilometres from one land to the next. That the first people had craft is certain, since they crossed the sea to come here. What the craft were is not known, so the game draws none, and the limit and the speed are its own.</p>
     <p>On foot the game says which way you face, by the sun in the day and, once you have looked up at the night sky, by the stars. It draws a faint ring at the point the southern sky turns about, and tells where the Southern Cross stands at nightfall in each season of the year you are in. This is geometry, worked out from the turning of the Earth. How the people of these years read the sky is not known.</p>
+    <p>The game has two doors. &ldquo;Lead a band&rdquo; is the game: knowledge of country is earned by walking it, and a dry year can kill. &ldquo;Explore the country&rdquo; is a reference view for a reader, a teacher or anyone short of time. In it the whole map is known, any year from 48,000 to 250 years ago and any season can be chosen, every named place and every dated turn of the chronicle is on a list, the whole field book is open, and no band is led. On foot there it draws a camp as the game draws one after four years at a place, so that what a camp holds can be read, and it shows each ancient picture on its rock in every year, with its own year in its note. Nothing there is earned and nothing is saved, and a band&rsquo;s game is not touched by it. What it shows of water, food and animals is the game&rsquo;s own model, as it is in the game.</p>
+    <p>On the opening screen there is wind, water, birds and a low drone that rises and falls. All of it is made in code. The drone is a few plain tones a fifth and an octave apart. It is no instrument, and it is no one&rsquo;s song: the game plays no music of any people. The screen also carries a notice that the game may name people who have died, and that it speaks of burials.</p>
     <p>On foot the country does not end. Past the camp the ground is the game&rsquo;s map at its true size, a metre to the metre: it is about 4,000 kilometres across the continent, and at a walk that is what it is. &ldquo;Stride&rdquo; covers a day&rsquo;s walk, which the game puts at 24 kilometres, in the game&rsquo;s day of eight minutes. That presses time together, not the country: the crossing is still about 170 days. Rivers and creeks can be waded. Country you cross is country the band has seen, and a place you reach can be where the band camps next. All of this is the game&rsquo;s own. Its map says only that a square some four and a half kilometres across is land or water, and which way its river leaves; every bank, rise and hollow finer than that is drawn by rule, the same each time, and is no survey of any real ground. No camp but your own is drawn, and no people.</p>
     <p>&ldquo;This ground today&rdquo; shows the camp&rsquo;s ground as the game&rsquo;s model has it now: today&rsquo;s sea and water, the animals that are left, no camp and no people. What the band left lies on the ground as the kind of thing a dig finds, and at a place with a record of its own, what was found there is set out to read. Where the ground is under the sea today, the game says how deep and how far out.</p>
     <p>The people are drawn as plain figures in the flat colours of paint: charcoal, red ochre, yellow ochre and white clay. The colours are not skin, and they are not body paint. They are pigments this land’s people have painted with for as long as there is a record: red and yellow ochre lay in the lowest layers of two of the oldest shelters known. The game makes up no faces and no designs. It shows more of the colours when good seasons follow one another, and that link is the game’s own.</p>
@@ -173,7 +208,8 @@
   <dialog id="book">
     <h2>The field book</h2>
     <p id="book-sum"></p>
-    <p class="key">Everything the game has told you is kept here with its source. Notes come from looking closer on foot. Landmarks come from camping near a ring on the map. Cards come after a season, when one fits what the band has just done.</p>
+    <p class="key" id="book-open-key" hidden>This is the reference view, so the whole book is open. In the band&rsquo;s game a page is kept only once the band has come to it.</p>
+    <p class="key" id="book-key">Everything the game has told you is kept here with its source. Notes come from looking closer on foot. Landmarks come from camping near a ring on the map. Cards come after a season, when one fits what the band has just done.</p>
     <div id="book-pages" class="told"></div>
     <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>

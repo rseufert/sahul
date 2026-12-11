@@ -19,6 +19,16 @@ const game = $("game");
 let land, state, map, found, lived = new Map(), walk = null, last = 0;
 let heights, world, worldYear, tide, busy = false;
 
+// Two doors. The band's game is one; the other is a reference view, in which
+// the whole map is known, any year and season can be chosen, and nothing is
+// at stake. While it is open, and while the opening screen is up, `state`
+// holds a stand-in and the band's own state waits in `kept`, untouched. The
+// stand-in is never saved.
+let exploring = false, kept = null, door = "";
+const tour = { x: -1, y: -1, year: Band.BEGINS, season: 0 };
+const NOWHERE = { cost: new Map(), from: new Map() };
+const save = () => { if (!exploring) Band.save(state); };
+
 // The land as it is in a year: worked out again only when the sea, the rain
 // or the old lakes have changed.
 // `quiet` leaves the map as it was drawn, for `showWorld` to catch up later:
@@ -193,8 +203,11 @@ function dreaming() {
     show.type = "button";
     show.addEventListener("click", () => {
       $("dreaming").close();
+      // From the opening screen, a place is shown in the reference view.
+      if (game.dataset.mode === "title") openDoor("explore");
       map.goTo(Land.xOf(p.lon), Land.yOf(p.lat), 5);
-      $("view").textContent = "The band";
+      $("view").textContent = backWords();
+      if (exploring) { const said = standAt(Land.xOf(p.lon), Land.yOf(p.lat)); if (said) $("tell").textContent = said; }
     });
     list.appendChild(item);
   }
@@ -217,7 +230,7 @@ function life() {
   if (wait) for (const h of Life.heirs(state)) {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = h.words;
-    b.addEventListener("click", () => { Life.follow(state, h.k); Band.save(state); refresh(); life(); });
+    b.addEventListener("click", () => { Life.follow(state, h.k); save(); refresh(); life(); });
     box.appendChild(b);
   }
   const rows = $("life-line"), lives = Life.line(state);
@@ -304,7 +317,7 @@ function record() {
     cell(f.years < 1 ? "This year" : f.years === 1 ? "A year ago" : f.years + " years ago");
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
-    show.addEventListener("click", () => { $("record").close(); map.goTo(f.x, f.y, 7); $("view").textContent = "The band"; });
+    show.addEventListener("click", () => { $("record").close(); map.goTo(f.x, f.y, 7); $("view").textContent = backWords(); });
     cell("").appendChild(show);
     fb.appendChild(tr);
   }
@@ -324,7 +337,7 @@ function record() {
     cell(k.owed ? "Owed a gift of " + (o.sea ? "ochre" : "shell") : k.kin ? "Will take the band in" : "");
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
-    show.addEventListener("click", () => { $("record").close(); map.goTo(o.x, o.y, 7); $("view").textContent = "The band"; });
+    show.addEventListener("click", () => { $("record").close(); map.goTo(o.x, o.y, 7); $("view").textContent = backWords(); });
     cell("").appendChild(show);
     ob.appendChild(tr);
   }
@@ -347,7 +360,7 @@ function record() {
     cell(g.water ? "Water in " + Band.seasonWords(g.water) : "No water");
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
-    show.addEventListener("click", () => { $("record").close(); map.goTo(g.x, g.y, 7); $("view").textContent = "The band"; });
+    show.addEventListener("click", () => { $("record").close(); map.goTo(g.x, g.y, 7); $("view").textContent = backWords(); });
     cell("").appendChild(show);
     sb.appendChild(tr);
   }
@@ -363,7 +376,7 @@ function record() {
     cell(name); cell(st.seasons.toLocaleString("en")); cell(seasonOf(st.last)); cell(String(st.people));
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
-    show.addEventListener("click", () => { $("record").close(); map.goTo(i % Land.W, (i / Land.W) | 0, 7); $("view").textContent = "The band"; });
+    show.addEventListener("click", () => { $("record").close(); map.goTo(i % Land.W, (i / Land.W) | 0, 7); $("view").textContent = backWords(); });
     cell("").appendChild(show);
     body.appendChild(tr);
   }
@@ -425,7 +438,7 @@ function book() {
     e.textContent = text; if (cls) e.className = cls;
     parent.appendChild(e); return e;
   };
-  for (const group of Book.pages(state)) {
+  for (const group of Book.pages(state, exploring)) {
     const n = group.found.length, of = n + group.missing.length;
     have += n; all += of;
     const head = add(box, "h3", group.name);
@@ -444,7 +457,8 @@ function book() {
       for (const [hint, k] of hints) add(list, "li", (k > 1 ? k + " pages. " : "") + hint);
     }
   }
-  $("book-sum").textContent = "The band’s field book holds " + have + " of " + all + " pages.";
+  $("book-sum").textContent = exploring ? "The field book holds " + all + " pages, and all of them are open here."
+    : "The band’s field book holds " + have + " of " + all + " pages.";
   const d = $("book");
   if (!d.open) d.showModal();
   d.scrollTop = 0;
@@ -499,8 +513,198 @@ function openDreaming(key) {
 }
 
 function onPick(kind, i) {
+  if (exploring) {
+    if (door !== "explore") return;
+    // Tap any dry ground to stand there.
+    if (kind === "pick" && i >= 0 && !land.ocean[i] && land.kind[i] !== Land.LAKE) {
+      state.x = i % Land.W; state.y = (i / Land.W) | 0; tour.x = state.x; tour.y = state.y;
+      placeFree(-1);
+    } else placeFree(i);
+    return;
+  }
   if (kind === "pick") { label(); $("card").hidden = true; }
   place(i);
+}
+
+// ---- The reference view ----
+
+const backWords = () => (exploring ? "Where you stand" : "The band");
+const swap = (next) => { for (const k of Object.keys(state)) delete state[k]; Object.assign(state, next); };
+const BIG = { genyornis: "Genyornis", diprotodon: "Diprotodon", procoptodon: "Procoptodon", thylacoleo: "Thylacoleo", wonambi: "Wonambi",
+  quinkana: "Quinkana", megalania: "Megalania", paludirex: "Paludirex", zygomaturus: "Zygomaturus", thylacine: "the thylacine, but for Tasmania" };
+
+// The stand-in for a band: all of the country known in every season, and no one to lose.
+function tourState() {
+  const s = Band.newGame(land);
+  if (tour.x >= 0) { s.x = tour.x; s.y = tour.y; }
+  s.year = tour.year; s.season = tour.season;
+  s.known.fill(15 | Band.SEEN); s.walked.fill(0);
+  s.explore = true; s.me = null; s.life = null; s.well = 8; s.did = { sky: 1 };
+  return s;
+}
+
+// Water may lie over the place stood on in this year: stand on the nearest dry ground.
+function dryLand() {
+  const moved = Band.ashore(state, land);
+  if (state.over) { state.over = false; const home = Band.newGame(land); state.x = home.x; state.y = home.y; }
+  tour.x = state.x; tour.y = state.y;
+  return moved ? "Water lies over that place in this year, so you stand on the nearest dry ground." : "";
+}
+
+function tourIn() {
+  if (exploring) return;
+  kept = Object.assign({}, state);
+  exploring = true;
+  setWorld(tour.year);
+  swap(tourState());
+  dryLand();
+  lived = new Map();
+  map.free = true;
+}
+
+function tourOut() {
+  if (!exploring) return;
+  tour.year = state.year; tour.season = state.season;
+  swap(kept); kept = null; exploring = false;
+  map.free = false;
+  setWorld(state.year);
+}
+
+// The world of the year chosen, in a few words.
+function worldWords() {
+  let s = "It is " + years(state.year) + " ago, in " + Land.SEASONS[state.season] + ". The sea stands " + seaWords() + ".";
+  if (world.rain < 1) s += " The rain is about " + Math.round(world.rain * 100) + " parts in a hundred of what the game begins with.";
+  s += world.lakes ? " The Willandra Lakes hold water." : " The Willandra Lakes are dry.";
+  const gone = Object.keys(BIG).filter((k) => state.year <= Time.LAST[k]).map((k) => BIG[k]);
+  s += gone.length ? " Gone by now, as the game has it: " + (gone.length < 2 ? gone[0] : gone.slice(0, -1).join(", ") + " and " + gone[gone.length - 1]) + "."
+    : " All of the big animals the game draws are still about.";
+  if (state.year <= Time.ENDS) s += " The game goes no further than this, when ships came from Britain.";
+  return s + " Tap any land to stand there, then walk it.";
+}
+
+function freeRefresh() {
+  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.worn = [];
+  map.sites = LANDMARKS.map((site) => ({ x: Land.xOf(site.lon), y: Land.yOf(site.lat), found: true }));
+  map.picked = -1;
+  map.compose();
+  $("when").textContent = "Exploring: " + Band.when(state);
+  $("band").textContent = "The reference view. Nothing is saved.";
+  $("x-year").value = String(Band.BEGINS - state.year);
+  $("x-year-out").textContent = years(state.year) + " ago";
+  for (const b of $("x-seasons").children) b.setAttribute("aria-pressed", String(Number(b.dataset.season) === state.season));
+  $("burn").hidden = true; $("card").hidden = true;
+  $("walk-in").disabled = false;
+  $("tell").textContent = worldWords();
+  placeFree(-1);
+}
+
+// A place in the reference view: what the game's model has there, in every season.
+function placeFree(hover) {
+  const here = state.y * Land.W + state.x, i = hover >= 0 ? hover : here;
+  const x = i % Land.W, y = (i / Land.W) | 0;
+  const what = Land.describe(land, i);
+  let words = (i === here ? "You stand here. " : "") + what.charAt(0).toUpperCase() + what.slice(1) + ".";
+  if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
+    let mask = 0;
+    for (let q = 0; q < 4; q++) if (Band.hasWater(land, x, y, q)) mask |= 1 << q;
+    words += mask ? " Water here in " + Band.seasonWords(mask) + "." : " No water here in any season.";
+    const food = Band.foodAt(land, x, y, state.season), names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
+    const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    words += " " + (food.total >= 6 ? "Plenty" : food.total >= 4 ? "Enough" : "Little") + " to eat in " + Land.SEASONS[state.season] + (list ? ": " + list : "") + ".";
+  }
+  const site = siteAt(x, y);
+  if (site && site.mark) words += " The ring marks " + site.name + ". What is known of it is in the field book, and on the ground on foot.";
+  const p = placeNear(i, 30), said = $("said"), whose = todayOf(site, p);
+  $("place").textContent = words;
+  $("whose").textContent = whose; $("whose").hidden = !whose;
+  const tideLine = tide ? Time.seaWords(Land.fate(tide, i, site || p ? 3 * Land.GRAIN : 0), state.year) : "";
+  $("tide").textContent = tideLine; $("tide").hidden = !tideLine;
+  said.hidden = !p;
+  if (p) { said.textContent = p.name + ": what is said of this place"; said.dataset.key = p.key; }
+}
+
+// Stand at a cell, or on the nearest dry ground to it.
+function standAt(x, y) {
+  state.x = Math.max(0, Math.min(Land.W - 1, x)); state.y = Math.max(0, Math.min(Land.H - 1, y));
+  const said = dryLand();
+  placeFree(-1);
+  return said;
+}
+
+function setTourYear(year) {
+  if (!exploring || door !== "explore") return;
+  state.year = Math.max(Time.ENDS, Math.min(Band.BEGINS, Math.round(year)));
+  tour.year = state.year;
+  setWorld(state.year);
+  const said = dryLand();
+  freeRefresh();
+  if (said) $("tell").textContent += " " + said;
+}
+
+function setTourSeason(season) {
+  if (!exploring || door !== "explore") return;
+  state.season = tour.season = season;
+  freeRefresh();
+}
+
+// The lists of the reference view: every named place, and the dated turns of the chronicle.
+function fillLists() {
+  const places = $("x-places"), times = $("x-times");
+  const tidy = (name) => { const t = name.replace(/^the lake now called /, ""); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const group = (label, list) => {
+    const g = document.createElement("optgroup"); g.label = label;
+    for (const [name, lon, lat] of list.sort((a, b) => a[0].localeCompare(b[0]))) {
+      const o = document.createElement("option"); o.textContent = name; o.value = lon + "," + lat; g.appendChild(o);
+    }
+    places.appendChild(g);
+  };
+  group("Places with a dated record", LANDMARKS.map((site) => [tidy(site.name), site.lon, site.lat]));
+  group("Places where something is said in public", PLACES.filter((p) => !p.art).map((p) => [tidy(p.name), p.lon, p.lat]));
+  group("Ancient pictures", PLACES.filter((p) => p.art).map((p) => [tidy(p.name), p.lon, p.lat]));
+  const when = (year, title) => { const o = document.createElement("option"); o.value = String(year); o.textContent = year.toLocaleString("en") + " years ago: " + title; times.appendChild(o); };
+  when(Band.BEGINS, "the game begins");
+  for (const e of Time.CHRONICLE) when(e.year, e.title);
+  when(Time.ENDS, "ships come from Britain");
+}
+
+// ---- The opening screen ----
+
+const TITLE_MIX = { wind: 0.3, leaves: 0.6, water: 0.22, rain: 0, fire: 0, pan: 0, insects: 0, birds: 0.5, drone: 1 };
+
+function showTitle() {
+  if (busy || (walk && walk.active)) return;
+  tourIn();
+  door = ""; delete game.dataset.door; game.dataset.mode = "title";
+  freeRefresh();
+  map.whole();
+  const going = kept.turns > 0 || kept.year !== Band.BEGINS;
+  $("door-band").textContent = going ? "Go on with your band" : "Lead a band";
+  $("door-band-key").textContent = going
+    ? "The game. Your band is where you left it, " + Band.when(kept) + ": " + (kept.people === 1 ? "one person." : kept.people + " people.")
+    : "The game. Guide one band season by season from 48,000 years ago. Water, food and what the old remember decide how it fares.";
+  $("title").hidden = false;
+  if (sound.context) sound.play();
+  soundWords();
+}
+
+function openDoor(which) {
+  if (game.dataset.mode !== "title") return;
+  sound.start(); sound.hush();
+  $("title").hidden = true;
+  door = which; game.dataset.door = which; game.dataset.mode = "map";
+  $("again").hidden = which !== "band";
+  $("book-open-key").hidden = which !== "explore"; $("book-key").hidden = which === "explore";
+  if (which === "band") { tourOut(); begin(false); return; }
+  freeRefresh();
+  map.goTo(state.x, state.y, 5);
+  $("view").textContent = "All of Sahul";
+}
+
+// The first tap or key on the opening screen starts the sound: a browser allows it no sooner.
+function wake() {
+  if (game.dataset.mode !== "title") return;
+  sound.start(); sound.play();
+  soundWords();
 }
 
 function begin(fresh) {
@@ -539,7 +743,7 @@ function go() {
   lived = Band.stays(state);
   for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
   tellCard(events[0]);
-  Band.save(state);
+  save();
   refresh();
   keepInView();
   if (Life.waiting(state)) life();
@@ -606,7 +810,7 @@ async function pass(gens) {
   $("tell").textContent = told.join(" ");
   lived = Band.stays(state);
   tellCard(event);
-  Band.save(state);
+  save();
   busy = false;
   refresh();
   keepInView();
@@ -622,7 +826,12 @@ function keepInView() {
 }
 
 const sound = createSound();
-const soundWords = () => { $("walk-sound").textContent = sound.muted ? "Sound is off" : "Sound is on"; $("walk-sound").setAttribute("aria-pressed", String(!sound.muted)); };
+const soundWords = () => {
+  for (const id of ["walk-sound", "title-sound"]) { $(id).textContent = sound.muted ? "Sound is off" : "Sound is on"; $(id).setAttribute("aria-pressed", String(!sound.muted)); }
+  $("title-hint").textContent = sound.muted ? "The sound is off."
+    : sound.context ? "Wind, water and birds, and a low drone of plain tones, all made in code. The drone is no instrument and no one\u2019s song."
+    : "Tap, or press a key, for the sound of the country.";
+};
 
 async function walkIn() {
   $("walk-in").disabled = true;
@@ -637,12 +846,12 @@ async function walkIn() {
       hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), stride: $("walk-stride"), bearing: $("walk-bearing"), wait: $("walk-wait")
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
-      seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); Band.save(state); } },
-      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Life.tally(state, "meat", n); Band.save(state); },
+      seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); save(); } },
+      take(n) { state.meat = Math.min(3, (state.meat || 0) + n); Life.tally(state, "meat", n); save(); },
       // Tracks read on foot tell where the game will be next season.
-      read() { Band.sign(state); state.did.signs = 1; Life.tally(state, "tracks"); Band.save(state); },
+      read() { Band.sign(state); state.did.signs = 1; Life.tally(state, "tracks"); save(); },
       // The night sky, once looked at, gives the band its bearings by night.
-      sky() { state.did.sky = 1; Band.save(state); }
+      sky() { state.did.sky = 1; save(); }
     });
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
@@ -653,6 +862,8 @@ async function walkIn() {
 
 // The band's own record of the place where it is camped, for the walk.
 function campRecord() {
+  // In the reference view a camp is drawn as the game draws one after four years at a place.
+  if (exploring) return { people: 24, seasons: 16, now: true, old: 0 };
   const st = lived.get(state.y * Land.W + state.x);
   return st ? { people: st.people, seasons: st.seasons, now: st.last === state.turns, old: Math.min(3, Math.floor(st.seasons / Band.GEN)) } : null;
 }
@@ -718,13 +929,29 @@ function walkNow() {
 }
 
 function walkOut() {
+  if (exploring) {
+    // The reference view: a place walked to is where you stand now.
+    const at = walk && walk.active && walk.world && !nowView ? walk.where() : null;
+    nowView = false;
+    if (walk) walk.leave();
+    $("walk").hidden = true; $("hud").hidden = true; $("map").hidden = false;
+    game.dataset.mode = "map";
+    let said = "";
+    if (at && at.d > 1500 && at.cell >= 0 && !land.ocean[at.cell] && land.kind[at.cell] !== Land.LAKE) {
+      state.x = at.cell % Land.W; state.y = (at.cell / Land.W) | 0; tour.x = state.x; tour.y = state.y;
+      said = "On foot you went " + whereFrom(at.dx, at.dz).words + " of where you began. You stand there now.";
+    }
+    freeRefresh();
+    if (said) $("tell").textContent = said;
+    return;
+  }
   // What was looked at on foot is what the band has read of this country.
   const live = walk && walk.active && walk.world && !nowView;
   const notes = live && !walk.world.spot.away ? walk.world.notes : [];
   const at = live ? walk.where() : null, crossed = live ? walk.walked() : [];
   nowView = false;
   const line = Band.scout(state, land, notes.filter((n) => n.seen).length, notes.length);
-  if (line) { $("tell").textContent = line; $("card").hidden = true; state.did.read = 1; Band.save(state); }
+  if (line) { $("tell").textContent = line; $("card").hidden = true; state.did.read = 1; save(); }
   // Country crossed on foot is country seen, and a place walked to can be where the band goes next.
   const camp = state.y * Land.W + state.x;
   let reached = -1;
@@ -733,7 +960,7 @@ function walkOut() {
     $("tell").textContent = "On foot you went " + whereFrom(at.dx, at.dz).words + " of the fire. The band has seen the country you crossed.";
     $("card").hidden = true;
     state.did.far = 1;
-    Band.save(state);
+    save();
     reached = at.cell;
   }
   if (walk) walk.leave();
@@ -751,7 +978,10 @@ function frame(now, manual) {
   const dt = Math.max(0, (now - last) / 1000);
   last = now;
   if (walk && walk.active) walk.step(dt);
-  else if (map) map.draw(now);
+  else if (map) {
+    map.draw(now);
+    if (game.dataset.mode === "title") sound.frame(dt, TITLE_MIX);      // the opening screen: the country, and a low drone
+  }
   if (!manual) requestAnimationFrame(frame);
 }
 
@@ -763,9 +993,8 @@ async function start() {
   if (saved) Band.settle(saved, land);
   state = saved || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
-  game.dataset.mode = "map";
   dreaming();
-  begin(false);
+  fillLists();
 
   $("go").addEventListener("click", go);
   $("gen").addEventListener("click", () => pass(1));
@@ -775,19 +1004,41 @@ async function start() {
     if (!told.length) return;
     $("tell").textContent = told.join(" ");
     tellCard();
-    Band.save(state);
+    save();
     refresh();
   });
   $("age").addEventListener("click", () => pass(40));
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);
   $("walk-now").addEventListener("click", walkNow);
-  $("walk-sound").addEventListener("click", () => { sound.start(); sound.muted = !sound.muted; soundWords(); });
-  soundWords();
+  for (const id of ["walk-sound", "title-sound"]) $(id).addEventListener("click", () => { sound.start(); sound.muted = !sound.muted; if (game.dataset.mode === "title") sound.play(); soundWords(); });
   $("view").addEventListener("click", () => {
     const all = $("view").textContent === "All of Sahul";
-    if (all) map.whole(); else map.toBand(9);
-    $("view").textContent = all ? "The band" : "All of Sahul";
+    if (all) map.whole(); else map.toBand(exploring ? 5 : 9);
+    $("view").textContent = all ? backWords() : "All of Sahul";
+  });
+  // The two doors, and the way back to them.
+  $("door-band").addEventListener("click", () => openDoor("band"));
+  $("door-explore").addEventListener("click", () => openDoor("explore"));
+  $("title-open").addEventListener("click", showTitle);
+  $("title-about").addEventListener("click", () => { $("again").hidden = true; $("about").showModal(); });
+  $("title-dreaming").addEventListener("click", () => openDreaming(""));
+  for (const ev of ["pointerup", "touchend", "click"]) $("title").addEventListener(ev, wake, { passive: true });
+  window.addEventListener("keydown", wake);
+  // The reference view: the year, the season, a place, a time.
+  $("x-year").addEventListener("input", () => { $("x-year-out").textContent = years(Band.BEGINS - Number($("x-year").value)) + " ago"; });
+  $("x-year").addEventListener("change", () => setTourYear(Band.BEGINS - Number($("x-year").value)));
+  for (const b of $("x-seasons").children) b.addEventListener("click", () => setTourSeason(Number(b.dataset.season)));
+  $("x-places").addEventListener("change", () => {
+    const v = $("x-places").value; $("x-places").value = "";
+    if (!v || !exploring) return;
+    const [lon, lat] = v.split(",").map(Number), said = standAt(Land.xOf(lon), Land.yOf(lat));
+    map.goTo(state.x, state.y, 5); $("view").textContent = "All of Sahul";
+    if (said) $("tell").textContent = said;
+  });
+  $("x-times").addEventListener("change", () => {
+    const v = $("x-times").value; $("x-times").value = "";
+    if (v) setTourYear(Number(v));
   });
   $("coast").addEventListener("click", () => {
     map.coast = !map.coast;
@@ -801,7 +1052,7 @@ async function start() {
   $("life").addEventListener("close", () => {
     if (!Life.waiting(state)) return;
     const h = Life.heirs(state)[0];
-    if (h) { Life.follow(state, h.k); Band.save(state); refresh(); }
+    if (h) { Life.follow(state, h.k); save(); refresh(); }
   });
   $("book-open").addEventListener("click", book);
   $("card-shut").addEventListener("click", () => { $("card").hidden = true; });
@@ -818,10 +1069,16 @@ async function start() {
     get world() { return world; },
     get busy() { return busy; },
     get walk() { return walk; },
-    go, walkIn, walkOut, walkNow, nowWords, begin, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
+    go, walkIn, walkOut, walkNow, nowWords, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
+    // The band's game from anywhere, for tests written before there were two doors.
+    begin(fresh) { if (door !== "band") { if (game.dataset.mode !== "title") showTitle(); openDoor("band"); } begin(fresh); },
+    showTitle, openDoor, setTourYear, setTourSeason, standAt, tour,
+    get exploring() { return exploring; },
+    get door() { return door; },
     get lived() { return lived; },
     step(ms) { frame(last + ms, true); }
   };
+  showTitle();
   requestAnimationFrame(frame);
 }
 

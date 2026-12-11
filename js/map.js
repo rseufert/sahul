@@ -92,11 +92,13 @@ export function createMap(canvas, land, state, onPick) {
   let sites = [];                            // landmarks, as cells: { x, y, found }
   let tracks = [];                           // its walks from camp to camp, as line ends
   let pulse = 0;
+  let free = false;                          // the reference view: water is shown for the season it is, not the one to come
+  const ahead = () => (free ? state.season : nextSeason(state));
 
   // What is shown: full colour where the band has been, a plain shape where
   // it has not, and bright water where it knows of water next season.
   function compose() {
-    const px = shown.data, next = 1 << nextSeason(state);
+    const px = shown.data, next = 1 << ahead();
     // The country greens in its wet season and yellows in its dry.
     const fresh = new Float32Array(H);
     for (let y = 0; y < H; y++) fresh[y] = share(latOf(y), state.season) - 0.5;
@@ -221,7 +223,7 @@ export function createMap(canvas, land, state, onPick) {
     // Light on the water: short bright strokes that come and go.
     const x0 = Math.max(0, Math.floor(view.x)), x1 = Math.min(W, Math.ceil(view.x + canvas.width / view.scale));
     const y0 = Math.max(0, Math.floor(view.y)), y1 = Math.min(H, Math.ceil(view.y + canvas.height / view.scale));
-    const skip = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (y1 - y0) / 14000))), next = 1 << nextSeason(state);
+    const skip = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (y1 - y0) / 14000))), next = 1 << ahead();
     const long = Math.max(2 * u, view.scale * Math.max(skip, GRAIN) * 0.45), thick = Math.max(u, view.scale * 0.07 * GRAIN);
     g.fillStyle = "#ffffff";
     for (let y = y0 - (y0 % skip); y < y1; y += skip) for (let x = x0 - (x0 % skip); x < x1; x += skip) {
@@ -463,6 +465,8 @@ export function createMap(canvas, land, state, onPick) {
     set burnt(list) { burnt = list; },
     set dry(d) { dry = d; },
     set worn(list) { worn = list; },
+    get free() { return free; },
+    set free(v) { free = !!v; },
     // The world has changed: a new land, painted afresh.
     set land(next) { land = next; paint(); },
     get coast() { return coast; },

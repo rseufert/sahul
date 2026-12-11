@@ -1285,6 +1285,36 @@ test("the Dreaming cards: each is marked as one man's, and none tells a rite or 
   assert.ok(own >= 5, "said to be one reading: " + own);
 });
 
+test("the two doors: the reference view opens everything, earns nothing and is never saved", () => {
+  // The whole field book is open, and the band's own book is untouched by that.
+  const blank = { book: {} };
+  const open = K.pages(blank, true), shut = K.pages(blank);
+  const total = K.catalogue().length;
+  assert.equal(open.reduce((n, g) => n + g.found.length, 0), total);
+  assert.equal(open.reduce((n, g) => n + g.missing.length, 0), 0);
+  assert.equal(shut.reduce((n, g) => n + g.found.length, 0), 0);
+  assert.deepEqual(blank.book, {});
+  // Every picture is on its rock when no year is asked about, and its note then gives its year.
+  for (const p of PLACES.filter((q) => q.pic)) {
+    assert.ok(D.made(p, undefined), p.key);
+    if (p.from) { assert.ok(!D.made(p, p.from + 1), p.key); assert.match(D.artNote(p).text, /on its rock from/, p.key); }
+  }
+  // The page has both doors, and the main module saves through one guarded line only.
+  const page = fs.readFileSync(new URL("index.html", here), "utf8"), main = fs.readFileSync(new URL("js/main.js", here), "utf8");
+  for (const id of ["title", "door-band", "door-explore", "title-sound", "x-year", "x-places", "x-times", "title-open"]) assert.ok(page.includes('id="' + id + '"'), id);
+  assert.match(page, /Nothing here is earned, and nothing is saved/);
+  assert.match(page, /may name people who have died/);
+  assert.equal(main.split("Band.save(").length - 1, 1, "one way to save");
+  assert.match(main, /const save = \(\) => \{ if \(!exploring\) Band\.save\(state\); \};/);
+  assert.ok(!/Band\.forget\(\)/.test(main.split("function begin(")[0]), "nothing before the band's game forgets a save");
+  // The opening screen's drone is plain tones, and the sound module says what it is not.
+  const snd = fs.readFileSync(new URL("js/sound.js", here), "utf8");
+  assert.match(snd, /it is no instrument/);
+  assert.ok(!/didg|yidaki|formant/i.test(snd));
+  // The year slider runs from the game's first year to its last.
+  assert.ok(page.includes('max="' + (T.BEGINS - T.ENDS) + '"'));
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }

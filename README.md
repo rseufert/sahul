@@ -244,6 +244,15 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+37. **Two doors, and an opening screen.** "Lead a band" is the game.
+    "Explore the country" is a reference view: the whole map known, any
+    year and season, lists of every named place and dated turn, the whole
+    field book open, every picture on its rock, and no band to lose. It
+    is never saved and never touches a saved game (`js/main.js`). The
+    opening screen plays wind, water, birds and a low drone of plain
+    tones (`js/sound.js`), and carries a notice that the game may name
+    people who have died.
+
 36. **The Torres Strait.** One more marked place, for Tagai and the stars,
     from Britannica and an astronomer's article: said to be a people
     apart, and not called the Dreaming's.
