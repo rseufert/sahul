@@ -294,7 +294,10 @@ Dated things the game tells, each in `SOURCES.md`:
 
 It is served from this repo by GitHub Pages at
 <https://rickseufert.com/sahul/>. `tile.png` is the picture the site's home
-page uses for it.
+page uses for it; `share.png` is the same picture at three times the size,
+cropped to 1200 by 630, for the card a link to the game shows when it is
+shared. `sitemap.xml` names the page for search engines, and the site's
+`robots.txt` points to it.
 
 It is a static page. To run it yourself, serve the folder and open it:
 
