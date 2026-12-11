@@ -14,6 +14,17 @@ import * as Life from "./life.js";
 import { whereFrom } from "./far.js";
 
 const $ = (id) => document.getElementById(id);
+// Open a page at its top. A browser puts the focus on the first link or
+// button in a page as it opens, and scrolls to it: on the About page that is
+// near the bottom. So the scroll is put back, now and once the browser has
+// done its own.
+function openPage(d) {
+  if (d.open) return;
+  d.showModal();
+  if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur();
+  d.scrollTop = 0;
+  requestAnimationFrame(() => { d.scrollTop = 0; });
+}
 const game = $("game");
 
 let land, state, map, found, lived = new Map(), walk = null, last = 0;
@@ -244,7 +255,7 @@ function life() {
     rows.appendChild(tr);
   }
   $("life-line-table").hidden = !lives.length; $("life-line-none").hidden = !!lives.length;
-  if (!$("life").open) $("life").showModal();
+  openPage($("life"));
 }
 
 function record() {
@@ -380,7 +391,7 @@ function record() {
     cell("").appendChild(show);
     body.appendChild(tr);
   }
-  $("record").showModal();
+  openPage($("record"));
 }
 
 // Deep time: the sea over the whole of the game, and the band over the
@@ -1021,7 +1032,7 @@ async function start() {
   $("door-band").addEventListener("click", () => openDoor("band"));
   $("door-explore").addEventListener("click", () => openDoor("explore"));
   $("title-open").addEventListener("click", showTitle);
-  $("title-about").addEventListener("click", () => { $("again").hidden = true; $("about").showModal(); });
+  $("title-about").addEventListener("click", () => { $("again").hidden = true; openPage($("about")); });
   $("title-dreaming").addEventListener("click", () => openDreaming(""));
   for (const ev of ["pointerup", "touchend", "click"]) $("title").addEventListener(ev, wake, { passive: true });
   window.addEventListener("keydown", wake);
@@ -1044,7 +1055,7 @@ async function start() {
     map.coast = !map.coast;
     $("coast").setAttribute("aria-pressed", String(map.coast));
   });
-  $("about-open").addEventListener("click", () => $("about").showModal());
+  $("about-open").addEventListener("click", () => openPage($("about")));
   $("dreaming-open").addEventListener("click", () => openDreaming(""));
   $("record-open").addEventListener("click", record);
   $("life-open").addEventListener("click", life);
