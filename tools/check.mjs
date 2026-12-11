@@ -1311,6 +1311,10 @@ test("the two doors: the reference view opens everything, earns nothing and is n
   const snd = fs.readFileSync(new URL("js/sound.js", here), "utf8");
   assert.match(snd, /it is no instrument/);
   assert.ok(!/didg|yidaki|formant/i.test(snd));
+  // The panel can be folded away, and keeps its main buttons when it is.
+  const css = fs.readFileSync(new URL("css/sahul.css", here), "utf8");
+  assert.ok(page.includes('id="fold"') && page.includes('id="acts-main"'));
+  assert.match(css, /#panel\.min > \*:not\(#fold\):not\(#tell\):not\(#place\):not\(#acts-main\) \{ display: none; \}/);
   // The year slider runs from the game's first year to its last.
   assert.ok(page.includes('max="' + (T.BEGINS - T.ENDS) + '"'));
 });

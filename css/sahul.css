@@ -244,3 +244,11 @@ a { color: var(--fire); }
 @media (max-width: 640px) {
   #game[data-door="explore"] #tell { max-height: 5.6em; overflow-y: auto; }
 }
+
+/* The panel folds down to a line or two and its main buttons, so the map can be seen on a small screen. */
+#fold { float: right; margin: 0 0 0.3rem 0.7rem; font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+#panel.min { padding: 0.55rem 0.7rem; }
+#panel.min > *:not(#fold):not(#tell):not(#place):not(#acts-main) { display: none; }
+#panel.min #tell, #panel.min #place { max-height: 2.9em; overflow: hidden; margin-bottom: 0.4rem; min-height: 0; }
+#panel.min #tell, #panel.min #place { cursor: pointer; }
+#game[data-door="explore"] #panel.min #tell { display: none; }

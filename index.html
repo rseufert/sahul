@@ -50,6 +50,7 @@
   </section>
 
   <section id="panel" aria-label="The band">
+    <button id="fold" type="button" aria-expanded="true" aria-controls="panel">Hide</button>
     <p id="tell" aria-live="polite"></p>
     <div id="free" class="free">
       <label for="x-year">The year: <output id="x-year-out" for="x-year"></output></label>
@@ -75,7 +76,7 @@
     <p id="whose" hidden></p>
     <p id="tide" hidden></p>
     <button id="said" type="button" hidden></button>
-    <div class="acts">
+    <div class="acts" id="acts-main">
       <button id="go" type="button" class="main led" disabled>&hellip;</button>
       <button id="walk-in" type="button" disabled>Walk this country</button>
       <button id="burn" type="button" hidden>Burn the country here</button>

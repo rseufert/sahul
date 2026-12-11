@@ -244,6 +244,10 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
+38. **The map's panel folds away.** A Hide button folds the panel down to
+    two lines and its main buttons, so the map can be seen on a phone; Show,
+    or a tap on the words, opens it again. The choice is remembered.
+
 37. **Two doors, and an opening screen.** "Lead a band" is the game.
     "Explore the country" is a reference view: the whole map known, any
     year and season, lists of every named place and dated turn, the whole

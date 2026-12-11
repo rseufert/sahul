@@ -535,6 +535,16 @@ function onPick(kind, i) {
   place(i);
 }
 
+// The panel folds down to a line or two and its main buttons, so that the
+// map can be seen on a phone. The choice is remembered.
+const FOLD = "sahul.panel";
+function fold(min, keep = true) {
+  $("panel").classList.toggle("min", min);
+  $("fold").textContent = min ? "Show" : "Hide";
+  $("fold").setAttribute("aria-expanded", String(!min));
+  if (keep) { try { localStorage.setItem(FOLD, min ? "min" : "open"); } catch (e) { /* no storage */ } }
+}
+
 // ---- The reference view ----
 
 const backWords = () => (exploring ? "Where you stand" : "The band");
@@ -1028,6 +1038,12 @@ async function start() {
     if (all) map.whole(); else map.toBand(exploring ? 5 : 9);
     $("view").textContent = all ? backWords() : "All of Sahul";
   });
+  let folded = false;
+  try { folded = localStorage.getItem(FOLD) === "min"; } catch (e) { /* no storage */ }
+  fold(folded, false);
+  $("fold").addEventListener("click", () => fold(!$("panel").classList.contains("min")));
+  // Folded, the words are cut to two lines: a tap on them opens the panel again.
+  for (const id of ["tell", "place"]) $(id).addEventListener("click", () => { if ($("panel").classList.contains("min")) fold(false); });
   // The two doors, and the way back to them.
   $("door-band").addEventListener("click", () => openDoor("band"));
   $("door-explore").addEventListener("click", () => openDoor("explore"));
