@@ -531,19 +531,33 @@ function onPick(kind, i) {
     } else placeFree(i);
     return;
   }
-  if (kind === "pick") { label(); $("card").hidden = true; }
+  if (kind === "pick") { settle(); label(); $("card").hidden = true; }
   place(i);
 }
 
 // The panel folds down to a line or two and its main buttons, so that the
 // map can be seen on a phone. The choice is remembered.
 const FOLD = "sahul.panel";
+let sprung = false;               // the panel opened itself for news, and will fold again
 function fold(min, keep = true) {
   $("panel").classList.toggle("min", min);
   $("fold").textContent = min ? "Show" : "Hide";
   $("fold").setAttribute("aria-expanded", String(!min));
-  if (keep) { try { localStorage.setItem(FOLD, min ? "min" : "open"); } catch (e) { /* no storage */ } }
+  if (keep) { sprung = false; try { localStorage.setItem(FOLD, min ? "min" : "open"); } catch (e) { /* no storage */ } }
 }
+// The band's news. Folded, the panel opens itself for news that should not
+// be missed (Band.grave), and for all that a generation or more brings. A
+// warning told every season the band stays opens it the first time only. It
+// folds again when the player moves on, since folded is what they chose.
+let stood = false;                // the standing warning was told last season too
+function news(told, always) {
+  $("tell").textContent = told.join(" ");
+  $("tell").scrollTop = 0;
+  const grave = told.some((l) => Band.grave(l) && !(stood && Band.standing(l)));
+  stood = told.some(Band.standing);
+  if ($("panel").classList.contains("min") && (always || grave)) { fold(false, false); sprung = true; }
+}
+function settle() { if (sprung) { sprung = false; fold(true, false); } }
 
 // ---- The reference view ----
 
@@ -760,7 +774,8 @@ function go() {
   const told = Band.camp(state, land, target, found);
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
-  $("tell").textContent = told.join(" ");
+  settle();
+  news(told);
   lived = Band.stays(state);
   for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
   tellCard(events[0]);
@@ -828,7 +843,8 @@ async function pass(gens) {
     told.push("The sea stands " + (by === 1 ? "a metre " : by + " metres ") + (land.sea > sea0 ? "higher" : "lower") + " than it did, " + seaWords()
       + (Math.abs(d) >= 20 && !lastTold.some((l) => /walked about|moved to dry ground/.test(l)) ? ", and its shore is about " + Math.abs(d) + " kilometres " + (d < 0 ? "nearer the camp." : "farther from the camp.") : "."));
   }
-  $("tell").textContent = told.join(" ");
+  settle();
+  news(told, true);
   lived = Band.stays(state);
   tellCard(event);
   save();

@@ -246,7 +246,9 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
-    or a tap on the words, opens it again. The choice is remembered.
+    or a tap on the words, opens it again. The choice is remembered. Folded,
+    the panel opens itself for a death or a warning, and for all that a
+    generation or more brings, and folds again when the player moves on.
 
 37. **Two doors, and an opening screen.** "Lead a band" is the game.
     "Explore the country" is a reference view: the whole map known, any

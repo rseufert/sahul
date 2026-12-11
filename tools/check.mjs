@@ -1328,6 +1328,31 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
 });
 
+test("grave news: the folded panel opens for deaths and warnings, and for nothing routine", () => {
+  const src = fs.readFileSync(new URL("js/band.js", here), "utf8") + fs.readFileSync(new URL("js/others.js", here), "utf8");
+  // Each opening is still the game's own wording, and is grave.
+  const openings = ["The eldest of the band dies", "One of the old people dies", "One person dies.", "The long dry has taken the water here",
+    "There is no water here in the ", "The rains have failed", "Only the eldest,", "Only the one you follow,", "No one now living has walked",
+    "The band has camped in this country too long", " years since the band met its kin", "Too few are left to keep a camp", "The game stops here",
+    " Choose a child of the band to follow."];
+  for (const o of openings) assert.ok(src.includes(o), "the game no longer says: " + o);
+  for (const line of ["The eldest of the band dies, aged about 61.", "One of the old people dies, aged about 58.", "One person dies.", "3 people die.",
+    "The long dry has taken the water here. The band digs for it and goes thirsty.", "There is no water here in the summer. The band walks on to its kin at the water to the north, and they take it in.",
+    "The rains have failed. Water is falling across this country.", "Only the eldest, who is about 60, has walked the country about 120 kilometres to the east.",
+    "Only the one you follow, the eldest now at about 60, has walked the country.", "No one now living has walked the country close by. It is kept in song now.",
+    "The band has camped in this country too long. Food near the camp is hard to find, and the country wants rest.",
+    "It is 6 years since the band met its kin at the water about 90 kilometres off.", "Too few are left to keep a camp.",
+    "The game stops here, about 250 years ago, when ships came from Britain.", "The one you followed has died. Choose a child of the band to follow."]) assert.ok(B.grave(line), line);
+  for (const line of ["The band stays where it is for the spring.", "There is water here, and enough to eat: fish and game.", "A child is born.",
+    "There is water here but little to eat. It is a lean season.", "The band was in this country not long ago, and food near the camp is harder to find.",
+    "The rains have come back. Water stands again in the country the long dry took.", "Another band keeps to water near here. The two bands meet."]) assert.ok(!B.grave(line), line);
+  // The season's news and a generation's both go through the one teller.
+  const main = fs.readFileSync(new URL("js/main.js", here), "utf8");
+  assert.match(main, /Band\.grave\(l\) && !\(stood && Band\.standing\(l\)\)/);
+  assert.ok(B.standing("The band has camped in this country too long. Food near the camp is hard to find.") && !B.standing("One person dies."));
+  assert.equal((main.match(/ news\(told(, true)?\);/g) || []).length, 2);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { run(); console.log("ok   " + name); }

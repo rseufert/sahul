@@ -538,6 +538,22 @@ export function camp(state, land, target, found, random = Math.random) {
   return told;
 }
 
+// News a player should not miss: a death, water gone or going, country
+// slipping into song, a tie about to lapse, the end. The map's folded panel
+// opens itself for these. Each is the opening, or the close, of a line told
+// in this file or in js/others.js, and tools/check.mjs holds them to it.
+const GRAVE = [
+  /^The eldest of the band dies/, /^One of the old people dies/, /Choose a child of the band to follow\.$/,
+  /^One person dies\.$/, /^\d+ people die\.$/,
+  /^The long dry has taken the water here/, /^There is no water here in the /, /^The rains have failed/,
+  /^Only the eldest,/, /^Only the one you follow,/, /^No one now living has walked/,
+  /^The band has camped in this country too long/, /^It is \d+ years since the band met its kin/,
+  /^Too few are left to keep a camp/, /^The game stops here/,
+];
+export const grave = (line) => GRAVE.some((r) => r.test(line));
+// A warning that is told again every season the band stays: news the first time only.
+export const standing = (line) => /^The band has camped in this country too long/.test(line);
+
 // The game stops when ships come from Britain.
 const ENDING = "The game stops here, about " + ENDS + " years ago, when ships came from Britain. What followed is in the field book, under What came of it. The peoples of this land are here still.";
 function ended(state, told) {
