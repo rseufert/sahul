@@ -32,6 +32,35 @@ export const OLD_LAKES = [
   { name: "the Willandra Lakes", lon: 143.4, lat: -32.95, km: 11 }    // Mulurulu
 ];
 
+// The great inland lake: the lakes now called Frome, Callabonna and Blanche
+// joined, standing 15 metres above today's sea. It is every cell at or below
+// that height that joins the floor of Lake Frome by cells as low, which on
+// the game's heights comes to about 6,500 square kilometres. js/time.js says
+// in which years it stands. SOURCES.md, "The great inland lake".
+export const GREAT_LAKE = { name: "the great inland lake", lon: 139.8, lat: -30.7, level: 15 };
+const GREAT = new WeakMap();
+export function greatLake(heights) {
+  const made = GREAT.get(heights);
+  if (made) return made;
+  // From the lowest ground near the point: the floor of the lake.
+  const cx = xOf(GREAT_LAKE.lon), cy = yOf(GREAT_LAKE.lat);
+  let seed = cy * W + cx;
+  for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) if (heights[y * W + x] < heights[seed]) seed = y * W + x;
+  const seen = new Uint8Array(W * H), cells = [seed];
+  seen[seed] = 1;
+  for (let n = 0; n < cells.length; n++) {
+    const i = cells[n], x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k += 2) {
+      const nx = x + DX[k], ny = y + DY[k];
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const j = ny * W + nx;
+      if (!seen[j] && heights[j] <= GREAT_LAKE.level) { seen[j] = 1; cells.push(j); }
+    }
+  }
+  GREAT.set(heights, cells);
+  return cells;
+}
+
 // Heights from the picture: (R * 256 + G) - 32768 metres.
 export async function loadHeights(url) {
   let picture;
@@ -202,10 +231,12 @@ function drain(heights, ocean, sea) {
 
 // Everything that follows from the heights and a sea level (metres, negative
 // for a lower sea).
-// `opts.rain` scales the rain, and `opts.lakes` is false once the old lakes
-// have dried (js/time.js).
+// `opts.rain` scales the rain, `opts.lakes` is false once the old lakes
+// have dried, and `opts.great` is false once the great inland lake has
+// fallen (js/time.js).
 export function build(heights, sea, opts) {
   const wetter = opts && opts.rain > 0 ? opts.rain : 1, oldLakes = !opts || opts.lakes !== false;
+  const great = !opts || opts.great !== false;
   const N = W * H;
   const kind = new Uint8Array(N);
   const here = (x, y) => y * W + x;
@@ -289,6 +320,7 @@ export function build(heights, sea, opts) {
       }
     }
   }
+  if (great) for (const i of greatLake(heights)) if (!ocean[i]) kind[i] = LAKE;
   for (const lake of oldLakes ? OLD_LAKES : []) {
     const cx = xOf(lake.lon), cy = yOf(lake.lat), r = Math.ceil(lake.km / CELL_KM) + 1;
     for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) {
@@ -317,6 +349,7 @@ export function build(heights, sea, opts) {
     for (let i = 0; i < N; i++) if (basin[i]) cells.push(i);
     cells.sort((p, q) => heights[q] - heights[p]);
     for (const i of cells) {
+      if (kind[i] === LAKE) continue;      // a lake stands on this floor: the water has arrived
       const x = i % W, y = (i / W) | 0;
       let low = -1, lowest = heights[i];
       for (let k = 0; k < 8; k++) {
@@ -445,7 +478,15 @@ export function describe(land, i) {
   const h = land.heights[i], r = land.rain[i];
   if (land.ocean[i]) return "the sea";
   if (land.kind[i] === LAKE) return h < 0 ? "a lake on the low plain" : "a lake";
-  if (land.kind[i] === PAN) return "a pan, dry most of the year";
+  if (land.kind[i] === PAN) {
+    // A pan beside standing water is the flat shore of that lake.
+    const x = i % W, y = (i / W) | 0;
+    for (let k = 0; k < 8; k++) {
+      const nx = x + DX[k] * GRAIN, ny = y + DY[k] * GRAIN;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && land.kind[ny * W + nx] === LAKE) return "the flat shore of a lake";
+    }
+    return "a pan, dry most of the year";
+  }
   let ground = r > 1500 ? "rainforest" : r > 900 ? "forest" : r > 560 ? "open woodland"
     : r > 360 ? "grass and scrub" : r > 250 ? "dry scrub" : "desert";
   if (h > 1600) ground = "high mountain";

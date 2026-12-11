@@ -499,7 +499,10 @@ test("deep time: the sea falls and rises, the lakes dry, the plains go under, an
   for (let y = 48000; y > 21000; y -= 250) assert.ok(T.seaAt(y - 250) <= T.seaAt(y), "falling to 21,000");
   for (let y = 21000; y > 0; y -= 250) assert.ok(T.seaAt(y - 250) >= T.seaAt(y), "rising after");
   assert.ok(T.rainAt(21000) < T.rainAt(48000) && T.rainAt(5000) === 1 && T.rainAt(48000) === 1);
-  assert.equal(T.worldAt(48000).key, T.worldAt(44990).key);
+  // The first 3,000 years hold the sea and the rain level; what changes in them is the great inland lake.
+  assert.equal(T.worldAt(48000).key, T.worldAt(45250).key);
+  assert.equal(T.worldAt(48000).sea, T.worldAt(44990).sea); assert.equal(T.worldAt(48000).rain, T.worldAt(44990).rain);
+  assert.ok(T.worldAt(45250).great && !T.worldAt(45000).great && T.worldAt(45250).key !== T.worldAt(45000).key);
   // The first world is the one the game has always begun in.
   const w0 = T.worldAt(48000), same = wells(L.build(heights, w0.sea, w0));
   wells(land);
@@ -540,7 +543,7 @@ test("deep time: the sea falls and rises, the lakes dry, the plains go under, an
     assert.ok(e.title && e.text.length > 80 && e.src, e.id);
     assert.ok(e.year < 48000 && e.year > T.ENDS && (!k || e.year < T.CHRONICLE[k - 1].year), e.id);
   }
-  assert.deepEqual(T.passed(48000, 43000).map((e) => e.id), ["southwest"]);
+  assert.deepEqual(T.passed(48000, 43000).map((e) => e.id), ["greatlake", "southwest"]);
   assert.equal(T.passed(48000, 250).length, T.CHRONICLE.length);
   assert.ok(K.catalogue().some((p) => p.id === "time/lowest" && p.group === "time"));
 });
@@ -1139,7 +1142,7 @@ test("the giant goanna and the wide-snouted crocodile: where, until when, and a 
     assert.equal(K.WHERE[kind][0], "gone");
   }
   for (const key of ["naracoorte", "cuddie"]) assert.ok(SITES.find((s) => s.key === key).big.includes("megalania"), key);
-  assert.equal(T.BEGINS, 48000); assert.equal(T.seaAt(T.BEGINS), T.seaAt(45000)); assert.equal(T.worldAt(T.BEGINS).key, T.worldAt(45000).key);
+  assert.equal(T.BEGINS, 48000); assert.equal(T.seaAt(T.BEGINS), T.seaAt(45000)); assert.equal(T.worldAt(T.BEGINS).rain, T.worldAt(45000).rain);
 });
 
 test("the finer grid: cells of about 4.6 kilometres, the rules still in nine, and an older save carried over", () => {
@@ -1329,25 +1332,68 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
 });
 
-test("starting places: three, each a recorded site with water and enough to eat, and Warratyi not offered", () => {
-  assert.deepEqual(B.STARTS.map((s) => s.key), ["mungo", "madjedbebe", "devilslair"]);
+test("the great inland lake: full at 15 metres until 45,000 years ago, about the size its sources give, then a dry bed", () => {
+  const at = (lon, lat) => L.yOf(lat) * L.W + L.xOf(lon);
+  const cells = L.greatLake(heights);
+  let km2 = 0;
+  for (const i of cells) km2 += L.CELL_KM * L.CELL_KM * Math.cos(L.latOf((i / L.W) | 0) * Math.PI / 180);
+  assert.ok(km2 > 6000 && km2 < 7000, "about 6,500 square kilometres: " + Math.round(km2));
+  for (const i of cells) assert.ok(heights[i] <= L.GREAT_LAKE.level);
+  assert.equal(L.GREAT_LAKE.level, 15);
+  // Frome, Callabonna and Blanche are in it; Gregory, Eyre and Torrens are not.
+  const inIt = new Set(cells), near = (lon, lat) => { for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) if (inIt.has(at(lon, lat) + dy * L.W + dx)) return true; return false; };
+  assert.ok(near(139.8, -30.7) && near(140.1, -29.7) && near(139.5, -29.25));
+  assert.ok(!near(137.3, -28.4) && !near(137.8, -31.0));
+  // Full in the game's first world, with water in every season; gone when the years pass 45,000.
+  for (const i of cells) { assert.equal(land.kind[i], L.LAKE); assert.equal(land.water[i] & 15, 15); }
+  assert.ok(T.greatAt(48000) && T.greatAt(45250) && !T.greatAt(45000) && T.GREAT_FALLS === 45000);
+  const w = T.worldAt(45000), after = L.build(heights, w.sea, w);
+  for (const i of cells) assert.notEqual(after.kind[i], L.LAKE);
+  assert.equal(after.water[at(139.8, -30.7)] & 15, 0);
+  // The Willandra Lakes do not go with it.
+  assert.equal(after.kind[at(143.1, -33.72)], L.LAKE);
+  const told = T.CHRONICLE.find((e) => e.id === "greatlake");
+  assert.ok(told && told.year === T.GREAT_FALLS && /game\u2019s own/.test(told.text) && /Cohen and others 2011/.test(told.src));
+  assert.ok(fs.readFileSync(new URL("js/main.js", here), "utf8").includes("w.great !== world.great"));
+});
+
+test("starting places: four, each a recorded site with water, and Warratyi the hard one beside its lake", () => {
+  assert.deepEqual(B.STARTS.map((s) => s.key), ["mungo", "madjedbebe", "devilslair", "warratyi"]);
   assert.equal(B.startOf("nowhere").key, "mungo");
   assert.equal(B.newGame(land, () => 0.5).from, "mungo");
-  const dated = { mungo: ["50,000 to 46,000"], madjedbebe: ["65,000", "50,000"], devilslair: ["48,000", "31,000"] };
+  const dated = { mungo: ["50,000 to 46,000"], madjedbebe: ["65,000", "50,000"], devilslair: ["48,000", "31,000"], warratyi: ["49,000"] };
+  const grades = { mungo: "Easier", madjedbebe: "Harder", devilslair: "Harder", warratyi: "Hardest" };
   for (const st of B.STARTS) {
     // The place is one the game has a sourced note for, and the chooser gives the note's own figures.
     const site = SITES.find((s) => s.key === st.key);
     assert.ok(site && site.lon === st.lon && site.lat === st.lat, st.key);
     for (const figure of dated[st.key]) assert.ok(site.notes[0].text.includes(figure) && st.words.includes(figure), st.key + " " + figure);
     assert.match(st.words, /In the game\u2019s country/);
-    assert.equal(st.grade, st.key === "mungo" ? "Easier" : "Harder"); assert.ok(st.why.length > 20);
+    assert.equal(st.grade, grades[st.key]); assert.ok(st.why.length > 20);
     // A band begins there on dry ground, with water in every season and enough to eat.
     const s = B.newGame(land, () => 0.5, st.key), i = s.y * L.W + s.x;
     assert.equal(s.from, st.key);
     assert.ok(!land.ocean[i] && land.kind[i] !== L.LAKE);
     assert.ok(Math.hypot(s.x - L.xOf(st.lon), s.y - L.yOf(st.lat)) <= 12);
-    for (let q = 0; q < 4; q++) { assert.ok(B.hasWater(land, s.x, s.y, q), st.key + " water " + q); assert.ok(B.foodAt(land, s.x, s.y, q).total >= 4, st.key + " food " + q); }
+    for (let q = 0; q < 4; q++) {
+      assert.ok(B.hasWater(land, s.x, s.y, q), st.key + " water " + q);
+      // Enough to eat at the camp itself, except at Warratyi, where the spring is lean.
+      if (st.key === "warratyi") assert.ok(B.foodAt(land, s.x, s.y, q).total < 4, "the spring is lean " + q);
+      else assert.ok(B.foodAt(land, s.x, s.y, q).total >= 4, st.key + " food " + q);
+    }
     assert.equal(s.people, 24); assert.ok(s.me && s.life);
+  }
+  // From Warratyi the great lake is within a season's walk, on country the band knows, with plenty in every season.
+  {
+    const s = B.newGame(land, () => 0.5, "warratyi");
+    let near = 1e9, shore = -1;
+    for (const i of L.greatLake(heights)) { const d = Math.hypot(i % L.W - s.x, ((i / L.W) | 0) - s.y); if (d < near) { near = d; shore = i; } }
+    assert.equal(land.kind[shore], L.LAKE);
+    assert.ok(near * L.CELL_KM > 40 && near * L.CELL_KM < 90, "the lake is " + Math.round(near * L.CELL_KM) + " km off");
+    assert.ok(s.known[shore] & 15, "the band knows the near shore");
+    const bx = shore % L.W - 2, by = (shore / L.W) | 0;
+    for (let q = 0; q < 4; q++) assert.ok(B.foodAt(land, bx, by, q).total >= 6, "plenty by the lake " + q);
+    assert.match(B.startOf("warratyi").why, /45,000/); assert.match(B.startOf("warratyi").words, /until it falls, about 45,000 years ago/);
   }
   // Where a band began is saved with it, and a save from before there was a choice began at Lake Mungo.
   const kept = new Map();

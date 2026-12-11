@@ -36,7 +36,7 @@ export const SITES = [
   {
     key: "callabonna",
     name: "the lake now called Lake Callabonna",
-    title: "The bed of the lake now called Lake Callabonna",
+    title: "The lake now called Lake Callabonna",
     lon: 140.1, lat: -29.7, km: 30,
     big: ["genyornis", "diprotodon"],
     notes: [
@@ -44,8 +44,8 @@ export const SITES = [
         text: "In 2019 a skull of Genyornis was dug from the dry, salty bed of this lake, joined to most of the bird. It has a tall upper jaw shaped like a goose's, a wide gape and a bony crest on the head, and it showed the bird to be kin to waterfowl.",
         src: "Flinders University 2024, reporting McInerney, Blokland and Worthy 2024" },
       { at: "shore", title: "The great lake",
-        text: "This lake was once part of a far larger one. The lakes now called Frome, Blanche, Callabonna and Gregory were joined, and that great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. After that its level fell, step by step, as the inland dried. The game begins inside those years. How full the lake stood in any one of them nobody can say, so what the game shows here is a guess.",
-        src: "Cohen and others 2011, Geology 39: 167" }
+        text: "This lake was once part of a far larger one. The lakes now called Frome, Blanche, Callabonna and Gregory were joined, and that great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. After that its level fell, step by step, as the inland dried. At their fullest the joined lakes stood 15 metres above today’s sea, and one study puts them at about 6,500 square kilometres at that height. One reading has Lake Frome full about 45,000 years ago, and filling far less often after. The game shows the lake full at 15 metres until 45,000 years ago and its dry bed from then on. That one step, where the record has many, is the game’s own.",
+        src: "Cohen and others 2011, Geology 39: 167, abstract; Hamm 2017, PhD thesis, La Trobe University, pages 36 to 37, reporting Cohen and others 2012 and Habeck-Fardy and Nanson 2014" }
     ]
   }
 ];
@@ -62,8 +62,8 @@ const mark = (key, name, lon, lat, km, when, text, src, more) => Object.assign({
 
 export const LANDMARKS = [
   mark("warratyi", "the rock shelter now called Warratyi", 138.959, -30.592, 25, "before",
-    "A rock shelter in a gorge of the northern Flinders Ranges, on the ancestral lands of the Adnyamathanha people. People first used it about 49,000 years ago, and it is the oldest place people are known to have lived in the inland. In its floor were stone tools, ochre, bone tools 40,000 to 38,000 years old, the oldest found in Australia, which Wikipedia calls needles, emu eggs, bones of Diprotodon, remains of Genyornis, and shreds of plant fibre that may be from nets. Most of the bone is rock-wallaby. It was found in 2011 by Clifford Coulthard, an Adnyamathanha elder, and the archaeologist Giles Hamm, who came on a spring with rock art around it. The game’s rain would leave this place dry, so the game puts that spring here.",
-    "Hamm and others 2016, Nature 539, abstract; Warratyi, Wikipedia", { big: ["diprotodon", "genyornis"], well: true, today: "Today, the ancestral lands of the Adnyamathanha people." }),
+    "A rock shelter in a gorge of the northern Flinders Ranges, on the lands of the Adnyamathanha people, in whose language the name means emu. People were using it by about 49,000 years ago, the oldest known use of the dry inland. In its floor were stone tools; red ochre in layers 49,000 to 46,000 years old, the earliest known use of ochre in Australia; white gypsum from 40,000 to 33,000 years ago; and a point ground from a wallaby-sized leg bone, 40,000 to 38,000 years old, of a kind read elsewhere as a needle or awl for skins. There was emu eggshell, a foreleg bone of a young Diprotodon, and eggshell of a great extinct bird. The people who dug it took that shell for a giant megapode’s; a study of its proteins in 2022 gave it to Genyornis. Most of the bone is of middle-sized kangaroos and wallabies. They say the use was repeated but brief: a refuge when the plains were too dry, and a passing camp in better times. The shelter was found on a survey of the gorges, after the Adnyamathanha elder Cliff Coulthard advised looking to the springs of the northern ranges. Springs and waterholes lie about 3 kilometres up the creek, and the game puts that water here.",
+    "Hamm and others 2016, Nature 539: 280–283; Hamm 2017, PhD thesis, La Trobe University; Demarchi and others 2022, PNAS 119, abstract", { big: ["diprotodon", "genyornis"], well: true, today: "Today, the ancestral lands of the Adnyamathanha people." }),
   mark("devilslair", "the cave now called Devil’s Lair", 115.107, -34.068, 25, "before",
     "A limestone cave in the far south-west, five kilometres from today’s coast. One dating puts people here as early as 48,000 years ago; the same page also gives a start of 31,000. Its floor held hearths, stone tools and bone points, and far later, beads ground from the leg bones of kangaroos or their kin between 19,000 and 12,700 years ago. It is named for the bones of Tasmanian devils found in it. The page read names no Traditional Owners, and the game adds none.",
     "Turney and others 2001, Quaternary Research 55, abstract; Devil’s Lair, Wikipedia"),
@@ -176,7 +176,7 @@ export const LANDMARKS = [
 SITES.push(...LANDMARKS);
 
 // Two landmarks stand in country the game's rain leaves dry, and their
-// sources say there was water: a spring at Warratyi, and Katjarra, where
+// sources say there was water: springs near Warratyi, and Katjarra, where
 // people gathered when other water was gone. Give each its water.
 export function wells(land) {
   for (const s of LANDMARKS) {
@@ -340,14 +340,14 @@ GENERAL.push(
         : "They are thrown by hand. The spear-thrower came into use in Australia only about 5,000 or 6,000 years ago, and the game gives it to the band from 5,000. How far a thrown spear carries is the game’s guess."),
     src: "Spear-thrower, Woomera (spear-thrower), Boomerang, Australian Aboriginal artefacts and Dingo, Wikipedia" },
   { at: "kangaroo", title: "Kangaroos",
-    text: "The red kangaroo of the open inland: a grown male is up to 1.4 metres in the body and 92 kilograms, a female up to 1.1 metres and 39 kilograms. It eats mostly grass, so it goes where rain has fallen. In the Warratyi shelter, first used about 49,000 years ago, most of the bone is rock-wallaby. The ones here are drawn as no one kind.",
-    src: "Hamm and others 2016, Nature 539, abstract; Red kangaroo and Warratyi, Wikipedia" },
+    text: "The red kangaroo of the open inland: a grown male is up to 1.4 metres in the body and 92 kilograms, a female up to 1.1 metres and 39 kilograms. It eats mostly grass, so it goes where rain has fallen. In the Warratyi shelter, first used about 49,000 years ago, most of the bone is of middle-sized kangaroos and wallabies, most likely the yellow-footed rock-wallaby. The ones here are drawn as no one kind.",
+    src: "Hamm and others 2016, Nature 539: 280–283; Hamm 2017, PhD thesis, La Trobe University; Red kangaroo, Wikipedia" },
   { at: "emu", title: "Emus",
-    text: "Up to 1.9 metres tall and 18 to 60 kilograms, and able to sprint at 48 kilometres an hour. Emus breed from April to June, and the male sits on the eggs for about eight weeks, hardly eating or drinking. Emus are among what people are thought to have eaten at Lake Mungo, and emu eggs were found in the Warratyi shelter.",
-    src: "Emu, Lake Mungo and Warratyi, Wikipedia" },
+    text: "Up to 1.9 metres tall and 18 to 60 kilograms, and able to sprint at 48 kilometres an hour. Emus breed from April to June, and the male sits on the eggs for about eight weeks, hardly eating or drinking. Emus are among what people are thought to have eaten at Lake Mungo, and emu eggshell lay all through the floor of the Warratyi shelter.",
+    src: "Emu and Lake Mungo, Wikipedia; Hamm and others 2016, Nature 539: 280–283" },
   { at: "nest", title: "An emu’s nest",
-    text: "Eggs on the ground, in the cold of the year. Emus breed from April to June and the eggs hatch after about eight weeks, so winter is the season for them. Emu eggs were among the things found in the Warratyi shelter, first used about 49,000 years ago. How people found and took them is not recorded, and here you simply pick some up.",
-    src: "Hamm and others 2016, Nature 539, abstract; Emu and Warratyi, Wikipedia" },
+    text: "Eggs on the ground, in the cold of the year. Emus breed from April to June and the eggs hatch after about eight weeks, so winter is the season for them. Emu eggshell was among the things found in the Warratyi shelter, first used about 49,000 years ago. How people found and took them is not recorded, and here you simply pick some up.",
+    src: "Hamm and others 2016, Nature 539: 280–283; Emu, Wikipedia" },
   { at: "mussels", title: "Mussels",
     text: "Freshwater mussels in the shallows. The floodplain mussel lives in still water across the east and south, and can live more than twenty years. It is food, though the flesh is tough. Freshwater mussels are among what people are thought to have eaten at Lake Mungo, and tools made of shell there are 30,000 to 40,000 years old. Here you gather some by hand.",
     src: "Floodplain mussel and Lake Mungo, Wikipedia" }

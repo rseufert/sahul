@@ -226,8 +226,9 @@ papers themselves were not read.
   joined, was connected to Lake Eyre for the last time 50,000 to 47,000
   years ago; then came a final disconnection and a progressive drop in its
   level, which the authors call a major shift to aridity.** The abstract
-  gives no date for the drop, so the game does not say how full the lake
-  was at 45,000 years. It says the drying "coincided with" the arrival of
+  gives no date for the drop. Since 11 December 2026 the game shows the
+  lake full until 45,000 years ago, on the grounds set out under "The
+  great inland lake", below. It says the drying "coincided with" the arrival of
   people and the loss of the megafauna, and calls the cause contentious.
   It names tropical and Southern Ocean sources for the water at different
   times. Cohen and others 2011, *Geology* 39: 167.
@@ -2448,41 +2449,65 @@ animal is shown lying down and nothing more.
 
 Each is placed by the coordinates its page gives.
 
-- **Warratyi.** In a gorge of the northern Flinders Ranges; the oldest
-  known site of human habitation in inland Australia, from about 49,000
-  years ago; bone needles including the oldest bone tool found in Australia;
-  earliest ochre use and stone-axe technology; emu eggs, Diprotodon bone
-  ("probably killed and cooked"), Genyornis; mostly yellow-footed
-  rock-wallaby; plant fibre that may be nets; found in 2011 by Clifford
-  Coulthard and Giles Hamm, who "found a spring surrounded by rock art".
-  For the date, the ochre, the bone tools and Diprotodon: Hamm and others
-  2016, "Cultural innovation and megafauna interaction in the early
-  settlement of arid Australia", *Nature* 539(7628): 280-283,
-  doi:10.1038/nature20125: "humans occupied arid Australia by around 49 ka,
-  10 thousand years (kyr) earlier than previously reported" (read abstract
-  only, in the Europe PMC record, 10 December 2026). The abstract also
-  gives the earliest known use of ochre in Australia and Southeast Asia, at
-  or before 49,000 to 46,000 years ago, bone tools at 40,000 to 38,000,
-  each up to 10,000 years older than any other known, and Diprotodon
-  optatum beside artefacts more than 46,000 years old.
-  <https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature20125&resultType=core&format=json>
-  **Differs** (the game's words now follow this, changed 10 December 2026): the abstract names "hafted tools" at 38,000 to 35,000 years
-  ago and says nothing of stone axes. It speaks of bone tools, not of
-  needles.
-  **Secondary** still for the gorge and the Flinders Ranges, the emu eggs,
-  Genyornis, "probably killed and cooked", the rock-wallaby, the plant
-  fibre and the finding of the site, none of which is in the abstract.
-  Primary sought 10 December 2026: the full text at nature.com refuses
-  automated reading, and a library copy returned an error.
-  **Secondary:** ANSTO, the government agency that took part in the
-  dating, "Cutting-edge nuclear techniques help prove Australia's oldest
-  Aboriginal site", 3 November 2016, a release: "The Warratyi Rock Shelter
-  in the Flinders Ranges" (read institution page, 10 December 2026). It
-  says Clifford Coulthard found the site with Giles Hamm and names the
-  Adnyamathanha people of the Northern Flinders Ranges. It gives no year
-  for the finding and does not speak of a spring.
-  <https://www.ansto.gov.au/news/cutting-edge-nuclear-techniques-help-prove-australias-oldest-aboriginal-site>
-  Also: "Warratyi", Wikipedia. <https://en.wikipedia.org/wiki/Warratyi>
+- **Warratyi.** Read in full on 11 December 2026, from copies the game's
+  maker supplied: Hamm, Mitchell, Arnold, Prideaux, Questiaux, Spooner,
+  Levchenko, Foley, Worthy, Stephenson, Coulthard, Coulthard, Wilton and
+  Johnston 2016, "Cultural innovation and megafauna interaction in the
+  early settlement of arid Australia", *Nature* 539(7628): 280-283,
+  doi:10.1038/nature20125; and Hamm 2017, "Nature and Timing of
+  Prehistoric Human Occupation in Arid Australia: Evidence from Warratyi
+  Rock Shelter, Northern Flinders Ranges", PhD thesis, La Trobe
+  University (sections 2.6, 3.2 to 3.4, 6.3.6 and 7 to 8 read closely, the
+  rest searched). What the game takes from them:
+  - *The paper.* People in arid Australia "by around 49 ka"; red ochre at
+    or before 49,000 to 46,000 years ago, the earliest known use in
+    Australia and South-east Asia; gypsum pigment at 40,000 to 33,000; a
+    bone point at 40,000 to 38,000, of a kind read elsewhere as needle or
+    awl work on skins; hafted tools at 38,000 to 35,000; backed artefacts
+    at 30,000 to 24,000; emu eggshell; a radius of a young *Diprotodon
+    optatum*; eggshell of "a large, ground-nesting megapode bird (shell
+    type formerly identified as *Genyornis newtoni*)"; bone mostly of
+    medium-sized macropods; the shelter on a steep escarpment in
+    Adnyamathanha country; and that the use was "repeated but ephemeral",
+    a refuge when the lowlands were too arid and a temporary camp when
+    conditions were steadier.
+  - *The thesis.* The name is Adnyamathanha for emu. The shelter was found
+    on a routine survey of gorge country, after advice from Cliff
+    Coulthard, a senior Adnyamathanha elder and cultural teacher, that the
+    northern ranges held rock art centred on large springs. Small springs
+    and waterholes lie about 3 kilometres upstream, with no permanent
+    water in the creek by the shelter today. The macropod bone is most
+    likely the yellow-footed rock-wallaby. Springs are the most lasting
+    water of the Flinders Ranges, and the thesis has people keeping to them
+    in dry times and going out to the plains and lakes in wet ones.
+  - *The eggshell.* **Secondary:** Demarchi and others 2022, "Ancient
+    proteins resolve controversy over the identity of Genyornis eggshell",
+    *PNAS* 119, found from the shell's proteins that this shell type is
+    Genyornis and not a megapode (read only as the abstract's summary in a
+    web search, 11 December 2026). The game gives both readings.
+    <https://ui.adsabs.harvard.edu/abs/2022PNAS..11909326D>
+  **Differs** (the game's words now follow the paper and thesis, changed
+  11 December 2026):
+  - The game said "remains of Genyornis". The paper calls the shell a
+    megapode's, of a type formerly taken for Genyornis.
+  - The game said bone tools "which Wikipedia calls needles". The paper has
+    one bone point, and says only that such points are read elsewhere as
+    needle or awl work.
+  - The game said "shreds of plant fibre that may be from nets". Neither
+    the paper nor the thesis reports this. The thesis names net technology
+    only as something future work might find. Removed.
+  - The game said the site was found in 2011 by two people "who came on a
+    spring with rock art around it". The thesis has a routine survey, and
+    the springs 3 kilometres upstream. The game's placed water stays, now
+    described as those springs.
+  - The game said "the oldest place people are known to have lived in the
+    inland". The paper says the use was repeated but ephemeral, so the
+    game now says "the oldest known use".
+  Earlier **Secondary** sources, kept for the record: ANSTO, "Cutting-edge
+  nuclear techniques help prove Australia's oldest Aboriginal site", 3
+  November 2016
+  <https://www.ansto.gov.au/news/cutting-edge-nuclear-techniques-help-prove-australias-oldest-aboriginal-site>;
+  "Warratyi", Wikipedia <https://en.wikipedia.org/wiki/Warratyi>.
 - **Devil's Lair.** Limestone cave 5 kilometres from the modern coast;
   occupation as early as 48,000 years ago, though the same page also gives
   31,000; hearths, stone and bone artefacts; beads of macropod limb-bone
@@ -4430,9 +4455,40 @@ What the game leaves out of these books, and why:
 None of this is evidence for the years of the game. Stanner himself
 found the tradition he recorded was remade within living memory.
 
+## The great inland lake (added 11 December 2026)
+
+Until 45,000 years ago the game's land has one great lake east of the
+Flinders Ranges. Before this the game's land had no water there at all.
+
+- **What it rests on.** Cohen and others 2011 (above): the joined lakes
+  last ran to Lake Eyre 50,000 to 47,000 years ago, then fell. Hamm 2017
+  (thesis, pages 36 to 37, read in full) reports more. **Secondary**, as
+  the thesis reports them and not read themselves: Cohen and others 2011,
+  the megalake about 15 metres deep, about 6,500 square kilometres and 70
+  cubic kilometres; Cohen and others 2012, Lakes Frome and Callabonna
+  combined reaching megalake capacity at 15 metres above sea level; and
+  Habeck-Fardy and Nanson 2014, Lake Frome full about 45,000 years ago
+  with a marked decline in fillings after. The thesis's own words: Mega
+  Lake Frome filled "before 48,000 years BP", and people reaching the
+  basin just before 50,000 years ago would have met large bodies of fresh
+  water with fish and shellfish.
+- **How the game draws it.** Every cell at or below 15 metres that joins
+  the floor of Lake Frome by cells as low. On the game's heights that is
+  6,524 square kilometres, and it takes in Frome, Callabonna and Blanche.
+  Lake Gregory, which Cohen and others 2011 count in, sits above 15 metres
+  on the game's heights and stays out. No channel to Lake Eyre is drawn.
+- **The game's own.** That the lake stood full in every year down to
+  45,000, and then went in one step. The record has it rising and falling.
+  The timeline entry at 45,000 years and the note at Lake Callabonna both
+  say so. That its shore has fish, mussels and yabbies is the game's usual
+  rule for a lake, not a finding from this lake.
+- **What it changed.** From the Warratyi springs the lake's near shore is
+  62 kilometres off, inside a season's walk, with plenty to eat in every
+  season. Before, the nearest lasting water was about 300 kilometres off.
+
 ## Starting places (added 11 December 2026)
 
-A band can begin at one of three places, chosen on the opening screen.
+A band can begin at one of four places, chosen on the opening screen.
 
 - **What each rests on.** Each has a dated record of people at or before
   the game's first year, 48,000 years ago. The records are the ones already
@@ -4448,6 +4504,10 @@ A band can begin at one of three places, chosen on the opening screen.
     others 2001, abstract; see "Devil's Lair", above). The Wikipedia page
     also gives a start of 31,000, which is **Secondary**. The opening
     screen gives both figures.
+  - Warratyi: people "by around 49 ka" (Hamm and others 2016, read in
+    full; see "Warratyi", above). The paper says the use was repeated but
+    ephemeral, and the opening screen says "in visits and not for long".
+    Added the same day, once the great inland lake was in the game's land.
 - **The game's own.** That a band of the game camps at any of these places
   in that year. No one knows who camped where. What the opening screen
   says of water and food at each place is read from the game's land, not
@@ -4462,20 +4522,28 @@ A band can begin at one of three places, chosen on the opening screen.
   | Lake Mungo | 8 to 37, none lost | 17 to 50, none lost |
   | Madjedbebe | 11 of 12 bands lost | 15 to 45, none lost |
   | Devil's Lair | 11 of 12 bands lost | 17 to 50, none lost |
+  | Warratyi | 12 of 12 bands lost | 17 to 50, none lost |
 
-  So the opening screen marks Lake Mungo "Easier" and the other two
-  "Harder", and says why: at the lake one camp can feed the band, and at
-  the others it must keep a round of camps. The marks are the game's own,
-  and say nothing of how people lived at these places.
+  So the opening screen marks Lake Mungo "Easier", Madjedbebe and Devil's
+  Lair "Harder" and Warratyi "Hardest", and says why: at Lake Mungo one
+  camp can feed the band, and at the others it must keep a round of camps.
+  Warratyi is marked hardest for three reasons the trial and the land
+  give: the first camp is lean in every season, so the band must move at
+  once; the food is a walk away at the lake; and the lake falls 45,000
+  years ago, after which the game's land there is as it was in the earlier
+  trial without the lake (twelve of twelve bands lost, staying or walking
+  out). The marks are the game's own, and say nothing of how
+  people lived at these places.
+- **Where the game falls short at Warratyi.** The shelter's record runs
+  from about 49,000 to about 24,000 years ago, and the paper calls it a
+  refuge when the plains were too dry. In the game the ranges are the
+  poorer country and the lake the richer, and once the lake falls a band
+  can barely live there. In one run through the game, a band of 31 that
+  kept the springs in its round fell to 18 over the next thousand years,
+  and then, staying on the dry lake bed season by season, was lost in six
+  seasons. The About page says this is the game's land and not the
+  place.
 - **Left out, and why.**
-  - Warratyi (people from about 49,000 years ago; see "Warratyi", above).
-    The game's rain leaves the place dry, and the game puts one spring
-    there. From that spring the nearest other lasting water in the game's
-    land is about 300 kilometres off, more than two seasons' walk, and the
-    band knows of none. All twelve trial bands that stayed were lost, and
-    all twelve that struck out for water were lost by their eighth season.
-    A start there would say the place could not keep people, against its
-    own record, so none is offered. The fault is the game's land.
   - Karnatukul: its first dated use, about 47,800 years ago, is after the
     game begins, and the game's land is as dry there.
   - New Guinea: the Huon Peninsula's tools are put at about 40,000 to

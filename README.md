@@ -244,13 +244,20 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     crossed is seen, and a place reached can be picked as the next camp
     (`walkOut` in `js/main.js`).
 
-39. **Three starting places.** A new band can begin at Lake Mungo, at
-    Madjedbebe in Arnhem Land or at Devil's Lair in the far south-west,
-    chosen on the opening screen and marked easier or harder from a trial
-    of the game's own rules. Each has a dated record of people at or
-    before the game's first year. "Begin again" begins where the band
-    began. SOURCES.md says why Warratyi, New Guinea and Tasmania are not
-    offered.
+39. **Four starting places.** A new band can begin at Lake Mungo, at
+    Madjedbebe in Arnhem Land, at Devil's Lair in the far south-west or at
+    the springs below Warratyi in the Flinders Ranges, chosen on the
+    opening screen and marked easier, harder or hardest from a trial of
+    the game's own rules. Each has a dated record of people at or before
+    the game's first year. "Begin again" begins where the band began.
+    SOURCES.md says why New Guinea and Tasmania are not offered.
+
+40. **The great inland lake.** Until 45,000 years ago the lakes now called
+    Frome, Callabonna and Blanche stand joined, 15 metres above today's
+    sea: about 6,500 square kilometres of fresh water east of the Flinders
+    Ranges, with fish and mussels on its shore. Then the game shows its
+    bed dry, and the timeline says so. The height and the size are from
+    the sources; the single step is the game's own.
 
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,

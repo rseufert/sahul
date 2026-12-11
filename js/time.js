@@ -69,11 +69,17 @@ export function seaWords(fate, year) {
 // The Willandra Lakes: full of deep fresh water until 19,000 years ago.
 export const lakesAt = (year) => year > 19000;
 
+// The great inland lake, the lakes now called Frome, Callabonna and Blanche
+// joined: full until 45,000 years ago, and after that a dry bed. The sources
+// have it falling step by step from about then; one step is the game's own.
+export const GREAT_FALLS = 45000;
+export const greatAt = (year) => year > GREAT_FALLS;
+
 // The world of a year, and a word that is the same for every year that has
 // the same world, so the land is only worked out again when it changes.
 export function worldAt(year) {
-  const w = { sea: seaAt(year), rain: rainAt(year), lakes: lakesAt(year) };
-  w.key = w.sea + "/" + w.rain + "/" + (w.lakes ? 1 : 0);
+  const w = { sea: seaAt(year), rain: rainAt(year), lakes: lakesAt(year), great: greatAt(year) };
+  w.key = w.sea + "/" + w.rain + "/" + (w.lakes ? 1 : 0) + (w.great ? "/g" : "");
   return w;
 }
 
@@ -96,6 +102,9 @@ export function about(kind, year, seed, named) {
 
 // The chronicle. Each is told once, when the years pass it.
 export const CHRONICLE = [
+  { year: 45000, id: "greatlake", title: "The great inland lake falls",
+    text: "East of the Flinders Ranges the lakes now called Frome, Callabonna and Blanche had stood joined: at their fullest 15 metres above today\u2019s sea, and by one study about 6,500 square kilometres of water. That great lake last ran into Lake Eyre between 50,000 and 47,000 years ago. One reading has Lake Frome full about 45,000 years ago, and filling far less often after. From here on the game shows its bed dry. The record has the water falling step by step. The game takes it away in one, and that step is the game\u2019s own.",
+    src: "Cohen and others 2011, Geology 39: 167, abstract; Hamm 2017, PhD thesis, La Trobe University, pages 36 to 37, reporting Cohen and others 2012 and Habeck-Fardy and Nanson 2014" },
   { year: 43100, id: "southwest", title: "The big plant-eaters fail in the south-west",
     text: "Mud from the sea floor off the south-west keeps a record of the land beside it. In it, the spores of a fungus that grows on the dung of large plant-eating animals fall away between 45,000 and 43,100 years ago. The people who read it say that rules out a change of climate and points to people. It is one record from one region, and others call the cause contentious.",
     src: "van der Kaars and others 2017, Nature Communications 8, abstract; Cohen and others 2011, abstract" },

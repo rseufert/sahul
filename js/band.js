@@ -37,9 +37,9 @@ export { BEGINS };                   // years ago: 48,000, set in js/time.js
 // water and food, which is read from the game's land and not from any source.
 // `grade` is how hard the start is, from the trial in SOURCES.md: easier
 // where a band that stays at one camp lives, harder where it is lost.
-// Warratyi (about 49,000 years) is not offered: the game's land gives it one
-// spring and no other lasting water within 300 kilometres, and a band set
-// there is lost. SOURCES.md, "Starting places", has the trial.
+// Warratyi (about 49,000 years) is the hard one: the game's land gives it a
+// spring with little to eat, and the great inland lake a season's walk east
+// (js/land.js), which falls 45,000 years ago. SOURCES.md, "Starting places".
 export const STARTS = [
   { key: "mungo", lon: 143.1, lat: -33.72, name: "Lake Mungo, the inland lakes", grade: "Easier", why: "one camp can feed the band, though a round of camps keeps it better.",
     camp: "Your band is camped on the shore of a lake.",
@@ -50,6 +50,9 @@ export const STARTS = [
   { key: "devilslair", lon: 115.107, lat: -34.068, name: "Devil\u2019s Lair, the far south-west", grade: "Harder", why: "one camp alone will not feed the band. It must keep a round of camps.",
     camp: "Your band is camped by a limestone cave in the far south-west.",
     words: "The far south-west, by the cave now called Devil\u2019s Lair. One dating puts people here as early as 48,000 years ago; the same page also gives 31,000. In the game\u2019s country there is water in every season, with fish, game and roots: enough to eat." },
+  { key: "warratyi", lon: 138.959, lat: -30.592, name: "Warratyi, the Flinders Ranges", grade: "Hardest", why: "the spring has water but little to eat. The band must go out to the great lake in the east and back, and about 45,000 years ago that lake falls.",
+    camp: "Your band is camped by a spring in a gorge of dry ranges, below a rock shelter. There is little to eat here. A great lake lies to the east, within a season\u2019s walk.",
+    words: "A spring in the dry ranges of the inland, below the rock shelter now called Warratyi. People were using the shelter by about 49,000 years ago, in visits and not for long. A great lake then stood on the plain to the east. In the game\u2019s country the spring has water in every season but too little food, and the lake has plenty until it falls, about 45,000 years ago." },
 ];
 export const startOf = (key) => STARTS.find((s) => s.key === key) || STARTS[0];
 export const GEN = 100;          // seasons in a generation of twenty-five years

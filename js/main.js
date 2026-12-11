@@ -438,6 +438,7 @@ function deepChart(c) {
   $("record-deep-key").textContent = "It is " + years(state.year) + " ago, at the dashed line. The blue line is the sea against today\u2019s, in metres: now "
     + (land.sea < 0 ? -land.sea + " metres lower." : "as it is today.") + " The orange line is the number of people in the band. "
     + (world.rain < 1 ? "The rain is about " + Math.round(world.rain * 100) + " parts in a hundred of what the game began with. " : "")
+    + (world.great ? "The great lake east of the Flinders Ranges is full. " : "The great lake east of the Flinders Ranges is a dry bed. ")
     + (world.lakes ? "" : "The Willandra Lakes are dry. ")
     + "The sea\u2019s line runs through the few figures the sources give, and between them it is the game\u2019s own.";
 }
@@ -627,6 +628,7 @@ function worldWords() {
   let s = "It is " + years(state.year) + " ago, in " + Land.SEASONS[state.season] + ". The sea stands " + seaWords() + ".";
   if (world.rain < 1) s += " The rain is about " + Math.round(world.rain * 100) + " parts in a hundred of what the game begins with.";
   s += world.lakes ? " The Willandra Lakes hold water." : " The Willandra Lakes are dry.";
+  s += world.great ? " The great lake east of the Flinders Ranges is full." : " The great lake east of the Flinders Ranges is a dry bed.";
   const gone = Object.keys(BIG).filter((k) => state.year <= Time.LAST[k]).map((k) => BIG[k]);
   s += gone.length ? " Gone by now, as the game has it: " + (gone.length < 2 ? gone[0] : gone.slice(0, -1).join(", ") + " and " + gone[gone.length - 1]) + "."
     : " All of the big animals the game draws are still about.";
@@ -850,7 +852,7 @@ async function pass(gens) {
     // sea has moved three metres, or the rain or the old lakes have changed,
     // and for the last generation. One generation at a time, it is exact.
     const next = Math.max(Time.ENDS, from - Band.GEN / 4), w = Time.worldAt(next);
-    const due = gens === 1 || done === gens - 1 || !world || Math.abs(w.sea - world.sea) >= 3 || w.rain !== world.rain || w.lakes !== world.lakes;
+    const due = gens === 1 || done === gens - 1 || !world || Math.abs(w.sea - world.sea) >= 3 || w.rain !== world.rain || w.lakes !== world.lakes || w.great !== world.great;
     const changed = due ? setWorld(next, true) : false;
     worldYear = next;
     const r = Band.generation(state, land, Math.random, was);
