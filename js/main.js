@@ -129,12 +129,13 @@ function place(hover) {
     if (gone) words += " The long dry has taken the water here: there will be none in the " + Land.SEASONS[next] + ".";
     else if (fails >= 0) words += " The rains have failed, and the water here will be gone by the " + Land.SEASONS[(state.season + fails - state.turns) % 4] + ".";
     if (food && !gone) {
-      const worn = Band.tired(state, i), total = Math.max(0, food.total - worn), wants = Band.rest(state, i);
+      const worn = Band.tired(state, i), lee = Band.lee(land, x, y, next, Band.nextYear(state)), total = Math.max(0, food.total - worn) + (lee ? 1 : 0), wants = Band.rest(state, i);
       const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
       const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
       words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
         + (worn >= 2 ? " The band has eaten this country down. It wants about " + (wants >= 8 ? Math.round(wants / 4) + " years" : wants + " seasons") + " of rest."
-          : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "");
+          : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "")
+        + (Band.LEE_WORDS[lee] || "");
     }
   }
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
@@ -493,7 +494,7 @@ function context() {
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
     mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0,
-    did: state.did || {}, year: state.year, ended: !!state.ended, gen: !!last.years, age: Life.age(state) };
+    did: state.did || {}, year: state.year, cold: !!last.cold, ended: !!state.ended, gen: !!last.years, age: Life.age(state) };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
@@ -670,6 +671,7 @@ function placeFree(hover) {
     const food = Band.foodAt(land, x, y, state.season), names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
     const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
     words += " " + (food.total >= 6 ? "Plenty" : food.total >= 4 ? "Enough" : "Little") + " to eat in " + Land.SEASONS[state.season] + (list ? ": " + list : "") + ".";
+    if (mask) words += Band.LEE_WORDS[Band.lee(land, x, y, state.season, state.year)] || "";
   }
   const site = siteAt(x, y);
   if (site && site.mark) words += " The ring marks " + site.name + ". What is known of it is in the field book, and on the ground on foot.";

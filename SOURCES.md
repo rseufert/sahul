@@ -4854,6 +4854,51 @@ A band can begin at one of four places, chosen on the opening screen.
   - Tasmania: the oldest place people are known to have lived there,
     Warreen, is at 35,000 years, after the game begins.
 
+## Shelter in the cold (added 12 December 2026)
+
+In a winter whose first light is at -5 degrees or under, a camp at a rock
+shelter or among hills has one more to eat. A camp without it loses nothing.
+
+- **In ice-age Tasmania the camps of the coldest years are mostly in the
+  highest and most southerly places, and more were used as it grew colder;
+  the author deduces that people sought out the rock shelters of the
+  highlands against wind chill.** Gilligan 2007, "Resisting the cold in ice
+  age Tasmania: thermal environment and settlement strategies", *Antiquity*
+  81: 555-568. <https://doi.org/10.1017/S0003598X00095582> (abstract only,
+  read 12 December 2026). It is one study of one region, and the reason is
+  the author's deduction. The card "Out of the wind" says both.
+- **The game's own.** The -5 degrees, the one more to eat, and that it holds
+  over the whole land. The cold is the game's rough reckoning of the air
+  (see "Sound, light and weather on foot") less the 9 degrees of the cold
+  years. Nothing read says what a shelter was worth in food: it stands for a
+  winter that costs the band less.
+- **What counts as shelter.** Two things. First, three named places whose
+  notes say people lived in them: the caves now called Devil's Lair and
+  Warreen, and the rock shelter now called Warratyi, for two cells (about 9
+  kilometres) around. The rock is there whatever the year, so the rule counts
+  Devil's Lair and Warreen from the game's start, before anyone is firmly
+  dated to them. Second, hill country: a rise or fall of 100 metres to the
+  next cell, about four and a half kilometres off. That is a gentle grade,
+  about 1 in 46, and no cliff, so the game's words there are of hills and
+  not of rock. It stands in for the shelters no one has named here. Hills
+  alone would miss Devil's Lair.
+- **What is left out, and why.** Koonalda, because the Mirning people hold
+  the cave sacred and the record there is of mining flint, not of wintering.
+  Naracoorte, because its caves are known as traps for animals. Karnatukul,
+  because the page read gives no place for the shelter. Madjedbebe is never
+  cold enough for it to matter. On foot nothing new is drawn: the walk shows
+  no shelter at these camps.
+- **What it changes.** About a fifth of the places with winter water are this
+  cold at 48,000 and 21,000 years ago, and one in fifty by 12,000. Of those,
+  about a quarter are in hill country. Twenty-four bands were run from each
+  of the four starting places for 60 seasons, staying and keeping a round,
+  before and after the rule: the results are the same, so the words on the
+  opening screen stand. The rule tells in the highlands. Sixteen bands
+  put near Warreen at the game's first year spent 35 winters in a hundred in shelter when they took no account
+  of it, and 96 when they did.
+- **Deep time does not count it.** A band left for a generation is fed as
+  before.
+
 ## Ground seed (added 12 December 2026)
 
 In the dry inland, from 25,000 years ago, a band whose summer or autumn would
