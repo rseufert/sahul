@@ -869,9 +869,36 @@ holds the lines below. Read on 10 December 2026.
 
 ## Great landforms
 
-Each is a landmark on the map and a far shape on foot (`js/art.js`,
+Each is a landmark on the map and a plain shape on foot (`js/art.js`,
 `landform`). The shapes are the game's own drawings, plain, with no detail
 of any rock face.
+
+**On foot (changed 11 December 2026).** Until this date each shape hung a
+fixed way ahead of the walker and could not be reached. Now each stands in
+one place (`js/walk.js`, `FORMS`), and the walk stops at its foot.
+- **Size.** Uluṟu is drawn 348 metres high, Kandimalal 880 metres across
+  and Burringurrah about 850 metres above its plain, each from the figure
+  in its own entry below. The sizes of the other seven, and the width of
+  every one, are the game's own. Each shape is a flat picture that turns
+  to face the walker, so it looks the same from every side.
+- **Place.** Each stands a little north of the middle of its ring on the
+  map, where it was first drawn from. That offset is the game's own.
+- **How near.** The walk stops three-tenths of the shape's width from its
+  middle. That is the game's own. Where a place's people or its park ask
+  for distance, the walk comes no nearer than the shape was first drawn
+  (`HELD_BACK`): Uluṟu on its north-east side, about 3.5 kilometres,
+  because the park asks that the north-east face be pictured only from
+  far off; Kata Tjuṯa on every side, about 3 kilometres, because Aṉangu
+  ask that sensitive sites there not be photographed; Watarrka on every
+  side, about a kilometre, because part of the gorge is a sacred site;
+  Karlu Karlu on every side, because most of the reserve is a registered
+  sacred site. Each reason is from the place's own entry below. No source
+  sets these distances: they are the distance the game already drew each
+  shape from.
+- **Pace.** In the Explore view the pace on foot can be set: a walk, or a
+  stride of a third of a day's walk, one, three or seven days' walk in
+  the game's day. A day's walk is the game's 24 kilometres. These are
+  aids to looking around and stand for nothing in the record.
 
 - **Uluṟu: arkose; began to form about 550 million years ago; the softer
   rock eroded away "over the last 300 million years".** Parks Australia,

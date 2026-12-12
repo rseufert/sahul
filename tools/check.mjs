@@ -1333,6 +1333,33 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
 });
 
+test("great landforms on foot: each in its place at a true size, the walk stopped at the foot, and held far back where that is asked", async () => {
+  const Wk = await import("../js/walk.js");
+  const forms = [...new Set(SITES.filter((s) => s.form).map((s) => s.form))];
+  assert.deepEqual(forms.sort(), Object.keys(Wk.FORMS).sort());
+  for (const k of forms) {
+    const [wide, high, far, by] = Wk.FORMS[k], foot = Wk.FOOT * wide * by, first = far * by;
+    assert.ok(by >= 1 && foot < first, k + ": the camp at its place stands outside its foot");
+    // Never nearer than the foot, and never held farther back than it was first drawn.
+    for (let a = 0; a < 360; a += 15) { const n = Wk.stopAt(k, Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)); assert.ok(n >= foot - 1e-6 && n <= first + 1e-6, k + " at " + a); }
+  }
+  // Sizes that the places' own notes give: Uluṟu 348 metres high (its likeness leaves a tenth of its height as sky), Kandimalal 880 across.
+  assert.ok(Math.abs(Wk.FORMS.uluru[1] * 0.9 * Wk.FORMS.uluru[3] - 348) < 10);
+  assert.ok(Math.abs(Wk.FORMS.kandimalal[0] * Wk.FORMS.kandimalal[3] - 880) < 20);
+  // Uluṟu: to its foot from the south and the west, far back on the north-east. (East is +x, south is +z.)
+  const u = Wk.FORMS.uluru, foot = Wk.FOOT * u[0] * u[3], first = u[2] * u[3];
+  assert.equal(Wk.stopAt("uluru", 0, 1), foot); assert.equal(Wk.stopAt("uluru", -1, 0), foot); assert.equal(Wk.stopAt("uluru", -1, 1), foot);
+  assert.equal(Wk.stopAt("uluru", 1, -1), first); assert.equal(Wk.stopAt("uluru", 1, -0.01), first); assert.equal(Wk.stopAt("uluru", 0.01, -1), first);
+  // Kata Tjuṯa, Watarrka and Karlu Karlu: no nearer than first drawn, on any side.
+  for (const k of ["katatjuta", "watarrka", "karlukarlu"]) for (const [x, z] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) assert.equal(Wk.stopAt(k, x, z), Wk.FORMS[k][2] * Wk.FORMS[k][3]);
+  assert.deepEqual(Object.keys(Wk.HELD_BACK).sort(), ["karlukarlu", "katatjuta", "uluru", "watarrka"]);
+  for (const k of ["uluru", "katatjuta", "watarrka"]) assert.match(SITES.find((s) => s.key === k).notes[0].text, /comes no nearer than/);
+  // The Explore view's paces: a walk first, then strides that lengthen, with the band's own stride among them.
+  assert.equal(Wk.PACES[0][0], 0);
+  for (let i = 1; i < Wk.PACES.length; i++) assert.ok(Wk.PACES[i][0] > Wk.PACES[i - 1][0]);
+  assert.ok(Wk.PACES.some((p) => p[0] === 50));
+});
+
 test("small waters: rock holes and waterholes that last, counted against the survey, and no band of their own", () => {
   const today = now250(), N = L.W * L.H;
   assert.deepEqual(L.HOLES, { rock: 37, rockOneIn: 8, creek: 420, creekOneIn: 12 });
@@ -1489,7 +1516,7 @@ test("grave news: the folded panel opens for deaths and warnings, and for nothin
 
 let failed = 0;
 for (const [name, run] of tests) {
-  try { run(); console.log("ok   " + name); }
+  try { await run(); console.log("ok   " + name); }
   catch (e) {
     failed++;
     const where = /check\.mjs:(\d+)/.exec(e.stack || "");

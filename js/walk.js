@@ -12,7 +12,7 @@
 import * as THREE from "../vendor/three/three.module.js";
 import * as Art from "./art.js";
 import { W, H, LAKE, PAN, SEASONS, CELL_KM, GRAIN, latOf, lonOf, describe } from "./land.js";
-import { GENERAL, KIT, kitAt, paintsOf, beastsAt, plantsAt, livingAt, siteAt } from "./sites.js";
+import { GENERAL, KIT, SITES, kitAt, paintsOf, beastsAt, plantsAt, livingAt, siteAt } from "./sites.js";
 import { country, reliefOf, whereFrom, wave, CELL_M, STRIDE, DAY } from "./far.js";
 import { about, coolAt, rainAt } from "./time.js";
 import { others, NEAR as SMOKE } from "./others.js";
@@ -26,6 +26,42 @@ import * as Sky from "./sky.js";
 
 const SIZE = 1200, SEGS = 120, HALF = SIZE / 2, STEP = SIZE / SEGS;
 const EYE = 1.62;
+
+// The great landforms. Each is a plain shape with nothing on it, and each
+// has a place: it stands where the map puts it, grows as the walker comes
+// nearer, and the walk stops at its foot. The likeness is [metres across,
+// metres high, metres off] as it was first drawn, and the last number is
+// how many metres of country one metre of the likeness stands for. That is
+// set from a height or a width in the place's own note where it gives one
+// (Uluṟu 348 metres high; Kandimalal 880 across; Burringurrah 858 above
+// its plain); the rest are the game's own.
+export const FORMS = { uluru: [225, 25.6, 232, 15], katatjuta: [245, 44.5, 245, 12], karlukarlu: [84, 18, 120, 1],
+  purnululu: [270, 40.5, 236, 6], kandimalal: [290, 13.2, 228, 3], ikara: [310, 49.3, 250, 14],
+  burringurrah: [300, 34, 240, 25], kosciuszko: [330, 46, 250, 20], watarrka: [280, 28, 232, 4], nemangkawi: [300, 61, 250, 40] };
+const HELD = 240;            // a landform farther off than this is drawn this far off, made smaller to match
+const SEEN_FROM = 60000;     // and is not seen at all from farther than this
+export const FOOT = 0.3;     // the walk stops this share of its width from its middle
+// Where the people of a place, or its park, ask that it be pictured only
+// from far off, or not photographed, the walk comes no nearer than the
+// shape was first drawn: on every side, or for Uluṟu on the north-east.
+export const HELD_BACK = {
+  uluru: ["northeast", "The walk stays far back on this side. The park asks that the north-east face of Uluṟu be pictured only from far off."],
+  katatjuta: ["all", "The walk goes no nearer. Aṉangu ask that sensitive sites here not be photographed, so the game keeps the domes a far shape."],
+  watarrka: ["all", "The walk goes no nearer. Part of the gorge is a sacred site, and the game draws its walls only from far off."],
+  karlukarlu: ["all", "The walk goes no nearer. Most of this place is a registered sacred site, and the game draws the boulders only from here."]
+};
+// How near the middle of a landform the walk may come, in metres, for a
+// walker who stands (ex, ez) metres east and south of that middle.
+export function stopAt(form, ex, ez) {
+  const [wide, , far, by] = FORMS[form], foot = FOOT * wide * by, first = far * by, back = HELD_BACK[form];
+  if (!back) return foot;
+  if (back[0] === "all") return first;
+  // North-east of the middle: between east and north, easing off over twenty degrees to either side.
+  const out = Math.max(0, Math.abs(Math.atan2(-ez, ex) - Math.PI / 4) - Math.PI / 4), t = Math.max(0, 1 - out / 0.35);
+  return foot + (first - foot) * t * t * (3 - 2 * t);
+}
+// The paces of the Explore view, in metres a second of play.
+export const PACES = [[0, "Walk"], [STRIDE / 3, "Easy stride: a day\u2019s walk in three days"], [STRIDE, "Stride: a day\u2019s walk in a day"], [STRIDE * 3, "Long stride: three days\u2019 walk in a day"], [STRIDE * 7, "Longest stride: a week\u2019s walk in a day"]];
 // The camp's own made-up ground runs to NEAR metres from the fire and has
 // given way to the map's ground by FAR. LEAVE metres from where the plants
 // and animals were last set out, they are set out again for the country
@@ -287,7 +323,7 @@ export function createWalk(canvas, hud, sound, on) {
   camera.rotation.order = "YXZ";
 
   let scene = null, world = null, active = false;
-  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0, pace: 0, creep: false, stride: false };
+  const me = { x: 0, z: 8, yaw: 0, pitch: 0, bob: 0, pace: 0, creep: false, stride: false, fast: STRIDE };
   // The walk as it was entered, where the fire stands in the country, the
   // camp's own weather and hunt (kept while the walker is away from it), and
   // the cells of the map the walker has crossed.
@@ -943,18 +979,21 @@ export function createWalk(canvas, hud, sound, on) {
         lit.push([wall.material, 0.3]);
       }
     }
-    // A great landform, far off: a plain shape against the sky.
-    let form = null;
-    if (spot.site && spot.site.form) {
-      const [wide, high, far] = { uluru: [225, 25.6, 232], katatjuta: [245, 44.5, 245], karlukarlu: [84, 18, 120],
-        purnululu: [270, 40.5, 236], kandimalal: [290, 13.2, 228], ikara: [310, 49.3, 250],
-        burringurrah: [300, 34, 240], kosciuszko: [330, 46, 250], watarrka: [280, 28, 232], nemangkawi: [300, 61, 250] }[spot.site.form];
-      const white = spot.site.form === "nemangkawi" || (spot.site.form === "kosciuszko" && spot.snow);   // ice, or the season's snow
-      const shape = new THREE.Sprite(card("form-" + spot.site.form + (white ? "-white" : ""), () => Art.landform(spot.site.form, white)));
-      shape.center.set(0.5, 0); shape.scale.set(wide, high, 1);
-      const lows = Math.min(ground(40, -far), ground(-60, -far), ground(140, -far));
-      shape.position.set(40, (lows > base - 3 ? lows : Math.max(base - 3, ground(40, -far))) - 1.5, -far); sc.add(shape);   // in hill country, stood on the ground straight ahead
-      form = { shape, far };             // it stays as far off as the walker goes: a likeness, not a thing to walk up to
+    // The great landforms within sight: each a plain shape against the sky,
+    // in its own place. `x` and `z` are where its middle lies from this
+    // ground, in metres. From the middle of its place on the map it stands
+    // as it was first drawn: ahead to the north, and a little east.
+    const forms = [];
+    for (const s of SITES) {
+      if (!s.form) continue;
+      const [wide, high, far, by] = FORMS[s.form], f = spot.far;
+      const su = (s.lon - lonOf(0)) / (lonOf(1) - lonOf(0)), sv = (latOf(0) - s.lat) / (latOf(0) - latOf(1));
+      const x = (su - f.u0) * f.k * CELL_M + 40 * by, z = (sv - f.v0) * CELL_M - far * by;
+      if (Math.hypot(x, z) > SEEN_FROM + LEAVE) continue;
+      const white = s.form === "nemangkawi" || (s.form === "kosciuszko" && spot.snow);   // ice, or the season's snow
+      const shape = new THREE.Sprite(card("form-" + s.form + (white ? "-white" : ""), () => Art.landform(s.form, white), { transparent: true }));
+      shape.center.set(0.5, 0); sc.add(shape);
+      forms.push({ site: s, shape, x, z, by, wide: wide * by, high: high * by, foot: FOOT * wide * by, stop: (px, pz) => stopAt(s.form, px - x, pz - z) });
     }
     // The band's spears, stood by the fire.
     const rack = new THREE.Sprite(card("spears", Art.spears));
@@ -1096,7 +1135,7 @@ export function createWalk(canvas, hud, sound, on) {
       notes.push(made);
     }
 
-    return { scene: sc, spot, ground, base, settle, around, form, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, settle, around, forms, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails, fish,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
@@ -1319,15 +1358,25 @@ export function createWalk(canvas, hud, sound, on) {
   // Say one short thing in the middle of the view for a few seconds.
   function say(w, words) { w.hunt.said = words; w.hunt.until = w.clock + 4.5; }
 
+  // The nearest great landform in sight, and which way its foot lies.
+  function formWords(w, lead) {
+    let best = null;
+    for (const f of w.forms) { const d = Math.hypot(f.x - me.x, f.z - me.z); if (d < SEEN_FROM - 15000 && (!best || d < best.d)) best = { f, d }; }
+    if (!best) return "";
+    const stop = best.f.stop(me.x, me.z), held = stop > best.f.foot + 1, gap = best.d - stop;
+    if (gap < 60) return lead + (held ? "You are as near " + best.f.site.name + " as the walk goes." : "You are at the foot of " + best.f.site.name + ".");
+    return lead + (held ? best.f.site.name.charAt(0).toUpperCase() + best.f.site.name.slice(1) : "The foot of " + best.f.site.name) + " is " + whereFrom((best.f.x - me.x) * gap / best.d, (best.f.z - me.z) * gap / best.d).words + ".";
+  }
+
   function tally(w) {
     if (!hud.hunt) return;
-    if (w.spot.now) { hud.hunt.textContent = fromFire(w, true); return; }
-    if (w.spot.away) { hud.hunt.textContent = fromFire(w, false); return; }
+    if (w.spot.now) { const a = fromFire(w, true); hud.hunt.textContent = a + formWords(w, a ? " " : ""); return; }
+    if (w.spot.away) { const a = fromFire(w, false); hud.hunt.textContent = a + formWords(w, a ? " " : ""); return; }
     const h = w.hunt, n = h.spears;
     hud.hunt.textContent = (n === 1 ? "One spear" : n ? n + " spears" : "No spear") + " in hand."
       + (h.taken.length ? " Brought in: " + h.taken.join(", ") + "." : "")
       + (w.trails.length && !w.trails.some((t) => t.read) ? " Tracks lead off from the fire." : "")
-      + fromFire(w, false, " ");
+      + fromFire(w, false, " ") + formWords(w, " ");
   }
 
   // Where the walker is in the country: the fire stands at `home`, and
@@ -1557,16 +1606,42 @@ export function createWalk(canvas, hud, sound, on) {
       const pace = world.spot.years >= 55 ? 0.88 : 1;
       // At a stride the walker covers a day's walk in the game's day (js/far.js). In water, a wade.
       const wading = w.ground(me.x, me.z) < 0.15;
-      const speed = Math.min(wading ? 3 : 99, (creep ? 1.8 : me.stride ? STRIDE : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6) * pace);
-      me.pace = Math.min(2, speed * Math.min(1, len) / 4.6);
+      let speed = Math.min(wading ? 3 : 999, (creep ? 1.8 : me.stride ? me.fast : keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 4.6) * pace);
       const sin = Math.sin(me.yaw), cos = Math.cos(me.yaw);
-      const vx = (-sin * fwd + cos * side) * speed * dt, vz = (-cos * fwd - sin * side) * speed * dt;
+      const hx = -sin * fwd + cos * side, hz = -cos * fwd - sin * side;
+      // Coming up to the foot of a great landform, a stride shortens, so that the walker arrives and does not run on.
+      for (const f of w.forms) {
+        const dx = f.x - me.x, dz = f.z - me.z, d = Math.hypot(dx, dz) || 1, gap = d - f.stop(me.x, me.z);
+        const toward = (hx * dx + hz * dz) / (d * (Math.hypot(hx, hz) || 1));       // 1 straight at it, 0 along its foot
+        if (toward > 0) speed = Math.min(speed, Math.max(4.6, gap / 3) / Math.max(0.12, toward));
+      }
+      me.pace = Math.min(2, speed * Math.min(1, len) / 4.6);
+      const vx = hx * speed * dt, vz = hz * speed * dt;
       // No one walks into deep water, but a river or a creek can be waded: it is water with land beyond it.
       const far = w.spot.far;
-      const ok = (x, z) => w.ground(x, z) > -1.15 || far.F.inland(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M) > 80;
-      if (ok(me.x + vx, me.z + vz)) { me.x += vx; me.z += vz; }
-      else if (ok(me.x + vx, me.z)) me.x += vx;
-      else if (ok(me.x, me.z + vz)) me.z += vz;
+      // And no one walks onto a great landform: the walk stops at its foot. (A walker set down inside one can walk out.)
+      // How far inside a landform's line a point is. A step is refused if it would go inside, or deeper inside.
+      const inside = (f, x, z) => f.stop(x, z) - Math.hypot(f.x - x, f.z - z);
+      // A step that leads mostly away from its middle is always allowed, so no one is held in.
+      const onForm = (x, z) => w.forms.find((f) => {
+        const p = inside(f, x, z);
+        if (p <= 0) return false;
+        const out = Math.hypot(f.x - x, f.z - z) - Math.hypot(f.x - me.x, f.z - me.z);
+        return out < 0.5 * Math.hypot(x - me.x, z - me.z) && p > Math.max(0, inside(f, me.x, me.z)) + 1e-6;
+      });
+      const ok = (x, z) => !onForm(x, z) && (w.ground(x, z) > -1.15 || far.F.inland(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M) > 80);
+      const stopped = onForm(me.x + vx, me.z + vz);
+      if (stopped) say(w, stopped.stop(me.x + vx, me.z + vz) > stopped.foot + 1 ? HELD_BACK[stopped.site.form][1]
+        : "The foot of " + stopped.site.name + ". The walk goes no nearer: the game draws it only as a plain shape.");
+      // Stopped at a foot, the walker goes along it: the part of the step that leads in is taken off.
+      let mx = vx, mz = vz;
+      if (stopped) {
+        const nx = stopped.x - me.x, nz = stopped.z - me.z, nl = Math.hypot(nx, nz) || 1, into = (vx * nx + vz * nz) / nl;
+        if (into > 0) { mx -= into * nx / nl; mz -= into * nz / nl; }
+      }
+      if (ok(me.x + mx, me.z + mz)) { me.x += mx; me.z += mz; }
+      else if (ok(me.x + mx, me.z)) me.x += mx;
+      else if (ok(me.x, me.z + mz)) me.z += mz;
       me.bob += dt * speed * 1.5;
     } else me.pace = 0;
     // Away from where the plants and animals were set out, they are set out
@@ -1574,7 +1649,20 @@ export function createWalk(canvas, hud, sound, on) {
     if (!w.spot.now && (Math.hypot(me.x, me.z) > LEAVE || (w.spot.away && whereAmI(w).d < BACK))) { reseat(); return; }
     w.settle(me.x, me.z); w.around(me.x, me.z);
     w.water.position.x = Math.round(me.x / TILE) * TILE; w.water.position.z = Math.round(me.z / TILE) * TILE;
-    if (w.form) { w.form.shape.position.x = me.x + 40; w.form.shape.position.z = me.z - w.form.far; }
+    // Each landform stands in its place. One farther off than HELD is drawn
+    // HELD metres off and made smaller by the same share, with its foot
+    // lifted toward the level of the eye, which looks the same from here.
+    {
+      const here = Math.max(w.ground(me.x, me.z), -0.85), eye = here + EYE * w.spot.tall;
+      for (const f of w.forms) {
+        const dx = f.x - me.x, dz = f.z - me.z, d = Math.hypot(dx, dz) || 1, r = Math.min(1, HELD / d);
+        const foot = (r < 1 ? here : w.ground(f.x, f.z)) - 1.5 * f.by;
+        f.shape.position.set(me.x + dx * r, eye - (eye - foot) * r, me.z + dz * r);
+        f.shape.scale.set(f.wide * r, f.high * r, 1);
+        f.shape.material.opacity = Math.min(1, Math.max(0, (SEEN_FROM - d) / 15000));
+        f.shape.visible = d < SEEN_FROM;
+      }
+    }
     w.said -= dt;
     if (w.said <= 0) { w.said = 0.5; tally(w); const c = whereAmI(w).cell; if (c >= 0) walked.add(c); }
     camera.position.set(me.x, Math.max(w.ground(me.x, me.z), -0.85) + EYE * w.spot.tall + Math.sin(me.bob) * 0.035, me.z);
@@ -1705,16 +1793,25 @@ export function createWalk(canvas, hud, sound, on) {
       me.x = (at.u - home.u) * spot.far.k * CELL_M; me.z = (at.v - home.v) * CELL_M;
     } else { me.x = 0; me.z = 0; }
     open = null; hud.note.hidden = true;
-    // A blink, so that the change of plants is not a jolt.
-    canvas.style.transition = "none"; canvas.style.opacity = "0.2"; void canvas.offsetWidth;
-    canvas.style.transition = "opacity 0.7s"; canvas.style.opacity = "1";
+    // A blink, so that the change of plants is not a jolt. At the longer strides the ground changes too often for one.
+    if (!(me.stride && me.fast > STRIDE)) {
+      canvas.style.transition = "none"; canvas.style.opacity = "0.2"; void canvas.offsetWidth;
+      canvas.style.transition = "opacity 0.7s"; canvas.style.opacity = "1";
+    }
     count(); tally(world); step(0);
   }
 
   function setStride(on) {
     me.stride = !!on;
     if (hud.stride) hud.stride.setAttribute("aria-pressed", String(me.stride));
-    if (world && me.stride) say(world, "At a stride: a day's walk in a day.");
+    if (hud.pace) hud.pace.value = String(me.stride ? me.fast : 0);
+    const named = PACES.find((p) => p[0] === me.fast);
+    if (world && me.stride) say(world, named && named[0] !== STRIDE ? named[1] + "." : "At a stride: a day's walk in a day.");
+  }
+  // The Explore view's choice of pace: nought is a walk, anything more is a stride of that many metres a second.
+  function setPace(v) {
+    if (v > 0) me.fast = v;
+    setStride(v > 0);
   }
 
   function enter(land, state, site, record, extra) {
@@ -1722,6 +1819,7 @@ export function createWalk(canvas, hud, sound, on) {
     args = { land, state, site, record, extra };
     const spot = read(land, state, site, record, extra);
     home = { u: spot.far.u0, v: spot.far.v0 }; campWeather = spot.weather; campHunt = null; walked.clear();
+    if (!hud.pace || hud.pace.hidden) me.fast = STRIDE;      // the choice of pace is the Explore view's; the band strides
     setStride(false);
     world = build(spot); scene = world.scene;
     // Stand back from the fire and face it, with the water beyond if there is a shore.
@@ -1805,9 +1903,11 @@ export function createWalk(canvas, hud, sound, on) {
   if (hud.wait) hud.wait.addEventListener("click", () => { if (active && world) { world.time = (world.sunY || 0) > 0 ? 0.86 : 0.27; close(); } });
   if (hud.creep) hud.creep.addEventListener("click", () => { me.creep = !me.creep; hud.creep.setAttribute("aria-pressed", String(me.creep)); });
   if (hud.stride) hud.stride.addEventListener("click", () => setStride(!me.stride));
+  if (hud.pace) hud.pace.addEventListener("change", () => { setPace(Number(hud.pace.value)); hud.pace.blur(); });
   hud.noteShut.addEventListener("click", close);
 
   return { enter, leave, step, look, cast, me, keys, say: (words) => { if (world) say(world, words); }, get active() { return active; }, get world() { return world; },
     // Where the walker stands in the country, and the cells of the map they have crossed on this walk.
-    where: () => (world ? whereAmI(world) : null), walked: () => [...walked], stride: setStride };
+    where: () => (world ? whereAmI(world) : null), walked: () => [...walked], stride: setStride, pace: setPace, paces: PACES,
+    forms: () => (world ? world.forms.map((f) => ({ key: f.site.key, d: Math.hypot(f.x - me.x, f.z - me.z), foot: f.stop(me.x, me.z), wide: f.wide, high: f.high, shown: f.shape.visible, at: [f.shape.position.x - me.x, f.shape.position.y, f.shape.position.z - me.z], size: [f.shape.scale.x, f.shape.scale.y] })) : []) };
 }

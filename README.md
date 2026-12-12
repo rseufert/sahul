@@ -59,7 +59,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
    on the Dreaming page and on a rock when the band camps there. There is
    ochre by the fire. At night the Milky Way is drawn with its dark lanes.
    Ubirr also has a wall of X-ray paintings: three fish and two turtles,
-   each after a painting shown there. Six great landforms stand far off on
+   each after a painting shown there. Six great landforms stand on
    foot as plain shapes: Uluṟu, Kata Tjuṯa, Karlu Karlu, the Bungle Bungles,
    Kandimalal and Ikara. The game draws no Ancestral Beings and no human
    figures, and makes up no designs in an Aboriginal style; `SOURCES.md`
@@ -155,7 +155,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 
 21. **More named places, and whose Country each is today.** Thirteen more
     places are ringed on the map, from Madjedbebe to Nemangkawi, four of
-    them with a far shape on foot. Every named place where a page read
+    them with a plain shape on foot. Every named place where a page read
     says so now carries a line on whose Country it is today. The line is
     said of today or of later times, never of the game's years, and is
     left off where the pages name no people or disagree.
@@ -272,6 +272,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     south; what was eaten on the way and what was carried back to share;
     and food that is poison until it is worked. Each says its accounts
     are of recent centuries. No rule of the game changed.
+
+43. **Landforms you can walk to, and a choice of pace.** The ten great
+    landforms no longer hang ahead of the walker. Each stands in one
+    place at a true size, grows as the walker nears, and can be seen from
+    up to 60 kilometres off. The walk stops at its foot. Where the people
+    of a place or its park ask that it be seen only from far off, the
+    walk stays that far back: all round Kata Tjuṯa, Watarrka and Karlu
+    Karlu, and on the north-east side of Uluṟu. A stride shortens as it
+    comes up to a landform, so the walker arrives. In the Explore view a
+    menu sets the pace, from a walk to a week's walk in a day.
 
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,

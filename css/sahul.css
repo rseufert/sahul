@@ -96,6 +96,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--fire); outline-
   text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.7);
 }
 #walk-top p { margin: 0 0 0.3rem; }
+/* On a narrow screen the title line wraps to two, so the walk's words start lower. */
+@media (max-width: 640px) { #hud > #walk-top { top: calc(4.9rem + env(safe-area-inset-top)); } }
 #walk-help, #walk-hunt, #walk-bearing { color: var(--dim); font-size: 0.88rem; }
 #walk-hunt:empty, #walk-bearing:empty { display: none; }
 
@@ -196,6 +198,11 @@ a { color: var(--fire); }
   border-radius: 50%; background: rgba(243, 233, 214, 0.6); box-shadow: 0 0 2px #000;
 }
 #walk-creep[aria-pressed="true"] { border-color: var(--fire); color: var(--fire); }
+#walk-pace {
+  font: inherit; font-size: 0.88rem; color: var(--ink); max-width: 100%; pointer-events: auto;
+  background: #1a1410; border: 1px solid var(--edge); border-radius: 4px; padding: 0.4rem 0.4rem;
+}
+#walk-pace[hidden] { display: none; }
 
 /* On a small screen a card takes the place of the place's words until it is closed, so the map stays in view. */
 @media (max-width: 640px) {

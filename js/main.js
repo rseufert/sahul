@@ -926,7 +926,7 @@ async function walkIn() {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
       note: $("walk-note"), noteTitle: $("walk-note-title"), noteText: $("walk-note-text"),
       noteSrc: $("walk-note-src"), noteShut: $("walk-note-shut"),
-      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), stride: $("walk-stride"), bearing: $("walk-bearing"), wait: $("walk-wait")
+      hunt: $("walk-hunt"), told: $("walk-told"), throw: $("walk-throw"), creep: $("walk-creep"), stride: $("walk-stride"), pace: $("walk-pace"), bearing: $("walk-bearing"), wait: $("walk-wait")
     }, sound, {
       // A note looked at goes into the field book; food brought in helps next season.
       seen(id, page) { if (Book.keep(state, id, page)) { Life.tally(state, "seen"); save(); } },
@@ -939,6 +939,10 @@ async function walkIn() {
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";
+  // In the Explore view the pace on foot can be chosen; a band walks, runs or strides.
+  const pick = $("walk-pace");
+  if (!pick.options.length) for (const [v, words] of walk.paces) pick.add(new Option(words, String(v)));
+  pick.hidden = !exploring; $("walk-stride").hidden = exploring;
   nowView = false; $("walk-now").textContent = "This ground today";
   walk.enter(land, state, siteAt(state.x, state.y), campRecord());
 }
