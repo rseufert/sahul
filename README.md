@@ -331,7 +331,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     last century. The rites and stories he recorded are left out
     (`SOURCES.md`, "Stanner on the Dreaming").
 
-Not built yet: a far skyline drawn from the real heights, glaciers, plants that change by anything but the game's
+`DESIGNS.md` has seven systems written up and not built. Also not built yet: a far skyline drawn from the real heights, glaciers, plants that change by anything but the game's
 rain, and the people of other bands seen on foot.
 
 Dated things the game tells, each in `SOURCES.md`:
