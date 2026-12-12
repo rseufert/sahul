@@ -2463,19 +2463,17 @@ back partly summarised; only what was read word for word is used.
   stone's note and the card "Seed and stone" said the oldest grinding
   stones known in this land were about 30,000 years old, and the card gave
   that as the reason the band grinds no seed. Both now give Madjedbebe
-  first. The game still puts a stone only in the dry inland from 30,000
-  years ago, and an axe in the north only from 32,000, and the notes say
-  that these placings are the game's own and later than this paper. The
-  band still grinds no seed, which the card now calls the game's choice.
+  first. Later the same day the game's placing was moved too: see "Ground
+  seed", below. The axe still comes only from 32,000 years ago, and its note
+  says that this is later than the paper.
 - **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
   14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
   Primary sought 10 December 2026: Fullagar and Field 1997, "Pleistocene
   seed-grinding implements from the Australian arid zone", *Antiquity*
   71(272): 300-307, is the paper on the Cuddie Springs stones, but
-  Cambridge Core shows only an extract that gives no date. The paper on
-  seed grinding at Lake Mungo sits in a repository that refused automated
-  reading.
+  Cambridge Core shows only an extract that gives no date. The abstracts
+  on Lake Mungo have been read since: see "Ground seed", below.
 - **Shell middens: the page read gives no Australian dates.** "Midden",
   Wikipedia. <https://en.wikipedia.org/wiki/Midden>
 
@@ -4061,7 +4059,7 @@ with no carving, paint or pattern, because the game makes up no design.
 | Thing | From (years ago) | Where in the game | Basis |
 |---|---|---|---|
 | Ground-edge axe | 32,000 | The tropical north of Australia | The game's own placing, later than the oldest finds: Hayes and others 2022 report edge-ground axes at Madjedbebe from 68,700 to 50,400 years ago. Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
-| Grinding stone | 30,000 | The dry inland | The game's own placing, later and narrower than the oldest finds: Hayes and others 2022 report grinding stones at Madjedbebe, in the north, from 68,700 to 50,400 years ago (see "Grinding stones" above). Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
+| Grinding stone | The first year in Arnhem Land and Kakadu; 30,000 in the dry inland (changed 12 December 2026: before, the dry inland only) | As given | Arnhem Land: Hayes and others 2022 report grinding stones at Madjedbebe from 68,700 to 50,400 years ago (see "Grinding stones" above). That camps all over Arnhem Land and Kakadu have one is the game's own. Dry inland: Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
 | Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ. Primary sought 10 December 2026: the paper is Luebbers, R. A. (1975), "Ancient boomerangs discovered in South Australia", Nature 253 (5486), 39, doi:10.1038/253039a0 (citation confirmed at Crossref), but Nature's page asks for a sign-in and no abstract is held elsewhere; the National Museum of Australia page that Wikipedia cites ("Earliest evidence of the boomerang in Australia") refused automated reading. No age was read in a primary |
 | Spear-thrower | 5,000 (the later of two accounts; the notes give both since 10 December 2026) | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004. Primary: Hayward, J. A. (2017), "The agency of artefacts: Socio-ideological functionality and the long-necked spearthrowers of Mirarr Country, northern Australia", chapter 4 in David, B., Taçon, P. S. C., Delannoy, J.-J. and Geneste, J.-M. (eds), The Archaeology of Rock Art in Western Arnhem Land, Australia, Terra Australis 47, ANU Press, <https://press-files.anu.edu.au/downloads/press/n3991/html/ch04.xhtml>: "By Lewis’s estimate, approximately 6000 years ago the first unambiguous spearthrower types are seen." (read full text, 10 December 2026). **Differs:** the primary gives about 6,000 years, not 5,000, and gives it as Lewis's (1988) estimate from the rock paintings of Arnhem Land, not as a dated find; it also says the paintings suggest such implements were first used some time after the end of the ice age. No primary read gives 5,000 |
 | Didgeridoo | 1,000 | Arnhem Land and Kakadu | **Secondary:** "Didgeridoo", Wikipedia. The page says "at least 1,000 years ago" in its lead and "less than 1,000 years" in its history, and "no consensus on the exact age". The note says so. Primary sought 10 December 2026: the lead's figure has no footnote; the history's cites Neuenfeldt, K. (ed.) 1997, The Didjeridu: From Arnhemland to Internet, pages 89-98, a book not open to reading online. The two chapters read of Terra Australis 47 (ANU Press 2017, on the rock art of western Arnhem Land) do not mention the instrument |
@@ -4855,6 +4853,47 @@ A band can begin at one of four places, chosen on the opening screen.
     Hiscock 2014, above), also after the game begins.
   - Tasmania: the oldest place people are known to have lived there,
     Warreen, is at 35,000 years, after the game begins.
+
+## Ground seed (added 12 December 2026)
+
+In the dry inland, from 25,000 years ago, a band whose summer or autumn would
+be lean can gather grass seed and grind it.
+
+- **Seventeen sandstone artefacts from the central lunette at Lake Mungo: ten
+  from a layer of about 25,000 to 14,000 years ago, four from one of about
+  8,000, three of unknown age; use-wear gives fourteen a likely use on
+  seed.** Fullagar, Hayes, Stephenson, Field, Matheson, Stern and
+  Fitzsimmons 2015, "Evidence for Pleistocene seed grinding at Lake Mungo,
+  south-eastern Australia", *Archaeology in Oceania* 50(S1): 3-19.
+  <https://doi.org/10.1002/arco.5053> (abstract only, in the Crossref
+  record, read 12 December 2026). The abstract does not say how many of the
+  fourteen are among the older ten.
+- **Differs: the ten are pieces of only three grindstones, traces of starch
+  are low and not from known food plants, and "even if seeds were used, this
+  was probably not a seed-based economy".** Smith 2015, "What sort of seed
+  grinding at Pleistocene Lake Mungo?", *Archaeology in Oceania* 50(3):
+  175-176. <https://doi.org/10.1002/arco.5074> (abstract only, the same way).
+- **The first authors answer that it is "premature to speculate about the
+  scale of seed grinding at Lake Mungo".** Fullagar and others 2015, "The
+  scale of seed grinding at Lake Mungo", *Archaeology in Oceania* 50(3):
+  177-179. <https://doi.org/10.1002/arco.5073> (abstract only, the same way).
+- **What the game takes from this.** The date, and that seed is a way through
+  a lean season and not a staple. The card "Seed and stone" gives both sides.
+  Summer and autumn are the native millet's seed, December to May, sourced
+  above.
+- **The game's own.** That any band of the dry inland could do it, where one
+  lake has the stones; that it adds two to what there is to eat; that it is
+  offered only where that turns a lean season into enough; that no child is
+  born that season; and that the country wears one step more.
+- **What it changes.** Twenty-four bands were run for 60 seasons from each of
+  seven places in the dry inland, at 20,000 and at 5,000 years ago, by a
+  player who keeps moving to the best known ground. Where the country is
+  lean but not bare it tells: near the Murchison 5,000 years ago ten bands
+  were lost without it and one with it, and in the Pilbara five and none.
+  Where food is better it is seldom offered, and where it is worse it is not
+  enough. A band that stays at one camp and grinds whenever it can is still
+  lost, at most places, as often as before.
+- **Deep time does not count it.**
 
 ## The two doors and the opening screen (added 11 December 2026)
 

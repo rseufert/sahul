@@ -106,6 +106,9 @@ function label() {
   $("gen").textContent = "A generation" + there; $("age").textContent = "A thousand years" + there;
   $("gen").disabled = $("age").disabled = state.over;
   $("burn").hidden = there === " there" || !Band.canBurn(state, land);
+  const away = there === " there";
+  $("seed").hidden = !Band.canGrind(state, land, away ? map.picked : here);
+  $("seed").textContent = (away ? "Camp there" : "Stay here") + " and grind seed";
   $("walk-in").disabled = false;
 }
 
@@ -135,6 +138,7 @@ function place(hover) {
     }
   }
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
+  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here, and the band could grind it: enough to live on through the " + Land.SEASONS[next] + ", but long work. No child would be born, and the country would wear faster.";
   if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
   if (i === here && !state.over) {
     const camps = Band.round(state, land).length;
@@ -646,7 +650,7 @@ function freeRefresh() {
   $("x-year").value = String(Band.BEGINS - state.year);
   $("x-year-out").textContent = years(state.year) + " ago";
   for (const b of $("x-seasons").children) b.setAttribute("aria-pressed", String(Number(b.dataset.season) === state.season));
-  $("burn").hidden = true; $("card").hidden = true;
+  $("burn").hidden = $("seed").hidden = true; $("card").hidden = true;
   $("walk-in").disabled = false;
   $("tell").textContent = worldWords();
   $("tell").scrollTop = 0;
@@ -810,13 +814,13 @@ function begin(fresh, from) {
   $("panel").scrollTop = 0;
 }
 
-function go() {
+function go(grind) {
   if (busy) return;
   if (state.over) { begin(true); return; }
   const here = state.y * Land.W + state.x;
   const target = map.picked >= 0 ? map.picked : here;
   const from = state.year;
-  const told = Band.camp(state, land, target, found);
+  const told = Band.camp(state, land, target, found, Math.random, grind === true);
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
   settle();
@@ -839,7 +843,7 @@ async function pass(gens) {
   if (busy || state.over) return;
   busy = true;
   for (const id of ["go", "gen", "age", "walk-in"]) $(id).disabled = true;
-  $("burn").hidden = true;
+  $("burn").hidden = $("seed").hidden = true;
   $("card").hidden = true;
   const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
   // The walk to another place is a season, as always.
@@ -1085,6 +1089,7 @@ async function start() {
   fillLists();
 
   $("go").addEventListener("click", go);
+  $("seed").addEventListener("click", () => { if (!state.over) go(true); });
   $("gen").addEventListener("click", () => pass(1));
   $("burn").addEventListener("click", () => {
     if (busy) return;

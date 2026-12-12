@@ -298,6 +298,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     height data. `SOURCES.md` says where the heights come from and what
     the game does to them.
 
+46. **Ground seed.** In the dry inland, from 25,000 years ago, a band whose
+    summer or autumn would be lean can gather grass seed and grind it
+    (`seedAt`, `canGrind` and `camp` in `js/band.js`). It is enough to live
+    on and no more: no child is born that season and the country wears
+    faster. The stones at Lake Mungo give the date, and the card gives
+    both sides of what they were used for. Camps in Arnhem Land and Kakadu
+    have a grinding stone from the first year. The rule is the game's own.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
