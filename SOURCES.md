@@ -2442,10 +2442,34 @@ back partly summarised; only what was read word for word is used.
   **Secondary** still for seed from December to May and for the flour,
   which the herbarium page does not give. Also: "Panicum decompositum",
   Wikipedia. <https://en.wikipedia.org/wiki/Panicum_decompositum>
+- **Grinding stones: Madjedbebe from its lowest dense layer, 68,700 to
+  50,400 years ago; two of those with traces read as seed grinding.** Hayes,
+  Fullagar, Field, Coster, Matheson, Nango, Djandjomerr, Marwick, Wallis,
+  Smith and Clarkson 2022, "65,000-years of continuous grinding stone use at
+  Madjedbebe, Northern Australia", *Scientific Reports* 12: 11747.
+  <https://doi.org/10.1038/s41598-022-15174-x> (read on the journal's page,
+  12 December 2026: abstract, the dating of the phases, the passages on
+  plant and seed processing and on axes; not the tables or supplement).
+  Use-wear and residues were studied on 104 stones, 29 of them from Phase 2,
+  which the paper dates to 68.7 to 50.4 thousand years ago. Sixty were used
+  on plants. Seventeen of those have wear or residues "consistent with seed
+  processing", at least two of them from Phase 2, and on those two no starch
+  was found. The paper calls these the earliest seed-grinding implements
+  known in Australia, older than those of Cuddie Springs and Lake Mungo. It
+  also reports edge-ground axes made and kept sharp in Phase 2. The older
+  end of Madjedbebe's dating is questioned: see the Madjedbebe entry near
+  the top of this file, and the place's own entry.
+  **Differs (corrected 12 December 2026):** until this date the grinding
+  stone's note and the card "Seed and stone" said the oldest grinding
+  stones known in this land were about 30,000 years old, and the card gave
+  that as the reason the band grinds no seed. Both now give Madjedbebe
+  first. The game still puts a stone only in the dry inland from 30,000
+  years ago, and an axe in the north only from 32,000, and the notes say
+  that these placings are the game's own and later than this paper. The
+  band still grinds no seed, which the card now calls the game's choice.
 - **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
   14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
-  Nothing read puts seed grinding as early as the game's start, so the band does not
-  grind seed. <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
+  <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
   Primary sought 10 December 2026: Fullagar and Field 1997, "Pleistocene
   seed-grinding implements from the Australian arid zone", *Antiquity*
   71(272): 300-307, is the paper on the Cuddie Springs stones, but
@@ -4036,8 +4060,8 @@ with no carving, paint or pattern, because the game makes up no design.
 
 | Thing | From (years ago) | Where in the game | Basis |
 |---|---|---|---|
-| Ground-edge axe | 32,000 | The tropical north of Australia | Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
-| Grinding stone | 30,000 | The dry inland | Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
+| Ground-edge axe | 32,000 | The tropical north of Australia | The game's own placing, later than the oldest finds: Hayes and others 2022 report edge-ground axes at Madjedbebe from 68,700 to 50,400 years ago. Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
+| Grinding stone | 30,000 | The dry inland | The game's own placing, later and narrower than the oldest finds: Hayes and others 2022 report grinding stones at Madjedbebe, in the north, from 68,700 to 50,400 years ago (see "Grinding stones" above). Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
 | Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ. Primary sought 10 December 2026: the paper is Luebbers, R. A. (1975), "Ancient boomerangs discovered in South Australia", Nature 253 (5486), 39, doi:10.1038/253039a0 (citation confirmed at Crossref), but Nature's page asks for a sign-in and no abstract is held elsewhere; the National Museum of Australia page that Wikipedia cites ("Earliest evidence of the boomerang in Australia") refused automated reading. No age was read in a primary |
 | Spear-thrower | 5,000 (the later of two accounts; the notes give both since 10 December 2026) | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004. Primary: Hayward, J. A. (2017), "The agency of artefacts: Socio-ideological functionality and the long-necked spearthrowers of Mirarr Country, northern Australia", chapter 4 in David, B., Taçon, P. S. C., Delannoy, J.-J. and Geneste, J.-M. (eds), The Archaeology of Rock Art in Western Arnhem Land, Australia, Terra Australis 47, ANU Press, <https://press-files.anu.edu.au/downloads/press/n3991/html/ch04.xhtml>: "By Lewis’s estimate, approximately 6000 years ago the first unambiguous spearthrower types are seen." (read full text, 10 December 2026). **Differs:** the primary gives about 6,000 years, not 5,000, and gives it as Lewis's (1988) estimate from the rock paintings of Arnhem Land, not as a dated find; it also says the paintings suggest such implements were first used some time after the end of the ice age. No primary read gives 5,000 |
 | Didgeridoo | 1,000 | Arnhem Land and Kakadu | **Secondary:** "Didgeridoo", Wikipedia. The page says "at least 1,000 years ago" in its lead and "less than 1,000 years" in its history, and "no consensus on the exact age". The note says so. Primary sought 10 December 2026: the lead's figure has no footnote; the history's cites Neuenfeldt, K. (ed.) 1997, The Didjeridu: From Arnhemland to Internet, pages 89-98, a book not open to reading online. The two chapters read of Terra Australis 47 (ANU Press 2017, on the rock art of western Arnhem Land) do not mention the instrument |
