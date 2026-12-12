@@ -307,7 +307,7 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 46. **Ground seed.** In the dry inland, from 25,000 years ago, a band whose
     summer or autumn would be lean can gather grass seed and grind it
     (`seedAt`, `canGrind` and `camp` in `js/band.js`). It is enough to live
-    on and no more: no child is born that season and the country wears
+    on and no more, and its one real cost is that the country wears
     faster. The stones at Lake Mungo give the date, and the card gives
     both sides of what they were used for. Camps in Arnhem Land and Kakadu
     have a grinding stone from the first year. The rule is the game's own.

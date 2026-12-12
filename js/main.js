@@ -139,7 +139,7 @@ function place(hover) {
     }
   }
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
-  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here, and the band could grind it: enough to live on through the " + Land.SEASONS[next] + ", but long work. No child would be born, and the country would wear faster.";
+  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here, and the band could grind it: enough to live on through the " + Land.SEASONS[next] + " and no more, and the country would wear faster for it.";
   if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
   if (i === here && !state.over) {
     const camps = Band.round(state, land).length;
@@ -816,6 +816,7 @@ function begin(fresh, from) {
   $("panel").scrollTop = 0;
 }
 
+// `grind` is true only from the seed button: the main button hands its click event here, which is not true.
 function go(grind) {
   if (busy) return;
   if (state.over) { begin(true); return; }

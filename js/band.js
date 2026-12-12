@@ -360,8 +360,8 @@ export function patch(state, cell) {
 
 // Ground seed. In the dry inland, from 25,000 years ago, a band whose coming
 // season would be lean can gather grass seed in summer or autumn and grind
-// it. It is enough to live on and no more: that season brings no birth, and
-// the country wears a step faster. `cell` is where the band would camp, with
+// it. It is a rescue with a small cost: enough to live on, no birth (a lean
+// season brings none either), and the country wears a step faster. `cell` is where the band would camp, with
 // water there. The rule is the game's own: see SOURCES.md for the stones.
 export const SEED_FROM = 25000;
 const SEED = 2;
@@ -371,6 +371,7 @@ export function seedAt(land, x, y, season, year) {
 }
 // Would grinding carry a season with this much to eat out of lean? Not offered where it would not.
 const worthIt = (total) => total < 4 && total + SEED >= 4;
+// This works out the season's food as `camp` will, so a new term there is wanted here too. Shelter is left out: it is for winter only.
 export function canGrind(state, land, cell) {
   const x = cell % W, y = (cell / W) | 0, next = nextSeason(state), turn = state.turns + 1;
   if (state.over || !seedAt(land, x, y, next, state.year - (next === 0 ? 1 : 0))) return false;

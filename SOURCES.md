@@ -4929,7 +4929,9 @@ be lean can gather grass seed and grind it.
 - **The game's own.** That any band of the dry inland could do it, where one
   lake has the stones; that it adds two to what there is to eat; that it is
   offered only where that turns a lean season into enough; that no child is
-  born that season; and that the country wears one step more.
+  born that season, as none is in a lean one; and that the country wears one
+  step more. The wear is the only real cost, and a band that moves on hardly
+  feels it. It is a rescue and not a trade.
 - **What it changes.** Twenty-four bands were run for 60 seasons from each of
   seven places in the dry inland, at 20,000 and at 5,000 years ago, by a
   player who keeps moving to the best known ground. Where the country is
