@@ -920,7 +920,8 @@ async function walkIn() {
   $("walk-in").disabled = true;
   sound.start();                        // inside the tap, as a phone needs
   if (!walk) {
-    const { createWalk } = await import("./walk.js");
+    const [{ createWalk }, { loadShapes }] = await Promise.all([import("./walk.js"), import("./forms.js")]);
+    const shapes = await loadShapes("data/forms.png").catch(() => null);     // the true shapes of the great landforms
     $("walk").hidden = false;
     walk = createWalk($("walk"), {
       where: $("walk-where"), prompt: $("walk-prompt"), look: $("walk-look"),
@@ -935,7 +936,7 @@ async function walkIn() {
       read() { Band.sign(state); state.did.signs = 1; Life.tally(state, "tracks"); save(); },
       // The night sky, once looked at, gives the band its bearings by night.
       sky() { state.did.sky = 1; save(); }
-    });
+    }, shapes);
   }
   $("walk").hidden = false; $("map").hidden = true; $("hud").hidden = false;
   game.dataset.mode = "walk";

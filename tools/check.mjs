@@ -1333,27 +1333,59 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
 });
 
-test("great landforms on foot: each in its place at a true size, the walk stopped at the foot, and held far back where that is asked", async () => {
-  const Wk = await import("../js/walk.js");
+test("great landforms on foot: nine with their true shape from every side, the walk stopped at the foot, and held back where that is asked", async () => {
+  const Wk = await import("../js/walk.js"), Fm = await import("../js/forms.js");
+  // The shapes, read as the game reads them: (R * 256 + G) tenths of a metre.
+  const file = fs.readFileSync(new URL("data/forms.png", here));
+  let at = 8; const parts = [];
+  while (at < file.length) { const n = file.readUInt32BE(at); if (file.toString("latin1", at + 4, at + 8) === "IDAT") parts.push(file.subarray(at + 8, at + 8 + n)); at += 12 + n; }
+  const bytes = zlib.inflateSync(Buffer.concat(parts)), w = Fm.N, h = Fm.N * Fm.ORDER.length, all = new Uint16Array(w * h);
+  assert.equal(file.readUInt32BE(16), w); assert.equal(file.readUInt32BE(20), h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = y * (1 + w * 3) + 1 + x * 3; all[y * w + x] = bytes[o] * 256 + bytes[o + 1]; }
+  // Every landform but Karlu Karlu has a shape, and each stands where its place on the map is.
   const forms = [...new Set(SITES.filter((s) => s.form).map((s) => s.form))];
-  assert.deepEqual(forms.sort(), Object.keys(Wk.FORMS).sort());
-  for (const k of forms) {
-    const [wide, high, far, by] = Wk.FORMS[k], foot = Wk.FOOT * wide * by, first = far * by;
-    assert.ok(by >= 1 && foot < first, k + ": the camp at its place stands outside its foot");
-    // Never nearer than the foot, and never held farther back than it was first drawn.
-    for (let a = 0; a < 360; a += 15) { const n = Wk.stopAt(k, Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)); assert.ok(n >= foot - 1e-6 && n <= first + 1e-6, k + " at " + a); }
+  assert.deepEqual(forms.filter((k) => k !== "karlukarlu").sort(), [...Fm.ORDER].sort());
+  const shapes = {};
+  for (const k of Fm.ORDER) {
+    const sh = shapes[k] = Fm.shapeOf(all, k), site = SITES.find((s) => s.form === k);
+    assert.ok(sh && sh.peak > 20, k + " has a shape");
+    assert.ok(Math.hypot((site.lat - sh.lat) * 111, (site.lon - sh.lon) * 111 * Math.cos(sh.lat * Math.PI / 180)) < 20, k + " is by its place on the map");
+    // Nothing of it reaches the edge of its square, so it has a foot all round.
+    for (let i = 0; i < Fm.N; i++) assert.equal(sh.h[i] + sh.h[(Fm.N - 1) * Fm.N + i] + sh.h[i * Fm.N] + sh.h[i * Fm.N + Fm.N - 1], 0, k + " at the edge");
+    for (let a = 0; a < 360; a += 5) {
+      const ex = Math.sin(a * Math.PI / 180), ez = -Math.cos(a * Math.PI / 180), foot = Fm.footAt(sh, ex, ez), stop = Fm.stopAt(sh, ex, ez);
+      assert.ok(foot > 0 && foot <= sh.half + 2 * sh.cell, k + " has a foot at " + a);
+      assert.ok(stop >= foot + Fm.MARGIN - 1e-6, k + ": the walk stops outside the foot at " + a);
+      assert.ok(Fm.heightAt(sh, ex * (stop + 5), ez * (stop + 5)) < 0.3, k + ": nothing of it stands where the walk stops, at " + a);
+    }
   }
-  // Sizes that the places' own notes give: Uluṟu 348 metres high (its likeness leaves a tenth of its height as sky), Kandimalal 880 across.
-  assert.ok(Math.abs(Wk.FORMS.uluru[1] * 0.9 * Wk.FORMS.uluru[3] - 348) < 10);
-  assert.ok(Math.abs(Wk.FORMS.kandimalal[0] * Wk.FORMS.kandimalal[3] - 880) < 20);
-  // Uluṟu: to its foot from the south and the west, far back on the north-east. (East is +x, south is +z.)
-  const u = Wk.FORMS.uluru, foot = Wk.FOOT * u[0] * u[3], first = u[2] * u[3];
-  assert.equal(Wk.stopAt("uluru", 0, 1), foot); assert.equal(Wk.stopAt("uluru", -1, 0), foot); assert.equal(Wk.stopAt("uluru", -1, 1), foot);
-  assert.equal(Wk.stopAt("uluru", 1, -1), first); assert.equal(Wk.stopAt("uluru", 1, -0.01), first); assert.equal(Wk.stopAt("uluru", 0.01, -1), first);
-  // Kata Tjuṯa, Watarrka and Karlu Karlu: no nearer than first drawn, on any side.
-  for (const k of ["katatjuta", "watarrka", "karlukarlu"]) for (const [x, z] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) assert.equal(Wk.stopAt(k, x, z), Wk.FORMS[k][2] * Wk.FORMS[k][3]);
-  assert.deepEqual(Object.keys(Wk.HELD_BACK).sort(), ["karlukarlu", "katatjuta", "uluru", "watarrka"]);
+  // Heights that the places' own notes give, a little lowered by the averaging.
+  assert.ok(shapes.uluru.peak > 310 && shapes.uluru.peak <= 348, "Uluṟu " + shapes.uluru.peak);
+  assert.ok(shapes.kandimalal.peak > 20 && shapes.kandimalal.peak < 40);
+  assert.ok(shapes.burringurrah.peak > 600 && shapes.burringurrah.peak < 860);
+  // A true shape is not the same from every side: Uluṟu is far longer from west to east than from south to north,
+  // Burringurrah runs from north-west to south-east, and Kandimalal is a ring with a hollow middle.
+  const reach = (sh, deg) => Fm.footAt(sh, Math.sin(deg * Math.PI / 180), -Math.cos(deg * Math.PI / 180));
+  assert.ok(reach(shapes.uluru, 90) + reach(shapes.uluru, 270) > 1.4 * (reach(shapes.uluru, 0) + reach(shapes.uluru, 180)));
+  assert.ok(reach(shapes.burringurrah, 135) + reach(shapes.burringurrah, 315) > 1.8 * (reach(shapes.burringurrah, 45) + reach(shapes.burringurrah, 225)));
+  let rim = 0;
+  for (let a = 0; a < 360; a += 10) for (const r of [340, 380, 420, 460]) rim = Math.max(rim, Fm.heightAt(shapes.kandimalal, Math.sin(a * Math.PI / 180) * r, -Math.cos(a * Math.PI / 180) * r));
+  assert.ok(Fm.heightAt(shapes.kandimalal, 0, 0) < 1 && rim > 15, "Kandimalal: a rim " + rim + " metres high round a hollow");
+  // Uluṟu: to its foot from the south and the west, and 3.5 kilometres back from the north round to the east.
+  const u = shapes.uluru;
+  for (const [x, z] of [[0, 1], [-1, 0], [-1, 1]]) { assert.equal(Fm.stopAt(u, x, z), Fm.footAt(u, x, z) + Fm.MARGIN); assert.equal(Fm.heldAt(u, x, z), false); }
+  for (const [x, z] of [[0, -1], [1, -1], [1, 0], [-0.4, -1], [1, 0.4]]) { assert.equal(Fm.stopAt(u, x, z), 3500); assert.equal(Fm.heldAt(u, x, z), true); }
+  // Kata Tjuṯa and Watarrka: back from the foot on every side.
+  for (const [k, back] of [["katatjuta", 3000], ["watarrka", 1000]]) for (const [x, z] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) assert.equal(Fm.stopAt(shapes[k], x, z), Fm.footAt(shapes[k], x, z) + Fm.MARGIN + back);
+  assert.deepEqual(Object.keys(Fm.HELD_BACK).sort(), ["karlukarlu", "katatjuta", "uluru", "watarrka"]);
   for (const k of ["uluru", "katatjuta", "watarrka"]) assert.match(SITES.find((s) => s.key === k).notes[0].text, /comes no nearer than/);
+  // A camp begun on a landform has it set back: just beyond where the walk stops, on the same line.
+  for (const k of Fm.ORDER) for (const [cx, cz] of [[0, 0], [300, -200], [-900, 1500]]) {
+    const [mx, mz] = Fm.setBack(shapes[k], cx, cz, 250), nx = cx - mx, nz = cz - mz;
+    assert.ok(Math.hypot(nx, nz) >= Fm.stopAt(shapes[k], nx, nz) + 249, k + ": the camp is clear of it");
+    if (cx || cz) assert.ok(Math.abs(Math.atan2(nx, nz) - Math.atan2(cx, cz)) < 1e-6, k + ": set back along the line from the camp");
+  }
+  assert.deepEqual(Fm.setBack(u, 0, 9000, 250), [0, 0]);              // a camp well clear of it leaves it where it is
   // The Explore view's paces: a walk first, then strides that lengthen, with the band's own stride among them.
   assert.equal(Wk.PACES[0][0], 0);
   for (let i = 1; i < Wk.PACES.length; i++) assert.ok(Wk.PACES[i][0] > Wk.PACES[i - 1][0]);

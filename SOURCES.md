@@ -869,32 +869,71 @@ holds the lines below. Read on 10 December 2026.
 
 ## Great landforms
 
-Each is a landmark on the map and a plain shape on foot (`js/art.js`,
-`landform`). The shapes are the game's own drawings, plain, with no detail
-of any rock face.
+Each is a landmark on the map and a shape on foot.
 
-**On foot (changed 11 December 2026).** Until this date each shape hung a
-fixed way ahead of the walker and could not be reached. Now each stands in
-one place (`js/walk.js`, `FORMS`), and the walk stops at its foot.
-- **Size.** Uluṟu is drawn 348 metres high, Kandimalal 880 metres across
-  and Burringurrah about 850 metres above its plain, each from the figure
-  in its own entry below. The sizes of the other seven, and the width of
-  every one, are the game's own. Each shape is a flat picture that turns
-  to face the walker, so it looks the same from every side.
-- **Place.** Each stands a little north of the middle of its ring on the
-  map, where it was first drawn from. That offset is the game's own.
-- **How near.** The walk stops three-tenths of the shape's width from its
-  middle. That is the game's own. Where a place's people or its park ask
-  for distance, the walk comes no nearer than the shape was first drawn
-  (`HELD_BACK`): Uluṟu on its north-east side, about 3.5 kilometres,
-  because the park asks that the north-east face be pictured only from
-  far off; Kata Tjuṯa on every side, about 3 kilometres, because Aṉangu
-  ask that sensitive sites there not be photographed; Watarrka on every
-  side, about a kilometre, because part of the gorge is a sacred site;
-  Karlu Karlu on every side, because most of the reserve is a registered
-  sacred site. Each reason is from the place's own entry below. No source
-  sets these distances: they are the distance the game already drew each
-  shape from.
+**Their shapes (changed 11 December 2026).** Until this date each was a
+flat picture, the game's own drawing, the same from every side. Nine of
+the ten are now solid forms made from height data (`tools/forms.py`,
+`data/forms.png`, `js/forms.js`).
+- **The heights.** The same Terrarium terrain tiles as the map (see "The
+  land"), at zooms 11 to 13. Mapzen's notes on its sources say the tiles
+  on land at these zooms are from the Shuttle Radar Topography Mission,
+  30 metres apart with a nominal quality of 90 metres (Tilezen, Joerd,
+  "Data sources", read 11 December 2026). The heights are of the ground
+  today. The game uses them for every year: that these rocks and ranges
+  stood much as they do 48,000 years ago is the game's assumption, safe
+  for rock this old but not for the ice on Nemangkawi, whose surface
+  the data gives as it is now.
+- **What the game does to them.** For each landform it takes a square of
+  128 by 128 points and averages nine heights into each. A point is 20
+  metres across at Kandimalal, 53 at Uluṟu, 66 at Watarrka, 100 at Kata
+  Tjuṯa, 117 at Burringurrah, 156 at Kosciuszko and Nemangkawi, and 203
+  at Ikara and the Bungle Bungles. Nothing finer than a point is in the
+  game: no cave, ledge, pool or marking.
+- **Above what.** The game keeps only what stands above the ground around
+  each landform. For eight of them that ground is a smooth surface carried
+  inward from the heights on a circle round it. For Watarrka, a cliff at
+  the edge of a range that runs on, it is one low level, and the range is
+  faded out toward the edge of the circle: the rounded far side of it in
+  the game is that fade and is not the real range. The lowest twentieth
+  of each is brought down to nothing so that it has a clear foot, and low
+  ground standing apart from it is left out. The three mountains,
+  Kosciuszko, Nemangkawi and Ikara, are cut from their ranges in the same
+  way, at 10 to 13 kilometres from their middles.
+- **How high they come out.** Uluṟu 331 metres (its entry below gives 348),
+  Kata Tjuṯa 473, the Bungle Bungles 284, Kandimalal 28, Ikara 782,
+  Burringurrah 669, Kosciuszko 1,024, Watarrka 223, Nemangkawi 1,569. Each
+  is a little lower than the true figure because a point is an average.
+- **Colour.** Each has the plain colours of its old drawing: a darker
+  one on steep faces, a lighter one on gentler ground. Kosciuszko has a
+  wooded foot and the season's snow; Nemangkawi has forest below and ice
+  on its gentler high ground; the Bungle Bungles have a dark band to
+  every sixteen metres of a steep face, after the banding of their
+  domes. Where each colour falls is the game's own. The sun and the sky
+  of the game light them, and far ones are paled by the air between.
+- **Karlu Karlu** keeps its flat drawing (`js/art.js`, `landform`). Its
+  boulders are a few metres across, smaller than a point of the data.
+
+**On foot.** Each stands in one place and the walk stops at its foot.
+- **Place.** Each stands where the height data puts it. If the camp would
+  fall on a landform, or nearer than the walk may come, the game sets the
+  landform back along the line from the camp, to 250 metres beyond where
+  the walk stops. That is the game's own, and it means a landform can
+  stand up to its own width from its true place for a camp begun on it.
+- **How near.** The walk stops 30 metres outside the foot, which on each
+  bearing is the farthest point of the landform from its middle. That is
+  the game's own. Where a place's people or its park ask for distance,
+  the walk stays farther back (`HELD_BACK` in `js/forms.js`): Uluṟu, 3.5
+  kilometres from its middle from a little west of north round to a
+  little south of east, because the park asks that the north-east face
+  be pictured only from far off; Kata Tjuṯa on every side, 3 kilometres
+  from its foot, because Aṉangu ask that sensitive sites there not be
+  photographed; Watarrka on every side, a kilometre from its foot,
+  because part of the gorge is a sacred site; Karlu Karlu on every side,
+  because most of the reserve is a registered sacred site. Each reason
+  is from the place's own entry below. No source sets these distances.
+  The game widened Uluṟu's from the north-east quarter when the rock
+  became a solid form, because a solid face can be seen from beside it.
 - **Pace.** In the Explore view the pace on foot can be set: a walk, or a
   stride of a third of a day's walk, one, three or seven days' walk in
   the game's day. A day's walk is the game's 24 kilometres. These are

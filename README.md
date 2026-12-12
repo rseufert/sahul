@@ -283,6 +283,21 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     comes up to a landform, so the walker arrives. In the Explore view a
     menu sets the pace, from a walk to a week's walk in a day.
 
+44. **Landforms with their true shape from every side.** Nine of the ten
+    great landforms are no longer flat pictures. Each is a solid form
+    made from public height data (`tools/forms.py`, `data/forms.png`,
+    `js/forms.js`), at its true size and in its true place, so it looks
+    as it does from whichever side the walker comes, and the sun lights
+    one side and leaves the other dark. The walk stops at its true foot
+    and goes round it. Each is plainly coloured, with nothing drawn on
+    it. Where the people of a place or its park ask for distance the
+    walk still stays back: three kilometres from the foot of Kata Tjuṯa,
+    a kilometre from Watarrka's, and three and a half kilometres from
+    the middle of Uluṟu on its north and east sides. Karlu Karlu keeps
+    its flat likeness: its boulders are smaller than the grain of the
+    height data. `SOURCES.md` says where the heights come from and what
+    the game does to them.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
