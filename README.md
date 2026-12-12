@@ -298,6 +298,12 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     height data. `SOURCES.md` says where the heights come from and what
     the game does to them.
 
+45. **Shelter in the cold.** In the bitter winters of the cold years a camp
+    at one of three named rock shelters, or among hills, has one more to
+    eat (`bitter`, `sheltered` and `lee` in `js/band.js`). A camp in the
+    open loses nothing. One card gives the study of Tasmania it leans on.
+    The rule is the game's own.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
