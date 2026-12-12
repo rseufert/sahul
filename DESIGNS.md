@@ -9,6 +9,9 @@ They keep the rules the game already has: every claim names its source;
 physics can be worked out but people cannot; no tech tree; no invented
 ceremony, names or words; and anything made up is labelled as the game's own.
 
+Revised the same day after a review by the session that built the game. What
+that changed is at the end.
+
 ## In short
 
 | | Design | What it adds | Size | Sources |
@@ -16,24 +19,28 @@ ceremony, names or words; and anything made up is labelled as the game's own.
 | 1 | The band splits | A purpose for the long game | Large | Good |
 | 2 | Flood years | A reason to risk the dry inland | Medium | Good for the lakes, thin for people |
 | 3 | Country that changes with fire | Thousand-year turns that depend on how you lived | Medium | Good, and they limit what can be claimed |
-| 4 | Firewood and shelter | Cold that matters, and caves worth finding | Small | Good for shelter, thin for firewood |
+| 4 | Shelter in the cold | Caves worth finding | Small | Good for shelter, none for moving on when wood runs out |
 | 5 | Ground seed | A way through lean seasons in dry country | Small | Good, and they correct the game |
-| 6 | Children on the walk | Ties the walk on foot to knowledge | Small | Good, and they changed the idea |
+| 6 | Children near the camp | Life on foot, no rule | Small | Good, and they changed the idea twice |
 | 7 | The eel channels at Budj Bim | A place that does not wear out | Small | Good, but ask first |
 
-**Suggested order: 5, 1, 2, 4, 6, 3, 7.** Ground seed goes first because it
-is small and the game has a date to correct there anyway. The split is the
-one that matters most.
+**Suggested order: 5, 1, 2, 4, 3, 6, 7.** Ground seed goes first because it
+is small and settles a date. The split is the one that matters most.
 
-## Two things to put right whatever is built
+**One question over all of them.** The game's rule is that physics can be
+worked out and people cannot. Designs 2, 4 and 5 are mostly land and food.
+Designs 1 and 7 say what people did: who leaves, who is welcomed. Calling
+that "the game's own" is honest, but it is still a choice, and it is Rick's.
 
-1. **The grinding stone's date.** The note in `js/sites.js` says the oldest
-   grinding stones known in this land are about 30,000 years old, and
-   `SOURCES.md` says nothing read puts seed grinding as early as the game's
-   start. Hayes and others 2022 (design 5) report grinding stones at
-   Madjedbebe through the past 65,000 years, two of the earliest with traces
-   they read as seed grinding. Madjedbebe is one of the game's four starting
-   places.
+## Two things the sources put right
+
+1. **Grinding stones and axes.** Hayes and others 2022 (design 5) report both
+   at Madjedbebe from its oldest layer. The notes and cards were corrected on
+   main on 12 December 2026. Where the game *places* the two things was not:
+   `KIT.grindstone` is still 30,000 years and `KIT.axe` 32,000, both later
+   than the paper, and the notes say that is the game's own. Moving them is
+   Rick's decision. A card in `js/book.js` and a check in `tools/check.mjs`
+   hold the 30,000.
 2. **Burning in patches.** `SOURCES.md` says nothing read for the game
    describes it. Bliege Bird and others 2008 and 2012 (design 3) do, for
    Martu country in recent times.
@@ -72,14 +79,19 @@ this one.
   kin: no one settles on another band's water without a tie. Because the
   land is nearly full, ties decide where a split can go.
 - What the leavers know goes with them. If only the old go, the far country
-  they carry goes too, and may pass into song at home. Meeting the new band
-  while one of those people lives brings it back exactly.
+  they alone carry passes into song at home, and only walking it again brings
+  it back, as now.
 - The new band is kin for as long as anyone at home was alive at the split,
   in place of the ten years of an ordinary tie. A generation is longer than
   ten years, so an ordinary tie would always lapse in deep time.
 - The person whose life is followed stays.
 - In a thousand-year turn it happens by itself, at most once in ten
-  generations, and is told at the end with the count.
+  generations, and is told at the end with the count. That limit is the only
+  brake: in runs at Lake Mungo a band of 24 was back at 36 in two or three
+  generations.
+- When the sea or the drying takes the new band's water, it moves to the
+  nearest that lasts, by the rule `generation` has for the player's own camp.
+  If there is none, its smoke goes out and the record says so.
 
 **Why 36.** Trial of 24 bands from each start over 160 seasons:
 
@@ -106,17 +118,22 @@ carries; 36 of the game's limit of 50 is 72 per cent, a little over it.
 
 **In the code**
 - `js/band.js`: `canSplit`, `split(state, land, who, cell)`, a step in
-  `generation`, and `state.young`, four numbers to a band: cell, turn of the
-  split, people, and the birth of the eldest who left.
-- `fade` overwrites the turn a square was last walked with `LOST`. It would
-  have to keep the old turn, so a meeting can bring the square back.
+  `generation`, and `state.young`, three numbers to a band: cell, turn of
+  the split, and people.
 - `js/others.js`: `others(land)` is worked out from the land alone and kept
-  on it. Every caller needs the new bands added from `state`. Numbers from
-  10,000 up keep clear of the others and still pass the check in `load`.
+  on it. Its callers there, and the one in `js/walk.js`, need the new bands
+  added from `state`. Numbers from 10,000 up keep clear of the others and
+  pass the check in `load`.
+- The long tie must be known to `isKin` and to `thinning`, which both read
+  `TIE`. "Someone at home was alive at the split" is `folk[0] <= turn`.
+- `census` reads a fall in numbers as deaths when a save has no tallies, and
+  `past.least` would take the smaller band for a low. The record needs a
+  count of those who left.
 - `save` and `load`: the new field, checked like the rest. An old save loads
   with none.
 
-**Checks.** People and knowledge add up across a split; no split onto a band
+**Checks.** People add up across a split, and none is counted as a death; a
+new band never stands in the sea; no split onto a band
 that is not kin; the trial above, again; a save made before it still loads.
 
 **To decide.** May the player go with the leavers and take up the smaller
@@ -128,7 +145,7 @@ would leave it for later.
 ## 2. Flood years
 
 **What the player sees.** Word comes two seasons ahead: water is running
-inland, and the birds are going over. A dry pan on the map fills. For a year
+inland. A dry pan on the map fills, and the birds come after it. For a year
 or so it is the best-fed place in reach. Then it shrinks, and each season the
 panel says how much is left. A band still there at the end has a dry walk
 out.
@@ -143,8 +160,9 @@ out.
   square kilometres on the game's heights.
 - Two seasons rising, two full, two falling. Food comes from the game's own
   rule for a lake, with two more while it is full and one less as it falls.
-- A band that has the pan in song knows there will be water but not where
-  the shore is.
+- A band that has seen the pan knows the water is there as soon as it comes,
+  because what is known is kept by place. One that has the pan only in song
+  knows there is water but not where.
 - In deep time, one line and no effect, except that a band with a pan on its
   round gains two people in a generation with a flood.
 
@@ -169,19 +187,27 @@ common enough to meet in play, and the note should say that.
 
 **Respect.** The park does not permit visitors on the lake bed, and the
 committee that runs it with Arabana people says the lake bed and its waters
-are sensitive. In the game the band camps on the shore, and the walk on foot
-stops at the edge of the bed, as it already stops short at Kata Tjuṯa.
+are sensitive. Today a band can camp on the dry pan and walk over it. I would
+hold back there always, wet or dry: no camp on the bed of Kati Thanda, and
+the walk on foot stops at its edge. Doing so only in a flood would mean
+little.
 
 **In the code**
 - `js/land.js`: `opts.flood`, a list of cells to make lake, beside
   `opts.great`, with a search from the lowest cell like `greatLake`. Water,
   fish, the map and the walk then follow with no new rules.
+- This does not disturb the other bands. The review feared it would, since
+  they are placed by lasting water, so it was tried: with Kati Thanda flooded,
+  and again with all 128 pans flooded at once, none of the 603 moved, came or
+  went. Only the flooded cells change; the shore gains no water of its own.
+- Building the land again took about 0.6 seconds here, a pause at the start
+  and at each change. It should show, or be hidden in the turn.
 - `js/time.js`: the flood goes into the world's `key`, so the land is built
   again when it starts, changes and ends.
 - `js/band.js`: `state.flood`, shaped like `state.dry`, and lines in `GRAVE`
   for water about to go.
 
-**Checks.** The area at Kati Thanda; no flood during a long dry; a band that
+**Checks.** The other bands stay put; the area at Kati Thanda; no flood during a long dry; a band that
 leaves when told always reaches water; the time to build the land again.
 
 **To decide.** `SOURCES.md` gives Kati Thanda no ring because there was no
@@ -200,15 +226,19 @@ map and on foot.
 
 **Rules**
 - Each square of about 74 kilometres where the game allows burning (about
-  half the land) has a cover from 0, open, to 3, closed. All start at 1.
+  half the land) has a cover from 0, open, to 3, closed. All start at 1,
+  which means as the game has it now, and **only a square the band has camped
+  in ever changes**. The first draft let every square drift. With other bands
+  in only 292 of the 1,411, most of the land would have closed up in twenty
+  years, which no source supports.
 - In seasons: two burns a year apart in a square take it down one. Ten years
-  without one puts it up one. At 3 there is one less of game, and a wildfire
-  can follow a wet spell: no food from that square for two seasons, and
-  cover back to 0.
+  without one puts it up one. At 3 there is one less of game.
+- A wildfire needs wet years, and the game has none. A flood year (design 2)
+  is the natural one: a closed square near it may burn in the two years
+  after, with no food there for two seasons and the cover back to 0.
 - In deep time: the squares of the band's round go towards 0 if it burnt
   there in the two years before it was left, and towards 3 if not. A closed
   round keeps four fewer people.
-- The other bands burn too. Squares with one drift to 1, not 3.
 
 **Sources, and the limits they set.** This design claims least, because the
 sources are the most divided.
@@ -232,7 +262,7 @@ sources are the most divided.
 
 **In the code**
 - `js/band.js`: `state.cover`, a byte to a square, beside `walked`;
-  `generation` clears `state.burnt` and must read it first.
+  `generation` clears `state.burnt` and `state.wear` and must read them first.
 - `js/walk.js`: the table of plants near line 652 takes a factor for shrubs
   and grass from the cover.
 - `js/map.js`: a faint wash, as for country kept in song.
@@ -246,44 +276,42 @@ give the last part of the game something of its own. I would do that.
 
 ---
 
-## 4. Firewood and shelter
+## 4. Shelter in the cold
 
-**What the player sees.** In the cold years a winter camp asks two new
-things: is there wood left, and is there a rock shelter out of the wind? A
-cave in the ranges, which was only a place to look at, becomes a place to
-winter.
+**What the player sees.** In the cold years a winter camp at a rock shelter
+does better than one in the open. A cave in the ranges, which was only a
+place to look at, becomes a place to winter.
 
 **Rules**
 - Only where first light in winter is -5 degrees or colder by the game's own
   `airAt` and `coolAt`. That is about one in five of the places with winter
   water in the cold years, and one in fifty by 12,000 years ago.
-- There, a winter camp without shelter counts one less to eat. The panel
-  says it is the cold and not the country.
-- Shelter is steep ground: a step of 100 metres to the next cell. In the
-  coldest years about a quarter of the cold camps have it.
-- A third season running at one camp uses up the wood nearby, and shelter
-  no longer helps there until the country has rested. It uses the wear the
-  game already keeps.
+- There, a winter camp with shelter counts one **more** to eat. The first
+  draft took one away from camps without it. That would have punished Lake
+  Mungo every winter, where the record has people through the coldest years.
+- Shelter is any named place whose own note says it is a cave or rock
+  shelter, and beyond those, steep ground: a step of 100 metres to the next
+  cell. Steepness alone is not enough. It finds Warratyi and Warreen, and
+  misses Devil's Lair, Koonalda and Madjedbebe.
 
 **Sources.** Gilligan 2007, *Antiquity* 81: 555-568,
 doi:10.1017/S0003598X00095582 (abstract): in Tasmania, the colder it became
 the more sites were used, and the highest and most southerly among them; he
 argues people sought the rock shelters of the highlands to escape wind chill.
-Byrne and others 2021, *Journal of Archaeological Science: Reports* 40:
-103187, doi:10.1016/j.jasrep.2021.103187 (part of the abstract): a study of
-charcoal from Karnatukul, for the earliest use of firewood in the Western
-Desert, which calls wattle essential to living there.
 
-**What they do not say.** Nothing read says a band moved because its wood ran
-out. That half is the game's own.
+**Firewood: a card, not a rule.** Byrne and others 2021, *Journal of
+Archaeological Science: Reports* 40: 103187,
+doi:10.1016/j.jasrep.2021.103187 (part of the abstract), studied charcoal from
+Karnatukul for the earliest use of firewood in the Western Desert, and calls
+wattle essential to living there. Nothing read says a band moved because its
+wood ran out, and worn country already makes a long stay cost something.
 
 **In the code.** `js/band.js`: a term in `camp`, and `sheltered(land, x, y)`
-for the panel and the map's label. No new state. The cards on Warreen and
-Karnatukul are the natural place for the two sources.
+for the panel and the map's label; a mark on the places in `js/sites.js`. No
+new state. The card on Warreen is the natural place for the source.
 
-**Checks.** Lake Mungo is the "Easier" start, and its winter first light is
-about -7. The trial in `SOURCES.md` under "Starting places" must be run again,
-and Mungo must stay the easiest.
+**Checks.** The trial in `SOURCES.md` under "Starting places", run again, with
+Lake Mungo still the easiest.
 
 **To decide.** Nothing, if the trial holds.
 
@@ -322,10 +350,11 @@ the band does nothing else with it.
 
 I would take the first for the stone and the second for the food: a stone by
 the fire from the start in Arnhem Land, and seed as a food of the dry inland
-from 25,000 years ago, with the card saying why.
+from 25,000 years ago, with the card saying why. The axe could move to the
+start in the north on the same paper.
 
-**In the code.** `KIT.grindstone` and its region in `js/sites.js`, with the
-note corrected; a `grind` choice beside `burn` in `js/band.js` and
+**In the code.** `KIT.grindstone`, `KIT.axe` and their regions in
+`js/sites.js`, and the card and check that hold 30,000; a `grind` choice beside `burn` in `js/band.js` and
 `js/main.js`; one card in `js/book.js`.
 
 **Checks.** The share of lean camps helped, as above; that grinding every
@@ -336,51 +365,39 @@ is already sourced.
 
 ---
 
-## 6. Children on the walk
+## 6. Children near the camp
 
-I first suggested walking a child to a waterhole to teach them. The source
-found says the opposite of a lesson, so the idea changed.
+This has changed twice. I first suggested walking a child to a waterhole to
+teach them. The source says the opposite of a lesson. The next draft had
+children follow the player and carry what they saw; the review showed that
+was still wrong, and would hardly matter in play.
 
-**What the player sees.** On foot, one or two children of the band come
-along. They are not taught. They run ahead, stop at tracks, and look at what
-the player looks at. What they see on foot, they carry from that day, though
-they are not yet ten.
+**What the player sees.** On foot near the camp, two or three children are off
+by themselves: stopping at tracks, looking under bark, running on. They do
+not follow the player. They go back to the fire at dusk.
 
-**Rules**
-- Children of five to nine in the band come on a walk, two at most. None
-  come on a stride of a day or more.
-- A child who was along when three things were looked at, or country was
-  crossed, carries that square from then on. Everyone else carries only what
-  they walked after ten.
-- They keep well back from crocodiles, snakes and fire.
-- When the followed life ends, such a child is marked in the list to choose
-  from: "walked this country at seven".
+**Rules.** None. They change nothing about knowledge or food.
 
-**Why it matters in play.** Far country is lost when the last who walked it
-dies. A child of six who carries it can hold it four years longer than one
-who was ten, and the player chose to make it so.
+**Why no rule.** A child who carried country from six, not ten, would hold it
+four years longer, fifty years later, and few play that long by seasons. It
+would also need each person to be told apart. People are kept as a birth and
+a death, and after a few generations about one in seven shares a birth with
+someone else.
 
 **Sources.** Bird and Bliege Bird 2005, "Martu children's hunting strategies
 in the Western Desert, Australia", in *Hunter-Gatherer Childhoods*
 (publisher's abstract): Martu children are active and independent hunters,
 "unsupervised without direct instruction by adults", and learn more from
-other children. It is one people in recent times, and the card must say so.
+other children. It is one people in recent times, and the note must say so.
 
-**The game's own.** That children carry country from a walk, the ages, and
-that they come at all.
+**In the code.** `js/walk.js` only: the figures exist (`Art.person`), drawn
+smaller, with a path of their own inside a short way of the fire. No names
+and no speech.
 
-**In the code**
-- `js/band.js`: `carriers` works from birth and the turn a square was
-  walked. It needs a short list of exceptions: birth, square, turn.
-- `js/walk.js`: the figures exist (`Art.person`), and so does a child's
-  height. New: following at a distance, and stopping at notes.
-- No names and no speech, as for the life that is followed.
+**Checks.** The walk keeps its speed on a phone; no children when the ground
+is shown as it is today.
 
-**Checks.** An exception ends with the person; a save without the list loads;
-the walk keeps its speed on a phone.
-
-**To decide.** Children near the spear hunt: come along, or stay at the fire
-when spears are out? I would leave them at the fire.
+**To decide.** Nothing.
 
 ---
 
@@ -390,15 +407,21 @@ I first called this the one thing the player builds. I would not do that now.
 The channels are the work of a known people, the Gunditjmara, on their own
 Country, and a band the player made up should not be given the credit.
 
-**What the player sees.** From 6,600 years ago, a band that comes to the lava
-country in the south-west of today's Victoria finds channels and ponds of
-stone, and people who keep them. If the two bands are kin, it is welcome for
-a season of plenty. On foot the channels can be walked beside, with a note.
+**What the player would see.** From 6,600 years ago, a band that comes to the
+lava country in the south-west of today's Victoria finds channels and ponds
+of stone, and people who keep them.
 
-**Rules**
-- From 6,600 years ago, one other band at Lake Condah that does not move.
-- Country there does not wear for that band. Kin may camp there one season
-  a year and eat without wearing it either.
+**Not to be built without a yes.** The game names no band, because the nations
+of today cannot be read back into its years. This would be the first named
+people to act in it, and any welcome they gave would be invented. Until
+Gunditjmara people have been asked, the field-book card the game already has
+is as far as it should go.
+
+**Rules, if there is a yes**
+- The other band the game already has in that square, if there is one, is
+  held at Lake Condah from 6,600 years ago and keeps its number.
+- Country there does not wear for that band.
+- What passes between it and the player's band is for the people asked to say.
 - Nothing is unlocked, and nothing like it can be built elsewhere.
 
 On the game's land that country already has plenty in every season, so
@@ -413,14 +436,15 @@ houses. The date and the smoking of eels are already in `SOURCES.md` from
 the National Maritime Museum, ANSTO, and McNiven and others 2012. Four other
 pages could not be read.
 
-**Ask first.** Nothing read says how Gunditjmara people want this shown. The
+**Asking.** Nothing read says how Gunditjmara people want this shown. The
 Gunditj Mirring Traditional Owners Aboriginal Corporation is the body to ask,
 and the question is a short one: may a free game show the channels, and is
 this telling right? If there is no answer, the field-book card the game
 already has is enough.
 
-**In the code.** One fixed band in `js/others.js`, an exception in `wear`,
-and a shape on foot in `js/walk.js`. Small, once there is a yes.
+**In the code.** `others(land)` does not know the year, so it must be told;
+then one held cell there, an exception in `wear`, and a shape on foot in
+`js/walk.js`.
 
 **To decide.** Whether you want to write to them. It should come from you.
 
@@ -435,3 +459,20 @@ and a shape on foot in `js/walk.js`. Small, once there is a yes.
 - The "Starting places" trial run again, since all but 6 and 7 change how
   hard the game is.
 - Papers marked "abstract" above read in full, or marked so in `SOURCES.md`.
+
+## What the review changed
+
+The session that built the game read the first draft on 12 December 2026.
+Its points were tried against the code where they could be.
+
+- **Taken:** country the leavers knew is not given back by a meeting (1); new
+  bands must move when the land does (1), since 127 of the others do between
+  16,000 and 14,000 years ago; only country the band has camped in changes
+  with fire (3); shelter is a gain and not a penalty, and is not found by
+  slope alone (4); children are there and carry nothing (6); nothing past the
+  card at Budj Bim without a yes (7).
+- **Tried and not so:** that a flood built into the land would move the other
+  bands (2).
+- **To keep in mind:** any new use of chance in `camp` changes every later
+  draw, so the trials quoted in `SOURCES.md` will not come out the same and
+  must be run again.
