@@ -1695,7 +1695,11 @@ export function createWalk(canvas, hud, sound, on, heights) {
         const out = Math.hypot(f.x - x, f.z - z) - Math.hypot(f.x - me.x, f.z - me.z);
         return out < 0.5 * Math.hypot(x - me.x, z - me.z) && p > Math.max(0, inside(f, me.x, me.z)) + 1e-6;
       });
-      const ok = (x, z) => !onForm(x, z) && (w.ground(x, z) > -1.15 || far.F.inland(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M) > 80);
+      // Nor onto the bed of Kati Thanda, wet or dry. Who is on it may walk off.
+      const bedAt = (x, z) => { const c = far.F.at(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M); return c >= 0 && far.F.bed(c); };
+      const kept = !bedAt(me.x, me.z) && bedAt(me.x + vx, me.z + vz);
+      if (kept) say(w, "The bed of Kati Thanda, the lake also called Lake Eyre. The walk stops here.");
+      const ok = (x, z) => !onForm(x, z) && (!bedAt(x, z) || bedAt(me.x, me.z)) && (w.ground(x, z) > -1.15 || far.F.inland(far.u0 + x / (far.k * CELL_M), far.v0 + z / CELL_M) > 80);
       const stopped = onForm(me.x + vx, me.z + vz);
       if (stopped) say(w, stopped.held(me.x + vx, me.z + vz) ? stopped.words : "The foot of " + stopped.site.name + ". The walk stops here, and goes round.");
       // Stopped at a foot, the walker goes along it: the part of the step

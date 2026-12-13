@@ -1,7 +1,7 @@
-# Designs: seven systems, three built
+# Designs: seven systems, four built
 
 Written 12 December 2026, for Rick and for whoever builds them. As of 13
-December 2026 designs 1, 4 and 5 are in the game and the other four are not. A
+December 2026 designs 1, 2, 4 and 5 are in the game and the other three are not. A
 status line under each heading says which, and what Rick has decided; the
 designs below are left as they were written, so where a built one differs, the
 status line and `SOURCES.md` are right. Each design says what the player would see, the rules, what
@@ -20,14 +20,14 @@ that changed is at the end.
 | | Design | What it adds | Size | Sources | Status |
 |---|---|---|---|---| --- |
 | 1 | The band splits | A purpose for the long game | Large | Good | **Built** |
-| 2 | Flood years | A reason to risk the dry inland | Medium | Good for the lakes, thin for people | Not built; approved |
+| 2 | Flood years | A reason to risk the dry inland | Medium | Good for the lakes, thin for people | **Built** |
 | 3 | Country that changes with fire | Thousand-year turns that depend on how you lived | Medium | Good, and they limit what can be claimed | Not built; approved |
 | 4 | Shelter in the cold | Caves worth finding | Small | Good for shelter, none for moving on when wood runs out | **Built**, PR 12 |
 | 5 | Ground seed | A way through lean seasons in dry country | Small | Good, and they correct the game | **Built**, PR 13 |
 | 6 | Children near the camp | Life on foot, no rule | Small | Good, and they changed the idea twice | Not built; approved |
 | 7 | The eel channels at Budj Bim | A place that does not wear out | Small | Good, but ask first | Card only; Rick to write first |
 
-**Order of what is left: 2, 3, 6**, and 7 only with a yes. The first order
+**Order of what is left: 3, 6**, and 7 only with a yes. The first order
 was 5, 1, 2, 4, 3, 6, 7.
 
 **One question over all of them.** The game's rule is that physics can be
@@ -156,8 +156,13 @@ would leave it for later.
 
 ## 2. Flood years
 
-*Status, 13 December 2026: not built, and next. Still open: a ring for Kati
-Thanda.*
+*Status, 13 December 2026: built. It differs from what follows in four ways.
+The water is laid over the land already worked out, so there is no pause. Each
+150 kilometres or so of a large pan has a floor of its own. A pan no one has
+seen can flood too, and the band is told only which way the birds go. In deep
+time the two people come in one generation in three, with a pan within a
+season's walk. Kati Thanda has no ring, since the game keeps off its bed;
+whether it should have one is still Rick's to say.*
 
 **What the player sees.** Word comes two seasons ahead: water is running
 inland. A dry pan on the map fills, and the birds come after it. For a year

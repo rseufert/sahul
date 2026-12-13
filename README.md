@@ -323,6 +323,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     (`resettle`). In a thousand-year turn it happens by itself. One card
     gives the study it leans on. The rule is the game's own.
 
+48. **Flood years.** Now and then water comes to the floor of a dry pan
+    within two seasons' walk, with two seasons' warning, and is gone in six
+    (`floodAt`, `flooded` and `floodNews` in `js/band.js`). It is laid over
+    the land already worked out (`floors` and `flood` in `js/land.js`), so
+    nothing is built again and no other band moves. It feeds a band well
+    while it lasts. No camp, road or walk goes onto the bed of Kati Thanda,
+    wet or dry (`bedOf`, `closed`). One card. The rule is the game's own.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
@@ -356,8 +364,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     last century. The rites and stories he recorded are left out
     (`SOURCES.md`, "Stanner on the Dreaming").
 
-`DESIGNS.md` has seven systems written up, three of them built (45 to 47 above)
-and four not. Also not built yet: a far skyline drawn from the real heights,
+`DESIGNS.md` has seven systems written up, four of them built (45 to 48 above)
+and three not. Also not built yet: a far skyline drawn from the real heights,
 glaciers, plants that change by anything but the game's rain, and the people of other bands seen on foot.
 
 Dated things the game tells, each in `SOURCES.md`:

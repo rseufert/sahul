@@ -1,6 +1,6 @@
 // The country from above: draws the map and takes the pointer.
 
-import { W, H, LAKE, PAN, SEASONS, CELL_KM, GRAIN, describe, latOf } from "./land.js";
+import { W, H, LAKE, PAN, inFlood, onBed, SEASONS, CELL_KM, GRAIN, describe, latOf } from "./land.js";
 import { share } from "./weather.js";
 import { SEEN, BLOCK, NEARBY, knownWater, pathTo, nextSeason, carried, resting, blockOf, songMap, sungOf, seasonWords } from "./band.js";
 
@@ -87,6 +87,7 @@ export function createMap(canvas, land, state, onPick) {
   let hands = [];                            // where the band has lived, as cells
   let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
   let dry = null;                            // a long dry: { x, y, r, on }
+  let flood = null;                          // a pan that floods or will: { x, y, r }
   let worn = [];                             // country eaten down: { x, y, level }
   let burnt = [];                            // country the band has burnt, as cells: { x, y, age } in seasons
   let sites = [];                            // landmarks, as cells: { x, y, found }
@@ -107,7 +108,7 @@ export function createMap(canvas, land, state, onPick) {
     for (let i = 0; i < N; i++) {
       const o = i * 4, seen = state.known[i] & SEEN;
       let r, gg, b;
-      if (seen && song[blockOf(i)] && !land.ocean[i] && land.kind[i] !== LAKE) {
+      if (seen && song[blockOf(i)] && !land.ocean[i] && (land.kind[i] !== LAKE || inFlood(land, i))) {
         // Kept in song and not walked by anyone living: the plain shape of
         // the land, a little warmer, with a soft wash over the whole square
         // where the song tells of water next season. Not where: only that.
@@ -132,7 +133,7 @@ export function createMap(canvas, land, state, onPick) {
           r += (120 - r) * t; gg += (226 - gg) * t; b += (255 - b) * t;
         }
       } else if (land.ocean[i]) { r = 20; gg = 40; b = 58; }
-      else if (land.kind[i] === LAKE) { r = 58; gg = 78; b = 92; }
+      else if (land.kind[i] === LAKE && !inFlood(land, i)) { r = 58; gg = 78; b = 92; }
       else { r = dull[i] * 1.12; gg = dull[i]; b = dull[i] * 0.86; }
       if (found && (found.cost.has(i) || (found.water && found.water.has(i)))) { r += 14; gg += 14; b += 12; }
       if (coast) {
@@ -254,6 +255,13 @@ export function createMap(canvas, land, state, onPick) {
       g.setLineDash([6 * u, 5 * u]); g.strokeStyle = "rgba(236, 196, 120, 0.85)"; g.lineWidth = 1.5 * u; g.stroke(); g.setLineDash([]);
     }
 
+    // A pan that water is coming to, or stands on: a ring in the blue of water.
+    if (flood) {
+      const cx = sx(flood.x + 0.5), cy = sy(flood.y + 0.5), rr = sx(flood.x + flood.r) - sx(flood.x);
+      g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2);
+      g.setLineDash([2 * u, 5 * u]); g.strokeStyle = "rgba(150, 224, 250, 0.9)"; g.lineWidth = 1.8 * u; g.stroke(); g.setLineDash([]);
+    }
+
     // Burnt country: black at first, then green with new growth.
     for (const p of burnt) {
       g.fillStyle = p.age < 1 ? "rgba(30, 22, 18, 0.72)" : "rgba(126, 182, 84, 0.6)";
@@ -360,7 +368,8 @@ export function createMap(canvas, land, state, onPick) {
     }
     let s = describe(land, i);
     s = s.charAt(0).toUpperCase() + s.slice(1) + ".";
-    if (land.ocean[i] || land.kind[i] === LAKE) return s;
+    if (onBed(land, i)) return s + " The park there today asks people to keep off it. The band of the game keeps off it too.";
+    if (land.ocean[i] || (land.kind[i] === LAKE && !(inFlood(land, i) && carried(state, i).sung))) return s;
     const x = i % W, y = (i / W) | 0, season = nextSeason(state);
     if (carried(state, i).sung) {
       const mask = sungOf(state, land, blockOf(i));
@@ -465,6 +474,7 @@ export function createMap(canvas, land, state, onPick) {
     set others(list) { others = list; },
     set burnt(list) { burnt = list; },
     set dry(d) { dry = d; },
+    set flood(d) { flood = d; },
     set worn(list) { worn = list; },
     get free() { return free; },
     set free(v) { free = !!v; },

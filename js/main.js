@@ -31,7 +31,8 @@ function openPage(d, item) {
 const game = $("game");
 
 let land, state, map, found, lived = new Map(), walk = null, last = 0;
-let heights, world, worldYear, tide, busy = false;
+// `base` is the land of the year; `land` is the same, or with a flood laid over it.
+let heights, world, base, wetKey = "", worldYear, tide, busy = false;
 
 // Two doors. The band's game is one; the other is a reference view, in which
 // the whole map is known, any year and season can be chosen, and nothing is
@@ -45,18 +46,23 @@ const save = () => { if (!exploring) Band.save(state); };
 
 // The land as it is in a year: worked out again only when the sea, the rain
 // or the old lakes have changed.
+// Returns true when the year's own land has changed. A flood of the band's
+// years is laid over that land and does not count as a change of it.
 // `quiet` leaves the map as it was drawn, for `showWorld` to catch up later:
 // painting the whole map is slow, and deep time changes the world often.
 let stale = false;
 function setWorld(year, quiet) {
   const w = Time.worldAt(year);
   worldYear = year;
-  if (world && w.key === world.key) return false;
-  world = w;
-  land = wells(Land.build(heights, w.sea, w));
+  const changed = !world || w.key !== world.key;
+  const wet = !exploring && state && Band.floodAt(state) ? state.flood[0] + "/" + Band.floodAt(state) : "";
+  if (!changed && wet === wetKey) return false;
+  if (changed) { world = w; base = wells(Land.build(heights, w.sea, w)); }
+  wetKey = wet;
+  land = wet ? Band.flooded(state, base) : base;
   stale = true;
   if (!quiet) showWorld();
-  return true;
+  return changed;
 }
 function showWorld() {
   if (!stale || !map) return;
@@ -79,6 +85,8 @@ function refresh() {
   map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin, ours: k.o.left !== undefined }));
   map.burnt = Object.keys(state.burnt || {}).map((k) => ({ x: k % Land.W, y: (k / Land.W) | 0, age: state.turns - state.burnt[k] })).filter((p) => p.age <= 4);
   map.dry = state.dry && state.turns <= state.dry[3] ? { x: state.dry[0], y: state.dry[1], r: Band.DRY, on: state.turns + 1 >= state.dry[2] } : null;
+  const pan = Band.floodAt(state) || (state.flood && state.turns + 1 < state.flood[1]) ? state.flood[0] : -1;
+  map.flood = pan >= 0 && Band.knowsPan(state, land, pan) === 2 ? { x: pan % Land.W, y: (pan / Land.W) | 0, r: 6 * Land.GRAIN } : null;
   const worn = [];
   for (let k = 0; k < (state.wear || []).length; k += 3) {
     const level = Band.tired(state, state.wear[k]);
@@ -115,7 +123,7 @@ function label() {
 let homesKey = "", homesNow = [];
 function homes() {
   const key = [state.turns, state.x, state.y, (state.young || []).length, state.people, land.sea, worldYear].join();
-  if (key !== homesKey) { homesKey = key; homesNow = Band.newHomes(state, land); }
+  if (key !== homesKey) { homesKey = key; homesNow = Band.newHomes(state, base); }      // flood water keeps no one for good
   return homesNow;
 }
 
@@ -149,7 +157,7 @@ function letGo(e) {
   const form = new FormData($("part-form")), who = form.get("who"), cell = Number(form.get("where"));
   $("parting").close();
   if (busy || !Band.canSplit(state) || !PART[who] || !homes().some((h) => h.cell === cell)) return;
-  const told = Band.split(state, land, who, cell);
+  const told = Band.split(state, base, who, cell);
   settle(); unflag();
   news(told, true);
   tellCard();
@@ -169,10 +177,11 @@ function place(hover) {
         + (land.ocean[i] ? " It is under the sea now." : "");
   }
   const x = i % Land.W, y = (i / Land.W) | 0, next = Band.nextSeason(state);
-  if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
+  if (!Land.closed(land, i)) {
     const food = Band.knownFood(state, land, x, y, next), gone = Band.parched(state, x, y, state.turns + 1), fails = Band.failing(state, x, y);
     if (gone) words += " The long dry has taken the water here: there will be none in the " + Land.SEASONS[next] + ".";
     else if (fails >= 0) words += " The rains have failed, and the water here will be gone by the " + Land.SEASONS[(state.season + fails - state.turns) % 4] + ".";
+    if (Band.byFlood(state, land, x, y)) words += " The water here is flood water: it will be gone " + Band.floodEnds(state) + ".";
     if (food && !gone) {
       const worn = Band.tired(state, i), lee = Band.lee(land, x, y, next, Band.nextYear(state)), total = Math.max(0, food.total - worn) + (lee ? 1 : 0), wants = Band.rest(state, i);
       const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
@@ -599,7 +608,7 @@ function onPick(kind, i) {
   if (exploring) {
     if (door !== "explore") return;
     // Tap any dry ground to stand there.
-    if (kind === "pick" && i >= 0 && !land.ocean[i] && land.kind[i] !== Land.LAKE) {
+    if (kind === "pick" && i >= 0 && !Land.closed(land, i)) {
       state.x = i % Land.W; state.y = (i / Land.W) | 0; tour.x = state.x; tour.y = state.y;
       placeFree(-1);
     } else placeFree(i);
@@ -671,10 +680,10 @@ function tourState() {
 
 // Water may lie over the place stood on in this year: stand on the nearest dry ground.
 function dryLand() {
-  const moved = Band.ashore(state, land);
+  const bed = Land.onBed(land, state.y * Land.W + state.x), moved = Band.ashore(state, land);
   if (state.over) { state.over = false; const home = Band.newGame(land); state.x = home.x; state.y = home.y; }
   tour.x = state.x; tour.y = state.y;
-  return moved ? "Water lies over that place in this year, so you stand on the nearest dry ground." : "";
+  return moved && bed ? "The game stands no one on the bed of Kati Thanda, so you stand beside it." : moved ? "Water lies over that place in this year, so you stand on the nearest dry ground." : "";
 }
 
 function tourIn() {
@@ -710,7 +719,7 @@ function worldWords() {
 }
 
 function freeRefresh() {
-  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.worn = [];
+  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.flood = null; map.worn = [];
   map.sites = LANDMARKS.map((site) => ({ x: Land.xOf(site.lon), y: Land.yOf(site.lat), found: true }));
   map.picked = -1;
   map.compose();
@@ -732,7 +741,8 @@ function placeFree(hover) {
   const x = i % Land.W, y = (i / Land.W) | 0;
   const what = Land.describe(land, i);
   let words = (i === here ? "You stand here. " : "") + what.charAt(0).toUpperCase() + what.slice(1) + ".";
-  if (!land.ocean[i] && land.kind[i] !== Land.LAKE) {
+  if (Land.onBed(land, i)) words += " The park there today asks people to keep off it, so the game stands no one there.";
+  if (!Land.closed(land, i)) {
     let mask = 0;
     for (let q = 0; q < 4; q++) if (Band.hasWater(land, x, y, q)) mask |= 1 << q;
     words += mask ? " Water here in " + Band.seasonWords(mask) + "." : " No water here in any season.";
@@ -860,6 +870,7 @@ function wake() {
 function begin(fresh, from) {
   if (fresh) {
     const at = Band.startOf(from || state.from).key;      // begin again where this band began
+    state.flood = null;
     setWorld(Band.BEGINS);
     Band.forget();
     for (const k of Object.keys(state)) delete state[k];
@@ -894,6 +905,8 @@ function go(grind) {
   const told = Band.camp(state, land, target, found, Math.random, grind === true);
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".", ...Band.resettle(state, land));
+  const out = Band.ashore(state, land);
+  if (out) told.push(out);
   settle();
   unflag();
   news(told);
@@ -919,6 +932,8 @@ async function pass(gens) {
   const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
   // The walk to another place is a season, as always.
   if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
+  // A flood is over long before a generation is.
+  if (state.flood) { state.flood = null; setWorld(state.year, true); }
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
   let born = 0, died = 0, left = 0, parted = 0, done = 0, event = null, lastTold = [], shown = performance.now();
   while (done < gens && !state.over) {
@@ -1101,7 +1116,7 @@ function walkOut() {
     $("walk").hidden = true; $("hud").hidden = true; $("map").hidden = false;
     game.dataset.mode = "map";
     let said = "";
-    if (at && at.d > 1500 && at.cell >= 0 && !land.ocean[at.cell] && land.kind[at.cell] !== Land.LAKE) {
+    if (at && at.d > 1500 && at.cell >= 0 && !Land.closed(land, at.cell)) {
       state.x = at.cell % Land.W; state.y = (at.cell / Land.W) | 0; tour.x = state.x; tour.y = state.y;
       said = "On foot you went " + whereFrom(at.dx, at.dz).words + " of where you began. You stand there now.";
     }
@@ -1153,8 +1168,9 @@ async function start() {
   heights = await Land.loadHeights("data/elevation.png");
   tide = Land.tides(heights);
   const saved = Band.load();
+  state = saved || undefined;
   setWorld(saved ? saved.year : Band.BEGINS);
-  if (saved) Band.settle(saved, land);
+  if (saved) { Band.settle(saved, land); Band.ashore(saved, land); }
   state = saved || Band.newGame(land);
   map = createMap($("map"), land, state, onPick);
   dreaming();
