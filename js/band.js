@@ -168,7 +168,7 @@ export function hasWater(land, x, y, season) {
 // it is found; the amounts are the game's own. Returns the foods in order,
 // each as [name, amount], and the sum.
 export const FOOD_WORDS = { fish: "fish", mussels: "mussels", yabbies: "yabbies", shore: "the food of the sea shore",
-  eggs: "emu eggs", game: "game", roots: "roots" };
+  eggs: "emu eggs", game: "game", roots: "roots", seed: "ground seed" };
 export function foodAt(land, x, y, season) {
   const bit = 1 << season, lat = latOf(y), lon = lonOf(x), rain = land.rain[y * W + x];
   let lake = false, river = false, creek = false, sea = false;
@@ -358,6 +358,32 @@ export function patch(state, cell) {
   return 0;
 }
 
+// Ground seed. In the dry inland, from 25,000 years ago, a band whose coming
+// season would be lean can gather grass seed in summer or autumn and grind
+// it, if it stays at the camp it is in: the work takes the season. That is
+// the choice, to stay on worn ground or to walk and look for better. It is
+// enough to live on, with no birth (a lean season brings none either), and
+// the country wears a step faster. `cell` is where the band would camp. The
+// rule is the game's own: see SOURCES.md for the stones.
+export const SEED_FROM = 25000;
+const SEED = 2;
+export function seedAt(land, x, y, season, year) {
+  const lat = latOf(y);
+  return year <= SEED_FROM && season < 2 && lat < -20 && lat > -39.3 && land.rain[y * W + x] < 450;
+}
+// Would grinding carry a season with this much to eat out of lean? Not offered where it would not.
+const worthIt = (total) => total < 4 && total + SEED >= 4;
+// This works out the season's food as `camp` will, so a new term there is wanted here too. Shelter is left out: it is for winter only.
+export function canGrind(state, land, cell) {
+  const x = cell % W, y = (cell / W) | 0, next = nextSeason(state), turn = state.turns + 1;
+  if (state.over || cell !== state.y * W + state.x || !seedAt(land, x, y, next, state.year - (next === 0 ? 1 : 0))) return false;
+  if (knownWater(state, land, x, y, next) !== "water" || parched(state, x, y, turn)) return false;
+  const food = knownFood(state, land, x, y, next), then = Object.assign({}, state, { turns: turn });
+  if (!food) return false;
+  const read = state.sign && state.sign[1] === state.turns && Math.abs(state.sign[0] % W - x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - y) <= 2 ? 1 : 0;
+  return worthIt(Math.max(0, food.total - tired(state, cell)) + Math.min(2, state.meat || 0) + green(then, cell) + patch(then, cell) + read);
+}
+
 // Worn country. A season's camp eats down the country around it, out to two
 // cells, and a longer stay eats it further. Rest brings it back one step in
 // three seasons, so a round of three or more camps a year keeps each one
@@ -453,7 +479,7 @@ export function round(state, land) {
 }
 
 // Spend the coming season at a cell. Returns the words for what happened.
-export function camp(state, land, target, found, random = Math.random) {
+export function camp(state, land, target, found, random = Math.random, grind = false) {
   if (state.over) return [];
   if (land.ocean[target] || land.kind[target] === LAKE) target = state.y * W + state.x;      // no camp on the water
   const told = [];
@@ -518,7 +544,9 @@ export function camp(state, land, target, found, random = Math.random) {
   const read = state.sign && state.sign[1] === state.turns - 1 && Math.abs(state.sign[0] % W - state.x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - state.y) <= 2 ? 1 : 0;
   state.sign = null;
   const cold = bitter(land, state.x, state.y, state.season, state.year), out = cold ? sheltered(land, state.x, state.y) : "";
-  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read + (out ? 1 : 0);      // two bands on one water
+  let total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read + (out ? 1 : 0);      // two bands on one water
+  const ground = !!grind && !moved && good && !guest && seedAt(land, state.x, state.y, state.season, state.year) && worthIt(total);
+  if (ground) { total += SEED; food.list.push(["seed", SEED]); wear(state, at); }
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
@@ -533,6 +561,7 @@ export function camp(state, land, target, found, random = Math.random) {
   if (read && good) told.push("The band had read the tracks here, and knew where the game would be.");
   if (out && good) told.push(out === "rock" ? "The winter is bitter, but there is rock at the camp’s back and it keeps the wind off."
     : "The winter is bitter, but the hills keep some of the wind off the camp.");
+  if (ground) told.push("The band gathers grass seed and grinds it on stone. It is a season’s work, and it carries the band through a season that would have been lean.");
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
@@ -540,7 +569,7 @@ export function camp(state, land, target, found, random = Math.random) {
       if (state.people < 50 && random() < 0.4) { birth(state, random); told.push("A child is born."); }
     } else if (total >= 4) {
       told.push("There is water here, and enough to eat: " + eaten + ".");
-      if (state.people < 50 && random() < 0.2) { birth(state, random); told.push("A child is born."); }
+      if (!ground && state.people < 50 && random() < 0.2) { birth(state, random); told.push("A child is born."); }
     } else {
       mark = 2;
       told.push("There is water here but little to eat" + (eaten ? ": " + eaten : "") + ". It is a lean season.");

@@ -304,6 +304,16 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     open loses nothing. One card gives the study of Tasmania it leans on.
     The rule is the game's own.
 
+46. **Ground seed.** In the dry inland, from 25,000 years ago, a band whose
+    summer or autumn would be lean can gather grass seed and grind it, if it
+    stays at the camp it is in (`seedAt`, `canGrind` and `camp` in
+    `js/band.js`). It is enough to live on and no more, and the country
+    wears faster, so the choice is to stay and grind or to walk and look for
+    better. The stones at Lake Mungo give the date, and the card gives
+    both sides of what they were used for. Camps in Arnhem Land and Kakadu
+    have a grinding stone from the first year, and camps of the tropical
+    north an axe. The rule is the game's own.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
