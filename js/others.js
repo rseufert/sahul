@@ -43,10 +43,12 @@ export function others(land) {
 // others. `state.young` holds four numbers to a band: its cell, the turn it
 // left, how many people it was then, and the turn its smoke went out or -1.
 // Their numbers begin at YOUNG, clear of the others, and never change.
+// `state.stems` lists which of them this band came from, and not they from it:
+// the player went with those who left. `stem` marks such a band.
 export const YOUNG = 10000;
 export function children(state, land) {
   const out = [], y = state.young || [];
-  for (let k = 0; k < y.length; k += 4) if (y[k + 3] < 0) out.push({ id: YOUNG + k / 4, x: y[k] % W, y: (y[k] / W) | 0, sea: land.coastKm[y[k]] < 140, left: y[k + 1] });
+  for (let k = 0; k < y.length; k += 4) if (y[k + 3] < 0) out.push({ id: YOUNG + k / 4, x: y[k] % W, y: (y[k] / W) | 0, sea: land.coastKm[y[k]] < 140, left: y[k + 1], stem: (state.stems || []).includes(k / 4) });
   return out;
 }
 // Every other band there is: those the land is given, and those that came from this one.

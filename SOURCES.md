@@ -4994,13 +4994,27 @@ third of its people go to a water of their own.
 - **The game's own.** The 36, which is 72 per cent of the most a band of the
   game can be, a little over Birdsell's range; the ten years before a band can
   part again; that it is the player who says whether mostly the young, mostly
-  the old or some of every age go; that the one who is followed stays; and all
+  the old or some of every age go; that the player may stay or go with them, and
+  the one who is followed with the player; and all
   that is said of where they go. That is a water the band knows in all four
   seasons, within two seasons' walk, more than about 55 kilometres off, in a
   square with no band in it or only kin, and one to a square. No one settles
   on another band's water without a tie.
 - **What goes with them.** Country that only the leavers have walked is kept
   in song at home, by the rule for a death. They are not counted as dead.
+- **Going with them.** The player then leads the third who go. The followed
+  life is one of them. Those who stay are another band from then on, kin by the
+  same rule, at the lasting water nearest the old camp. What only they have
+  walked passes into song for the player's band, but for the country it crosses
+  on its way. The record of places lived, the ties and the shell or ochre
+  carried go with the player; the round, food put by and tracks read do not.
+  No one is counted as dead, and the walk takes no season, as it takes none
+  when others go. In years left to themselves it never happens. The game's own.
+  Thirty-two bands from each start for 160 seasons, by a player who moves to
+  the best known ground and goes every time it can: of those bands 3 to 5 were
+  lost from Lake Mungo, 10 or 11 from Madjedbebe, 2 to 4 from Devil's Lair and
+  13 to 16 from Warratyi, by who went. For a player who always stays it was 1,
+  3, 0 and 0. The page says that so small a band may not last.
 - **How long they are kin.** For as long as anyone at home was alive at the
   parting, and after that by the ten years of any other tie. The game's own.
 - **When their water goes.** If the sea or the drying takes it, they move to
@@ -5053,8 +5067,9 @@ dry.
   banded stilt", *Biology Letters* 10(10).
   <https://doi.org/10.1098/rsbl.2014.0547> (abstract only, in Europe PMC, 13
   December 2026). Of 21 birds tracked, two left the coast for the inland after
-  rain and flew 1,000 to 2,000 kilometres. The abstract does not say how they
-  know. That a band could follow birds to water is the game's own.
+  rain and flew 1,000 to 2,000 kilometres. The abstract does not say how the
+  birds know where the water is. That a band could follow birds to water is
+  the game's own.
 - **Floods every few years, and three to five years without surface water also
   common, on Mithaka Country.** Westaway and others 2021, "Hidden in plain
   sight", *Antiquity* 95: 1043-1060 (read in part, 12 December 2026). It also
