@@ -1845,6 +1845,55 @@ test("going with the leavers: the one followed goes too, those who stay are kin 
   delete globalThis.localStorage;
 });
 
+test("country and fire: burning opens it, neglect closes it, a great fire takes only closed country, and the years alone change it only from 6,000 years ago", () => {
+  const never = () => 0.999, s = B.newGame(land, never, "mungo"), cell = s.y * L.W + s.x, key = B.blockOf(cell);
+  const c = () => s.cover[key], dryTime = () => { while (!B.canBurn(s, land)) { s.season = (s.season + 1) % 4; s.turns += 1; } };
+  assert.deepEqual(s.cover, {}); assert.equal(B.coverAt(s, land, cell), -1, "nothing is kept of country not camped in");
+  const stay = (luck = never) => B.camp(s, land, cell, B.reach(s, land), luck).join(" ");
+  // Burnt twice, a year or more apart, it opens. One burn does not do it, and nor do two far apart.
+  s.log = [cell, 24, 1]; dryTime(); B.burn(s, land); assert.equal(c()[0], 1);
+  s.turns += 30; dryTime(); B.burn(s, land); assert.equal(c()[0], 1, "too far apart");
+  s.turns += 9; dryTime(); assert.match(B.burn(s, land).join(" "), /open now/); assert.equal(c()[0], 0); assert.equal(s.did.cover, 1);
+  // Left alone: a step in ten years, and closed at three.
+  s.burnt = {}; s.wear = []; const said = [];
+  for (let k = 1; k <= 3; k++) { s.turns = c()[1] + 40; s.people = 24; said.push(stay()); assert.equal(c()[0], k); }
+  assert.match(said[2], /Shrubs have closed over it/); assert.equal(B.shut(s, land, cell), 1); assert.equal(B.coverAt(s, land, cell), 3);
+  // Less game in it by one.
+  const eat = () => { const t = JSON.parse(JSON.stringify({ ...s, walked: [], known: [] })); Object.assign(t, { walked: s.walked.slice(), known: s.known.slice(), wear: [], meat: 0, burnt: {}, sign: null }); B.camp(t, land, cell, B.reach(t, land), never); return t.last.total; };
+  const closed = eat(); c()[0] = 1; assert.equal(eat() - closed, 1); c()[0] = 3;
+  // A great fire wants closed country and a long dry or the years after a flood, and the drier half of the year.
+  const burns = (set) => { const t = B.newGame(land, never, "mungo"); t.cover = { [key]: [3, 100, -1, -1, 0] }; t.turns = 100; t.season = s.season; set(t); t.season = (seasonFor + 3) % 4; return B.camp(t, land, cell, B.reach(t, land), () => 0.2).join(" "); };
+  let seasonFor = 0; while (!(s.season = seasonFor, s.burnt = {}, B.canBurn(s, land))) seasonFor++;
+  const dry = (t) => { t.dry = [t.x, t.y, 90, 110]; }, pan = (t) => { t.flood = [cell, 93]; };
+  assert.match(burns(dry), /A great fire has gone through the country around the camp/); assert.match(burns(pan), /A great fire/);
+  assert.doesNotMatch(burns(() => {}), /great fire/); assert.doesNotMatch(burns((t) => { dry(t); t.cover[key][0] = 2; }), /great fire/);
+  assert.doesNotMatch(burns((t) => { t.flood = [cell, 80]; }), /great fire/, "the flood was too long ago");
+  const wetSeason = seasonFor; seasonFor = (seasonFor + 2) % 4; assert.doesNotMatch(burns(dry), /great fire/, "not in the wet"); seasonFor = wetSeason;
+  assert.ok(B.grave("A great fire has gone through the country around the camp, where no one had burnt for many years."));
+  // After it: no food for two seasons, then food, and open country. No one dies of it.
+  const f = B.newGame(land, never, "mungo"); f.turns = 50; f.cover = { [key]: [0, 50, -1, 50, 0] };
+  const ate = []; for (let k = 0; k < 3; k++) { assert.equal(B.burntOut(f, land, cell), k < 2); const t = B.camp(f, land, cell, B.reach(f, land), never).join(" "); ate.push(f.last.total); assert.equal(/nothing to eat here/.test(t), k < 2); assert.doesNotMatch(t, /person dies|people die/); }
+  assert.deepEqual(ate.slice(0, 2), [0, 0]); assert.ok(ate[2] > 0);
+  assert.ok(B.firedOpen(f, cell)); f.cover[key][2] = 60; assert.ok(!B.firedOpen(f, cell), "burnt by the band since");
+  // Where the game allows no burning there is no cover, and no loss.
+  const d = B.newGame(land, never, "warratyi"), there = d.y * L.W + d.x; assert.ok(land.rain[there] < 250);
+  d.cover = { [B.blockOf(there)]: [3, 0, -1, 0, 0] }; assert.equal(B.coverAt(d, land, there), -1); assert.equal(B.shut(d, land, there), 0); assert.equal(B.burntOut(d, land, there, 1), false);
+  // Years left to themselves: before 6,000 years ago it goes back to the usual, and after it the habit of burning decides.
+  const w = T.worldAt(5900), late = wells(L.build(heights, w.sea, w));
+  const run = (ld, year, burnt, n = 3) => { const g = B.newGame(ld, never, "mungo"), k = B.blockOf(g.y * L.W + g.x); g.year = year; g.turns = 60; g.cover = { [k]: [burnt === null ? 3 : 1, 60, burnt ? 55 : -1, -1, 0] };
+    const told = []; for (let q = 0; q < n; q++) told.push(...B.generation(g, ld, never).told); return [B.coverAt(g, ld, g.y * L.W + g.x), g.people, told.join(" "), g]; };
+  assert.equal(run(land, 40000, true)[0], 1); assert.equal(run(land, 40000, false)[0], 1); assert.equal(run(land, 40000, null, 1)[0], 1);
+  const kept = run(late, 5900, true), left = run(late, 5900, false);
+  assert.equal(kept[0], 0); assert.match(kept[2], /burning the country of the camp/); assert.equal(left[0], 3); assert.match(left[2], /No one has burnt the country of the camp/);
+  const many = (b) => run(late, 5900, b, 12)[1]; assert.ok(many(true) - many(false) >= 3 && many(true) - many(false) <= 5, many(true) + " " + many(false));
+  // Saved and read again, and nothing else let in. A save from before this loads with none.
+  const box = new Map(); globalThis.localStorage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) };
+  B.save(s); assert.deepEqual(B.load().cover, s.cover); const [name] = box.keys(), data = JSON.parse(box.get(name));
+  for (const bad of [undefined, [1], [key, 4, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0], [key, 1, 0, 0, 0, 2], "x"]) { box.set(name, JSON.stringify({ ...data, cover: bad })); assert.deepEqual(B.load().cover, {}); }
+  delete globalThis.localStorage;
+  const card = K.catalogue().find((p) => p.id === "card/cover"); assert.ok(card && /game\u2019s own/.test(card.text) && /Mariani/.test(card.src));
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { await run(); console.log("ok   " + name); }

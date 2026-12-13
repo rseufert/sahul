@@ -18,7 +18,7 @@ import { SHAPES, HELD_BACK, MARGIN, N as GRID, shapeOf, stopAt, footAt, heldAt, 
 import { about, coolAt, rainAt } from "./time.js";
 import { bands, NEAR as SMOKE } from "./others.js";
 import { airAt } from "./weather.js";
-import { foodAt } from "./band.js";
+import { burntOut, coverAt, firedOpen, foodAt } from "./band.js";
 import { age as ageOf } from "./life.js";
 import { noteId } from "./book.js";
 import { placeNear, artNote, extraNote, todayOf, made as artMade } from "./dreaming.js";
@@ -255,6 +255,9 @@ function read(land, state, site, record, extra, away) {
   // Country the band has burnt: 1 while it is black, 2 while it is green with new growth.
   const lit = state.burnt ? state.burnt[i] : undefined, since = lit === undefined ? 99 : state.turns - lit;
   spot.burnt = since < 1 ? 1 : since <= 4 ? 2 : 0;
+  // Country the band's burning has kept open, and country closed over for want of it (js/band.js).
+  spot.cover = coverAt(state, land, i); spot.fired = firedOpen(state, i); spot.ash = burntOut(state, land, i, state.turns + 1);
+  if (spot.ash) spot.burnt = 1;
   spot.beasts = beastsAt(spot.rain, spot.lat, spot.lon, spot.seed, site, spot.year);
   spot.plants = plantsAt(spot.rain, spot.lat, spot.lon);
   // A named lake shore, while the lake holds water.
@@ -314,7 +317,7 @@ function read(land, state, site, record, extra, away) {
   // The same ground today: no camp, no band, nothing made by hand but what a dig would find.
   if (state.today) {
     spot.now = extra && extra.now ? extra.now : { title: "This ground today", text: "", src: "" };
-    spot.other = null; spot.burnt = 0; spot.kit = new Set(); spot.living.fire = false;
+    spot.other = null; spot.burnt = 0; spot.ash = false; spot.kit = new Set(); spot.living.fire = false;
     spot.living.beasts = spot.living.beasts.filter((k) => k !== "dingo");
   }
   if (away) {
@@ -659,6 +662,8 @@ export function createWalk(canvas, hud, sound, on, heights) {
     if (more.mulga) { want.mulga = 260; want.mallee = Math.round((want.mallee || 0) * 0.5); }
     if (more.saltbush) { want.saltbush = 1500; want.shrub = Math.round(want.shrub * 0.5); }
     if (more.boab) want.boab = 45;
+    // Fewer shrubs and more grass where the band has kept the country open; the other way where it has closed.
+    if (spot.cover >= 0) { want.shrub = Math.round(want.shrub * [0.4, 1, 1.5, 2.2][spot.cover]); want.grass = Math.round(want.grass * [1.25, 1, 0.8, 0.55][spot.cover]); }
     if (spot.shape === "pan") { want.shrub = 60; want.mallee = 0; want.gum = 0; want.grass = 120; want.spinifex = 0; want.mulga = 0; if (more.saltbush) want.saltbush = 90; }
     if (spot.wet && !spot.sea && spot.shape !== "pan") want.reeds = 420;
     const KINDS = { gum: [Art.gum, 9, 15, 0.75], mallee: [Art.mallee, 3.5, 6, 1], shrub: [Art.shrub, 0.9, 1.7, 1.5],
@@ -1864,7 +1869,10 @@ export function createWalk(canvas, hud, sound, on, heights) {
     if (w.spot.away) s += " No camp here: the band's fire is behind you.";
     if (w.spot.today) s += " " + w.spot.today;
     if (w.spot.snow) s += " Snow on the ground."; else if (w.spot.frost) s += " Frost at first light.";
-    if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
+    if (!w.spot.burnt && w.spot.cover === 0) s += w.spot.fired ? " Open country, since a great fire." : " Kept open by the band\u2019s burning.";
+    if (!w.spot.burnt && w.spot.cover === 3) s += " Shrubs have closed over it, for want of burning.";
+    if (w.spot.ash) s += " A great fire has been through.";
+    else if (w.spot.burnt) s += w.spot.burnt === 1 ? " The band has burnt this country." : " New growth on burnt ground.";
     if (w.spot.other) s += " Smoke of another band, " + w.spot.other.km + " kilometres off.";
     if (w.notes.length) s += " " + w.notes.filter((n) => n.seen).length + " of " + w.notes.length + " things looked at.";
     hud.where.textContent = s;

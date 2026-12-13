@@ -87,6 +87,7 @@ export function createMap(canvas, land, state, onPick) {
   let hands = [];                            // where the band has lived, as cells
   let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
   let dry = null;                            // a long dry: { x, y, r, on }
+  let cover = null;                          // open country and closed: a function from a cell to 0, open, to 3, closed
   let flood = null;                          // a pan that floods or will: { x, y, r }
   let worn = [];                             // country eaten down: { x, y, level }
   let burnt = [];                            // country the band has burnt, as cells: { x, y, age } in seasons
@@ -123,6 +124,10 @@ export function createMap(canvas, land, state, onPick) {
           const t = fresh[(i / W) | 0] * turf[i] / 255 * (land.water[i] & (1 << state.season) ? 1.25 : 1);
           r *= 1 - 0.3 * t; gg *= 1 + 0.07 * t; b *= 1 - 0.16 * Math.abs(t);
         }
+        // Country the band's burning has kept open, and country closed over for want of it.
+        const k = cover && !land.ocean[i] && land.kind[i] !== LAKE ? cover(i) : 1;
+        if (k < 1) { const t = 1 - k; r *= 1 + 0.1 * t; gg *= 1 + 0.07 * t; b *= 1 - 0.12 * t; }
+        else if (k > 1) { const t = (k - 1) / 2; r *= 1 - 0.34 * t; gg *= 1 - 0.18 * t; b *= 1 - 0.34 * t; }
         // Country that rests on one person is drawn lighter.
         if (!land.ocean[i] && land.kind[i] !== LAKE && rest[blockOf(i)] === 1) { r += (255 - r) * 0.34; gg += (232 - gg) * 0.34; b += (176 - b) * 0.34; }
         if (!land.ocean[i] && (state.known[i] & next) && (land.water[i] & next)) {
@@ -474,6 +479,7 @@ export function createMap(canvas, land, state, onPick) {
     set others(list) { others = list; },
     set burnt(list) { burnt = list; },
     set dry(d) { dry = d; },
+    set cover(f) { cover = f; },
     set flood(d) { flood = d; },
     set worn(list) { worn = list; },
     get free() { return free; },

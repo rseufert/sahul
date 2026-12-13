@@ -240,8 +240,14 @@ water within about 15 kilometres of its floor. Should it have a ring now?
 
 ## 3. Country that changes with fire
 
-*Status, 13 December 2026: not built. Still open: whether the deep-time half
-starts only from 6,000 years ago.*
+*Status, 13 December 2026: built (`tend`, `coverOf` and `generation` in
+`js/band.js`), with the deep-time half only from 6,000 years ago, as proposed
+below. It differs from what follows in four ways. A long dry can bring the
+great fire as well as a flood, because most starting places have no pan near
+that floods. The fire comes by chance, one in four a season. The habit of
+burning is judged over the four years before the band is left, not two, since
+a camp cannot be burnt twice in two years. And before 6,000 years ago a turn
+of years puts the cover back to 1.*
 
 **What the player sees.** Country a band burns often, a little at a time,
 stays open. Country left alone for lifetimes closes up with shrubs. Then a

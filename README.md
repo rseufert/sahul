@@ -321,8 +321,9 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     passes into song. They are kin while anyone at home remembers them, they
     are on the map and in the record, and they move when their water goes
     (`resettle`). The player may go with them and lead the smaller band
-    (`leave`); those who stay are then kin. In a thousand-year turn it happens by itself. One card
-    gives the study it leans on. The rule is the game's own.
+    (`leave`); those who stay are then kin. In a thousand-year turn it happens
+    by itself. One card gives the study it leans on. The rule is the game's
+    own.
 
 48. **Flood years.** Now and then water comes to the floor of a dry pan
     within two seasons' walk, with two seasons' warning, and is gone in six
@@ -331,6 +332,14 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     nothing is built again and no other band moves. It feeds a band well
     while it lasts. No camp, road or walk goes onto the bed of Kati Thanda,
     wet or dry (`bedOf`, `closed`). One card. The rule is the game's own.
+
+49. **Country that changes with fire.** Country the band camps in opens when
+    it is burnt again and again, and closes with shrubs when it is left
+    (`coverOf`, `burn` and `tend` in `js/band.js`). Closed country has less
+    game, and a long dry or the years after a flood can bring a great fire
+    to it. The map shades it, and on foot there are more shrubs or fewer.
+    When the years are left to run it changes only from 6,000 years ago. One
+    card. The rule is the game's own, and `SOURCES.md` says why.
 
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
