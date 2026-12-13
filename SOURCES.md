@@ -4913,8 +4913,8 @@ shelter or among hills has one more to eat. A camp without it loses nothing.
   of the four starting places for 60 seasons, staying and keeping a round,
   before and after the rule: the results are the same, so the words on the
   opening screen stand. The rule tells in the highlands. Sixteen bands
-  put near Warreen at the game's first year spent 35 winters in a hundred in shelter when they took no account
-  of it, and 96 when they did.
+  put near Warreen at the game's first year spent 35 winters in a hundred in
+  shelter when they took no account of it, and 96 when they did.
 - **Deep time does not count it.** A band left for a generation is fed as
   before.
 
@@ -4965,6 +4965,66 @@ be lean can gather grass seed and grind it.
   enough. A band that stays at one camp and grinds whenever it can is still
   lost, at most places, nearly as often as before.
 - **Deep time does not count it.**
+
+## The band splits (added 13 December 2026)
+
+A band of 36 people or more, after a season with enough to eat, can let a
+third of its people go to a water of their own.
+
+- **In a model of how people spread over Sahul, groups part at between 30 and
+  70 per cent of what their country can carry, and about a third leave; the
+  whole land is peopled in 156 to 208 generations.** Bradshaw, Norman, Ulm,
+  Williams, Clarkson, Chadoeuf and others 2021, "Stochastic models support
+  rapid peopling of Late Pleistocene Sahul", *Nature Communications* 12:
+  2440. <https://doi.org/10.1038/s41467-021-21551-3> (abstract, and the
+  passages of the methods on emigration, read again 13 December 2026). The 30
+  to 70 is taken from Birdsell, in works of the 1950s not read for the game.
+  The third rests on what the paper says of coastal Aboriginal groups: that
+  they tend to part into one larger and one smaller group, and that the
+  smaller goes. For that it cites a chapter not read here. It is a model and
+  not a record. The card "When a band parts" says so.
+- **Most people in a Martu camp are not close kin, and who lives in one
+  changes often.** Bird, Bliege Bird, Codding and Zeanah 2019, "Variability
+  in the organization and size of hunter-gatherer groups: Foragers do not
+  live in small-scale societies", *Journal of Human Evolution* 131: 96-108.
+  <https://doi.org/10.1016/j.jhevol.2019.03.005> (abstract only, read 12
+  December 2026). A study of recent times, and why the game says "some of the
+  people" go, and never a family or a clan.
+- **The game's own.** The 36, which is 72 per cent of the most a band of the
+  game can be, a little over Birdsell's range; the ten years before a band can
+  part again; that it is the player who says whether mostly the young, mostly
+  the old or some of every age go; that the one who is followed stays; and all
+  that is said of where they go. That is a water the band knows in all four
+  seasons, within two seasons' walk, more than about 55 kilometres off, in a
+  square with no band in it or only kin, and one to a square. No one settles
+  on another band's water without a tie.
+- **What goes with them.** Country that only the leavers have walked is kept
+  in song at home, by the rule for a death. They are not counted as dead.
+- **How long they are kin.** For as long as anyone at home was alive at the
+  parting, and after that by the ten years of any other tie. The game's own.
+- **When their water goes.** If the sea or the drying takes it, they move to
+  the nearest that lasts, as the band itself would, and to a square that no
+  other band from this one keeps if there is one in reach. If no water in
+  reach lasts, their smoke goes out. The band is told only while the two are
+  kin. In a turn of more than a generation the game tells the news of the
+  last generation alone, so a move before that is seen only on the map and in
+  the record.
+- **Years left to themselves.** When more than a generation is to pass, a big
+  band parts by itself, evenly, at most once in ten generations. A tie lasts
+  ten years and a generation is twenty-five, so by the ordinary rule no band
+  would have kin left in those years, and nearly every square is another
+  band's. So there the band is taken to have made its ties with the
+  neighbours it knows, which are those whose smoke it has seen, and an empty
+  square is taken before a neighbour's. The game's own.
+- **What it changes.** Twenty-four bands from each start for 160 seasons, by
+  a player who moves to the best known ground and lets some go as soon as it
+  can. A band parted 0.5 to 2.2 times in those forty years, by start. None
+  was lost at Lake Mungo, Devil's Lair or Warratyi, with or without it; at
+  Madjedbebe two were lost with it and one without. If the old go, country
+  passed into song in some of the partings at every start; if the young go,
+  or some of every age, it did not in any of these runs. Left to itself from the first year to the
+  last, two bands from each start all lived, and three to five bands came from
+  each: the country it knows fills.
 
 ## The two doors and the opening screen (added 11 December 2026)
 

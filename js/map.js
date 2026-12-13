@@ -292,7 +292,7 @@ export function createMap(canvas, land, state, onPick) {
       g.strokeStyle = "rgba(226, 232, 234, 0.85)"; g.lineWidth = Math.max(1.2 * u, os * 0.5); g.lineCap = "round";
       g.beginPath(); g.moveTo(px, py - os * 0.6); g.quadraticCurveTo(px + os * 0.9, py - os * 2, px + sway, py - os * 3.4); g.stroke();
       g.fillStyle = "#2a160c"; g.beginPath(); g.arc(px, py, os * 0.95, 0, Math.PI * 2); g.fill();
-      g.fillStyle = "#e2e8ea"; g.beginPath(); g.arc(px, py, os * 0.55, 0, Math.PI * 2); g.fill();
+      g.fillStyle = p.ours ? "#ffb347" : "#e2e8ea"; g.beginPath(); g.arc(px, py, os * 0.55, 0, Math.PI * 2); g.fill();
       if (p.kin) { g.strokeStyle = "#ffb347"; g.lineWidth = 1.5 * u; g.beginPath(); g.arc(px, py, os * 1.9, 0, Math.PI * 2); g.stroke(); }
     }
 

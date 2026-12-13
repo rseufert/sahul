@@ -76,7 +76,7 @@ function refresh() {
   lived = Band.stays(state);
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0, sea: !!land.ocean[i] }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
-  map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin }));
+  map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin, ours: k.o.left !== undefined }));
   map.burnt = Object.keys(state.burnt || {}).map((k) => ({ x: k % Land.W, y: (k / Land.W) | 0, age: state.turns - state.burnt[k] })).filter((p) => p.age <= 4);
   map.dry = state.dry && state.turns <= state.dry[3] ? { x: state.dry[0], y: state.dry[1], r: Band.DRY, on: state.turns + 1 >= state.dry[2] } : null;
   const worn = [];
@@ -107,7 +107,54 @@ function label() {
   $("gen").disabled = $("age").disabled = state.over;
   $("burn").hidden = there === " there" || !Band.canBurn(state, land);
   $("seed").hidden = there === " there" || !Band.canGrind(state, land, here);
+  $("part").hidden = there === " there" || !Band.canSplit(state) || !homes().length;
   $("walk-in").disabled = false;
+}
+
+// Where some of a big band could go, worked out once for each turn and camp.
+let homesKey = "", homesNow = [];
+function homes() {
+  const key = [state.turns, state.x, state.y, (state.young || []).length, state.people, land.sea, worldYear].join();
+  if (key !== homesKey) { homesKey = key; homesNow = Band.newHomes(state, land); }
+  return homesNow;
+}
+
+// Some of the people go: who, and where.
+const PART = { young: "Mostly the young", old: "Mostly the old", even: "Some of every age" };
+function parting() {
+  if (busy || exploring || !Band.canSplit(state) || !homes().length) return;
+  const option = (box, name, value, text, first) => {
+    const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
+    i.type = "radio"; i.name = name; i.value = value; i.checked = first; s.textContent = text;
+    l.append(i, s); $(box).appendChild(l);
+  };
+  const who = Object.keys(PART), n = Band.leavers(state, "even").length;
+  $("part-now").textContent = "The band is " + state.people + " people, and has grown big for one camp. " + n + " would go and keep a water of their own.";
+  $("part-who").textContent = ""; $("part-where").textContent = "";
+  const mean = (a) => Math.round(a.reduce((t, v) => t + v, 0) / a.length);
+  who.forEach((w, k) => {
+    const p = Band.parting(state, w), km2 = Math.round(p.lost * (Band.BLOCK * Land.CELL_KM) ** 2 / 1000) * 1000;
+    option("part-who", "who", w, PART[w] + ". On average they are about " + mean(p.go) + " years old, and those who stay about " + mean(p.stay) + ". "
+      + (p.lost ? "They take with them all that anyone has walked of some " + km2.toLocaleString("en") + " square kilometres. Here it would be kept only in song." : "Someone who stays has walked all the country the band knows."), !k);
+  });
+  homes().slice(0, 6).forEach((h, k) => {
+    const x = h.cell % Land.W, y = (h.cell / Land.W) | 0, name = Land.describe(land, h.cell);
+    option("part-where", "where", h.cell, "About " + h.km + " kilometres to the " + Band.compass(x - state.x, y - state.y) + ": " + name + ". Water in every season, and "
+      + (h.food >= 6 ? "plenty" : h.food >= 4 ? "enough" : "little") + " to eat in the leanest." + (h.kin ? " Kin keep near there." : " No smoke but theirs would stand there."), !k);
+  });
+  openPage($("parting"));
+}
+function letGo(e) {
+  e.preventDefault();
+  const form = new FormData($("part-form")), who = form.get("who"), cell = Number(form.get("where"));
+  $("parting").close();
+  if (busy || !Band.canSplit(state) || !PART[who] || !homes().some((h) => h.cell === cell)) return;
+  const told = Band.split(state, land, who, cell);
+  settle(); unflag();
+  news(told, true);
+  tellCard();
+  save();
+  refresh();
 }
 
 function place(hover) {
@@ -143,19 +190,21 @@ function place(hover) {
     const camps = Band.round(state, land).length;
     if (camps > 1) words += " The band\u2019s round is " + ["two", "three", "four", "five", "six"][camps - 2] + " camps. Left for a generation, it keeps them all.";
   }
+  if (i === here && Band.canSplit(state)) words += homes().length ? " The band has grown big for one camp, and some of its people would go and keep a water of their own."
+    : " The band has grown big for one camp, but it knows no water within two seasons\u2019 walk where some could go. Where another band keeps, only kin would have them.";
   if (i === here && state.meat) words += " What was brought in on foot will help in the coming season.";
   // Another band near this place, and what is between the two.
   const other = Others.otherNear(state, land, x, y);
   if (other) {
     const want = other.sea ? "red ochre" : "shell from the sea";
     if (Others.isKin(state, other)) {
-      words += " The band\u2019s kin keep to water near here." + (Others.owes(state, other)
+      words += (other.left !== undefined ? " A band that came from this one keeps to water near here, and is kin." : " The band\u2019s kin keep to water near here.") + (Others.owes(state, other)
         ? " They took the band in when it was dry, and are owed a gift of " + want + " before they will again."
         : " If the band is caught without water within a season\u2019s walk of them, they will take it in.");
       const since = Math.round((state.turns - state.kin[other.id][1]) / 4);
-      if (since >= 5) words += " It is " + since + " years since the two bands met, and a tie lasts ten.";
+      if (since >= 5 && !Others.recalled(state, other)) words += " It is " + since + " years since the two bands met, and a tie lasts ten.";
     } else if (Others.hasMet(state, other)) {
-      words += " Another band keeps to water near here. In a season with enough to eat the two could become kin.";
+      words += (other.left !== undefined ? " A band that came from this one keeps to water near here, and no one here now remembers the parting." : " Another band keeps to water near here.") + " In a season with enough to eat the two could become kin.";
     } else words += " Smoke: another band keeps to water near here. Camp near it and the two will meet.";
   }
   const site = siteAt(x, y);
@@ -349,7 +398,7 @@ function record() {
     const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
     cell((o.sea ? "Near the sea, " : "Inland, ") + (km < 40 ? "close by" : "about " + km + " kilometres to the " + Band.compass(o.x - state.x, o.y - state.y)));
     const ago = Math.round((state.turns - k.last) / 4);
-    cell(k.kin ? "Kin, last together " + (ago < 1 ? "this year" : ago === 1 ? "a year ago" : ago + " years ago")
+    cell(Others.recalled(state, o) ? "Came from this band, and kin" : k.kin ? "Kin, last together " + (ago < 1 ? "this year" : ago === 1 ? "a year ago" : ago + " years ago")
       : k.last >= 0 ? "Once kin: the tie has lapsed" : k.met ? "Met, not kin" : "Smoke seen, not met");
     cell(k.owed ? "Owed a gift of " + (o.sea ? "ochre" : "shell") : k.kin ? "Will take the band in" : "");
     const show = document.createElement("button");
@@ -362,6 +411,27 @@ function record() {
   $("record-goods").textContent = "The band carries " + (state.ochre && state.shell >= 0 ? "red ochre and shell" : state.ochre ? "red ochre" : state.shell >= 0 ? "shell" : "nothing to give")
     + (state.shell >= 0 ? (shellKm >= 40 ? ". The shell is about " + shellKm + " kilometres from the shore it came from." : ". The shell is from the shore close by.") : ".")
     + " Bands inland want shell and give ochre. Bands near the sea want ochre and give shell.";
+
+  // The bands that came from this one.
+  const line = Band.lineage(state), yb = $("record-young"), gone = line.filter((b) => b.out >= 0).length;
+  yb.textContent = "";
+  $("record-young-all").hidden = !line.length;
+  for (const b of line.slice(0, 40)) {
+    const tr = document.createElement("tr"), x = b.cell % Land.W, y = (b.cell / Land.W) | 0, km = Math.round(Math.hypot(x - state.x, y - state.y) * Land.CELL_KM / 10) * 10;
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
+    cell(km < 40 ? "Close by" : "About " + km.toLocaleString("en") + " kilometres to the " + Band.compass(x - state.x, y - state.y));
+    cell(Band.whenTurn(state, b.left).year.toLocaleString("en") + " years ago"); cell(String(b.people));
+    cell(b.out >= 0 ? "Their smoke has gone out" : Others.isKin(state, { id: b.id, left: b.left }) ? "Kin" : "The tie has lapsed");
+    const show = document.createElement("button");
+    show.type = "button"; show.textContent = "Show";
+    show.addEventListener("click", () => { $("record").close(); map.goTo(x, y, 7); $("view").textContent = backWords(); });
+    cell("").appendChild(show);
+    yb.appendChild(tr);
+  }
+  const went = line.reduce((t, b) => t + b.people, 0);
+  $("record-young-key").textContent = (line.length === 1 ? "One band has" : line.length + " bands have") + " come from this one, and " + went.toLocaleString("en") + " people left to begin " + (line.length === 1 ? "it" : "them")
+    + ". They are not counted among the dead." + (gone ? " The water has failed " + gone + " of them." : "") + (line.length > 40 ? " The latest 40 are shown." : "")
+    + " Those still there are on the map, with a warm light at the heart of the smoke.";
 
   // Country kept only in song.
   const sung = Band.songs(state, land), sb = $("record-song");
@@ -649,7 +719,7 @@ function freeRefresh() {
   $("x-year").value = String(Band.BEGINS - state.year);
   $("x-year-out").textContent = years(state.year) + " ago";
   for (const b of $("x-seasons").children) b.setAttribute("aria-pressed", String(Number(b.dataset.season) === state.season));
-  $("burn").hidden = $("seed").hidden = true; $("card").hidden = true;
+  $("burn").hidden = $("seed").hidden = $("part").hidden = true; $("card").hidden = true;
   $("walk-in").disabled = false;
   $("tell").textContent = worldWords();
   $("tell").scrollTop = 0;
@@ -823,7 +893,7 @@ function go(grind) {
   const from = state.year;
   const told = Band.camp(state, land, target, found, Math.random, grind === true);
   const events = Time.passed(from, state.year);
-  if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
+  if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".", ...Band.resettle(state, land));
   settle();
   unflag();
   news(told);
@@ -844,13 +914,13 @@ async function pass(gens) {
   if (busy || state.over) return;
   busy = true;
   for (const id of ["go", "gen", "age", "walk-in"]) $(id).disabled = true;
-  $("burn").hidden = $("seed").hidden = true;
+  $("burn").hidden = $("seed").hidden = $("part").hidden = true;
   $("card").hidden = true;
   const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
   // The walk to another place is a season, as always.
   if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
-  let born = 0, died = 0, done = 0, event = null, lastTold = [], shown = performance.now();
+  let born = 0, died = 0, left = 0, parted = 0, done = 0, event = null, lastTold = [], shown = performance.now();
   while (done < gens && !state.over) {
     const from = state.year, was = { seasons: Band.outlook(state, land).seasons };
     // A thousand years at a time, the land is worked out again only when the
@@ -860,8 +930,8 @@ async function pass(gens) {
     const due = gens === 1 || done === gens - 1 || !world || Math.abs(w.sea - world.sea) >= 3 || w.rain !== world.rain || w.lakes !== world.lakes || w.great !== world.great;
     const changed = due ? setWorld(next, true) : false;
     worldYear = next;
-    const r = Band.generation(state, land, Math.random, was);
-    born += r.born; died += r.died; done += 1; lastTold = r.told;
+    const r = Band.generation(state, land, Math.random, was, gens > 1);
+    born += r.born; died += r.died; if (r.left) { left += r.left; parted += 1; } done += 1; lastTold = r.told;
     const events = Time.passed(from, state.year);
     for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
     event = events[0] || null;
@@ -877,15 +947,16 @@ async function pass(gens) {
   }
   // Stopped early on a land a little out of date: make it exact, and if the
   // sea of the true year stands over the camp, the band is on dry ground.
-  if (done && setWorld(state.year, true)) { const said = Band.ashore(state, land); if (said) lastTold = [...lastTold, said]; }
+  if (done && setWorld(state.year, true)) { const said = Band.ashore(state, land); if (said) lastTold = [...lastTold, said]; lastTold = [...lastTold, ...Band.resettle(state, land)]; }
   showWorld();
   if (done === 1) told.push(...lastTold);
   else if (done > 1) {
     told.push(years(year0 - state.year).replace(/^./, (c) => c.toUpperCase()) + " pass.");
     // What the last of those generations had to say, less its own count.
     const closing = /^The game stops here|^Too few are left/;
-    told.push(...lastTold.filter((line) => !/^Twenty-five years pass|^In that time /.test(line) && !closing.test(line)));
-    told.push("In that time " + born.toLocaleString("en") + " children have been born and " + died.toLocaleString("en") + " people have died. The band is " + state.people + " people.");
+    told.push(...lastTold.filter((line) => !/^Twenty-five years pass|^In that time |^The band had grown big/.test(line) && !closing.test(line)));
+    told.push("In that time " + born.toLocaleString("en") + " children have been born and " + died.toLocaleString("en") + " people have died."
+      + (parted ? " The band grew big " + (parted === 1 ? "once" : parted === 2 ? "twice" : parted + " times") + ", and " + left + " people left to begin " + (parted === 1 ? "a band" : "bands") + " of their own." : "") + " The band is " + state.people + " people.");
     told.push(...lastTold.filter((line) => closing.test(line)));
   }
   if (done && land.sea !== sea0) {
@@ -1101,6 +1172,9 @@ async function start() {
     save();
     refresh();
   });
+  $("part").addEventListener("click", parting);
+  $("part-no").addEventListener("click", () => $("parting").close());
+  $("part-form").addEventListener("submit", letGo);
   $("age").addEventListener("click", () => pass(40));
   $("walk-in").addEventListener("click", walkIn);
   $("walk-out").addEventListener("click", walkOut);

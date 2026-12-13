@@ -1329,7 +1329,7 @@ test("the two doors: the reference view opens everything, earns nothing and is n
 test("every page opens at its top: one way to open a dialog, and each dialog goes through it", () => {
   const page = fs.readFileSync(new URL("index.html", here), "utf8"), main = fs.readFileSync(new URL("js/main.js", here), "utf8");
   const ids = [...page.matchAll(/<dialog id="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ["about", "record", "life", "book", "dreaming"]);
+  assert.deepEqual(ids, ["about", "record", "parting", "life", "book", "dreaming"]);
   assert.equal(main.split("showModal(").length - 1, 1, "showModal is called in one place");
   assert.match(main.split("function openPage(")[1].split("\n}")[0], /showModal\(\)[\s\S]*scrollTop = 0[\s\S]*requestAnimationFrame\(settle\)/);
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
@@ -1541,11 +1541,11 @@ test("grave news: the folded panel opens for deaths and warnings, and for nothin
   assert.ok(B.notable("There is water here but little to eat: game. It is a lean season.") && B.notable("Two bands are on one water, and there is less for each."));
   assert.ok(!B.notable("A child is born.") && !B.notable("One person dies.") && !B.grave("Two bands are on one water, and there is less for each."));
   assert.match(fs.readFileSync(new URL("css/sahul.css", here), "utf8"), /#fold\.new::after/);
-  // The season's news and a generation's both go through the one teller.
+  // The season's news, a generation's and a parting's all go through the one teller.
   const main = fs.readFileSync(new URL("js/main.js", here), "utf8");
   assert.match(main, /Band\.grave\(l\) && !\(stood && Band\.standing\(l\)\)/);
   assert.ok(B.standing("The band has camped in this country too long. Food near the camp is hard to find.") && !B.standing("One person dies."));
-  assert.equal((main.match(/ news\(told(, true)?\);/g) || []).length, 2);
+  assert.equal((main.match(/ news\(told(, true)?\);/g) || []).length, 3);
 });
 
 test("shelter: a rock shelter or hills help in a bitter winter, and never costs a camp without it", () => {
@@ -1625,6 +1625,87 @@ test("ground seed: it carries a lean season of the dry inland, from 25,000 years
   assert.match(card.text, /only three stones/); assert.match(card.text, /game’s own/); assert.match(card.src, /abstracts/);
   const main = fs.readFileSync(new URL("js/main.js", here), "utf8"), page = fs.readFileSync(new URL("index.html", here), "utf8");
   assert.ok(page.includes('id="seed"') && main.includes("Band.canGrind(state, land,") && main.includes("grind === true"));
+});
+
+test("the band splits: a third go to a water of their own, no one is counted dead, and they stay kin while anyone remembers", () => {
+  const luck = () => 0.5;
+  const big = (from, n = 36) => { const s = B.newGame(land, luck, from); while (s.folk.length < n * 2) s.folk.push(-4 * (1 + s.folk.length % 9), 200); const p = []; for (let k = 0; k < s.folk.length; k += 2) p.push([s.folk[k], s.folk[k + 1]]); s.folk = p.sort((a, b) => a[0] - b[0]).flat(); s.people = n; s.well = 1; return s; };
+  // When: 36 people, after a season with enough, and not again for ten years.
+  assert.ok(B.canSplit(big("warratyi")) && !B.canSplit(big("warratyi", 35)));
+  const poor = big("warratyi"); poor.well = 0; assert.ok(!B.canSplit(poor));
+  // Where: known water in all four seasons, dry ground, off the band's own country, and no strangers in its square.
+  const square = (c) => Math.floor(((c / L.W) | 0) / O.GRID) * 64 + Math.floor((c % L.W) / O.GRID);
+  let seen = 0;
+  for (const { key } of B.STARTS) {
+    const s = big(key);
+    for (const h of B.newHomes(s, land)) {
+      const x = h.cell % L.W, y = (h.cell / L.W) | 0; seen++;
+      assert.ok(!land.ocean[h.cell] && land.kind[h.cell] !== L.LAKE && Math.hypot(x - s.x, y - s.y) > O.NEAR);
+      for (let q = 0; q < 4; q++) assert.equal(B.knownWater(s, land, x, y, q), "water");
+      for (const o of O.others(land)) if (square(o.y * L.W + o.x) === square(h.cell)) assert.ok(O.isKin(s, o), "only kin share a square");
+    }
+  }
+  assert.ok(seen >= 2);
+  // A stranger's square opens once the two are kin.
+  const s0 = big("devilslair"), before = B.newHomes(s0, land).length;
+  for (const o of O.others(land)) s0.kin[o.id] = [0, 0, 0, 1];
+  assert.ok(B.newHomes(s0, land).length > before);
+  // Left to itself, a band is let in by neighbours whose smoke it has seen, and by no others.
+  const s1 = big("devilslair"), open = (s) => B.newHomes(s, land, true).filter((h) => h.kin).map((h) => square(h.cell));
+  s1.kin = {}; assert.equal(open(s1).length, 0, "no smoke seen, no welcome");
+  for (const o of O.others(land)) s1.kin[o.id] = [0, -1, 0, 0];
+  assert.ok(open(s1).length > 0 && !B.newHomes(s1, land).some((h) => h.kin), "smoke is enough only when left to itself");
+  // Who: a third, never the one followed; the old are older and the young younger than an even share, and only the old take the far water with them.
+  const mean = (a) => a.reduce((t, v) => t + v, 0) / a.length, part = {};
+  for (const who of ["young", "old", "even"]) {
+    const s = big("warratyi"), me = Life.index(s) * 2;
+    assert.equal(B.leavers(s, who).length, 12); assert.equal(new Set(B.leavers(s, who)).size, 12); assert.ok(!B.leavers(s, who).includes(me));
+    part[who] = B.parting(s, who);
+  }
+  assert.ok(mean(part.old.go) > mean(part.even.go) && mean(part.even.go) > mean(part.young.go));
+  assert.ok(part.old.lost > 0 && part.young.lost === 0 && part.even.lost === 0);
+  // The parting itself: everyone is in one band or the other, and none is dead.
+  const s = big("warratyi"), home = B.newHomes(s, land)[0], died = s.died, me = s.me.slice();
+  const told = B.split(s, land, "old", home.cell), kid = O.children(s, land)[0];
+  assert.equal(s.people, 24); assert.equal(s.folk.length, 48); assert.equal(s.young[2], 12); assert.equal(s.died, died); assert.deepEqual(s.me, me);
+  assert.ok(/^The band had grown big for one camp\. 12 of its people go/.test(told[0]) && /^No one who stays has walked .*kept in song now/.test(told[1]), told.join(" "));
+  assert.ok(B.songs(s, land).length > 0); assert.ok(!B.canSplit(s));
+  assert.ok(O.isKin(s, kid) && O.knownOthers(s, land).some((k) => k.o.id === kid.id) && kid.id >= O.YOUNG && O.others(land).every((o) => o.id < O.YOUNG));
+  assert.ok(!B.newHomes(s, land).some((h) => square(h.cell) === square(home.cell)), "one to a square");
+  // Kin for longer than ten years, while anyone at home was alive then; after that an ordinary tie.
+  s.turns += 200; assert.ok(O.isKin(s, kid) && !O.thinning(s, land).length);
+  s.folk = s.folk.map((v, k) => (k % 2 ? v + 900 : 150)); assert.ok(!O.isKin(s, kid));
+  s.kin[kid.id][1] = s.turns - 5; assert.ok(O.isKin(s, kid));
+  // The water goes: they move to water that lasts, and where there is none their smoke goes out.
+  const sea = T.worldAt(8000), later = wells(L.build(heights, sea.sea, sea));
+  let shelf = -1; for (let i = 0; i < later.ocean.length && shelf < 0; i++) if (later.ocean[i] && !land.ocean[i]) { const x = i % L.W, y = (i / L.W) | 0; if (later.coastKm && [...Array(9)].some((v, k) => { const j = (y + (k / 3 | 0) * 8 - 8) * L.W + x + k % 3 * 8 - 8; return j > 0 && j < later.ocean.length && !later.ocean[j]; })) shelf = i; }
+  s.young[0] = shelf; B.resettle(s, later);
+  assert.ok(s.young[3] >= 0 || (!later.ocean[s.young[0]] && later.kind[s.young[0]] !== L.LAKE && [0, 1, 2, 3].every((q) => B.hasWater(later, s.young[0] % L.W, (s.young[0] / L.W) | 0, q))));
+  // Two whose water goes do not end in one square while there is another in reach.
+  const pair = big("mungo"), wet = O.others(land).find((o) => !o.sea && o.y > L.yOf(-14)), dry = new Uint8Array(land.water), c0 = wet.y * L.W + wet.x;
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) dry[c0 + dy * L.W + dx] = 0;
+  pair.young = [c0, 0, 12, -1, c0, 0, 12, -1]; B.resettle(pair, Object.assign({}, land, { water: dry, others: undefined }));
+  assert.ok(pair.young[0] !== c0 && pair.young[4] !== c0 && square(pair.young[0]) !== square(pair.young[4]));
+  const lone = big("mungo"), none = Object.assign({}, land, { water: new Uint8Array(land.water.length) });
+  B.split(lone, land, "even", lone.y * L.W + lone.x); B.resettle(lone, none);
+  assert.equal(lone.young[3], lone.turns); assert.equal(O.children(lone, land).length, 0); assert.equal(B.lineage(lone).length, 1);
+  // Deep time: never in a single generation, by itself when more are to pass, and at most once in ten.
+  const one = big("warratyi", 45), many = big("warratyi", 45);
+  for (let g = 0; g < 4; g++) { B.generation(one, land, luck); B.generation(many, land, luck, undefined, true); }
+  assert.equal(one.young.length, 0); assert.ok(many.young.length >= 4);
+  for (let g = 0; g < 60; g++) B.generation(many, land, luck, undefined, true);
+  for (let k = 5; k < many.young.length; k += 4) assert.ok(many.young[k] - many.young[k - 4] >= 1000);
+  // Saved and read again, and a game saved before bands could split has none.
+  const box = new Map(); globalThis.localStorage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) };
+  B.save(lone); let back = B.load();
+  assert.deepEqual(back.young, lone.young); assert.equal(back.did.split, 1); assert.equal(back.died, lone.died); assert.deepEqual(back.kin[O.YOUNG], lone.kin[O.YOUNG]);
+  const key = [...box.keys()][0], d = JSON.parse(box.get(key));
+  for (const bad of [undefined, [1, 2, 3], [-1, 0, 12, -1], [5, 0, 0, -1], "x"]) { const c = Object.assign({}, d); if (bad === undefined) delete c.young; else c.young = bad; box.set(key, JSON.stringify(c)); assert.deepEqual(B.load().young, []); }
+  delete globalThis.localStorage;
+  const card = K.CARDS.find((c) => c.id === "split");
+  assert.ok(card.when({ did: { split: 1 } }) && !card.when({ did: {} })); assert.match(card.text, /A model is not a record/); assert.match(card.src, /game’s own/);
+  const page = fs.readFileSync(new URL("index.html", here), "utf8");
+  for (const id of ["part", "part-now", "part-who", "part-where", "part-form", "part-no", "record-young", "record-young-all", "record-young-key"]) assert.ok(page.includes('id="' + id + '"'), id);
 });
 
 let failed = 0;

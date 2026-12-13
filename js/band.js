@@ -20,7 +20,7 @@
 import { W, H, LAKE, SEASONS, CELL_KM, GRAIN, xOf, yOf, latOf, lonOf } from "./land.js";
 import { share, airAt } from "./weather.js";
 import { LANDMARKS } from "./sites.js";
-import { notice, refuge, meet, gather, thinning } from "./others.js";
+import { notice, refuge, meet, gather, thinning, others, children, isKin, GRID, NEAR, TIE, YOUNG } from "./others.js";
 import * as Life from "./life.js";
 import { ENDS, BEGINS, coolAt } from "./time.js";
 
@@ -88,7 +88,7 @@ export function newGame(land, random = Math.random, from) {
   const state = { x, y, from: START.key, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
-    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, sign: null, round: [], read: null,
+    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, sign: null, round: [], read: null, young: [],
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
   notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
@@ -282,7 +282,8 @@ export function shoals(land) {
 
 // Where the band can get to in a season. `cost` holds the ground it could
 // camp on; `water` the sea it could cross on the way; `from` the way back.
-export function reach(state, land) {
+// `far` is how far it may go: a season's walk unless told otherwise.
+export function reach(state, land, far = REACH) {
   const all = new Map(), from = new Map(), sea = shoals(land);
   const cost = { get: (i) => all.get(i), set: (i, v) => all.set(i, v), has: (i) => all.has(i) };
   const start = state.y * W + state.x;
@@ -306,7 +307,7 @@ export function reach(state, land) {
         if (land.rain[j] > 1500) step *= 1.5;       // thick forest is slow going
       }
       const total = c + step;
-      if (total > REACH) continue;
+      if (total > far) continue;
       if (!cost.has(j)) open.push(j);
       if (!cost.has(j) || total < cost.get(j)) { cost.set(j, total); from.set(j, i); }
     }
@@ -730,9 +731,11 @@ function nearest(x, y, r, ok) {
 // the land as it is at the end of those years, and `was` what the country
 // around the camp was at their start ({ seasons }). Returns the words, the
 // births and deaths, and `stop` if something happened that the band's
-// keeper should see before more time passes. The rules are the game's own.
-export function generation(state, land, random = Math.random, was) {
-  const out = { told: [], born: 0, died: 0, stop: false };
+// keeper should see before more time passes. `alone` is true when more than
+// one generation is to pass: then a big band splits by itself, and `left` is
+// how many went. The rules are the game's own.
+export function generation(state, land, random = Math.random, was, alone = false) {
+  const out = { told: [], born: 0, died: 0, left: 0, stop: false };
   if (state.over) return out;
   const told = out.told, before = state.people, season = state.season;
   // The round the band keeps, and what it knows of water beyond a long dry, as the years begin.
@@ -815,6 +818,14 @@ export function generation(state, land, random = Math.random, was) {
   state.season = season;
   gone(state, land, told);
   notice(state, land);
+  told.push(...resettle(state, land));
+  state.well = state.last.good && state.people >= before ? Math.max(state.well || 0, 8) : 0;   // a generation that fared well
+  // Left to itself, a band that has grown big splits evenly, at most once in ten
+  // generations, and to an empty square before a neighbour's.
+  if (alone && canSplit(state) && state.turns - lastSplit(state) >= SOON) {
+    const to = newHomes(state, land, true).sort((a, b) => a.kin - b.kin || b.worth - a.worth)[0];
+    if (to) { const n = state.people; told.push(...split(state, land, "even", to.cell)); out.left = n - state.people; }
+  }
   // The hands: a hundred seasons more at this place.
   // Shared among the camps of the round, the most at the camp the band is left at.
   const at = y * W + x, each = Math.floor((GEN - 1) / ring.length);
@@ -834,7 +845,6 @@ export function generation(state, land, random = Math.random, was) {
     told.push("Too few are left to keep a camp. They walk to their kin in the next country, and take with them what they know of this one.");
   } else if (state.people <= 10) out.stop = true;
   if (ended(state, told)) out.stop = true;
-  state.well = state.last.good && state.people >= before ? Math.max(state.well || 0, 8) : 0;   // a generation that fared well
   return out;
 }
 
@@ -861,14 +871,14 @@ function take(state, random) {
   state.people -= 1; state.died += 1; state.last.died += 1;
 }
 
-// After a death: forget what no one living carries, and say so.
-function gone(state, land, told) {
+// After a death, or a parting: forget what no one here carries, and say so.
+function gone(state, land, told, who = "No one now living has") {
   const lost = fade(state, land);
   if (!lost) return;
   if (state.last) state.last.lost = lost.cells;
   const dx = lost.x - state.x, dy = lost.y - state.y, km = Math.round(Math.hypot(dx, dy) * CELL_KM / 10) * 10;
   const way = compass(dx, dy);
-  told.push("No one now living has walked the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + way)
+  told.push(who + " walked the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + way)
     + ". It is kept in song now" + (lost.water ? ": the band knows there is water there in " + seasonWords(lost.water) + ", but not where." : "."));
 }
 
@@ -1023,6 +1033,128 @@ export function stays(state) {
   return out;
 }
 
+// A band splits. One that is BIG or more, after a season with enough to eat,
+// may let a third of its people go to a water of their own, and not again
+// for ten years. They are a band like the others from then on, and kin.
+// What only they carried goes with them. The rule, the numbers and the
+// choice of who goes are the game's own: SOURCES.md, "The band splits".
+const BIG = 36, APART = TIE, SOON = 10 * GEN, MOST = 400;
+const lastSplit = (state) => (state.young && state.young.length ? state.young[state.young.length - 3] : -1e6);
+export const canSplit = (state) => !state.over && !Life.waiting(state) && state.people >= BIG && (state.well || 0) >= 1
+  && state.turns - lastSplit(state) >= APART && (state.young || []).length < MOST * 4;
+
+// Who would go: "young", "old" or "even". A third of the band, less the one
+// whose life is followed. For the young or the old, two in three of those
+// who go are the youngest of those over fourteen, or the eldest. The rest are
+// drawn evenly from the others, and for the young from those under
+// thirty-five. Returns their places in `folk`.
+export function leavers(state, who) {
+  const n = Math.round(state.people / 3), all = [];
+  for (let k = 0; k < state.folk.length; k += 2) if (!Life.spared(state, k)) all.push(k);        // eldest first
+  const some = who === "even" ? 0 : Math.round(n * 2 / 3), go = new Set();
+  const pool = who === "old" ? all : all.filter((k) => state.turns - state.folk[k] >= 14 * 4).reverse();
+  for (const k of pool) { if (go.size >= some) break; go.add(k); }
+  let rest = all.filter((k) => !go.has(k) && (who !== "young" || state.turns - state.folk[k] < 35 * 4));
+  const more = n - go.size;
+  if (rest.length < more) rest = all.filter((k) => !go.has(k));
+  for (let j = 0; j < more; j++) go.add(rest[Math.floor((j + 0.5) * rest.length / more)]);
+  return [...go].sort((a, b) => a - b);
+}
+
+// What going would mean: how many, their ages, and how many squares of
+// country someone at home carries now and no one would.
+export function parting(state, who) {
+  const go = leavers(state, who), gone = new Set(go), left = [];
+  for (let k = 0; k < state.folk.length; k += 2) if (!gone.has(k)) left.push(state.folk[k]);
+  const floor = Math.min(left[0] + MIND, state.turns);
+  let lost = 0;
+  for (const s of state.walked) if (s > LOST && s < floor) lost++;
+  const years = (list) => list.map((b) => Math.floor((state.turns - b) / 4));
+  return { go: years(go.map((k) => state.folk[k])), stay: years(left), lost };
+}
+
+// The square of the land a cell is in: the others keep one band to each (js/others.js).
+const square = (x, y) => Math.floor(y / GRID) * 64 + Math.floor(x / GRID);
+
+// Where they could go. A water the band knows in all four seasons, within
+// two seasons' walk and not so near that the two would be on one camp's
+// country. In its square there is no other band, or only kin: no one settles
+// on another band's water without a tie. And a square takes one band that
+// came from this one and no more. `alone` is for years the band is left to
+// itself: a tie lasts ten years and a generation is twenty-five, so there
+// the band is taken to have made its ties with the neighbours it knows,
+// which are those whose smoke it has seen.
+// The best fed place of each square, nearest first, as { cell, food (the
+// leanest season), km, kin }.
+export function newHomes(state, land, alone = false) {
+  const best = new Map(), held = new Map();
+  for (const o of others(land)) held.set(square(o.x, o.y), (alone && !!state.kin[o.id]) || isKin(state, o));
+  for (const o of children(state, land)) held.set(square(o.x, o.y), false);
+  for (const [i, c] of reach(state, land, 2 * REACH).cost) {
+    const x = i % W, y = (i / W) | 0, q = square(x, y);
+    if (held.get(q) === false || Math.hypot(x - state.x, y - state.y) <= NEAR || parched(state, x, y, state.turns + 1) || failing(state, x, y) >= 0) continue;
+    let food = 99, sum = 0;
+    for (let s = 0; s < 4 && food >= 0; s++) {
+      if (knownWater(state, land, x, y, s) !== "water") { food = -1; break; }
+      const t = foodAt(land, x, y, s).total;
+      food = Math.min(food, t); sum += t;
+    }
+    if (food < 0) continue;
+    const b = best.get(q), worth = food * 100 + sum - c / 1000;
+    if (!b || worth > b.worth) best.set(q, { cell: i, food, worth, km: Math.max(10, Math.round(Math.hypot(x - state.x, y - state.y) * CELL_KM / 10) * 10), kin: held.get(q) === true });
+  }
+  return [...best.values()].sort((a, b) => a.km - b.km);
+}
+
+// Let them go. Returns the words for it. No time passes, and no chance is used.
+export function split(state, land, who, cell) {
+  const told = [], go = leavers(state, who), x = cell % W, y = (cell / W) | 0;
+  for (const k of go.slice().reverse()) state.folk.splice(k, 2);
+  state.people = state.folk.length / 2;
+  if (!state.young) state.young = [];
+  state.young.push(cell, state.turns, go.length, -1);
+  state.kin[YOUNG + state.young.length / 4 - 1] = [state.turns, state.turns, 0, 1];
+  state.did.split = 1;
+  told.push("The band had grown big for one camp. " + go.length + " of its people go to keep the water about "
+    + Math.max(10, Math.round(Math.hypot(x - state.x, y - state.y) * CELL_KM / 10) * 10) + " kilometres to the " + compass(x - state.x, y - state.y)
+    + ", and they are kin. The band is " + state.people + " people now.");
+  gone(state, land, told, "No one who stays has");
+  return told;
+}
+
+// The land has changed. A band that came from this one, and whose water the
+// sea or the drying has taken, moves to the nearest water that lasts, as far
+// as the band itself would. If there is none its smoke goes out. The band
+// hears of it only from kin.
+export function resettle(state, land) {
+  const told = [], young = state.young || [];
+  const good = (i, x, y) => !land.ocean[i] && land.kind[i] !== LAKE && [0, 1, 2, 3].every((s) => hasWater(land, x, y, s));
+  for (const o of children(state, land)) {
+    const k = (o.id - YOUNG) * 4;
+    if (good(young[k], o.x, o.y)) continue;
+    const kin = isKin(state, o), held = new Set(children(state, land).filter((c) => c.id !== o.id).map((c) => square(c.x, c.y)));
+    // To a square no other band from this one keeps, if there is one.
+    let to = nearest(o.x, o.y, 45 * GRAIN, (i, x, y) => !held.has(square(x, y)) && good(i, x, y));
+    if (to < 0) to = nearest(o.x, o.y, 45 * GRAIN, good);
+    if (to < 0) {
+      young[k + 3] = state.turns;
+      if (kin) told.push("The water failed the people who left the band to the " + compass(o.x - state.x, o.y - state.y) + ", and their smoke has gone out. They went to kin of their own.");
+      continue;
+    }
+    young[k] = to;
+    if (kin) told.push("The water failed the people who left the band, and they have moved to water about "
+      + Math.max(10, Math.round(Math.hypot(to % W - state.x, ((to / W) | 0) - state.y) * CELL_KM / 10) * 10) + " kilometres to the " + compass(to % W - state.x, ((to / W) | 0) - state.y) + " of this camp.");
+  }
+  return told;
+}
+
+// Every band that came from this one, for the record: newest first.
+export function lineage(state) {
+  const out = [], y = state.young || [];
+  for (let k = 0; k < y.length; k += 4) out.push({ id: YOUNG + k / 4, cell: y[k], left: y[k + 1], people: y[k + 2], out: y[k + 3] });
+  return out.reverse();
+}
+
 // The band's tracks: each walk from one camp to the next, once, as a pair of
 // cells. Only the two ends are on record, so a track is a straight line.
 export function tracks(state) {
@@ -1089,7 +1221,7 @@ export function save(state) {
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, sign: state.sign || null,
     round: state.round || [], read: state.read || null, me: state.me || null, life: state.life || null, lives: state.lives || [], warned: Number.isInteger(state.warned) ? state.warned : null,
-    gathered: Number.isInteger(state.gathered) ? state.gathered : null, from: startOf(state.from).key,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], from: startOf(state.from).key,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -1168,7 +1300,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -1193,6 +1325,9 @@ export function load() {
     state.sign = Array.isArray(d.sign) && d.sign.length === 2 && cellOk(d.sign[0]) && turnOk(d.sign[1]) ? d.sign : null;
     state.read = Array.isArray(d.read) && d.read.length === 2 && cellOk(d.read[0]) && whole(d.read[1], 0, 99) ? d.read : null;
     state.round = Array.isArray(d.round) && d.round.length <= 6 && d.round.every(cellOk) ? d.round : [];
+    // The bands that came from this one. None in a game saved before bands could split.
+    state.young = Array.isArray(d.young) && d.young.length % 4 === 0 && d.young.length <= MOST * 4
+      && d.young.every((v, k) => (k % 4 === 0 ? cellOk(v) : k % 4 === 2 ? whole(v, 1, 99) : whole(v, k % 4 === 3 ? -1 : 0, 2e7))) ? d.young : [];
     if (turnOk(d.warned)) state.warned = d.warned;
     if (turnOk(d.gathered)) state.gathered = d.gathered;
     Life.load(state, d, whole, cellOk);

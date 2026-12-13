@@ -12,7 +12,7 @@
 
 import { W, H, LAKE, CELL_KM, GRAIN } from "./land.js";
 
-const GRID = 16 * GRAIN;            // one band at most to each square of this many cells
+export const GRID = 16 * GRAIN;            // one band at most to each square of this many cells
 export const NEAR = 6 * GRAIN;      // bands camped within this many cells of each other meet
 export const SMOKE = 14 * GRAIN;    // how far off another band's smoke is seen
 export const HELP = 13 * GRAIN;     // how far off kin can be and still take the band in: a season's walk
@@ -39,30 +39,46 @@ export function others(land) {
   return (land.others = out);
 }
 
+// The bands that came from this one (js/band.js, `split`), as bands like the
+// others. `state.young` holds four numbers to a band: its cell, the turn it
+// left, how many people it was then, and the turn its smoke went out or -1.
+// Their numbers begin at YOUNG, clear of the others, and never change.
+export const YOUNG = 10000;
+export function children(state, land) {
+  const out = [], y = state.young || [];
+  for (let k = 0; k < y.length; k += 4) if (y[k + 3] < 0) out.push({ id: YOUNG + k / 4, x: y[k] % W, y: (y[k] / W) | 0, sea: land.coastKm[y[k]] < 140, left: y[k + 1] });
+  return out;
+}
+// Every other band there is: those the land is given, and those that came from this one.
+export const bands = (state, land) => (state.young && state.young.length ? others(land).concat(children(state, land)) : others(land));
+// Is anyone at home still living who was there when this band left? While
+// one is, the two are kin, whether or not they meet. The game's own.
+export const recalled = (state, o) => o.left !== undefined && state.folk.length > 0 && state.folk[0] <= o.left;
+
 const far = (o, x, y) => Math.hypot(o.x - x, o.y - y);
 
 // What is between the band and another: [first seen, last tied or -1, owed].
 const tieOf = (state, o) => (state.kin && state.kin[o.id]) || null;
-export const isKin = (state, o) => { const t = tieOf(state, o); return !!t && t[1] >= 0 && state.turns - t[1] <= TIE; };
+export const isKin = (state, o) => { const t = tieOf(state, o); return !!t && t[1] >= 0 && (state.turns - t[1] <= TIE || recalled(state, o)); };
 export const hasMet = (state, o) => { const t = tieOf(state, o); return !!t && t[3] === 1; };
 export const owes = (state, o) => { const t = tieOf(state, o); return !!t && t[2] === 1; };
 
 // Smoke: every band within sight of the camp is known from now on.
 export function notice(state, land) {
   if (!state.kin) state.kin = {};
-  for (const o of others(land)) if (!state.kin[o.id] && far(o, state.x, state.y) <= SMOKE) state.kin[o.id] = [state.turns, -1, 0, 0];
+  for (const o of bands(state, land)) if (!state.kin[o.id] && far(o, state.x, state.y) <= SMOKE) state.kin[o.id] = [state.turns, -1, 0, 0];
 }
 
 // The bands the band knows of, nearest first.
 export function knownOthers(state, land) {
-  return others(land).filter((o) => tieOf(state, o)).map((o) => ({ o, kin: isKin(state, o), met: hasMet(state, o), owed: owes(state, o),
+  return bands(state, land).filter((o) => tieOf(state, o)).map((o) => ({ o, kin: isKin(state, o), met: hasMet(state, o), owed: owes(state, o),
     last: tieOf(state, o)[1], far: far(o, state.x, state.y) })).sort((a, b) => a.far - b.far);
 }
 
 // The known band nearest a cell, if it is within meeting distance.
 export function otherNear(state, land, x, y) {
   let best = null;
-  for (const o of others(land)) {
+  for (const o of bands(state, land)) {
     if (!tieOf(state, o)) continue;
     const d = far(o, x, y);
     if (d <= NEAR && (!best || d < far(best, x, y))) best = o;
@@ -74,7 +90,7 @@ export function otherNear(state, land, x, y) {
 // season's walk who are not already owed.
 export function refuge(state, land, x, y, ok) {
   let best = null;
-  for (const o of others(land)) {
+  for (const o of bands(state, land)) {
     if (!isKin(state, o) || owes(state, o) || (ok && !ok(o))) continue;
     const d = far(o, x, y);
     if (d <= HELP && (!best || d < far(best, x, y))) best = o;
@@ -91,7 +107,7 @@ export function meet(state, land, enough, guest) {
   notice(state, land);
   if (!state.did) state.did = {};
   let o = null;
-  for (const c of others(land)) { const d = far(c, state.x, state.y); if (d <= NEAR && (!o || d < far(o, state.x, state.y))) o = c; }
+  for (const c of bands(state, land)) { const d = far(c, state.x, state.y); if (d <= NEAR && (!o || d < far(o, state.x, state.y))) o = c; }
   if (!o) return told;
   const t = state.kin[o.id], kinBefore = isKin(state, o);
   if (!t[3]) { t[3] = 1; told.push("Another band keeps to water near here. The two bands meet."); if (state.last) state.last.met = 1; state.did.met = 1; }
@@ -129,7 +145,7 @@ export function meet(state, land, enough, guest) {
 // than once in two years. The rule is the game's own.
 export function gather(state, land, plenty) {
   if (!plenty || (Number.isInteger(state.gathered) && state.turns - state.gathered < 8)) return [];
-  const come = others(land).filter((o) => isKin(state, o) && far(o, state.x, state.y) <= HELP && far(o, state.x, state.y) > NEAR);
+  const come = bands(state, land).filter((o) => isKin(state, o) && far(o, state.x, state.y) <= HELP && far(o, state.x, state.y) > NEAR);
   if (!come.length) return [];
   for (const o of come) state.kin[o.id][1] = state.turns;
   state.gathered = state.turns;
@@ -143,9 +159,9 @@ export function gather(state, land, plenty) {
 // A tie that is wearing thin: two years before it lapses, the band is told.
 export function thinning(state, land) {
   const told = [];
-  for (const o of others(land)) {
+  for (const o of bands(state, land)) {
     const t = tieOf(state, o);
-    if (!t || t[1] < 0 || state.turns - t[1] !== TIE - 8) continue;
+    if (!t || t[1] < 0 || recalled(state, o) || state.turns - t[1] !== TIE - 8) continue;
     const km = Math.round(far(o, state.x, state.y) * CELL_KM / 10) * 10;
     told.push("It is " + Math.round((TIE - 8) / 4) + " years since the band met its kin at the water about " + km
       + " kilometres off. In two years more the tie will be forgotten, unless the bands meet again.");

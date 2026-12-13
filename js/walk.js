@@ -16,7 +16,7 @@ import { GENERAL, KIT, SITES, kitAt, paintsOf, beastsAt, plantsAt, livingAt, sit
 import { country, reliefOf, whereFrom, wave, CELL_M, STRIDE, DAY } from "./far.js";
 import { SHAPES, HELD_BACK, MARGIN, N as GRID, shapeOf, stopAt, footAt, heldAt, setBack } from "./forms.js";
 import { about, coolAt, rainAt } from "./time.js";
-import { others, NEAR as SMOKE } from "./others.js";
+import { bands, NEAR as SMOKE } from "./others.js";
 import { airAt } from "./weather.js";
 import { foodAt } from "./band.js";
 import { age as ageOf } from "./life.js";
@@ -248,7 +248,7 @@ function read(land, state, site, record, extra, away) {
   spot.dunes = rainAt(state.year) < 0.8 && spot.rain < 190;
   // Another band near enough for its smoke to be seen.
   spot.other = null;
-  for (const o of others(land)) {
+  for (const o of bands(state, land)) {
     const d = Math.hypot(o.x - state.x, o.y - state.y);
     if (d >= 1 && d <= SMOKE && (!spot.other || d < spot.other.d)) spot.other = { d, toward: [(o.x - state.x) / d, (o.y - state.y) / d], km: Math.max(10, Math.round(d * CELL_KM / 10) * 10) };
   }
