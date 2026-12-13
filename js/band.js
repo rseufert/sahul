@@ -18,10 +18,11 @@
 // band fares depends on what the country around the camp has become.
 
 import { W, H, LAKE, SEASONS, CELL_KM, GRAIN, xOf, yOf, latOf, lonOf } from "./land.js";
-import { share } from "./weather.js";
+import { share, airAt } from "./weather.js";
+import { LANDMARKS } from "./sites.js";
 import { notice, refuge, meet, gather, thinning } from "./others.js";
 import * as Life from "./life.js";
-import { ENDS, BEGINS } from "./time.js";
+import { ENDS, BEGINS, coolAt } from "./time.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
 const REACH = 13 * GRAIN;        // how far a band walks in a season, in cells: about 120 kilometres
@@ -167,7 +168,7 @@ export function hasWater(land, x, y, season) {
 // it is found; the amounts are the game's own. Returns the foods in order,
 // each as [name, amount], and the sum.
 export const FOOD_WORDS = { fish: "fish", mussels: "mussels", yabbies: "yabbies", shore: "the food of the sea shore",
-  eggs: "emu eggs", game: "game", roots: "roots" };
+  eggs: "emu eggs", game: "game", roots: "roots", seed: "ground seed" };
 export function foodAt(land, x, y, season) {
   const bit = 1 << season, lat = latOf(y), lon = lonOf(x), rain = land.rain[y * W + x];
   let lake = false, river = false, creek = false, sea = false;
@@ -199,6 +200,34 @@ export function foodAt(land, x, y, season) {
   add("roots", lat < -30 && rain > 420 ? 1 : 0);
   return { list, total: list.reduce((n, f) => n + f[1], 0) };
 }
+
+// Winter in the cold years. Where first light in winter is at or under BITTER
+// degrees, a camp out of the wind does better than one in the open. Shelter
+// is one of three named caves and rock shelters, within ROOF cells, or hill
+// country: a rise or fall of STEEP metres to the next cell, some 4.6
+// kilometres off. That is no cliff, so the words for it say hills and not
+// rock. A camp without shelter is never made worse. The rule and its
+// figures are the game's own.
+const BITTER = -5, STEEP = 100, ROOF = GRAIN;
+export function bitter(land, x, y, season, year) {
+  const i = y * W + x;
+  return season === 2 && !land.ocean[i] && Math.round((airAt(latOf(y), land.heights[i], 2, land.coastKm[i]).dawn - coolAt(year)) * 10) / 10 <= BITTER;
+}
+// "rock" at a named shelter, "hills" in hill country, or "".
+export function sheltered(land, x, y) {
+  for (const s of LANDMARKS) if (s.shelter && Math.hypot(xOf(s.lon) - x, yOf(s.lat) - y) <= ROOF) return "rock";
+  const high = land.heights[y * W + x];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= W || ny >= H || land.ocean[ny * W + nx]) continue;      // a step down to the sea floor is no shelter
+    if (Math.abs(land.heights[ny * W + nx] - high) >= STEEP) return "hills";
+  }
+  return "";
+}
+// What shelters a camp in a bitter winter, or "". A sheltered camp has one more to eat.
+export const lee = (land, x, y, season, year) => (bitter(land, x, y, season, year) ? sheltered(land, x, y) : "");
+export const LEE_WORDS = { rock: " The winter is bitter here, and there is rock to camp under, out of the wind.",
+  hills: " The winter is bitter here, and the hills give a camp some shelter from the wind." };
 
 // What the band knows of the food at a camp in a season: the foods, or null
 // if it has not seen the place in that season.
@@ -294,6 +323,7 @@ export function pathTo(found, target) {
 }
 
 export const nextSeason = (state) => (state.season + 1) % 4;
+export const nextYear = (state) => state.year - (nextSeason(state) === 0 ? 1 : 0);
 
 // Burning country. The band can burn the grass and woodland around its camp
 // outside the wet time of year, and not again until it has grown back. For
@@ -326,6 +356,32 @@ export function patch(state, cell) {
     if (j !== cell && state.turns - state.burnt[k] <= 8 && Math.abs(state.burnt[k] - lit) >= 2 && Math.hypot(j % W - x, ((j / W) | 0) - y) <= 5 * GRAIN) return 1;
   }
   return 0;
+}
+
+// Ground seed. In the dry inland, from 25,000 years ago, a band whose coming
+// season would be lean can gather grass seed in summer or autumn and grind
+// it, if it stays at the camp it is in: the work takes the season. That is
+// the choice, to stay on worn ground or to walk and look for better. It is
+// enough to live on, with no birth (a lean season brings none either), and
+// the country wears a step faster. `cell` is where the band would camp. The
+// rule is the game's own: see SOURCES.md for the stones.
+export const SEED_FROM = 25000;
+const SEED = 2;
+export function seedAt(land, x, y, season, year) {
+  const lat = latOf(y);
+  return year <= SEED_FROM && season < 2 && lat < -20 && lat > -39.3 && land.rain[y * W + x] < 450;
+}
+// Would grinding carry a season with this much to eat out of lean? Not offered where it would not.
+const worthIt = (total) => total < 4 && total + SEED >= 4;
+// This works out the season's food as `camp` will, so a new term there is wanted here too. Shelter is left out: it is for winter only.
+export function canGrind(state, land, cell) {
+  const x = cell % W, y = (cell / W) | 0, next = nextSeason(state), turn = state.turns + 1;
+  if (state.over || cell !== state.y * W + state.x || !seedAt(land, x, y, next, state.year - (next === 0 ? 1 : 0))) return false;
+  if (knownWater(state, land, x, y, next) !== "water" || parched(state, x, y, turn)) return false;
+  const food = knownFood(state, land, x, y, next), then = Object.assign({}, state, { turns: turn });
+  if (!food) return false;
+  const read = state.sign && state.sign[1] === state.turns && Math.abs(state.sign[0] % W - x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - y) <= 2 ? 1 : 0;
+  return worthIt(Math.max(0, food.total - tired(state, cell)) + Math.min(2, state.meat || 0) + green(then, cell) + patch(then, cell) + read);
 }
 
 // Worn country. A season's camp eats down the country around it, out to two
@@ -423,7 +479,7 @@ export function round(state, land) {
 }
 
 // Spend the coming season at a cell. Returns the words for what happened.
-export function camp(state, land, target, found, random = Math.random) {
+export function camp(state, land, target, found, random = Math.random, grind = false) {
   if (state.over) return [];
   if (land.ocean[target] || land.kind[target] === LAKE) target = state.y * W + state.x;      // no camp on the water
   const told = [];
@@ -487,11 +543,15 @@ export function camp(state, land, target, found, random = Math.random) {
   // The tracks read on foot last season, at this camp or beside it.
   const read = state.sign && state.sign[1] === state.turns - 1 && Math.abs(state.sign[0] % W - state.x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - state.y) <= 2 ? 1 : 0;
   state.sign = null;
-  const total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read;      // two bands on one water
+  const cold = bitter(land, state.x, state.y, state.season, state.year), out = cold ? sheltered(land, state.x, state.y) : "";
+  let total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read + (out ? 1 : 0);      // two bands on one water
+  const ground = !!grind && !moved && good && !guest && seedAt(land, state.x, state.y, state.season, state.year) && worthIt(total);
+  if (ground) { total += SEED; food.list.push(["seed", SEED]); wear(state, at); }
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
   let mark = good ? 1 : 0;
   state.meat = 0;
-  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0, guest: guest ? 1 : 0 };
+  state.last = { foods: food.list.map((f) => f[0]), total, worn, fed, good, born: 0, died: old, moved, km, lost: 0, guest: guest ? 1 : 0,
+    lee: out, cold: cold ? 1 : 0 };
   let hard = 0;
   if (guest) told.push("Two bands are on one water, and there is less for each.");
   if (worn >= 2) told.push("The band has camped in this country too long. Food near the camp is hard to find, and the country wants rest.");
@@ -499,6 +559,9 @@ export function camp(state, land, target, found, random = Math.random) {
   if (patched) told.push("The country near the camp was burnt at different times: new feed lies beside older cover, and it has brought more game than one burn would.");
   else if (grown) told.push("New growth on the ground the band burnt has brought grass-eaters to it.");
   if (read && good) told.push("The band had read the tracks here, and knew where the game would be.");
+  if (out && good) told.push(out === "rock" ? "The winter is bitter, but there is rock at the camp’s back and it keeps the wind off."
+    : "The winter is bitter, but the hills keep some of the wind off the camp.");
+  if (ground) told.push("The band gathers grass seed and grinds it on stone. It is a season’s work, and it carries the band through a season that would have been lean.");
   if (good) {
     if (fed) told.push("The band comes to the season well fed from the hunt.");
     if (total >= 6) {
@@ -506,7 +569,7 @@ export function camp(state, land, target, found, random = Math.random) {
       if (state.people < 50 && random() < 0.4) { birth(state, random); told.push("A child is born."); }
     } else if (total >= 4) {
       told.push("There is water here, and enough to eat: " + eaten + ".");
-      if (state.people < 50 && random() < 0.2) { birth(state, random); told.push("A child is born."); }
+      if (!ground && state.people < 50 && random() < 0.2) { birth(state, random); told.push("A child is born."); }
     } else {
       mark = 2;
       told.push("There is water here but little to eat" + (eaten ? ": " + eaten : "") + ". It is a lean season.");

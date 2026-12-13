@@ -821,9 +821,11 @@ test("tracks to read, what a camp leaves, and each picture in its own year", () 
 
 test("made things come in their own year and their own country, and fishing is sourced", () => {
   const mungo = [-33.7, 143.1], kakadu = [-12.4, 132.9], tas = [-42, 146.5], png = [-6, 145];
-  assert.equal(kitAt(48000, ...kakadu, { rain: 1400 }).size + kitAt(48000, ...mungo, { rain: 280 }).size, 0, "nothing at the start");
-  assert.ok(!kitAt(32001, ...kakadu, {}).has("axe") && kitAt(32000, ...kakadu, {}).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"));
-  assert.ok(!kitAt(30001, ...mungo, { rain: 280 }).has("grindstone") && kitAt(30000, ...mungo, { rain: 280 }).has("grindstone") && !kitAt(30000, ...kakadu, { rain: 1400 }).has("grindstone"));
+  assert.equal(kitAt(48000, ...mungo, { rain: 280 }).size, 0, "nothing in the dry inland at the start");
+  assert.deepEqual([...kitAt(48000, ...kakadu, { rain: 1400 })].sort(), ["axe", "grindstone"], "an axe and a grinding stone in Arnhem Land from the first year, and no more");
+  assert.ok(!kitAt(48000, -16, 145, { rain: 1400 }).has("grindstone"), "Arnhem Land and Kakadu only");
+  assert.ok(kitAt(48000, -17.4, 125, { rain: 700 }).has("axe") && !kitAt(48000, -21, 119, { rain: 300 }).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"), "an axe in the north from the first year, and never in the south");
+  assert.ok(!kitAt(30001, ...mungo, { rain: 280 }).has("grindstone") && kitAt(30000, ...mungo, { rain: 280 }).has("grindstone"));
   assert.ok(!kitAt(10001, ...mungo, {}).has("boomerang") && kitAt(10000, ...mungo, {}).has("boomerang"));
   assert.ok(!kitAt(5001, ...mungo, {}).has("thrower") && kitAt(5000, ...mungo, {}).has("thrower"));
   for (const far of [tas, png]) assert.ok(!kitAt(300, ...far, {}).has("boomerang") && !kitAt(300, ...far, {}).has("thrower"), "not Tasmania, not New Guinea");
@@ -1544,6 +1546,85 @@ test("grave news: the folded panel opens for deaths and warnings, and for nothin
   assert.match(main, /Band\.grave\(l\) && !\(stood && Band\.standing\(l\)\)/);
   assert.ok(B.standing("The band has camped in this country too long. Food near the camp is hard to find.") && !B.standing("One person dies."));
   assert.equal((main.match(/ news\(told(, true)?\);/g) || []).length, 2);
+});
+
+test("shelter: a rock shelter or hills help in a bitter winter, and never costs a camp without it", () => {
+  const at = (key) => { const s = LANDMARKS.find((m) => m.key === key); return [L.xOf(s.lon), L.yOf(s.lat)]; };
+  // The three places the rule names.
+  assert.deepEqual(LANDMARKS.filter((m) => m.shelter).map((m) => m.key).sort(), ["devilslair", "warratyi", "warreen"]);
+  for (const key of ["devilslair", "warratyi", "warreen"]) {
+    const [x, y] = at(key);
+    assert.equal(B.lee(land, x, y, 2, 48000), "rock", key);
+    for (const q of [0, 1, 3]) assert.equal(B.lee(land, x, y, q, 48000), "", key + " in " + L.SEASONS[q]);
+  }
+  // Devil's Lair is not in hill country, so it is the name that shelters it; and the cold is over by 5,000 years ago.
+  assert.equal(B.lee(land, ...at("devilslair"), 2, 5000), "");
+  // Lake Mungo is bitter and open: no help, and no penalty.
+  const [mx, my] = [L.xOf(143.1), L.yOf(-33.72)];
+  assert.ok(B.bitter(land, mx, my, 2, 48000) && !B.sheltered(land, mx, my));
+  assert.equal(B.lee(land, mx, my, 2, 48000), "");
+  assert.equal(B.bitter(land, ...at("madjedbebe"), 2, 21000), false);
+  // A season there: one more to eat, the words for it, and the mark the card reads.
+  const winter = (x, y) => {
+    const s = B.newGame(land, () => 0.5, "mungo");
+    s.x = x; s.y = y; s.season = 1; s.wear = []; s.burnt = {}; s.sign = null; s.meat = 0;
+    const told = B.camp(s, land, y * L.W + x, B.reach(s, land), () => 0.99);
+    assert.equal(s.season, 2);
+    return { told, last: s.last, plain: B.foodAt(land, x, y, 2).total };
+  };
+  const w = winter(...at("warratyi")), m = winter(mx, my);
+  assert.equal(w.last.total, w.plain + 1); assert.equal(w.last.lee, "rock");
+  assert.ok(w.told.some((l) => /rock at the camp’s back/.test(l) && !B.grave(l)));
+  assert.equal(m.last.total, m.plain); assert.equal(m.last.cold, 1); assert.equal(m.last.lee, "");
+  assert.ok(!m.told.some((l) => /bitter/.test(l)));
+  // Hill country away from the three is told as hills, and never as rock.
+  let hill = -1;
+  for (let y = L.yOf(-35.5); y < L.yOf(-37) && hill < 0; y++) for (let x = L.xOf(147.5); x < L.xOf(149); x++) {
+    const i = y * L.W + x;
+    if (!land.ocean[i] && land.kind[i] !== L.LAKE && B.hasWater(land, x, y, 2) && B.lee(land, x, y, 2, 48000) === "hills") { hill = i; break; }
+  }
+  assert.ok(hill > 0);
+  const h = winter(hill % L.W, (hill / L.W) | 0);
+  assert.equal(h.last.total, h.plain + 1);
+  assert.ok(h.told.some((l) => /the hills keep some of the wind/.test(l)) && !h.told.some((l) => /rock/.test(l)));
+  assert.ok(/rock/.test(B.LEE_WORDS.rock) && !/rock/.test(B.LEE_WORDS.hills));
+  const card = K.CARDS.find((c) => c.id === "shelter");
+  assert.equal(card.when({ cold: true }), true); assert.match(card.text, /game’s own/); assert.match(card.src, /abstract/);
+});
+
+test("ground seed: it carries a lean season of the dry inland, from 25,000 years ago, at a cost", () => {
+  const w = T.worldAt(20000), ice = wells(L.build(heights, w.sea, w));
+  // A dry-country camp with water that summer, lean, and one step from enough.
+  let cell = -1;
+  for (let y = L.yOf(-22); y < L.yOf(-34) && cell < 0; y++) for (let x = L.xOf(120); x < L.xOf(146); x++) {
+    const t = ice.ocean[y * L.W + x] || ice.kind[y * L.W + x] === L.LAKE ? 0 : B.foodAt(ice, x, y, 0).total;
+    if ((t === 2 || t === 3) && ice.rain[y * L.W + x] < 450 && B.hasWater(ice, x, y, 0)) { cell = y * L.W + x; break; }
+  }
+  assert.ok(cell > 0);
+  const x = cell % L.W, y = (cell / L.W) | 0;
+  const at = (year, season) => { const s = B.newGame(ice, () => 0.5, "mungo"); Object.assign(s, { x, y, year, season, wear: [], burnt: {}, sign: null, meat: 0 }); for (const q of [0, 1, 2, 3]) { s.season = q; B.look(s, ice, x, y, 8); } s.season = season; return s; };
+  assert.ok(B.canGrind(at(20000, 3), ice, cell), "offered in the spring, for the summer");
+  assert.ok(!B.canGrind(at(25002, 3), ice, cell) && B.canGrind(at(25001, 3), ice, cell), "not before 25,000 years ago");
+  assert.ok(!B.canGrind(at(20000, 1), ice, cell) && !B.canGrind(at(20000, 2), ice, cell), "not for winter or spring");
+  const off = at(20000, 3); off.x += 1; assert.ok(!B.canGrind(off, ice, cell), "only at the camp the band is in");
+  off.known.set(at(20000, 3).known); const walked = B.camp(off, ice, cell, B.reach(off, ice), () => 0.5, true);
+  assert.ok(off.last.moved && off.y * L.W + off.x === cell && !off.last.foods.includes("seed") && !walked.some((l) => /grinds it/.test(l)), "a band that moves does not grind");
+  const unseen = at(20000, 3); unseen.known[cell] = 0; assert.ok(!B.canGrind(unseen, ice, cell), "not where the band has not been");
+  const fed = at(20000, 3); fed.meat = 2; assert.ok(!B.canGrind(fed, ice, cell), "not when the hunt has seen to it");
+  // With the worst luck a lean season takes someone; ground seed does not, and it brings no child and wears the country a step more.
+  const go = (grind, year = 20000) => { const s = at(year, 3), told = B.camp(s, ice, cell, B.reach(s, ice), () => 0.0001, grind); return { s, told }; };
+  const plain = go(false), seed = go(true), early = go(true, 30000);
+  assert.equal(seed.s.last.total, plain.s.last.total + 2);
+  assert.ok(seed.s.last.foods.includes("seed") && !plain.s.last.foods.includes("seed") && !early.s.last.foods.includes("seed"));
+  assert.ok(plain.told.some((l) => /lean season\.$/.test(l)) && plain.told.includes("One person dies."));
+  assert.ok(!seed.told.includes("One person dies.") && !seed.told.includes("A child is born.") && seed.told.some((l) => /grinds it on stone/.test(l) && !B.grave(l)));
+  assert.equal(B.tired(seed.s, cell), B.tired(plain.s, cell) + 1);
+  // Never in the north, nor in the wetter south.
+  assert.ok(!B.seedAt(land, L.xOf(132.9), L.yOf(-12.5), 0, 10000) && !B.seedAt(land, L.xOf(146), L.yOf(-37.8), 0, 10000));
+  const card = K.CARDS.find((c) => c.id === "grinding");
+  assert.match(card.text, /only three stones/); assert.match(card.text, /game’s own/); assert.match(card.src, /abstracts/);
+  const main = fs.readFileSync(new URL("js/main.js", here), "utf8"), page = fs.readFileSync(new URL("index.html", here), "utf8");
+  assert.ok(page.includes('id="seed"') && main.includes("Band.canGrind(state, land,") && main.includes("grind === true"));
 });
 
 let failed = 0;

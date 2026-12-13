@@ -106,6 +106,7 @@ function label() {
   $("gen").textContent = "A generation" + there; $("age").textContent = "A thousand years" + there;
   $("gen").disabled = $("age").disabled = state.over;
   $("burn").hidden = there === " there" || !Band.canBurn(state, land);
+  $("seed").hidden = there === " there" || !Band.canGrind(state, land, here);
   $("walk-in").disabled = false;
 }
 
@@ -126,15 +127,17 @@ function place(hover) {
     if (gone) words += " The long dry has taken the water here: there will be none in the " + Land.SEASONS[next] + ".";
     else if (fails >= 0) words += " The rains have failed, and the water here will be gone by the " + Land.SEASONS[(state.season + fails - state.turns) % 4] + ".";
     if (food && !gone) {
-      const worn = Band.tired(state, i), total = Math.max(0, food.total - worn), wants = Band.rest(state, i);
+      const worn = Band.tired(state, i), lee = Band.lee(land, x, y, next, Band.nextYear(state)), total = Math.max(0, food.total - worn) + (lee ? 1 : 0), wants = Band.rest(state, i);
       const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
       const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
       words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
         + (worn >= 2 ? " The band has eaten this country down. It wants about " + (wants >= 8 ? Math.round(wants / 4) + " years" : wants + " seasons") + " of rest."
-          : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "");
+          : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "")
+        + (Band.LEE_WORDS[lee] || "");
     }
   }
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
+  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here. If the band stays it could grind it: enough to live on through the " + Land.SEASONS[next] + " and no more, and the country would wear faster for it.";
   if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
   if (i === here && !state.over) {
     const camps = Band.round(state, land).length;
@@ -489,7 +492,7 @@ function context() {
   return { turns: state.turns, season: state.season, lat, lon, rain: land.rain[i], foods: new Set(last.foods || []),
     moved: !!last.moved, born: last.born || 0, died: last.died || 0, good: !!last.good, sea, drowned: land.heights[i] < 0,
     mainland: lat < -10.8 && lat > -39.3, camps: lived.size, people: state.people, lost: last.lost || 0,
-    did: state.did || {}, year: state.year, ended: !!state.ended, gen: !!last.years, age: Life.age(state) };
+    did: state.did || {}, year: state.year, cold: !!last.cold, ended: !!state.ended, gen: !!last.years, age: Life.age(state) };
 }
 
 // After a season: the landmark the band has come to, or one thing that is
@@ -646,7 +649,7 @@ function freeRefresh() {
   $("x-year").value = String(Band.BEGINS - state.year);
   $("x-year-out").textContent = years(state.year) + " ago";
   for (const b of $("x-seasons").children) b.setAttribute("aria-pressed", String(Number(b.dataset.season) === state.season));
-  $("burn").hidden = true; $("card").hidden = true;
+  $("burn").hidden = $("seed").hidden = true; $("card").hidden = true;
   $("walk-in").disabled = false;
   $("tell").textContent = worldWords();
   $("tell").scrollTop = 0;
@@ -666,6 +669,7 @@ function placeFree(hover) {
     const food = Band.foodAt(land, x, y, state.season), names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
     const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
     words += " " + (food.total >= 6 ? "Plenty" : food.total >= 4 ? "Enough" : "Little") + " to eat in " + Land.SEASONS[state.season] + (list ? ": " + list : "") + ".";
+    if (mask) words += Band.LEE_WORDS[Band.lee(land, x, y, state.season, state.year)] || "";
   }
   const site = siteAt(x, y);
   if (site && site.mark) words += " The ring marks " + site.name + ". What is known of it is in the field book, and on the ground on foot.";
@@ -810,13 +814,14 @@ function begin(fresh, from) {
   $("panel").scrollTop = 0;
 }
 
-function go() {
+// `grind` is true only from the seed button: the main button hands its click event here, which is not true.
+function go(grind) {
   if (busy) return;
   if (state.over) { begin(true); return; }
   const here = state.y * Land.W + state.x;
   const target = map.picked >= 0 ? map.picked : here;
   const from = state.year;
-  const told = Band.camp(state, land, target, found);
+  const told = Band.camp(state, land, target, found, Math.random, grind === true);
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".");
   settle();
@@ -839,7 +844,7 @@ async function pass(gens) {
   if (busy || state.over) return;
   busy = true;
   for (const id of ["go", "gen", "age", "walk-in"]) $(id).disabled = true;
-  $("burn").hidden = true;
+  $("burn").hidden = $("seed").hidden = true;
   $("card").hidden = true;
   const told = [], here = state.y * Land.W + state.x, target = map.picked >= 0 ? map.picked : here;
   // The walk to another place is a season, as always.
@@ -1085,6 +1090,7 @@ async function start() {
   fillLists();
 
   $("go").addEventListener("click", go);
+  $("seed").addEventListener("click", () => { if (!state.over) go(true); });
   $("gen").addEventListener("click", () => pass(1));
   $("burn").addEventListener("click", () => {
     if (busy) return;
