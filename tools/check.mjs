@@ -1546,6 +1546,50 @@ test("grave news: the folded panel opens for deaths and warnings, and for nothin
   assert.equal((main.match(/ news\(told(, true)?\);/g) || []).length, 2);
 });
 
+test("shelter: a rock shelter or hills help in a bitter winter, and never costs a camp without it", () => {
+  const at = (key) => { const s = LANDMARKS.find((m) => m.key === key); return [L.xOf(s.lon), L.yOf(s.lat)]; };
+  // The three places the rule names.
+  assert.deepEqual(LANDMARKS.filter((m) => m.shelter).map((m) => m.key).sort(), ["devilslair", "warratyi", "warreen"]);
+  for (const key of ["devilslair", "warratyi", "warreen"]) {
+    const [x, y] = at(key);
+    assert.equal(B.lee(land, x, y, 2, 48000), "rock", key);
+    for (const q of [0, 1, 3]) assert.equal(B.lee(land, x, y, q, 48000), "", key + " in " + L.SEASONS[q]);
+  }
+  // Devil's Lair is not in hill country, so it is the name that shelters it; and the cold is over by 5,000 years ago.
+  assert.equal(B.lee(land, ...at("devilslair"), 2, 5000), "");
+  // Lake Mungo is bitter and open: no help, and no penalty.
+  const [mx, my] = [L.xOf(143.1), L.yOf(-33.72)];
+  assert.ok(B.bitter(land, mx, my, 2, 48000) && !B.sheltered(land, mx, my));
+  assert.equal(B.lee(land, mx, my, 2, 48000), "");
+  assert.equal(B.bitter(land, ...at("madjedbebe"), 2, 21000), false);
+  // A season there: one more to eat, the words for it, and the mark the card reads.
+  const winter = (x, y) => {
+    const s = B.newGame(land, () => 0.5, "mungo");
+    s.x = x; s.y = y; s.season = 1; s.wear = []; s.burnt = {}; s.sign = null; s.meat = 0;
+    const told = B.camp(s, land, y * L.W + x, B.reach(s, land), () => 0.99);
+    assert.equal(s.season, 2);
+    return { told, last: s.last, plain: B.foodAt(land, x, y, 2).total };
+  };
+  const w = winter(...at("warratyi")), m = winter(mx, my);
+  assert.equal(w.last.total, w.plain + 1); assert.equal(w.last.lee, "rock");
+  assert.ok(w.told.some((l) => /rock at the camp’s back/.test(l) && !B.grave(l)));
+  assert.equal(m.last.total, m.plain); assert.equal(m.last.cold, 1); assert.equal(m.last.lee, "");
+  assert.ok(!m.told.some((l) => /bitter/.test(l)));
+  // Hill country away from the three is told as hills, and never as rock.
+  let hill = -1;
+  for (let y = L.yOf(-35.5); y < L.yOf(-37) && hill < 0; y++) for (let x = L.xOf(147.5); x < L.xOf(149); x++) {
+    const i = y * L.W + x;
+    if (!land.ocean[i] && land.kind[i] !== L.LAKE && B.hasWater(land, x, y, 2) && B.lee(land, x, y, 2, 48000) === "hills") { hill = i; break; }
+  }
+  assert.ok(hill > 0);
+  const h = winter(hill % L.W, (hill / L.W) | 0);
+  assert.equal(h.last.total, h.plain + 1);
+  assert.ok(h.told.some((l) => /the hills keep some of the wind/.test(l)) && !h.told.some((l) => /rock/.test(l)));
+  assert.ok(/rock/.test(B.LEE_WORDS.rock) && !/rock/.test(B.LEE_WORDS.hills));
+  const card = K.CARDS.find((c) => c.id === "shelter");
+  assert.equal(card.when({ cold: true }), true); assert.match(card.text, /game’s own/); assert.match(card.src, /abstract/);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { await run(); console.log("ok   " + name); }
