@@ -412,7 +412,9 @@ is already sourced.
 
 ## 6. Children near the camp
 
-*Status, 13 December 2026: not built. Nothing is left to decide.*
+*Status, 13 December 2026: built (`js/children.js`, drawn by `js/walk.js`).
+They are the children the band has, so there are none when it has fewer than
+two of five to twelve years. The figures needed one new pose, a step.*
 
 This has changed twice. I first suggested walking a child to a waterhole to
 teach them. The source says the opposite of a lesson. The next draft had

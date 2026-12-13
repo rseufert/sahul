@@ -384,7 +384,8 @@ export function person(pose, seed, paint) {
   return sheet(14, 40, (g) => {
     blob(g, 7, 4, 2.8, 3.2, c);
     line(g, 7, 8, 7, 22, 5, c);
-    line(g, 5.5, 22, 5, 39, 2.6, c); line(g, 8.5, 22, 9, 39, 2.6, c);
+    if (pose === "step") { line(g, 6, 22, 3, 38, 2.6, c); line(g, 8, 22, 11, 38, 2.6, c); }
+    else { line(g, 5.5, 22, 5, 39, 2.6, c); line(g, 8.5, 22, 9, 39, 2.6, c); }
     line(g, 4, 10, 3, 21, 1.8, c); line(g, 10, 10, 11 + r() * 2, 20, 1.8, c);
   });
 }

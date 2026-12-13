@@ -4249,6 +4249,24 @@ paint: charcoal, red ochre, yellow ochre or white clay (`PIGMENTS` in
   down the middle. No source read so far shows where that is from or what
   it marks, so it waits for one.
 
+## Children near the camp (added 13 December 2026)
+
+- **Martu children are active and independent hunters, "unsupervised without
+  direct instruction by adults", and learn more from other children.** Bird
+  and Bliege Bird 2005, "Martu children's hunting strategies in the Western
+  Desert, Australia", in *Hunter-Gatherer Childhoods* (read publisher's
+  abstract only). It is one people, in recent times, and the note says so. The
+  book was not read.
+- **The game's own.** That children are drawn at all, two or three of them,
+  from five to twelve years old and only when the band has at least two; their
+  height; that they go about together within 45 metres of the fire; that they
+  stop at tracks and crouch to look; and that they come back at dusk. How
+  children spent their days in the years of the game is not known.
+- **What they are not.** They give the player nothing, teach nothing, carry no
+  knowledge and are in no danger. A spear does not touch them. They have no
+  names, no words and no faces, and are drawn as the other people are. None is
+  the one who is followed. None is drawn on the ground as it is today.
+
 ## Rules of play added on 10 December 2026: the round, the long dry and the rest
 
 None of this section is a finding. Each rule is the game's own, made so

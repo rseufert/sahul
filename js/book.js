@@ -40,6 +40,7 @@ export const WHERE = {
   web: ["living", "Wooded country, near the camp."], shark: ["living", "A sea beach in the south."],
   grassfire: ["living", "The northern grass country, in the dry months."],
   dingo: ["living", "By the fire on the mainland, in the last 4,000 years."], othersmoke: ["people", "On foot, camped near another band."],
+  children: ["people", "On foot near the camp, when the band has two children or more of five to twelve."],
   burnt: ["country", "On foot, where the band has burnt the country."], cold: ["country", "On foot, away from the camp, before 10,000 years ago."],
   kangaroo: ["food", "Most of the mainland."], emu: ["food", "Most of the mainland."],
   nest: ["food", "The mainland, in winter."], mussels: ["food", "The shallows of fresh water in the east and south."]

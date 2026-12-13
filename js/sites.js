@@ -316,6 +316,9 @@ export const paintsOf = (well) => ["charcoal", "red"].concat(well >= 4 ? ["yello
 const PAINT_WORDS = { charcoal: "charcoal", red: "red ochre", yellow: "yellow ochre", white: "white clay" };
 
 GENERAL.push(
+  { at: "children", title: "Children by themselves", prompt: "the children",
+    text: "Children of the band, off on their own near the camp. The walk gives them no lesson and no teacher, because of one study of Martu children in the Western Desert in recent times. It calls them active and independent hunters, who go out without adults to direct them and learn more from other children. That is one people, and our own time. How children spent their days in the years of the game is not known. What these ones do, and that they come back to the fire at dusk, is the game\u2019s own.",
+    src: "Bird and Bliege Bird 2005, \u201cMartu children\u2019s hunting strategies in the Western Desert, Australia\u201d, in Hunter-Gatherer Childhoods, abstract" },
   { at: "people", title: "How the people are drawn", prompt: "the people",
     text: (spot) => { const now = paintsOf(spot.well || 0).map((p) => PAINT_WORDS[p]);
       return "The game draws the people as plain figures in the flat colours of paint: charcoal, red ochre, yellow ochre and white clay. The colours are not skin, and they are not body paint. They are the pigments this land’s people have painted with for as long as there is any record. Pieces of red and yellow ochre, and ground haematite, lay with the stone tools in the lowest layers of two of the oldest shelters known. White came from clay: in Arnhem Land in recent times, men daubed themselves with white clay before a hunt to mask their scent. The game makes up no faces and no designs. It shows more of the colours when good seasons follow one another. Here, now: " + now.slice(0, -1).join(", ") + " and " + now[now.length - 1] + ". That link is the game’s own device, and says nothing of what any colour meant."; },
