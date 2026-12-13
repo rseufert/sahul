@@ -8,6 +8,9 @@
 
 export const FAR = 45;           // no farther from the fire than this
 const NEAR = 10, FROM = 5, TO = 12;
+// Their places at the fire: the gaps between the grown people that js/walk.js
+// sets round it, so that no two figures are drawn one through the other.
+export const SEATS = [3.125, 4.075, 5.025].map((a) => [Math.cos(a) * 2.9, Math.sin(a) * 2.9]);
 const WALK = 1.1, RUN = 3.2;
 
 // The ages of the children of the band who go about like this, youngest
@@ -34,8 +37,8 @@ const late = (time) => time > 0.82 || time <= 0.29;
 // place is dry and open ground.
 export function gather(list, rand, clear, time) {
   const kids = list.map((age, k) => {
-    const a = 3.5 + k * 0.5, d = 2.2 + k * 0.3;
-    return { age, home: [Math.cos(a) * d, Math.sin(a) * d], x: Math.cos(a) * d, z: Math.sin(a) * d, f: 0, t: rand() * 2, pose: "stand", to: null, pace: 0, side: k % 2 ? 1 : -1, round: 0 };
+    const [x, z] = SEATS[k];
+    return { age, home: [x, z], x, z, f: 0, t: rand() * 2, pose: "stand", to: null, pace: 0, side: k % 2 ? 1 : -1, round: 0 };
   });
   const band = { kids, clear, rand, at: null, t: 0 };
   const at = out(time) ? choose(band, []) : null;

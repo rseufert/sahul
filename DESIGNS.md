@@ -436,8 +436,9 @@ someone else.
 **Sources.** Bird and Bliege Bird 2005, "Martu children's hunting strategies
 in the Western Desert, Australia", in *Hunter-Gatherer Childhoods*
 (publisher's abstract): Martu children are active and independent hunters,
-"unsupervised without direct instruction by adults", and learn more from
-other children. It is one people in recent times, and the note must say so.
+"unsupervised without direct instruction by adults", and their skills and
+decisions are "more directly influenced by other children". It is one people
+in recent times, and the note must say so.
 
 **In the code.** `js/walk.js` only: the figures exist (`Art.person`), drawn
 smaller, with a path of their own inside a short way of the fire. No names

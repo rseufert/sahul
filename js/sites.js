@@ -317,7 +317,7 @@ const PAINT_WORDS = { charcoal: "charcoal", red: "red ochre", yellow: "yellow oc
 
 GENERAL.push(
   { at: "children", title: "Children by themselves", prompt: "the children",
-    text: "Children of the band, off on their own near the camp. The walk gives them no lesson and no teacher, because of one study of Martu children in the Western Desert in recent times. It calls them active and independent hunters, who go out without adults to direct them and learn more from other children. That is one people, and our own time. How children spent their days in the years of the game is not known. What these ones do, and that they come back to the fire at dusk, is the game\u2019s own.",
+    text: "Children of the band, off on their own near the camp. The walk gives them no lesson and no teacher, because of one study of Martu children in the Western Desert in recent times. It calls them active and independent hunters, who go out without adults to direct them, and says their skills and decisions are \u201cmore directly influenced by other children\u201d. That is one people, and our own time. How children spent their days in the years of the game is not known. What these ones do, and that they come back to the fire at dusk, is the game\u2019s own.",
     src: "Bird and Bliege Bird 2005, \u201cMartu children\u2019s hunting strategies in the Western Desert, Australia\u201d, in Hunter-Gatherer Childhoods, abstract" },
   { at: "people", title: "How the people are drawn", prompt: "the people",
     text: (spot) => { const now = paintsOf(spot.well || 0).map((p) => PAINT_WORDS[p]);

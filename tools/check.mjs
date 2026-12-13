@@ -1908,6 +1908,15 @@ test("children near the camp: by themselves by day, never far and never in the w
   of([60, 9, 8, 6]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [6, 8]); of([60, 9, 8]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [], "one alone stays by the fire");
   of([60, 9, 9, 7]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [7, 9], "one of two born in the same season is still there");
   assert.ok(Children.tall(5) >= 1 && Children.tall(12) < 1.55 && Children.tall(5) < Children.tall(12));
+  // Their places at the fire are clear of the grown people's, by the sum js/walk.js uses for those.
+  const adults = /const a = ([\d.]+) \+ p \* ([\d.]+) \+ rand\(\) \* ([\d.]+), d = ([\d.]+) \+ rand\(\) \* ([\d.]+), sit = /.exec(fs.readFileSync(new URL("js/walk.js", here), "utf8"));
+  assert.ok(adults, "the sum for the grown people's places has changed: look at SEATS in js/children.js");
+  const [a0, gap, loose, d0, deep] = adults.slice(1).map(Number);
+  for (const [x, z] of Children.SEATS) for (let p = 0; p < 6; p++) for (let u = 0; u <= 20; u++) for (let v = 0; v <= 20; v++) {
+    const a = a0 + p * gap + u / 20 * loose, d = d0 + v / 20 * deep;
+    assert.ok(Math.hypot(Math.cos(a) * d - x, Math.sin(a) * d - z) >= 0.9, "a child's place is on a grown person's");
+  }
+  assert.equal(Children.SEATS.length, 3);
   // How they go about, over water on one side and not, for many camps and whole days.
   for (let seed = 1; seed <= 40; seed++) {
     let n = seed * 7919; const luck = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };

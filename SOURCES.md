@@ -4252,8 +4252,8 @@ paint: charcoal, red ochre, yellow ochre or white clay (`PIGMENTS` in
 ## Children near the camp (added 13 December 2026)
 
 - **Martu children are active and independent hunters, "unsupervised without
-  direct instruction by adults", and learn more from other children.** Bird
-  and Bliege Bird 2005, "Martu children's hunting strategies in the Western
+  direct instruction by adults"; their skills and decisions "are more directly
+  influenced by other children".** Bird and Bliege Bird 2005, "Martu children's hunting strategies in the Western
   Desert, Australia", in *Hunter-Gatherer Childhoods* (read publisher's
   abstract only). It is one people, in recent times, and the note says so. The
   book was not read.
