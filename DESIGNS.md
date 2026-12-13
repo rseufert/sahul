@@ -1,7 +1,10 @@
-# Designs: seven systems not built yet
+# Designs: seven systems, two built
 
-Written 12 December 2026, for Rick and for whoever builds them. None of this
-is in the game. Each design says what the player would see, the rules, what
+Written 12 December 2026, for Rick and for whoever builds them. As of 13
+December 2026 designs 4 and 5 are in the game and the other five are not. A
+status line under each heading says which, and what Rick has decided; the
+designs below are left as they were written, so where a built one differs, the
+status line and `SOURCES.md` are right. Each design says what the player would see, the rules, what
 is sourced and what is the game's own, what changes in the code, how to check
 it, and what is left to decide.
 
@@ -14,18 +17,18 @@ that changed is at the end.
 
 ## In short
 
-| | Design | What it adds | Size | Sources |
-|---|---|---|---|---|
-| 1 | The band splits | A purpose for the long game | Large | Good |
-| 2 | Flood years | A reason to risk the dry inland | Medium | Good for the lakes, thin for people |
-| 3 | Country that changes with fire | Thousand-year turns that depend on how you lived | Medium | Good, and they limit what can be claimed |
-| 4 | Shelter in the cold | Caves worth finding | Small | Good for shelter, none for moving on when wood runs out |
-| 5 | Ground seed | A way through lean seasons in dry country | Small | Good, and they correct the game |
-| 6 | Children near the camp | Life on foot, no rule | Small | Good, and they changed the idea twice |
-| 7 | The eel channels at Budj Bim | A place that does not wear out | Small | Good, but ask first |
+| | Design | What it adds | Size | Sources | Status |
+|---|---|---|---|---| --- |
+| 1 | The band splits | A purpose for the long game | Large | Good | Not built; approved |
+| 2 | Flood years | A reason to risk the dry inland | Medium | Good for the lakes, thin for people | Not built; approved |
+| 3 | Country that changes with fire | Thousand-year turns that depend on how you lived | Medium | Good, and they limit what can be claimed | Not built; approved |
+| 4 | Shelter in the cold | Caves worth finding | Small | Good for shelter, none for moving on when wood runs out | **Built**, PR 12 |
+| 5 | Ground seed | A way through lean seasons in dry country | Small | Good, and they correct the game | **Built**, PR 13 |
+| 6 | Children near the camp | Life on foot, no rule | Small | Good, and they changed the idea twice | Not built; approved |
+| 7 | The eel channels at Budj Bim | A place that does not wear out | Small | Good, but ask first | Card only; Rick to write first |
 
-**Suggested order: 5, 1, 2, 4, 3, 6, 7.** Ground seed goes first because it
-is small and settles a date. The split is the one that matters most.
+**Order of what is left: 1, 2, 3, 6**, and 7 only with a yes. The first
+order was 5, 1, 2, 4, 3, 6, 7. The split is the one that matters most.
 
 **One question over all of them.** The game's rule is that physics can be
 worked out and people cannot. Designs 2, 4 and 5 are mostly land and food.
@@ -36,11 +39,11 @@ that "the game's own" is honest, but it is still a choice, and it is Rick's.
 
 1. **Grinding stones and axes.** Hayes and others 2022 (design 5) report both
    at Madjedbebe from its oldest layer. The notes and cards were corrected on
-   main on 12 December 2026. Where the game *places* the two things was not:
-   `KIT.grindstone` is still 30,000 years and `KIT.axe` 32,000, both later
-   than the paper, and the notes say that is the game's own. Moving them is
-   Rick's decision. A card in `js/book.js` and a check in `tools/check.mjs`
-   hold the 30,000.
+   main on 12 December 2026, and then, on Rick's word, where the game
+   *places* the two. Grinding stones lie at camps in Arnhem Land and Kakadu
+   from the first year, and in the dry inland from 30,000 years ago as before
+   (PR 13). The axe is at camps of the tropical north from the first year, on
+   that paper and on Hiscock and others 2016 for the Kimberley (PR 13).
 2. **Burning in patches.** `SOURCES.md` says nothing read for the game
    describes it. Bliege Bird and others 2008 and 2012 (design 3) do, for
    Martu country in recent times.
@@ -63,6 +66,10 @@ to the best-fed ground with known water.
 ---
 
 ## 1. The band splits
+
+*Status, 13 December 2026: not built, and next. Decided by Rick: the player
+may choose who leaves. Still open: whether the player may go with the leavers;
+the design leaves that for later.*
 
 **What the player sees.** When the band is large and fed, the panel says it
 has grown big for one camp, and that some would go. The player may let them,
@@ -144,6 +151,8 @@ would leave it for later.
 
 ## 2. Flood years
 
+*Status, 13 December 2026: not built. Still open: a ring for Kati Thanda.*
+
 **What the player sees.** Word comes two seasons ahead: water is running
 inland. A dry pan on the map fills, and the birds come after it. For a year
 or so it is the best-fed place in reach. Then it shrinks, and each season the
@@ -218,6 +227,9 @@ water within about 15 kilometres of its floor. Should it have a ring now?
 
 ## 3. Country that changes with fire
 
+*Status, 13 December 2026: not built. Still open: whether the deep-time half
+starts only from 6,000 years ago.*
+
 **What the player sees.** Country a band burns often, a little at a time,
 stays open. Country left alone for lifetimes closes up with shrubs. Then a
 run of wet years and a dry one brings a fire no one lit, and it takes the
@@ -278,6 +290,13 @@ give the last part of the game something of its own. I would do that.
 
 ## 4. Shelter in the cold
 
+*Status, 13 December 2026: built in PR 12. What changed in the building: three
+places are marked as rock shelters by name, Devil's Lair, Warreen and
+Warratyi, and the rule does not read the places' notes. Koonalda is left out
+because the Mirning people hold it sacred, and Madjedbebe because it is never
+cold enough. The 100-metre step counts as hills and not as rock, and the
+game's words say so. The trial held.*
+
 **What the player sees.** In the cold years a winter camp at a rock shelter
 does better than one in the open. A cave in the ranges, which was only a
 place to look at, becomes a place to winter.
@@ -318,6 +337,13 @@ Lake Mungo still the easiest.
 ---
 
 ## 5. Ground seed
+
+*Status, 13 December 2026: built in PR 13. Decided by Rick: stones in Arnhem
+Land from the start, seed as food in the dry inland from 25,000 years ago, only
+for a band that stays at its present camp, and the axe in the north from the
+first year. What changed in the building: it is offered only where it turns a
+lean season into enough; food from the hunt on foot still counts; and the
+three papers on the Lake Mungo stones have been read, as abstracts only.*
 
 **What the player sees.** In dry country, in a season that would be lean, the
 panel offers: grind seed. It feeds the band, and it is a season's work, so
@@ -367,6 +393,8 @@ is already sourced.
 
 ## 6. Children near the camp
 
+*Status, 13 December 2026: not built. Nothing is left to decide.*
+
 This has changed twice. I first suggested walking a child to a waterhole to
 teach them. The source says the opposite of a lesson. The next draft had
 children follow the player and carry what they saw; the review showed that
@@ -402,6 +430,10 @@ is shown as it is today.
 ---
 
 ## 7. The eel channels at Budj Bim
+
+*Status, 13 December 2026: not built. Decided by Rick: yes to writing to the
+Gunditj Mirring corporation. Nothing goes past the card the game already has
+until there is an answer.*
 
 I first called this the one thing the player builds. I would not do that now.
 The channels are the work of a known people, the Gunditjmara, on their own
