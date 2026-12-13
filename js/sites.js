@@ -290,7 +290,9 @@ GENERAL.push(
     src: "Bonta, Gosford, Eussen, Ferguson, Loveless and Witwer 2017, Journal of Ethnobiology 37(4): 700–718" }
 );
 
-// Made things, each from the year of its oldest dated find and no earlier,
+// Made things, each from the year of its oldest dated find and no earlier
+// (the axe and the northern grinding stone from the game's first year, since
+// dated finds stand on either side of it or before it),
 // and only in the country the find or the record speaks for. Years ago.
 export const KIT = { axe: BEGINS, grindstone: 30000, boomerang: 10000, thrower: 5000, didj: 1000, dugout: 300 };
 export function kitAt(year, lat, lon, place) {

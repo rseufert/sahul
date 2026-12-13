@@ -314,6 +314,15 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     have a grinding stone from the first year, and camps of the tropical
     north an axe. The rule is the game's own.
 
+47. **The band splits.** A band of 36 or more, after a season with enough,
+    can let a third of its people go to a water of their own (`canSplit`,
+    `leavers`, `newHomes` and `split` in `js/band.js`). The player says who
+    goes, young, old or some of each, and where. What only they have walked
+    passes into song. They are kin while anyone at home remembers them, they
+    are on the map and in the record, and they move when their water goes
+    (`resettle`). In a thousand-year turn it happens by itself. One card
+    gives the study it leans on. The rule is the game's own.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
@@ -347,8 +356,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     last century. The rites and stories he recorded are left out
     (`SOURCES.md`, "Stanner on the Dreaming").
 
-`DESIGNS.md` has seven systems written up, two of them built (45 and 46 above)
-and five not. Also not built yet: a far skyline drawn from the real heights,
+`DESIGNS.md` has seven systems written up, three of them built (45 to 47 above)
+and four not. Also not built yet: a far skyline drawn from the real heights,
 glaciers, plants that change by anything but the game's rain, and the people of other bands seen on foot.
 
 Dated things the game tells, each in `SOURCES.md`:
