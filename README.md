@@ -320,7 +320,8 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     goes, young, old or some of each, and where. What only they have walked
     passes into song. They are kin while anyone at home remembers them, they
     are on the map and in the record, and they move when their water goes
-    (`resettle`). In a thousand-year turn it happens by itself. One card
+    (`resettle`). The player may go with them and lead the smaller band
+    (`leave`); those who stay are then kin. In a thousand-year turn it happens by itself. One card
     gives the study it leans on. The rule is the game's own.
 
 48. **Flood years.** Now and then water comes to the floor of a dry pan

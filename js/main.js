@@ -138,13 +138,24 @@ function parting() {
   };
   const who = Object.keys(PART), n = Band.leavers(state, "even").length;
   $("part-now").textContent = "The band is " + state.people + " people, and has grown big for one camp. " + n + " would go and keep a water of their own.";
-  $("part-who").textContent = ""; $("part-where").textContent = "";
+  $("part-you").textContent = ""; $("part-who").textContent = ""; $("part-where").textContent = "";
+  option("part-you", "you", "stay", "Stay. You lead the " + (state.people - n) + " who keep this country.", true);
+  option("part-you", "you", "go", "Go with them. You lead the " + n + " at their new water, and those who stay become another band, and kin. In hard country a band so small may not last.", false);
   const mean = (a) => Math.round(a.reduce((t, v) => t + v, 0) / a.length);
-  who.forEach((w, k) => {
-    const p = Band.parting(state, w), km2 = Math.round(p.lost * (Band.BLOCK * Land.CELL_KM) ** 2 / 1000) * 1000;
-    option("part-who", "who", w, PART[w] + ". On average they are about " + mean(p.go) + " years old, and those who stay about " + mean(p.stay) + ". "
-      + (p.lost ? "They take with them all that anyone has walked of some " + km2.toLocaleString("en") + " square kilometres. Here it would be kept only in song." : "Someone who stays has walked all the country the band knows."), !k);
-  });
+  // Who goes, as it would be for the choice made above: what matters is what the player's band would still carry.
+  const choose = () => {
+    const going = new FormData($("part-form")).get("you") === "go", kept = new FormData($("part-form")).get("who") || who[0];
+    $("part-who").textContent = "";
+    who.forEach((w) => {
+      const p = Band.parting(state, w, going), km2 = Math.round(p.lost * (Band.BLOCK * Land.CELL_KM) ** 2 / 1000) * 1000;
+      option("part-who", "who", w, PART[w] + ". On average they are about " + mean(p.go) + " years old, and those who stay about " + mean(p.stay) + ". "
+        + (going ? (p.lost ? "Only those who stay have walked some " + km2.toLocaleString("en") + " square kilometres of the country the band knows. You would have it only in song, but for what you cross on the way." : "Someone who goes has walked all the country the band knows.")
+          : p.lost ? "They take with them all that anyone has walked of some " + km2.toLocaleString("en") + " square kilometres. Here it would be kept only in song." : "Someone who stays has walked all the country the band knows."), w === kept);
+    });
+    $("part-yes").textContent = going ? "Go with them" : "Let them go";
+  };
+  choose();
+  $("part-you").onchange = choose;
   homes().slice(0, 6).forEach((h, k) => {
     const x = h.cell % Land.W, y = (h.cell / Land.W) | 0, name = Land.describe(land, h.cell);
     option("part-where", "where", h.cell, "About " + h.km + " kilometres to the " + Band.compass(x - state.x, y - state.y) + ": " + name + ". Water in every season, and "
@@ -154,15 +165,17 @@ function parting() {
 }
 function letGo(e) {
   e.preventDefault();
-  const form = new FormData($("part-form")), who = form.get("who"), cell = Number(form.get("where"));
+  const form = new FormData($("part-form")), who = form.get("who"), cell = Number(form.get("where")), going = form.get("you") === "go";
   $("parting").close();
   if (busy || !Band.canSplit(state) || !PART[who] || !homes().some((h) => h.cell === cell)) return;
-  const told = Band.split(state, base, who, cell);
+  const told = going ? Band.leave(state, base, who, cell) : Band.split(state, base, who, cell);
   settle(); unflag();
   news(told, true);
+  if (going) { const out = Band.ashore(state, land); if (out) $("tell").textContent += " " + out; }      // flood water may stand there this season
   tellCard();
   save();
   refresh();
+  if (going) keepInView();
 }
 
 function place(hover) {
@@ -207,13 +220,13 @@ function place(hover) {
   if (other) {
     const want = other.sea ? "red ochre" : "shell from the sea";
     if (Others.isKin(state, other)) {
-      words += (other.left !== undefined ? " A band that came from this one keeps to water near here, and is kin." : " The band\u2019s kin keep to water near here.") + (Others.owes(state, other)
+      words += (other.stem ? " The band this one came from keeps to water near here, and is kin." : other.left !== undefined ? " A band that came from this one keeps to water near here, and is kin." : " The band\u2019s kin keep to water near here.") + (Others.owes(state, other)
         ? " They took the band in when it was dry, and are owed a gift of " + want + " before they will again."
         : " If the band is caught without water within a season\u2019s walk of them, they will take it in.");
       const since = Math.round((state.turns - state.kin[other.id][1]) / 4);
       if (since >= 5 && !Others.recalled(state, other)) words += " It is " + since + " years since the two bands met, and a tie lasts ten.";
     } else if (Others.hasMet(state, other)) {
-      words += (other.left !== undefined ? " A band that came from this one keeps to water near here, and no one here now remembers the parting." : " Another band keeps to water near here.") + " In a season with enough to eat the two could become kin.";
+      words += (other.stem ? " The band this one came from keeps to water near here, and no one here now remembers the parting." : other.left !== undefined ? " A band that came from this one keeps to water near here, and no one here now remembers the parting." : " Another band keeps to water near here.") + " In a season with enough to eat the two could become kin.";
     } else words += " Smoke: another band keeps to water near here. Camp near it and the two will meet.";
   }
   const site = siteAt(x, y);
@@ -407,7 +420,7 @@ function record() {
     const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
     cell((o.sea ? "Near the sea, " : "Inland, ") + (km < 40 ? "close by" : "about " + km + " kilometres to the " + Band.compass(o.x - state.x, o.y - state.y)));
     const ago = Math.round((state.turns - k.last) / 4);
-    cell(Others.recalled(state, o) ? "Came from this band, and kin" : k.kin ? "Kin, last together " + (ago < 1 ? "this year" : ago === 1 ? "a year ago" : ago + " years ago")
+    cell(Others.recalled(state, o) ? (o.stem ? "This band came from it, and kin" : "Came from this band, and kin") : k.kin ? "Kin, last together " + (ago < 1 ? "this year" : ago === 1 ? "a year ago" : ago + " years ago")
       : k.last >= 0 ? "Once kin: the tie has lapsed" : k.met ? "Met, not kin" : "Smoke seen, not met");
     cell(k.owed ? "Owed a gift of " + (o.sea ? "ochre" : "shell") : k.kin ? "Will take the band in" : "");
     const show = document.createElement("button");
@@ -421,8 +434,8 @@ function record() {
     + (state.shell >= 0 ? (shellKm >= 40 ? ". The shell is about " + shellKm + " kilometres from the shore it came from." : ". The shell is from the shore close by.") : ".")
     + " Bands inland want shell and give ochre. Bands near the sea want ochre and give shell.";
 
-  // The bands that came from this one.
-  const line = Band.lineage(state), yb = $("record-young"), gone = line.filter((b) => b.out >= 0).length;
+  // The bands that came from this one, and any this one came from.
+  const line = Band.lineage(state), yb = $("record-young"), came = line.filter((b) => !b.stem), gone = line.filter((b) => b.out >= 0).length;
   yb.textContent = "";
   $("record-young-all").hidden = !line.length;
   for (const b of line.slice(0, 40)) {
@@ -430,16 +443,17 @@ function record() {
     const cell = (text) => { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; };
     cell(km < 40 ? "Close by" : "About " + km.toLocaleString("en") + " kilometres to the " + Band.compass(x - state.x, y - state.y));
     cell(Band.whenTurn(state, b.left).year.toLocaleString("en") + " years ago"); cell(String(b.people));
-    cell(b.out >= 0 ? "Their smoke has gone out" : Others.isKin(state, { id: b.id, left: b.left }) ? "Kin" : "The tie has lapsed");
+    cell((b.stem ? "This band came from it. " : "") + (b.out >= 0 ? "Their smoke has gone out" : Others.isKin(state, { id: b.id, left: b.left }) ? "Kin" : "The tie has lapsed"));
     const show = document.createElement("button");
     show.type = "button"; show.textContent = "Show";
     show.addEventListener("click", () => { $("record").close(); map.goTo(x, y, 7); $("view").textContent = backWords(); });
     cell("").appendChild(show);
     yb.appendChild(tr);
   }
-  const went = line.reduce((t, b) => t + b.people, 0);
-  $("record-young-key").textContent = (line.length === 1 ? "One band has" : line.length + " bands have") + " come from this one, and " + went.toLocaleString("en") + " people left to begin " + (line.length === 1 ? "it" : "them")
-    + ". They are not counted among the dead." + (gone ? " The water has failed " + gone + " of them." : "") + (line.length > 40 ? " The latest 40 are shown." : "")
+  const went = came.reduce((t, b) => t + b.people, 0), stems = line.length - came.length;
+  $("record-young-key").textContent = (came.length ? (came.length === 1 ? "One band has" : came.length + " bands have") + " come from this one, and " + went.toLocaleString("en") + " people left to begin " + (came.length === 1 ? "it" : "them") + ". " : "")
+    + (stems ? (stems === 1 ? "Once" : stems === 2 ? "Twice" : stems + " times") + " you went with those who left, and the band they came from kept its water. The places this record gives from before then are from the years when the two were one. " : "")
+    + "No one is counted among the dead for a parting." + (gone ? " The water has failed " + gone + " of them." : "") + (line.length > 40 ? " The latest 40 are shown." : "")
     + " Those still there are on the map, with a warm light at the heart of the smoke.";
 
   // Country kept only in song.

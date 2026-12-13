@@ -1705,7 +1705,7 @@ test("the band splits: a third go to a water of their own, no one is counted dea
   const card = K.CARDS.find((c) => c.id === "split");
   assert.ok(card.when({ did: { split: 1 } }) && !card.when({ did: {} })); assert.match(card.text, /A model is not a record/); assert.match(card.src, /game’s own/);
   const page = fs.readFileSync(new URL("index.html", here), "utf8");
-  for (const id of ["part", "part-now", "part-who", "part-where", "part-form", "part-no", "record-young", "record-young-all", "record-young-key"]) assert.ok(page.includes('id="' + id + '"'), id);
+  for (const id of ["part", "part-now", "part-who", "part-where", "part-form", "part-no", "part-you", "part-yes", "record-young", "record-young-all", "record-young-key"]) assert.ok(page.includes('id="' + id + '"'), id);
 });
 
 test("flood years: water comes to the floor of a pan and goes, no other band is moved, never in a long dry, and no camp on the bed of Kati Thanda", () => {
@@ -1794,6 +1794,55 @@ test("flood years: water comes to the floor of a pan and goes, no other band is 
   assert.ok(card.when({ did: { flood: 1 } }) && !card.when({ did: {} })); assert.match(card.text, /Nothing read for the game shows people of these years/); assert.match(card.src, /game’s own/);
   assert.ok(B.grave("The water by the camp is flood water, and it is falling. It will last")); assert.ok(B.grave("The water by the camp was flood water, and it has gone. The band")); assert.ok(!B.grave("The flood water to the north is falling. "));
   assert.ok(c >= 0);
+});
+
+test("going with the leavers: the one followed goes too, those who stay are kin at lasting water, knowledge goes with the people, and no one is counted dead", () => {
+  const luck = () => 0.5, LOST = -1e6 + 1;
+  const big = (from) => { const s = B.newGame(land, luck, from); while (s.folk.length < 72) s.folk.push(-4 * (1 + s.folk.length % 9), 200); const p = []; for (let k = 0; k < s.folk.length; k += 2) p.push([s.folk[k], s.folk[k + 1]]); s.folk = p.sort((a, b) => a[0] - b[0]).flat(); s.people = 36; s.well = 1; return s; };
+  for (const key of ["warratyi", "madjedbebe", "devilslair", "mungo"]) for (const who of ["young", "old", "even"]) {
+    const s = big(key), home = B.newHomes(s, land)[0]; if (!home) continue;
+    const go = B.leavers(s, who, true), all = s.folk.slice(), me = s.me.slice(), old = s.y * L.W + s.x, p = B.parting(s, who, true);
+    assert.equal(go.length, 12); assert.equal(new Set(go).size, 12); assert.ok(go.includes(Life.index(s) * 2)); assert.ok(!B.leavers(s, who).includes(Life.index(s) * 2));
+    const before = s.walked.slice(), born = s.born, died = s.died, log = s.log.slice(), turn = s.turns, year = s.year;
+    const told = B.leave(s, land, who, home.cell), stem = O.children(s, land)[0];
+    // The people: every one is on one side, the one followed with the player, none dead, no time gone.
+    assert.equal(s.people, 12); assert.equal(s.folk.length, 24); assert.equal(s.young[2], 24);
+    assert.deepEqual(s.folk, go.flatMap((k) => [all[k], all[k + 1]])); for (let k = 2; k < 24; k += 2) assert.ok(s.folk[k] >= s.folk[k - 2]);
+    assert.deepEqual(s.me, me); assert.ok(Life.index(s) >= 0); assert.ok(s.life);
+    assert.deepEqual([s.born, s.died, s.turns, s.year], [born, died, turn, year]); assert.deepEqual(s.log, log, "the record stays");
+    // Where: the player at the new water, the others at water that lasts by the old camp, and kin.
+    assert.equal(s.y * L.W + s.x, home.cell);
+    assert.ok(stem.stem && O.isKin(s, stem) && stem.id === O.YOUNG); for (let q = 0; q < 4; q++) assert.ok(B.hasWater(land, stem.x, stem.y, q));
+    assert.ok(Math.hypot(stem.x - old % L.W, stem.y - ((old / L.W) | 0)) < 45);
+    assert.equal(B.lineage(s)[0].stem, true); assert.ok(!B.canSplit(s));
+    // Knowledge: what no one who goes has walked is in song, less what they crossed on the way. The forecast says how much.
+    const floor = Math.min(s.folk[0] + B.MIND, s.turns); let lost = 0;
+    for (let b = 0; b < before.length; b++) if (before[b] > LOST && before[b] < floor) { lost++; assert.ok(s.walked[b] === LOST || s.walked[b] === s.turns); }
+    assert.equal(p.lost, lost); assert.equal(p.go.length, 12); assert.equal(p.stay.length, 24);
+    assert.match(told[0], /The one you follow goes with 11 others, .* 24 people stay, and they are kin\. The band you lead is 12 people now\.$/);
+    assert.ok(!told.some((l) => /No one who stays/.test(l)));
+    for (let q = 0; q < 4; q++) assert.equal(B.knownWater(s, land, s.x, s.y, q), "water", "they know the water they came to");
+    // The round is begun again: the old camps feed the band that kept them.
+    assert.deepEqual(B.round(s, land), [home.cell]);
+    const r = B.generation(Object.assign({}, s, { folk: s.folk.slice(), walked: s.walked.slice(), known: s.known.slice() }), land, luck, { seasons: 4 }); assert.ok(r.told.length);
+  }
+  // The round after it counts only camps kept since.
+  const s = big("warratyi"), old = s.y * L.W + s.x, home = B.newHomes(s, land)[0];
+  s.turns += 4; for (let k = 0; k < 4; k++) s.log.push(old, 36, 1);
+  B.leave(s, land, "even", home.cell); B.camp(s, land, home.cell, B.reach(s, land), luck);
+  assert.ok(!B.round(s, land).includes(old)); assert.equal(B.census(s).died, s.died);
+  // Deep time never chooses it, and parts the player's band as before.
+  const many = big("warratyi"); for (let g = 0; g < 30; g++) B.generation(many, land, luck, undefined, true);
+  assert.ok(many.young.length >= 4); assert.deepEqual(many.stems, []);
+  // Their water goes: the words say which band it is.
+  const c = s.young[0]; const none = Object.assign({}, land, { water: new Uint8Array(land.water.length) });
+  assert.match(B.resettle(s, none).join(" "), /The water failed the band this one came from/); assert.equal(s.young[0], c);
+  // Saved and read again. An older game has no such band, and bad values are dropped.
+  const box = new Map(); globalThis.localStorage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) };
+  B.save(s); const back = B.load(); assert.deepEqual(back.stems, [0]); assert.deepEqual(back.me, s.me); assert.equal(back.did.left, 1); assert.deepEqual(back.young, s.young);
+  const key = [...box.keys()][0], d = JSON.parse(box.get(key));
+  for (const bad of [undefined, [1], [-1], [0, 0], "x"]) { box.set(key, JSON.stringify(Object.assign({}, d, { stems: bad }))); assert.deepEqual(B.load().stems, []); }
+  delete globalThis.localStorage;
 });
 
 let failed = 0;

@@ -68,7 +68,8 @@ to the best-fed ground with known water.
 ## 1. The band splits
 
 *Status, 13 December 2026: built. Decided by Rick: the player may choose who
-leaves. Still open: whether the player may go with the leavers. What changed
+leaves, and may go with them: then the one who is followed goes too, and those
+who stay become another band, and kin. What changed
 in the building: the place is chosen from a short list, the best of each
 square, and not by a tap on the map; a square takes only one band that came
 from this one; `state.young` holds four numbers to a band, the fourth the turn
@@ -156,10 +157,11 @@ would leave it for later.
 
 ## 2. Flood years
 
-*Status, 13 December 2026: built. It differs from what follows in four ways.
+*Status, 13 December 2026: built. It differs from what follows in five ways.
 The water is laid over the land already worked out, so there is no pause. Each
 150 kilometres or so of a large pan has a floor of its own. A pan no one has
-seen can flood too, and the band is told only which way the birds go. In deep
+seen can flood too, and the band is told only which way the birds go. A pan within
+55 kilometres or so of a lake that stands all year does not flood. In deep
 time the two people come in one generation in three, with a pan within a
 season's walk. Kati Thanda has no ring, since the game keeps off its bed;
 whether it should have one is still Rick's to say.*

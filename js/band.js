@@ -88,7 +88,7 @@ export function newGame(land, random = Math.random, from) {
   const state = { x, y, from: START.key, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
-    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, flood: null, sign: null, round: [], read: null, young: [],
+    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, flood: null, sign: null, round: [], read: null, young: [], stems: [],
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
   notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
@@ -449,7 +449,9 @@ export function floodAt(state, turn = state.turns + 1) {
   return n < 0 || n >= FLOOD_LASTS ? 0 : n < 2 ? RISING : n < 4 ? FULL : FALLING;
 }
 // The land as the coming season will find it: `land` itself, or with a floor
-// under water. A pan someone living has walked is known to hold it, cell by cell.
+// under water. A pan someone living has walked is known to hold it, cell by
+// cell, and in every season; so once it dries the band knows the pan in every
+// season too, even one it has not seen there. That is meant.
 export function flooded(state, land) {
   const stage = floodAt(state);
   if (!stage) return land;
@@ -549,7 +551,9 @@ export function round(state, land) {
     if (out.length < 6 && !out.includes(i) && !closed(land, i)
       && Math.hypot(i % W - state.x, ((i / W) | 0) - state.y) <= REACH * 2) out.push(i);
   };
-  for (let k = state.log.length - 3, n = 0; k >= 0 && n < 8; k -= 3, n++) if (state.log[k + 2] !== 0) add(state.log[k]);
+  // Camps kept before this band left another are that band's now.
+  const since = leftHome(state);
+  for (let k = state.log.length - 3, n = 0; k >= 0 && n < 8 && state.turns - n > since; k -= 3, n++) if (state.log[k + 2] !== 0) add(state.log[k]);
   if (state.log.length < 24) for (const i of state.round || []) add(i);
   return out;
 }
@@ -1128,13 +1132,16 @@ const lastSplit = (state) => (state.young && state.young.length ? state.young[st
 export const canSplit = (state) => !state.over && !Life.waiting(state) && state.people >= BIG && (state.well || 0) >= 1
   && state.turns - lastSplit(state) >= APART && (state.young || []).length < MOST * 4;
 
-// Who would go: "young", "old" or "even". A third of the band, less the one
-// whose life is followed. For the young or the old, two in three of those
+// The turn this band last left another, or long ago if it never has.
+const leftHome = (state) => ((state.stems || []).length ? state.young[state.stems[state.stems.length - 1] * 4 + 1] : -1e6);
+
+// Who would go: "young", "old" or "even". A third of the band. The one whose
+// life is followed stays, unless `going`: then they are one of the third. For the young or the old, two in three of those
 // who go are the youngest of those over fourteen, or the eldest. The rest are
 // drawn evenly from the others, and for the young from those under
 // thirty-five. Returns their places in `folk`.
-export function leavers(state, who) {
-  const n = Math.round(state.people / 3), all = [];
+export function leavers(state, who, going = false) {
+  const me = going ? Life.index(state) * 2 : -1, n = Math.round(state.people / 3) - (me >= 0 ? 1 : 0), all = [];
   for (let k = 0; k < state.folk.length; k += 2) if (!Life.spared(state, k)) all.push(k);        // eldest first
   const some = who === "even" ? 0 : Math.round(n * 2 / 3), go = new Set();
   const pool = who === "old" ? all : all.filter((k) => state.turns - state.folk[k] >= 14 * 4).reverse();
@@ -1143,15 +1150,17 @@ export function leavers(state, who) {
   const more = n - go.size;
   if (rest.length < more) rest = all.filter((k) => !go.has(k));
   for (let j = 0; j < more; j++) go.add(rest[Math.floor((j + 0.5) * rest.length / more)]);
+  if (me >= 0) go.add(me);
   return [...go].sort((a, b) => a - b);
 }
 
-// What going would mean: how many, their ages, and how many squares of
-// country someone at home carries now and no one would.
-export function parting(state, who) {
-  const go = leavers(state, who), gone = new Set(go), left = [];
+// What the parting would mean: how many, their ages, and how many squares of
+// country someone carries now and no one in the player's band would: those
+// at home, or those who go if the player is `going`.
+export function parting(state, who, going = false) {
+  const go = leavers(state, who, going), gone = new Set(go), left = [];
   for (let k = 0; k < state.folk.length; k += 2) if (!gone.has(k)) left.push(state.folk[k]);
-  const floor = Math.min(left[0] + MIND, state.turns);
+  const floor = Math.min((going ? state.folk[go[0]] : left[0]) + MIND, state.turns);
   let lost = 0;
   for (const s of state.walked) if (s > LOST && s < floor) lost++;
   const years = (list) => list.map((b) => Math.floor((state.turns - b) / 4));
@@ -1207,13 +1216,47 @@ export function split(state, land, who, cell) {
   return told;
 }
 
+// The player goes with them. The smaller band is the player's from now on,
+// at the new water, and those who stay are another band, kin by the same
+// rule. They keep the lasting water nearest the old camp. The places lived
+// in, the ties and the goods carried stay with the player's band; the round,
+// the food put by and the tracks read do not. No one is counted as dead, no
+// time passes, and no chance is used. The game's own.
+export function leave(state, land, who, cell) {
+  const told = [], go = new Set(leavers(state, who, true)), folk = [], x = cell % W, y = (cell / W) | 0, from = state.y * W + state.x;
+  const path = pathTo(reach(state, land, 2 * REACH), cell);
+  for (const k of go) folk.push(state.folk[k], state.folk[k + 1]);
+  const stay = state.people - go.size, home = lasting(land, from, state.x, state.y) ? from : nearest(state.x, state.y, 45 * GRAIN, (i, nx, ny) => lasting(land, i, nx, ny));
+  const km = Math.max(10, Math.round(Math.hypot(x - state.x, y - state.y) * CELL_KM / 10) * 10), way = compass(x - state.x, y - state.y);
+  state.folk = folk; state.people = folk.length / 2;
+  if (!state.young) state.young = [];
+  if (!state.stems) state.stems = [];
+  state.young.push(home < 0 ? from : home, state.turns, stay, -1);
+  state.stems.push(state.young.length / 4 - 1);
+  state.kin[YOUNG + state.young.length / 4 - 1] = [state.turns, state.turns, 0, 1];
+  state.did.split = 1; state.did.left = 1;
+  state.round = []; state.meat = 0; state.sign = null; state.read = null;
+  if (state.ways && state.ways.length < 1200) state.ways.push(from, cell);
+  if (state.life) state.life.km += km;
+  state.x = x; state.y = y;
+  told.push("The band had grown big for one camp. The one you follow goes with " + (state.people - 1) + " others, about " + km + " kilometres to the " + way
+    + ", to keep a water of their own. " + stay + " people stay, and they are kin. The band you lead is " + state.people + " people now.");
+  gone(state, land, told, "No one who goes has");
+  // What they cross on the way, and where they camp, is walked country again.
+  for (const i of path) look(state, land, i % W, (i / W) | 0, SIGHT);
+  look(state, land, x, y, SIGHT + 2 * GRAIN);
+  return told;
+}
+// Dry ground a band can keep to all year.
+const lasting = (land, i, x, y) => !closed(land, i) && [0, 1, 2, 3].every((s) => hasWater(land, x, y, s));
+
 // The land has changed. A band that came from this one, and whose water the
 // sea or the drying has taken, moves to the nearest water that lasts, as far
 // as the band itself would. If there is none its smoke goes out. The band
 // hears of it only from kin.
 export function resettle(state, land) {
   const told = [], young = state.young || [];
-  const good = (i, x, y) => !closed(land, i) && [0, 1, 2, 3].every((s) => hasWater(land, x, y, s));
+  const good = (i, x, y) => lasting(land, i, x, y);
   for (const o of children(state, land)) {
     const k = (o.id - YOUNG) * 4;
     if (good(young[k], o.x, o.y)) continue;
@@ -1223,20 +1266,20 @@ export function resettle(state, land) {
     if (to < 0) to = nearest(o.x, o.y, 45 * GRAIN, good);
     if (to < 0) {
       young[k + 3] = state.turns;
-      if (kin) told.push("The water failed the people who left the band to the " + compass(o.x - state.x, o.y - state.y) + ", and their smoke has gone out. They went to kin of their own.");
+      if (kin) told.push("The water failed " + (o.stem ? "the band this one came from, " : "the people who left the band ") + "to the " + compass(o.x - state.x, o.y - state.y) + ", and their smoke has gone out. They went to kin of their own.");
       continue;
     }
     young[k] = to;
-    if (kin) told.push("The water failed the people who left the band, and they have moved to water about "
+    if (kin) told.push("The water failed " + (o.stem ? "the band this one came from" : "the people who left the band") + ", and they have moved to water about "
       + Math.max(10, Math.round(Math.hypot(to % W - state.x, ((to / W) | 0) - state.y) * CELL_KM / 10) * 10) + " kilometres to the " + compass(to % W - state.x, ((to / W) | 0) - state.y) + " of this camp.");
   }
   return told;
 }
 
-// Every band that came from this one, for the record: newest first.
+// Every band that came from this one, and any that this one came from, for the record: newest first.
 export function lineage(state) {
   const out = [], y = state.young || [];
-  for (let k = 0; k < y.length; k += 4) out.push({ id: YOUNG + k / 4, cell: y[k], left: y[k + 1], people: y[k + 2], out: y[k + 3] });
+  for (let k = 0; k < y.length; k += 4) out.push({ id: YOUNG + k / 4, cell: y[k], left: y[k + 1], people: y[k + 2], out: y[k + 3], stem: (state.stems || []).includes(k / 4) });
   return out.reverse();
 }
 
@@ -1306,7 +1349,7 @@ export function save(state) {
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, flood: state.flood || null, sign: state.sign || null,
     round: state.round || [], read: state.read || null, me: state.me || null, life: state.life || null, lives: state.lives || [], warned: Number.isInteger(state.warned) ? state.warned : null,
-    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], from: startOf(state.from).key,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], stems: state.stems || [], from: startOf(state.from).key,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -1385,7 +1428,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood", "left"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -1414,6 +1457,7 @@ export function load() {
     // The bands that came from this one. None in a game saved before bands could split.
     state.young = Array.isArray(d.young) && d.young.length % 4 === 0 && d.young.length <= MOST * 4
       && d.young.every((v, k) => (k % 4 === 0 ? cellOk(v) : k % 4 === 2 ? whole(v, 1, 99) : whole(v, k % 4 === 3 ? -1 : 0, 2e7))) ? d.young : [];
+    state.stems = Array.isArray(d.stems) && d.stems.length <= MOST && d.stems.every((v, k) => whole(v, k ? d.stems[k - 1] + 1 : 0, state.young.length / 4 - 1)) ? d.stems : [];
     if (turnOk(d.warned)) state.warned = d.warned;
     if (turnOk(d.gathered)) state.gathered = d.gathered;
     Life.load(state, d, whole, cellOk);
