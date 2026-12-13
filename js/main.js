@@ -134,7 +134,7 @@ function parting() {
   const mean = (a) => Math.round(a.reduce((t, v) => t + v, 0) / a.length);
   who.forEach((w, k) => {
     const p = Band.parting(state, w), km2 = Math.round(p.lost * (Band.BLOCK * Land.CELL_KM) ** 2 / 1000) * 1000;
-    option("part-who", "who", w, PART[w] + ". They are about " + mean(p.go) + " years old, taken together, and those who stay about " + mean(p.stay) + ". "
+    option("part-who", "who", w, PART[w] + ". On average they are about " + mean(p.go) + " years old, and those who stay about " + mean(p.stay) + ". "
       + (p.lost ? "They take with them all that anyone has walked of some " + km2.toLocaleString("en") + " square kilometres. Here it would be kept only in song." : "Someone who stays has walked all the country the band knows."), !k);
   });
   homes().slice(0, 6).forEach((h, k) => {

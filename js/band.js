@@ -820,9 +820,10 @@ export function generation(state, land, random = Math.random, was, alone = false
   notice(state, land);
   told.push(...resettle(state, land));
   state.well = state.last.good && state.people >= before ? Math.max(state.well || 0, 8) : 0;   // a generation that fared well
-  // Left to itself, a band that has grown big splits evenly, at most once in ten generations.
+  // Left to itself, a band that has grown big splits evenly, at most once in ten
+  // generations, and to an empty square before a neighbour's.
   if (alone && canSplit(state) && state.turns - lastSplit(state) >= SOON) {
-    const to = newHomes(state, land, true).sort((a, b) => b.worth - a.worth)[0];
+    const to = newHomes(state, land, true).sort((a, b) => a.kin - b.kin || b.worth - a.worth)[0];
     if (to) { const n = state.people; told.push(...split(state, land, "even", to.cell)); out.left = n - state.people; }
   }
   // The hands: a hundred seasons more at this place.
@@ -1072,18 +1073,22 @@ export function parting(state, who) {
   return { go: years(go.map((k) => state.folk[k])), stay: years(left), lost };
 }
 
+// The square of the land a cell is in: the others keep one band to each (js/others.js).
+const square = (x, y) => Math.floor(y / GRID) * 64 + Math.floor(x / GRID);
+
 // Where they could go. A water the band knows in all four seasons, within
 // two seasons' walk and not so near that the two would be on one camp's
 // country. In its square there is no other band, or only kin: no one settles
 // on another band's water without a tie. And a square takes one band that
 // came from this one and no more. `alone` is for years the band is left to
 // itself: a tie lasts ten years and a generation is twenty-five, so there
-// the band is taken to have made its ties with the neighbours it knows.
+// the band is taken to have made its ties with the neighbours it knows,
+// which are those whose smoke it has seen.
 // The best fed place of each square, nearest first, as { cell, food (the
 // leanest season), km, kin }.
 export function newHomes(state, land, alone = false) {
-  const best = new Map(), square = (x, y) => Math.floor(y / GRID) * 64 + Math.floor(x / GRID), held = new Map();
-  for (const o of others(land)) held.set(square(o.x, o.y), alone || isKin(state, o));
+  const best = new Map(), held = new Map();
+  for (const o of others(land)) held.set(square(o.x, o.y), (alone && !!state.kin[o.id]) || isKin(state, o));
   for (const o of children(state, land)) held.set(square(o.x, o.y), false);
   for (const [i, c] of reach(state, land, 2 * REACH).cost) {
     const x = i % W, y = (i / W) | 0, q = square(x, y);
@@ -1127,7 +1132,10 @@ export function resettle(state, land) {
   for (const o of children(state, land)) {
     const k = (o.id - YOUNG) * 4;
     if (good(young[k], o.x, o.y)) continue;
-    const kin = isKin(state, o), to = nearest(o.x, o.y, 45 * GRAIN, good);
+    const kin = isKin(state, o), held = new Set(children(state, land).filter((c) => c.id !== o.id).map((c) => square(c.x, c.y)));
+    // To a square no other band from this one keeps, if there is one.
+    let to = nearest(o.x, o.y, 45 * GRAIN, (i, x, y) => !held.has(square(x, y)) && good(i, x, y));
+    if (to < 0) to = nearest(o.x, o.y, 45 * GRAIN, good);
     if (to < 0) {
       young[k + 3] = state.turns;
       if (kin) told.push("The water failed the people who left the band to the " + compass(o.x - state.x, o.y - state.y) + ", and their smoke has gone out. They went to kin of their own.");

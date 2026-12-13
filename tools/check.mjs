@@ -1650,6 +1650,11 @@ test("the band splits: a third go to a water of their own, no one is counted dea
   const s0 = big("devilslair"), before = B.newHomes(s0, land).length;
   for (const o of O.others(land)) s0.kin[o.id] = [0, 0, 0, 1];
   assert.ok(B.newHomes(s0, land).length > before);
+  // Left to itself, a band is let in by neighbours whose smoke it has seen, and by no others.
+  const s1 = big("devilslair"), open = (s) => B.newHomes(s, land, true).filter((h) => h.kin).map((h) => square(h.cell));
+  s1.kin = {}; assert.equal(open(s1).length, 0, "no smoke seen, no welcome");
+  for (const o of O.others(land)) s1.kin[o.id] = [0, -1, 0, 0];
+  assert.ok(open(s1).length > 0 && !B.newHomes(s1, land).some((h) => h.kin), "smoke is enough only when left to itself");
   // Who: a third, never the one followed; the old are older and the young younger than an even share, and only the old take the far water with them.
   const mean = (a) => a.reduce((t, v) => t + v, 0) / a.length, part = {};
   for (const who of ["young", "old", "even"]) {
@@ -1676,6 +1681,11 @@ test("the band splits: a third go to a water of their own, no one is counted dea
   let shelf = -1; for (let i = 0; i < later.ocean.length && shelf < 0; i++) if (later.ocean[i] && !land.ocean[i]) { const x = i % L.W, y = (i / L.W) | 0; if (later.coastKm && [...Array(9)].some((v, k) => { const j = (y + (k / 3 | 0) * 8 - 8) * L.W + x + k % 3 * 8 - 8; return j > 0 && j < later.ocean.length && !later.ocean[j]; })) shelf = i; }
   s.young[0] = shelf; B.resettle(s, later);
   assert.ok(s.young[3] >= 0 || (!later.ocean[s.young[0]] && later.kind[s.young[0]] !== L.LAKE && [0, 1, 2, 3].every((q) => B.hasWater(later, s.young[0] % L.W, (s.young[0] / L.W) | 0, q))));
+  // Two whose water goes do not end in one square while there is another in reach.
+  const pair = big("mungo"), wet = O.others(land).find((o) => !o.sea && o.y > L.yOf(-14)), dry = new Uint8Array(land.water), c0 = wet.y * L.W + wet.x;
+  for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) dry[c0 + dy * L.W + dx] = 0;
+  pair.young = [c0, 0, 12, -1, c0, 0, 12, -1]; B.resettle(pair, Object.assign({}, land, { water: dry, others: undefined }));
+  assert.ok(pair.young[0] !== c0 && pair.young[4] !== c0 && square(pair.young[0]) !== square(pair.young[4]));
   const lone = big("mungo"), none = Object.assign({}, land, { water: new Uint8Array(land.water.length) });
   B.split(lone, land, "even", lone.y * L.W + lone.x); B.resettle(lone, none);
   assert.equal(lone.young[3], lone.turns); assert.equal(O.children(lone, land).length, 0); assert.equal(B.lineage(lone).length, 1);

@@ -5003,14 +5003,19 @@ third of its people go to a water of their own.
 - **How long they are kin.** For as long as anyone at home was alive at the
   parting, and after that by the ten years of any other tie. The game's own.
 - **When their water goes.** If the sea or the drying takes it, they move to
-  the nearest that lasts, as the band itself would. If there is none their
-  smoke goes out. The band is told only while the two are kin.
+  the nearest that lasts, as the band itself would, and to a square that no
+  other band from this one keeps if there is one in reach. If no water in
+  reach lasts, their smoke goes out. The band is told only while the two are
+  kin. In a turn of more than a generation the game tells the news of the
+  last generation alone, so a move before that is seen only on the map and in
+  the record.
 - **Years left to themselves.** When more than a generation is to pass, a big
   band parts by itself, evenly, at most once in ten generations. A tie lasts
   ten years and a generation is twenty-five, so by the ordinary rule no band
   would have kin left in those years, and nearly every square is another
   band's. So there the band is taken to have made its ties with the
-  neighbours it knows. The game's own.
+  neighbours it knows, which are those whose smoke it has seen, and an empty
+  square is taken before a neighbour's. The game's own.
 - **What it changes.** Twenty-four bands from each start for 160 seasons, by
   a player who moves to the best known ground and lets some go as soon as it
   can. A band parted 0.5 to 2.2 times in those forty years, by start. None
@@ -5018,7 +5023,7 @@ third of its people go to a water of their own.
   Madjedbebe two were lost with it and one without. If the old go, country
   passed into song in some of the partings at every start; if the young go,
   or some of every age, it did not in any of these runs. Left to itself from the first year to the
-  last, two bands from each start all lived, and four or five bands came from
+  last, two bands from each start all lived, and three to five bands came from
   each: the country it knows fills.
 
 ## The two doors and the opening screen (added 11 December 2026)

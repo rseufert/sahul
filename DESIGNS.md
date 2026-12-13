@@ -73,7 +73,7 @@ in the building: the place is chosen from a short list, the best of each
 square, and not by a tap on the map; a square takes only one band that came
 from this one; `state.young` holds four numbers to a band, the fourth the turn
 its smoke went out; and in years left to itself the band is taken to have
-ties with the neighbours it knows, since without that it parted once or not
+ties with the neighbours whose smoke it has seen, since without that it parted once or not
 at all in most of the runs tried.*
 
 **What the player sees.** When the band is large and fed, the panel says it
