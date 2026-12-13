@@ -822,9 +822,9 @@ test("tracks to read, what a camp leaves, and each picture in its own year", () 
 test("made things come in their own year and their own country, and fishing is sourced", () => {
   const mungo = [-33.7, 143.1], kakadu = [-12.4, 132.9], tas = [-42, 146.5], png = [-6, 145];
   assert.equal(kitAt(48000, ...mungo, { rain: 280 }).size, 0, "nothing in the dry inland at the start");
-  assert.deepEqual([...kitAt(48000, ...kakadu, { rain: 1400 })], ["grindstone"], "a grinding stone in Arnhem Land from the first year, and no more");
+  assert.deepEqual([...kitAt(48000, ...kakadu, { rain: 1400 })].sort(), ["axe", "grindstone"], "an axe and a grinding stone in Arnhem Land from the first year, and no more");
   assert.ok(!kitAt(48000, -16, 145, { rain: 1400 }).has("grindstone"), "Arnhem Land and Kakadu only");
-  assert.ok(!kitAt(32001, ...kakadu, {}).has("axe") && kitAt(32000, ...kakadu, {}).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"));
+  assert.ok(kitAt(48000, -17.4, 125, { rain: 700 }).has("axe") && !kitAt(48000, -21, 119, { rain: 300 }).has("axe") && !kitAt(1000, ...mungo, { rain: 280 }).has("axe"), "an axe in the north from the first year, and never in the south");
   assert.ok(!kitAt(30001, ...mungo, { rain: 280 }).has("grindstone") && kitAt(30000, ...mungo, { rain: 280 }).has("grindstone"));
   assert.ok(!kitAt(10001, ...mungo, {}).has("boomerang") && kitAt(10000, ...mungo, {}).has("boomerang"));
   assert.ok(!kitAt(5001, ...mungo, {}).has("thrower") && kitAt(5000, ...mungo, {}).has("thrower"));
@@ -1606,6 +1606,9 @@ test("ground seed: it carries a lean season of the dry inland, from 25,000 years
   assert.ok(B.canGrind(at(20000, 3), ice, cell), "offered in the spring, for the summer");
   assert.ok(!B.canGrind(at(25002, 3), ice, cell) && B.canGrind(at(25001, 3), ice, cell), "not before 25,000 years ago");
   assert.ok(!B.canGrind(at(20000, 1), ice, cell) && !B.canGrind(at(20000, 2), ice, cell), "not for winter or spring");
+  const off = at(20000, 3); off.x += 1; assert.ok(!B.canGrind(off, ice, cell), "only at the camp the band is in");
+  off.known.set(at(20000, 3).known); const walked = B.camp(off, ice, cell, B.reach(off, ice), () => 0.5, true);
+  assert.ok(off.last.moved && off.y * L.W + off.x === cell && !off.last.foods.includes("seed") && !walked.some((l) => /grinds it/.test(l)), "a band that moves does not grind");
   const unseen = at(20000, 3); unseen.known[cell] = 0; assert.ok(!B.canGrind(unseen, ice, cell), "not where the band has not been");
   const fed = at(20000, 3); fed.meat = 2; assert.ok(!B.canGrind(fed, ice, cell), "not when the hunt has seen to it");
   // With the worst luck a lean season takes someone; ground seed does not, and it brings no child and wears the country a step more.

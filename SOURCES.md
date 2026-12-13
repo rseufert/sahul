@@ -2464,8 +2464,27 @@ back partly summarised; only what was read word for word is used.
   stones known in this land were about 30,000 years old, and the card gave
   that as the reason the band grinds no seed. Both now give Madjedbebe
   first. Later the same day the game's placing was moved too: see "Ground
-  seed", below. The axe still comes only from 32,000 years ago, and its note
-  says that this is later than the paper.
+  seed", below. The axe was moved on 13 December 2026: see the next entry.
+- **Ground-edge axes: a flake from the ground edge of an axe at Carpenter's
+  Gap 1, in the Kimberley, with charcoal of 48,875 to 43,941 years ago.**
+  Hiscock, O'Connor, Balme and Maloney 2016, "World's earliest ground-edge
+  axe production coincides with human colonisation of Australia",
+  *Australian Archaeology* 82(1): 2-11.
+  <https://doi.org/10.1080/03122417.2016.1164379> (read 13 December 2026 in
+  the copy kept by Rock Art Australia: abstract, introduction, the dating
+  and the passages on where axes are found). The flake and the charcoal come
+  from one excavation unit near the base of the deposit. The paper lists
+  other ice-age axes in the Kimberley, western Arnhem Land and at Sandy
+  Creek on Cape York, and says axes were made in most of the south only from
+  the Holocene. "About the size of a thumbnail", and "Axes were only made in
+  the tropical north": University of Sydney, 11 May 2016,
+  <https://www.sydney.edu.au/news-opinion/news/2016/05/11/world_s-oldest-axe-fragment-found-in-australia.html>
+  (press release, read the same day).
+  **Differs:** the paper was cautious of older axes claimed at Madjedbebe,
+  because the flakes known by then had no ground edge. Hayes and others
+  2022, above, report edge-ground axes there. The release gives 45,000 to
+  49,000 years where the paper gives 44,000 to 49,000; the game uses the
+  paper's.
 - **Grinding stones: Cuddie Springs about 30,000 years; Lake Mungo 25,000 to
   14,000.** "Australian Aboriginal artefacts" and "Lake Mungo", Wikipedia.
   <https://en.wikipedia.org/wiki/Australian_Aboriginal_artefacts>
@@ -4058,7 +4077,7 @@ with no carving, paint or pattern, because the game makes up no design.
 
 | Thing | From (years ago) | Where in the game | Basis |
 |---|---|---|---|
-| Ground-edge axe | 32,000 | The tropical north of Australia | The game's own placing, later than the oldest finds: Hayes and others 2022 report edge-ground axes at Madjedbebe from 68,700 to 50,400 years ago. Flood 1996: the axe from Sandy Creek near Laura, and that in 1996 such axes of the ice age were known only from the tropical north |
+| Ground-edge axe | The first year (changed 13 December 2026: before, 32,000) | The tropical north of Australia | Hiscock and others 2016: Carpenter's Gap in the Kimberley, 48,875 to 43,941 years ago. Hayes and others 2022: Madjedbebe in Arnhem Land, 68,700 to 50,400 (both above). Cape York's oldest read is later: Flood 1996, the axe from Sandy Creek near Laura, about 32,000. That Cape York has them from the first year, and that every camp of the north has one, are the game's own |
 | Grinding stone | The first year in Arnhem Land and Kakadu; 30,000 in the dry inland (changed 12 December 2026: before, the dry inland only) | As given | Arnhem Land: Hayes and others 2022 report grinding stones at Madjedbebe from 68,700 to 50,400 years ago (see "Grinding stones" above). That camps all over Arnhem Land and Kakadu have one is the game's own. Dry inland: Cuddie Springs. Wheeler, H. (updated 2022), "Grindstones", Australian Museum, <https://australian.museum/learn/cultures/atsi-collection/cultural-objects/grindstones/>: "Fragments of grinding stones dating back 30,000 years to late in the Pleistocene Epoch" (read institution page, 10 December 2026). Also: "Australian Aboriginal artefacts", Wikipedia (entry above) |
 | Boomerang | 10,000 | The mainland | **Secondary:** Wyrie Swamp. "Boomerang", Wikipedia: "dated to 10,000 BC"; "Australian Aboriginal artefacts": "estimated to be 9,500 years old". The game says "about 10,000" and that the pages differ. Primary sought 10 December 2026: the paper is Luebbers, R. A. (1975), "Ancient boomerangs discovered in South Australia", Nature 253 (5486), 39, doi:10.1038/253039a0 (citation confirmed at Crossref), but Nature's page asks for a sign-in and no abstract is held elsewhere; the National Museum of Australia page that Wikipedia cites ("Earliest evidence of the boomerang in Australia") refused automated reading. No age was read in a primary |
 | Spear-thrower | 5,000 (the later of two accounts; the notes give both since 10 December 2026) | The mainland | **Secondary:** "Woomera (spear-thrower)", Wikipedia: "began to be used about 5,000 years ago", citing a newspaper article of 2004. Primary: Hayward, J. A. (2017), "The agency of artefacts: Socio-ideological functionality and the long-necked spearthrowers of Mirarr Country, northern Australia", chapter 4 in David, B., Taçon, P. S. C., Delannoy, J.-J. and Geneste, J.-M. (eds), The Archaeology of Rock Art in Western Arnhem Land, Australia, Terra Australis 47, ANU Press, <https://press-files.anu.edu.au/downloads/press/n3991/html/ch04.xhtml>: "By Lewis’s estimate, approximately 6000 years ago the first unambiguous spearthrower types are seen." (read full text, 10 December 2026). **Differs:** the primary gives about 6,000 years, not 5,000, and gives it as Lewis's (1988) estimate from the rock paintings of Arnhem Land, not as a dated find; it also says the paintings suggest such implements were first used some time after the end of the ice age. No primary read gives 5,000 |
@@ -4929,17 +4948,22 @@ be lean can gather grass seed and grind it.
 - **The game's own.** That any band of the dry inland could do it, where one
   lake has the stones; that it adds two to what there is to eat; that it is
   offered only where that turns a lean season into enough; that no child is
-  born that season, as none is in a lean one; and that the country wears one
-  step more. The wear is the only real cost, and a band that moves on hardly
-  feels it. It is a rescue and not a trade.
+  born that season, as none is in a lean one; that the country wears one
+  step more; and that only a band that stays at its camp can do it, since
+  the work takes the season. The choice is to stay on worn ground and grind,
+  or to walk and look for better. (Until 13 December 2026 a band could also
+  grind at a camp it had just walked to, and then there was no reason not
+  to.)
 - **What it changes.** Twenty-four bands were run for 60 seasons from each of
   seven places in the dry inland, at 20,000 and at 5,000 years ago, by a
-  player who keeps moving to the best known ground. Where the country is
-  lean but not bare it tells: near the Murchison 5,000 years ago ten bands
-  were lost without it and one with it, and in the Pilbara five and none.
+  player who moves to the best known ground, and who stays to grind only
+  when that ground would be lean too. Where the country is lean but not bare
+  it tells: near the Murchison 5,000 years ago ten bands were lost without
+  it and none with it, and in the Pilbara five and none. In the Pilbara
+  there was a better camp to walk to about half the times it was offered.
   Where food is better it is seldom offered, and where it is worse it is not
   enough. A band that stays at one camp and grinds whenever it can is still
-  lost, at most places, as often as before.
+  lost, at most places, nearly as often as before.
 - **Deep time does not count it.**
 
 ## The two doors and the opening screen (added 11 December 2026)

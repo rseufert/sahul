@@ -106,9 +106,7 @@ function label() {
   $("gen").textContent = "A generation" + there; $("age").textContent = "A thousand years" + there;
   $("gen").disabled = $("age").disabled = state.over;
   $("burn").hidden = there === " there" || !Band.canBurn(state, land);
-  const away = there === " there";
-  $("seed").hidden = !Band.canGrind(state, land, away ? map.picked : here);
-  $("seed").textContent = (away ? "Camp there" : "Stay here") + " and grind seed";
+  $("seed").hidden = there === " there" || !Band.canGrind(state, land, here);
   $("walk-in").disabled = false;
 }
 
@@ -139,7 +137,7 @@ function place(hover) {
     }
   }
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
-  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here, and the band could grind it: enough to live on through the " + Land.SEASONS[next] + " and no more, and the country would wear faster for it.";
+  if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here. If the band stays it could grind it: enough to live on through the " + Land.SEASONS[next] + " and no more, and the country would wear faster for it.";
   if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
   if (i === here && !state.over) {
     const camps = Band.round(state, land).length;
