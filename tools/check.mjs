@@ -1886,6 +1886,12 @@ test("country and fire: burning opens it, neglect closes it, a great fire takes 
   const kept = run(late, 5900, true), left = run(late, 5900, false);
   assert.equal(kept[0], 0); assert.match(kept[2], /burning the country of the camp/); assert.equal(left[0], 3); assert.match(left[2], /No one has burnt the country of the camp/);
   const many = (b) => run(late, 5900, b, 12)[1]; assert.ok(many(true) - many(false) >= 3 && many(true) - many(false) <= 5, many(true) + " " + many(false));
+  // Open country burnt on is still burnt country: the habit holds past the last step, and the years leave it open.
+  const h = B.newGame(late, never, "mungo"), hk = B.blockOf(h.y * L.W + h.x), hc = h.y * L.W + h.x; h.year = 5900; h.log = [hc, 24, 1];
+  for (const turn of [4, 16, 28]) { h.turns = turn; h.season = seasonFor; assert.ok(B.canBurn(h, late)); B.burn(h, late); }
+  assert.deepEqual(h.cover[hk].slice(0, 3), [0, 28, 28]);
+  h.turns = 34; h.log = Array.from({ length: 10 }, () => [hc, 24, 1]).flat(); B.generation(h, late, never);
+  assert.equal(h.cover[hk][4], 1); assert.equal(h.cover[hk][0], 0, "kept open by a band that went on burning");
   // Saved and read again, and nothing else let in. A save from before this loads with none.
   const box = new Map(); globalThis.localStorage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: (k) => box.delete(k) };
   B.save(s); assert.deepEqual(B.load().cover, s.cover); const [name] = box.keys(), data = JSON.parse(box.get(name));

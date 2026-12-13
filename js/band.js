@@ -349,10 +349,12 @@ export function burn(state, land) {
   const c = coverOf(state, land, state.y * W + state.x), gap = c[2] < 0 ? -1 : state.turns - c[2];
   c[1] = state.turns;
   if (gap >= 4 && gap <= 16 && c[0] > 0) {
-    c[0] -= 1; c[2] = state.turns;
+    c[0] -= 1;
     told.push(c[0] ? "Burnt again and again, this country is opening." : "Burnt again and again, this country is open now, and a great fire would find little here to burn.");
     if (!c[0]) state.did.cover = 1;
-  } else if (gap < 0 || gap > 16) c[2] = state.turns;
+  }
+  // It counts towards the habit of burning even where the country is open already.
+  if (gap < 0 || gap >= 4) c[2] = state.turns;
   return told;
 }
 
@@ -401,7 +403,7 @@ function tend(state, land, random) {
     const b = Number(key), c = state.cover[key], x = (b % BW) * BLOCK + BLOCK / 2, y = ((b / BW) | 0) * BLOCK + BLOCK / 2;
     if (c[0] < 3 && state.turns - c[1] >= SHUT_AFTER) {
       c[0] += 1; c[1] = state.turns;
-      if (c[0] === 3) state.did.cover = 1;
+      if (c[0] === 3 && b === home) state.did.cover = 1;
       if (b === home) told.push(c[0] === 3 ? "It is many years since anyone burnt this country. Shrubs have closed over it, and there is less game in it."
         : c[0] === 2 ? "It is ten years since anyone burnt this country, and the shrubs are thickening." : "It is ten years since anyone burnt this country. It is no longer so open.");
     }
@@ -956,8 +958,8 @@ export function generation(state, land, random = Math.random, was, alone = false
   else for (const b of squares) {
     const cover = state.cover[b], was0 = cover[0];
     cover[0] = Math.max(0, Math.min(3, was0 + (cover[4] ? -1 : 1)));
-    if (cover[0] !== was0 && cover[0] % 3 === 0) state.did.cover = 1;
     if (b === blockOf(y * W + x) && cover[0] !== was0) {
+      if (cover[0] % 3 === 0) state.did.cover = 1;
       if (cover[0] === 3) told.push("No one has burnt the country of the camp in these years. Shrubs have closed over it, and it keeps fewer people.");
       else if (cover[0] === 0) told.push("The band has gone on burning the country of the camp, a little at a time, and it is open.");
     }

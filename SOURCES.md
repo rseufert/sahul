@@ -5146,7 +5146,9 @@ The sources are divided here, and the rules are the game's own.
   has camped in, where the game allows burning, is open, as usual, thickening
   or closed. All begin as usual. No other square changes. A burn one to four
   years after another opens it a step. Ten years without a burn closes it a
-  step. Closed country gives one less of food.
+  step, whether or not the band comes back, so country camped in once and left
+  closes in twenty years, and country never camped in does not. Closed country
+  gives one less of food.
 - **The game's own: the great fire.** In the drier half of the year, when some
   closed country is in a long dry, or within a season's walk of a pan in the
   two years after a flood, the chance is one in four each season that a fire
