@@ -3164,7 +3164,8 @@ Added on 10 December 2026.
   can burn only where the year's rain is between 250 and 1,600 millimetres,
   only outside the wetter half of the year, and not again for two years;
   that the ground is black for a season and green for a year; and that new
-  growth adds to the season's food at that camp. The sources say burning
+  growth adds to the season's food at that camp, as small game (see
+  "Country that changes with fire"). The sources say burning
   helped hunting and raised the numbers of grass-eaters over a long time.
   They give no figure and no one-year effect.
 
@@ -5014,7 +5015,12 @@ third of its people go to a water of their own.
   the best known ground and goes every time it can: of those bands 3 to 5 were
   lost from Lake Mungo, 10 or 11 from Madjedbebe, 2 to 4 from Devil's Lair and
   13 to 16 from Warratyi, by who went. For a player who always stays it was 1,
-  3, 0 and 0. The page says that so small a band may not last.
+  3, 0 and 0. A more careful player, who also keeps off ground near its last
+  six camps, lost far fewer: of 16 bands from each start, 2 from Lake Mungo, 1
+  from Warratyi and none from the other two, going every time. So the danger is
+  mostly in how the small band is led. The page says that so small a band may
+  not last. Going is also a way out of a long dry that has been warned of, for
+  the third who go: two seasons' walk in no time. The game allows it.
 - **How long they are kin.** For as long as anyone at home was alive at the
   parting, and after that by the ten years of any other tie. The game's own.
 - **When their water goes.** If the sea or the drying takes it, they move to
@@ -5113,6 +5119,56 @@ walking to a flooded lake. The card and the About page both say so.
   differences are no more than chance: the floods feed a band, and do not
   decide whether it lives. A season by flood water gave about 7 to eat. No other band of
   the game stands on ground that floods, and none is moved.
+
+## Country that changes with fire (added 13 December 2026)
+
+The sources are divided here, and the rules are the game's own.
+
+- **Martu hunting fires are small, and lit mostly in winter; they raise the
+  catch of burrowed animals.** Bliege Bird and others 2008, *PNAS* 105:
+  14796-14801, doi:10.1073/pnas.0804757105 (read, 12 December 2026). The fires
+  are mostly 1 to 10 hectares. They raise the catch of goanna and other
+  burrowed animals. For larger prey the study found no significant effect on
+  the return. So new growth in the game now brings "small game", where it said
+  "grass-eaters".
+- **Where lightning does the burning, fires grow large after two wet years;
+  where Martu burn, they do not.** Bliege Bird and others 2012, *PNAS* 109:
+  10287-10292, doi:10.1073/pnas.1204585109 (read, 12 December 2026). It is
+  about spinifex country. The game uses it for all country that can burn.
+- **In the south-east, shrub cover fell by about half, from about 30 per cent
+  to 15, after 6,000 years ago, as the number of people grew.** Mariani and
+  others 2024, *Science*, doi:10.1126/science.adn8668 (read abstract only, 12
+  December 2026).
+- **Differs: no change in fire when people arrived.** Mooney and others 2011,
+  under "Burning country" above. So for most of the game's years no source
+  says that people opened the country.
+- **The game's own: cover.** Each square of about 74 kilometres that the band
+  has camped in, where the game allows burning, is open, as usual, thickening
+  or closed. All begin as usual. No other square changes. A burn one to four
+  years after another opens it a step. Ten years without a burn closes it a
+  step, whether or not the band comes back, so country camped in once and left
+  closes in twenty years, and country never camped in does not. Closed country
+  gives one less of food.
+- **The game's own: the great fire.** In the drier half of the year, when some
+  closed country is in a long dry, or within a season's walk of a pan in the
+  two years after a flood, the chance is one in four each season that a fire
+  takes one such square. There is no food there for two seasons, and it is
+  open country. No one is killed by it. The source gives wet years as the
+  cause. Most starting places have no pan near that floods, so the long dry
+  was added, with no source.
+- **The game's own: years left to themselves.** From 6,000 years ago the
+  squares of the band's round go a step each 25 years: open if it burnt there
+  in the four years before it was left, closed if not. A closed round keeps
+  four fewer people. The date is that of the south-east study, used for the
+  whole land. Before it, the squares go back to the usual.
+- **What it does in play.** Thirty-two bands from each start for 240 seasons,
+  at 48,000 and at 6,000 years ago, by a player who keeps moving: those who
+  never burnt lost no more bands than when the rules were off, and nor did
+  those who burnt whenever they could. Forty generations from each start at
+  5,900 years ago, 48 bands each, lost none: those who never burnt kept 3 to 4
+  fewer people on average, and those who had burnt 1 to 3 fewer, but at
+  Madjedbebe it made no difference, since the rain there is then too high for
+  the game to allow burning.
 
 ## The two doors and the opening screen (added 11 December 2026)
 

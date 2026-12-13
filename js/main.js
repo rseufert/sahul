@@ -87,6 +87,7 @@ function refresh() {
   map.dry = state.dry && state.turns <= state.dry[3] ? { x: state.dry[0], y: state.dry[1], r: Band.DRY, on: state.turns + 1 >= state.dry[2] } : null;
   const pan = Band.floodAt(state) || (state.flood && state.turns + 1 < state.flood[1]) ? state.flood[0] : -1;
   map.flood = pan >= 0 && Band.knowsPan(state, land, pan) === 2 ? { x: pan % Land.W, y: (pan / Land.W) | 0, r: 6 * Land.GRAIN } : null;
+  map.cover = Object.keys(state.cover || {}).length ? (i) => Band.coverShade(state, land, i) : null;
   const worn = [];
   for (let k = 0; k < (state.wear || []).length; k += 3) {
     const level = Band.tired(state, state.wear[k]);
@@ -196,15 +197,17 @@ function place(hover) {
     else if (fails >= 0) words += " The rains have failed, and the water here will be gone by the " + Land.SEASONS[(state.season + fails - state.turns) % 4] + ".";
     if (Band.byFlood(state, land, x, y)) words += " The water here is flood water: it will be gone " + Band.floodEnds(state) + ".";
     if (food && !gone) {
-      const worn = Band.tired(state, i), lee = Band.lee(land, x, y, next, Band.nextYear(state)), total = Math.max(0, food.total - worn) + (lee ? 1 : 0), wants = Band.rest(state, i);
-      const names = food.list.map((f) => Band.FOOD_WORDS[f[0]]);
+      const worn = Band.tired(state, i), lee = Band.lee(land, x, y, next, Band.nextYear(state)), ash = Band.burntOut(state, land, i), total = (ash ? 0 : Math.max(0, food.total - worn - Band.shut(state, land, i))) + (lee ? 1 : 0), wants = Band.rest(state, i);
+      const names = ash ? [] : food.list.map((f) => Band.FOOD_WORDS[f[0]]);
       const list = names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
-      words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
+      if (ash) words += " A great fire has been through here, and there is nothing to eat until new growth comes.";
+      else words += " " + (total >= 6 ? "Plenty" : total >= 4 ? "Enough" : "Little") + " to eat here in " + Land.SEASONS[next] + (list ? ": " + list : "") + "."
         + (worn >= 2 ? " The band has eaten this country down. It wants about " + (wants >= 8 ? Math.round(wants / 4) + " years" : wants + " seasons") + " of rest."
           : worn ? " The band camped in this country not long ago, and food is a little harder to find." : "")
         + (Band.LEE_WORDS[lee] || "");
     }
   }
+  words += [Band.firedOpen(state, i) ? (Band.burntOut(state, land, i) ? "" : " A great fire has left this country open.") : " The band\u2019s burning has kept this country open.", "", " Shrubs are thickening here, where no one has burnt for years.", " Shrubs have closed over this country, where no one has burnt for many years. There is less game in it, and in a long dry a great fire could take it."][Band.coverAt(state, land, i)] || "";
   if (Band.green(state, i)) words += Band.patch(state, i) ? " Burns of different ages lie close together here, and bring more game than one burn would." : " New growth on ground the band burnt brings more game here.";
   if (Band.canGrind(state, land, i)) words += " There is grass seed to gather here. If the band stays it could grind it: enough to live on through the " + Land.SEASONS[next] + " and no more, and the country would wear faster for it.";
   if (i === here && state.sign && state.sign[1] === state.turns) words += " The band has read the tracks here, and knows where the game will be in the coming season.";
@@ -733,7 +736,7 @@ function worldWords() {
 }
 
 function freeRefresh() {
-  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.flood = null; map.worn = [];
+  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.flood = null; map.cover = null; map.worn = [];
   map.sites = LANDMARKS.map((site) => ({ x: Land.xOf(site.lon), y: Land.yOf(site.lat), found: true }));
   map.picked = -1;
   map.compose();
@@ -948,6 +951,7 @@ async function pass(gens) {
   if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
   // A flood is over long before a generation is.
   if (state.flood) { state.flood = null; setWorld(state.year, true); }
+  const cover0 = Band.coverAt(state, land, state.y * Land.W + state.x), camp0 = state.y * Land.W + state.x;
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
   let born = 0, died = 0, left = 0, parted = 0, done = 0, event = null, lastTold = [], shown = performance.now();
   while (done < gens && !state.over) {
@@ -987,6 +991,11 @@ async function pass(gens) {
     told.push("In that time " + born.toLocaleString("en") + " children have been born and " + died.toLocaleString("en") + " people have died."
       + (parted ? " The band grew big " + (parted === 1 ? "once" : parted === 2 ? "twice" : parted + " times") + ", and " + left + " people left to begin " + (parted === 1 ? "a band" : "bands") + " of their own." : "") + " The band is " + state.people + " people.");
     told.push(...lastTold.filter((line) => closing.test(line)));
+  }
+  const cover1 = Band.coverAt(state, land, state.y * Land.W + state.x);
+  if (done > 1 && camp0 === state.y * Land.W + state.x && cover1 !== cover0 && cover1 >= 0 && !lastTold.some((l) => /country of the camp/.test(l))) {
+    if (cover1 === 3) told.push("In those years no one burnt the country of the camp. Shrubs have closed over it, and it keeps fewer people.");
+    else if (cover1 === 0) told.push("The band went on burning the country of the camp, a little at a time, and it is open.");
   }
   if (done && land.sea !== sea0) {
     const now = state.y * Land.W + state.x, d = Math.round((land.coastKm[now] - coast0) / 10) * 10;
@@ -1117,7 +1126,7 @@ function walkNow() {
   const words = nowWords(state.x, state.y);
   if (words.under) { walk.say(words.under); return; }
   nowView = true; $("walk-now").textContent = "Back to the band\u2019s time";
-  const ghost = Object.assign({}, state, { year: Time.ENDS, today: true, burnt: {} });
+  const ghost = Object.assign({}, state, { year: Time.ENDS, today: true, burnt: {}, cover: {} });
   walk.enter(groundToday(), ghost, siteAt(state.x, state.y), campRecord(), { now: words });
 }
 

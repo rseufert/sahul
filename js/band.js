@@ -88,7 +88,7 @@ export function newGame(land, random = Math.random, from) {
   const state = { x, y, from: START.key, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
-    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], dry: null, flood: null, sign: null, round: [], read: null, young: [], stems: [],
+    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], cover: {}, dry: null, flood: null, sign: null, round: [], read: null, young: [], stems: [],
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
   notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
@@ -332,10 +332,11 @@ export const nextYear = (state) => state.year - (nextSeason(state) === 0 ? 1 : 0
 // outside the wet time of year, and not again until it has grown back. For
 // a year after, new growth brings more game to that camp. Both rules are
 // the game's own: see SOURCES.md for what is known of the practice.
+const burnable = (land, i) => !land.ocean[i] && land.rain[i] >= 250 && land.rain[i] <= 1600;
 export function canBurn(state, land) {
   if (state.over) return false;
-  const i = state.y * W + state.x, r = land.rain[i], lit = state.burnt ? state.burnt[i] : undefined;
-  return r >= 250 && r <= 1600 && share(latOf(state.y), state.season) < 0.5 && (lit === undefined || state.turns - lit > 8);
+  const i = state.y * W + state.x, lit = state.burnt ? state.burnt[i] : undefined;
+  return burnable(land, i) && share(latOf(state.y), state.season) < 0.5 && (lit === undefined || state.turns - lit > 8);
 }
 export function burn(state, land) {
   if (!canBurn(state, land)) return [];
@@ -343,8 +344,82 @@ export function burn(state, land) {
   state.burnt[state.y * W + state.x] = state.turns;
   if (!state.did) state.did = {};
   state.did.burnt = 1; Life.tally(state, "burns");
-  return ["The band burns the country around the camp. The ground is black. In the game, new growth will bring more game here for a year."];
+  const told = ["The band burns the country around the camp. The ground is black. In the game, new growth will bring more game here for a year."];
+  // Two burns a year or more apart, and not more than four, open the country a step.
+  const c = coverOf(state, land, state.y * W + state.x), gap = c[2] < 0 ? -1 : state.turns - c[2];
+  c[1] = state.turns;
+  if (gap >= 4 && gap <= 16 && c[0] > 0) {
+    c[0] -= 1;
+    told.push(c[0] ? "Burnt again and again, this country is opening." : "Burnt again and again, this country is open now, and a great fire would find little here to burn.");
+    if (!c[0]) state.did.cover = 1;
+  }
+  // It counts towards the habit of burning even where the country is open already.
+  if (gap < 0 || gap >= 4) c[2] = state.turns;
+  return told;
 }
+
+// Open country and closed. Each square of BLOCK cells that the band has
+// camped in, where it can burn, has a cover: 0 open, 1 as the game has it
+// everywhere else, 2 thickening, 3 closed with shrubs. Burning takes it down
+// and ten years without a burn puts it up. Closed country gives a little
+// less, and a great fire can take it, after which there is nothing to eat
+// there for two seasons and it is open again. `state.cover` holds, for a
+// square, [cover, turn it last changed or burnt, turn of the last burn that
+// counted, turn of a great fire, whether the band burns there as a habit].
+// In generations it changes only from COVER_FROM years ago. The game's own:
+// see SOURCES.md, "Country that changes with fire".
+export const COVER_FROM = 6000;
+const SHUT_AFTER = 40, FIRE_LASTS = 2;
+function coverOf(state, land, cell) {
+  if (!state.cover) state.cover = {};
+  const b = blockOf(cell);
+  return state.cover[b] || (state.cover[b] = [1, state.turns, -1, -1, 0]);
+}
+// The cover at a cell, or -1 where the game keeps none.
+export const coverAt = (state, land, cell) => { const c = state.cover && state.cover[blockOf(cell)]; return c && burnable(land, cell) ? c[0] : -1; };
+// Is open country open because a great fire took it, and not by the band's burning since?
+export const firedOpen = (state, cell) => { const c = state.cover && state.cover[blockOf(cell)]; return !!c && c[0] === 0 && c[3] >= 0 && c[2] < c[3]; };
+// The same for drawing: it runs smoothly from the middle of one square to the
+// next, so the map shows no edges. 1 is country as usual.
+export function coverShade(state, land, cell) {
+  if (!state.cover || !burnable(land, cell)) return 1;
+  const u = (cell % W) / BLOCK - 0.5, v = ((cell / W) | 0) / BLOCK - 0.5, bx = Math.floor(u), by = Math.floor(v), fx = u - bx, fy = v - by;
+  const of = (x, y) => { const c = x < 0 || y < 0 || x >= BW || y >= BH ? null : state.cover[y * BW + x]; return c ? c[0] : 1; };
+  return (of(bx, by) * (1 - fx) + of(bx + 1, by) * fx) * (1 - fy) + (of(bx, by + 1) * (1 - fx) + of(bx + 1, by + 1) * fx) * fy;
+}
+// 1 where shrubs have closed over the country, and there is so much less to eat.
+export const shut = (state, land, cell) => (coverAt(state, land, cell) === 3 ? 1 : 0);
+// Has a great fire left nothing to eat at a cell, in the coming season or at `turn`?
+export function burntOut(state, land, cell, turn = state.turns + 1) {
+  const c = state.cover && state.cover[blockOf(cell)];
+  return !!c && c[3] >= 0 && burnable(land, cell) && turn > c[3] && turn <= c[3] + FIRE_LASTS;
+}
+// A season goes by over the country the band has camped in. Returns what there is to say.
+function tend(state, land, random) {
+  const told = [], here = state.y * W + state.x, home = blockOf(here);
+  if (burnable(land, here)) coverOf(state, land, here);
+  const ripe = [];
+  for (const key of Object.keys(state.cover || {})) {
+    const b = Number(key), c = state.cover[key], x = (b % BW) * BLOCK + BLOCK / 2, y = ((b / BW) | 0) * BLOCK + BLOCK / 2;
+    if (c[0] < 3 && state.turns - c[1] >= SHUT_AFTER) {
+      c[0] += 1; c[1] = state.turns;
+      if (c[0] === 3 && b === home) state.did.cover = 1;
+      if (b === home) told.push(c[0] === 3 ? "It is many years since anyone burnt this country. Shrubs have closed over it, and there is less game in it."
+        : c[0] === 2 ? "It is ten years since anyone burnt this country, and the shrubs are thickening." : "It is ten years since anyone burnt this country. It is no longer so open.");
+    }
+    // Shrubs grown thick, and then a long dry, or the growth that follows a flood.
+    if (c[0] === 3 && share(latOf(Math.min(H - 1, y)), state.season) < 0.5 && (parched(state, x, y) || afterFlood(state, x, y))) ripe.push([c, x, y, b]);
+  }
+  if (ripe.length && random() < 0.25) {
+    const [c, x, y, b] = ripe[Math.min(ripe.length - 1, Math.floor(random() * ripe.length))], km = Math.round(Math.hypot(x - state.x, y - state.y) * CELL_KM / 10) * 10;
+    c[0] = 0; c[1] = state.turns; c[2] = -1; c[3] = state.turns;
+    state.did.cover = 1; state.last.wildfire = 1;
+    told.push("A great fire " + (b === home ? "has gone through the country around the camp" : "has gone through the country " + (km < 40 ? "close by" : "about " + km + " kilometres to the " + compass(x - state.x, y - state.y)))
+      + ", where no one had burnt for many years. There will be nothing to eat there for half a year, and then it will be open country.");
+  }
+  return told;
+}
+const afterFlood = (state, x, y) => { const f = state.flood, n = f ? state.turns - f[1] - FLOOD_LASTS : -1; return n >= 0 && n < 8 && Math.hypot(f[0] % W - x, ((f[0] / W) | 0) - y) <= REACH; };
 // 1 where a burn of the last year has come up green.
 export const green = (state, cell) => { const lit = state.burnt ? state.burnt[cell] : undefined; return lit !== undefined && state.turns - lit >= 1 && state.turns - lit <= 4 ? 1 : 0; };
 
@@ -384,7 +459,7 @@ export function canGrind(state, land, cell) {
   const food = knownFood(state, land, x, y, next), then = Object.assign({}, state, { turns: turn });
   if (!food) return false;
   const read = state.sign && state.sign[1] === state.turns && Math.abs(state.sign[0] % W - x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - y) <= 2 ? 1 : 0;
-  return worthIt(Math.max(0, food.total - tired(state, cell)) + Math.min(2, state.meat || 0) + green(then, cell) + patch(then, cell) + read);
+  return !burntOut(state, land, cell) && worthIt(Math.max(0, food.total - tired(state, cell) - shut(state, land, cell)) + Math.min(2, state.meat || 0) + green(then, cell) + patch(then, cell) + read);
 }
 
 // Worn country. A season's camp eats down the country around it, out to two
@@ -624,7 +699,9 @@ export function camp(state, land, target, found, random = Math.random, grind = f
   const read = state.sign && state.sign[1] === state.turns - 1 && Math.abs(state.sign[0] % W - state.x) <= 2 && Math.abs(((state.sign[0] / W) | 0) - state.y) <= 2 ? 1 : 0;
   state.sign = null;
   const cold = bitter(land, state.x, state.y, state.season, state.year), out = cold ? sheltered(land, state.x, state.y) : "";
-  let total = Math.max(0, food.total - worn - (guest ? 2 : 0)) + fed + grown + read + (out ? 1 : 0);      // two bands on one water
+  const scrub = shut(state, land, at), ash = burntOut(state, land, at, state.turns);
+  if (ash) food.list.length = 0;
+  let total = (ash ? 0 : Math.max(0, food.total - worn - scrub - (guest ? 2 : 0))) + fed + grown + read + (out ? 1 : 0);      // two bands on one water
   const ground = !!grind && !moved && good && !guest && seedAt(land, state.x, state.y, state.season, state.year) && worthIt(total);
   if (ground) { total += SEED; food.list.push(["seed", SEED]); wear(state, at); }
   const eaten = listed(food.list.map((f) => FOOD_WORDS[f[0]]));
@@ -636,8 +713,10 @@ export function camp(state, land, target, found, random = Math.random, grind = f
   if (guest) told.push("Two bands are on one water, and there is less for each.");
   if (worn >= 2) told.push("The band has camped in this country too long. Food near the camp is hard to find, and the country wants rest.");
   else if (worn) told.push("The band was in this country not long ago, and food near the camp is harder to find.");
-  if (patched) told.push("The country near the camp was burnt at different times: new feed lies beside older cover, and it has brought more game than one burn would.");
-  else if (grown) told.push("New growth on the ground the band burnt has brought grass-eaters to it.");
+  if (ash) told.push("The great fire has left nothing to eat here.");
+  else if (scrub) told.push("Shrubs have closed over this country, and there is less game in it.");
+  if (patched) told.push("The country near the camp was burnt at different times: new feed lies beside older cover, and it has brought more small game than one burn would.");
+  else if (grown) told.push("New growth on the ground the band burnt has brought small game to it.");
   if (read && good) told.push("The band had read the tracks here, and knew where the game would be.");
   if (out && good) told.push(out === "rock" ? "The winter is bitter, but there is rock at the camp’s back and it keeps the wind off."
     : "The winter is bitter, but the hills keep some of the wind off the camp.");
@@ -694,6 +773,7 @@ export function camp(state, land, target, found, random = Math.random, grind = f
     told.push("The rains have failed. Water is falling across this country, for about 150 kilometres around the camp. By the "
       + SEASONS[(state.season + 1 + DRY_WARNS) % 4] + " it will be gone, and the dry will last a year and a half. The band must walk to water beyond it, or to kin beyond it.");
   }
+  for (const line of tend(state, land, random)) told.push(line);
   // The life the player follows: what this season added to it.
   for (const line of Life.season(state, { km: moved ? km : 0, sung: found2 > 0, kin: withKin, dry: !!state.last.dry })) told.push(line);
   if (state.people <= 6) {
@@ -715,7 +795,7 @@ export function camp(state, land, target, found, random = Math.random, grind = f
 const GRAVE = [
   /^The eldest of the band dies/, /^One of the old people dies/, /Choose a child of the band to follow\.$/,
   /^One person dies\.$/, /^\d+ people die\.$/,
-  /^The long dry has taken the water here/, /^There is no water here in the /, /^The rains have failed/, /^The water by the camp (is|was) flood water/,
+  /^The long dry has taken the water here/, /^There is no water here in the /, /^The rains have failed/, /^A great fire has gone through the country around the camp/, /^The water by the camp (is|was) flood water/,
   /^Only the eldest,/, /^Only the one you follow,/, /^No one now living has walked/,
   /^The band has camped in this country too long/, /^It is \d+ years since the band met its kin/,
   /^Too few are left to keep a camp/, /^The game stops here/,
@@ -824,6 +904,12 @@ export function generation(state, land, random = Math.random, was, alone = false
   const told = out.told, before = state.people, season = state.season;
   // The round the band keeps, and what it knows of water beyond a long dry, as the years begin.
   const kept = round(state, land), beyond = waterBeyond(state, land, state.x, state.y);
+  // Does the band burn the squares it keeps? A burn in the four years before
+  // it was left is taken as its habit, and kept until it is led again for two
+  // years or more.
+  const led = state.log.length / 3 > 8;
+  for (const i of kept) if (burnable(land, i)) coverOf(state, land, i);
+  for (const key of Object.keys(state.cover || {})) { const c = state.cover[key]; if (c[2] >= 0 && state.turns - c[2] <= 16) c[4] = 1; else if (led) c[4] = 0; }
   fold(state);
   state.turns += GEN; state.year -= GEN / 4; state.meat = 0; state.burnt = {};
   state.wear = []; state.dry = null; state.flood = null; state.sign = null; state.read = null;
@@ -864,8 +950,24 @@ export function generation(state, land, random = Math.random, was, alone = false
   } else if (was && was.seasons === 3 && c.seasons === 4) told.push("There is water near here in every season now.");
   state.x = x; state.y = y;
   if (ring.length > 1) told.push("The band kept its round of " + ["two", "three", "four", "five", "six"][ring.length - 2] + " camps, and the country of all of them fed it.");
+  // Open country and closed: from COVER_FROM years ago, the squares of the round go a step one way or the other.
+  // Before that no source says people opened the country, or let it close: it is as the game has it everywhere.
+  const squares = [...new Set(ring.filter((i) => burnable(land, i)).map(blockOf))];
+  for (const i of ring) if (burnable(land, i)) coverOf(state, land, i);
+  if (state.year >= COVER_FROM) for (const key of Object.keys(state.cover || {})) state.cover[key][0] = 1;
+  else for (const b of squares) {
+    const cover = state.cover[b], was0 = cover[0];
+    cover[0] = Math.max(0, Math.min(3, was0 + (cover[4] ? -1 : 1)));
+    if (b === blockOf(y * W + x) && cover[0] !== was0) {
+      if (cover[0] % 3 === 0) state.did.cover = 1;
+      if (cover[0] === 3) told.push("No one has burnt the country of the camp in these years. Shrubs have closed over it, and it keeps fewer people.");
+      else if (cover[0] === 0) told.push("The band has gone on burning the country of the camp, a little at a time, and it is open.");
+    }
+  }
+  for (const key of Object.keys(state.cover || {})) { const cover = state.cover[key]; cover[1] = state.turns; cover[2] = cover[3] = -1; }
+  const holds = Math.max(0, keeps(c) - Math.round(4 * ring.filter((i) => shut(state, land, i)).length / ring.length));
   // People: the old die, and the country decides how many the band can be.
-  let want = failed ? Math.round(before * 0.67) : before + Math.max(-10, Math.min(6, keeps(c) - before)) + Math.floor(random() * 3) - 1;
+  let want = failed ? Math.round(before * 0.67) : before + Math.max(-10, Math.min(6, holds - before)) + Math.floor(random() * 3) - 1;
   want = Math.max(0, Math.min(50, want));
   // A long dry comes in most generations. What the band knows of water beyond it decides the cost.
   if (!failed && before > 6 && random() < 0.6) {
@@ -900,7 +1002,7 @@ export function generation(state, land, random = Math.random, was, alone = false
   state.last.born = born; state.last.died = died; out.born = born; out.died = died;
   const count = (n, one, many) => (n === 1 ? "one " + one : n + " " + many);
   told.push("In that time " + count(died, "person has", "people have") + " died and " + count(born, "child has", "children have")
-    + " been born. The band is " + state.people + " people" + (keeps(c) < before - 3 && !failed ? ", and this country keeps fewer than it did." : "."));
+    + " been born. The band is " + state.people + " people" + (holds < before - 3 && !failed ? ", and this country keeps fewer than it did." : "."));
   // The band knows its own country in every season; the rest rests on who is left.
   // The camps of its round stay walked country too.
   for (let s = 0; s < 4; s++) { state.season = s; ring.forEach((i, k) => look(state, land, i % W, (i / W) | 0, k ? SIGHT + 2 * GRAIN : HOME)); }
@@ -1226,7 +1328,9 @@ export function leave(state, land, who, cell) {
   const told = [], go = new Set(leavers(state, who, true)), folk = [], x = cell % W, y = (cell / W) | 0, from = state.y * W + state.x;
   const path = pathTo(reach(state, land, 2 * REACH), cell);
   for (const k of go) folk.push(state.folk[k], state.folk[k + 1]);
-  const stay = state.people - go.size, home = lasting(land, from, state.x, state.y) ? from : nearest(state.x, state.y, 45 * GRAIN, (i, nx, ny) => lasting(land, i, nx, ny));
+  const stay = state.people - go.size, held = new Set(children(state, land).map((o) => square(o.x, o.y)));
+  let home = lasting(land, from, state.x, state.y) ? from : nearest(state.x, state.y, 45 * GRAIN, (i, nx, ny) => !held.has(square(nx, ny)) && lasting(land, i, nx, ny));
+  if (home < 0) home = nearest(state.x, state.y, 45 * GRAIN, (i, nx, ny) => lasting(land, i, nx, ny));
   const km = Math.max(10, Math.round(Math.hypot(x - state.x, y - state.y) * CELL_KM / 10) * 10), way = compass(x - state.x, y - state.y);
   state.folk = folk; state.people = folk.length / 2;
   if (!state.young) state.young = [];
@@ -1349,7 +1453,7 @@ export function save(state) {
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, flood: state.flood || null, sign: state.sign || null,
     round: state.round || [], read: state.read || null, me: state.me || null, life: state.life || null, lives: state.lives || [], warned: Number.isInteger(state.warned) ? state.warned : null,
-    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], stems: state.stems || [], from: startOf(state.from).key,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], stems: state.stems || [], cover: Object.keys(state.cover || {}).flatMap((k) => [Number(k), ...state.cover[k]]), from: startOf(state.from).key,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -1428,7 +1532,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood", "left"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood", "left", "cover"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -1461,6 +1565,13 @@ export function load() {
     if (turnOk(d.warned)) state.warned = d.warned;
     if (turnOk(d.gathered)) state.gathered = d.gathered;
     Life.load(state, d, whole, cellOk);
+    state.cover = {};
+    if (Array.isArray(d.cover) && d.cover.length % 6 === 0 && d.cover.length <= BW * BH * 6) {
+      for (let k = 0; k < d.cover.length; k += 6) {
+        const [sqr, level, since, lit, fire, habit] = d.cover.slice(k, k + 6);
+        if (whole(sqr, 0, BW * BH - 1) && whole(level, 0, 3) && turnOk(since) && turnOk(lit) && turnOk(fire) && whole(habit, 0, 1)) state.cover[sqr] = [level, since, lit, fire, habit];
+      }
+    }
     state.burnt = {};
     if (Array.isArray(d.burnt) && d.burnt.length % 2 === 0 && d.burnt.length <= 400) {
       for (let k = 0; k < d.burnt.length; k += 2) if (cellOk(d.burnt[k]) && whole(d.burnt[k + 1], 0, 1e7)) state.burnt[d.burnt[k]] = d.burnt[k + 1];
