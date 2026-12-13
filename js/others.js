@@ -10,7 +10,7 @@
 // drought relied on their ties with other groups, and that shell and ochre
 // passed from group to group over hundreds of kilometres.
 
-import { W, H, LAKE, CELL_KM, GRAIN } from "./land.js";
+import { W, H, closed, CELL_KM, GRAIN } from "./land.js";
 
 export const GRID = 16 * GRAIN;            // one band at most to each square of this many cells
 export const NEAR = 6 * GRAIN;      // bands camped within this many cells of each other meet
@@ -29,7 +29,7 @@ export function others(land) {
     for (let y = gy * GRID; y < Math.min(H, (gy + 1) * GRID); y++) for (let x = gx * GRID; x < Math.min(W, (gx + 1) * GRID); x++) {
       const i = y * W + x;
       // Lakes, rivers and creeks that last: a rock hole or a lone waterhole keeps no band of its own.
-      if (land.ocean[i] || land.kind[i] === LAKE || (land.water[i] & 15) !== 15 || (land.hole && land.hole[i])) continue;
+      if (closed(land, i) || (land.water[i] & 15) !== 15 || (land.hole && land.hole[i])) continue;
       n++;
       const h = ((i * 2654435761) >>> 0) / 4294967296;
       if (h < low) { low = h; best = i; }

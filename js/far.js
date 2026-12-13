@@ -11,7 +11,7 @@
 // and that a river leaves it one way; everything finer (where the bank
 // runs, each rise and hollow) is drawn by rule, the same every time.
 
-import { W, H, CELL_KM, GRAIN, LAKE, PAN, latOf } from "./land.js";
+import { W, H, CELL_KM, GRAIN, LAKE, PAN, onBed, latOf } from "./land.js";
 
 export const CELL_M = CELL_KM * 1000;
 
@@ -130,6 +130,7 @@ export function country(land, season) {
     salt: (u, v) => blend("sea", u, v) > 0.25,           // is the water near here the sea
     // The cell a point lies in, or -1 off the map.
     at: (u, v) => { const x = Math.round(u), y = Math.round(v); return x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x; },
+    bed: (i) => onBed(land, i),                           // the bed of Kati Thanda: the walk keeps off it
     // From a point, look along a line for the waterline: how many metres off
     // it is, or -1 if there is none within `reach` metres.
     shoreAlong: (u, v, dx, dz, reach) => {

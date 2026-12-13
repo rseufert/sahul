@@ -2803,8 +2803,9 @@ water, though people lived at Warratyi before the game begins and at Karnatukul
 from within a few hundred years of it. Their pages
 speak of a spring at one and of people gathering at the other when water
 elsewhere was gone, so the game puts lasting water at each. No ring marks
-Kati Thanda, because the game's map has no water within reach of it and a
-ring would lead a band to its death. Mungo and Callabonna, the two older
+Kati Thanda: the park there lets no visitors onto the bed, and the game keeps
+off it too ("Flood years"). Until December 2026 the reason given here was that
+the map had no water within reach; since the small waters were added it has. Mungo and Callabonna, the two older
 sites, have no ring either: their notes are found on foot.
 
 Left out: Koonalda Cave, which is sacred to the Mirning people and whose
@@ -5025,6 +5026,78 @@ third of its people go to a water of their own.
   or some of every age, it did not in any of these runs. Left to itself from the first year to the
   last, two bands from each start all lived, and three to five bands came from
   each: the country it knows fills.
+
+## Flood years (added 13 December 2026)
+
+Now and then water comes to the floor of a dry pan, the opposite of the long
+dry.
+
+- **Kati Thanda has filled to capacity three times in 160 years. The water is
+  mostly monsoon rain from over south-west Queensland. Bony bream, hardyhead,
+  perch and shrimp breed as it fills, and waterbirds come in flocks to breed.**
+  National Parks and Wildlife Service South Australia, "Kati Thanda-Lake Eyre
+  National Park" (page read again 13 December 2026).
+  <https://www.parks.sa.gov.au/parks/kati-thanda-lake-eyre-national-park>
+  The page names no kind of bird, and does not say how long the water takes
+  to come or to go.
+- **No one may go onto the bed for recreation.** The same page. It gives
+  visitor safety, a fragile environment and "this cultural site" as reasons.
+  It says the place is very special to the Arabana and the Dieri people and
+  central to many of their stories and songs, and it carries a statement of
+  the Arabana Parks Advisory Committee that the bed and its waters are
+  sensitive to the effects of visitors. No story is told here. The page is
+  about visitors today; that the game's band keeps off the bed too is the
+  game's own choice.
+- **Banded stilts cross the land to inland water after rain.** Pedler, Ribot
+  and Bennett 2014, "Extreme nomadism in desert waterbirds: flights of the
+  banded stilt", *Biology Letters* 10(10).
+  <https://doi.org/10.1098/rsbl.2014.0547> (abstract only, in Europe PMC, 13
+  December 2026). Of 21 birds tracked, two left the coast for the inland after
+  rain and flew 1,000 to 2,000 kilometres. The abstract does not say how they
+  know. That a band could follow birds to water is the game's own.
+- **Floods every few years, and three to five years without surface water also
+  common, on Mithaka Country.** Westaway and others 2021, "Hidden in plain
+  sight", *Antiquity* 95: 1043-1060 (read in part, 12 December 2026). It also
+  reports fish kept in pens for gatherings, from accounts of the 1800s and
+  later, which the game does not use.
+
+**What they do not say.** Nothing read shows people of the game's years
+walking to a flooded lake. The card and the About page both say so.
+
+**The game's own.**
+
+- **How often.** After the sixteenth season, where a pan lies within two
+  seasons' walk, about one season in forty begins a flood, and none within six
+  years of the last. Never in a long dry, and no long dry begins until the
+  water has gone. Real fillings of Kati Thanda are far rarer.
+- **How much.** The floor of a pan, lowest ground first: a third of the pan,
+  and never more than 400 cells, about the ground under 10 metres below
+  today's sea at Kati Thanda, 7,500 square kilometres on the game's heights.
+  Half of it while the water rises and falls. Word comes two seasons ahead,
+  then two seasons rising, two full, two falling. The band is told the water
+  is going two seasons before it goes. Lasting water is within two seasons'
+  walk of all but one to three of the 74 to 144 pans in the five ages tried,
+  though not always water the band knows of.
+- **What it feeds.** What any lake of the game does, two more while it is full,
+  for the birds, and one less as it falls.
+- **What the band knows.** A pan that someone living has walked is known to
+  hold the water as soon as it does. One kept in song, or never seen, is known
+  only by the way to it.
+- **Years left to themselves.** In about one generation in three a band with a
+  pan within a season's walk of its camps gains two people.
+- **Which pans.** Any of 24 cells or more, about 450 square kilometres, with
+  no lake that stands all year within about 55 kilometres: a pan beside one is
+  only its shore.
+- **Who meets one.** The pans are far from three of the four starts. At the
+  game's first year only a band from Warratyi has any within two seasons' walk,
+  and one from Lake Mungo has some in the coldest years.
+- **What it changes.** A hundred and sixty bands for 160 seasons, by a player
+  who goes to the best known ground. From Warratyi one was lost, against four without
+  floods, and both ended at 28 people on average. From Lake Mungo in the world
+  of 21,000 years ago 14 were lost against 18, and both ended at 22. Those
+  differences are no more than chance: the floods feed a band, and do not
+  decide whether it lives. A season by flood water gave about 7 to eat. No other band of
+  the game stands on ground that floods, and none is moved.
 
 ## The two doors and the opening screen (added 11 December 2026)
 

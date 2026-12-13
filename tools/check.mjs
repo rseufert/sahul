@@ -1708,6 +1708,94 @@ test("the band splits: a third go to a water of their own, no one is counted dea
   for (const id of ["part", "part-now", "part-who", "part-where", "part-form", "part-no", "record-young", "record-young-all", "record-young-key"]) assert.ok(page.includes('id="' + id + '"'), id);
 });
 
+test("flood years: water comes to the floor of a pan and goes, no other band is moved, never in a long dry, and no camp on the bed of Kati Thanda", () => {
+  // After the great lake has fallen: while it stands, the pans beside it are only its shore.
+  const never = () => 0.999, wt = T.worldAt(44000), base = wells(L.build(heights, wt.sea, wt));
+  const w48 = T.worldAt(48000), now48 = L.build(heights, w48.sea, w48);
+  // The bed: its size, no way over it, no band on it, no camp on it.
+  let km2 = 0;
+  for (let i = 0; i < base.bed.length; i++) if (base.bed[i]) km2 += L.CELL_KM ** 2 * Math.cos(L.latOf((i / L.W) | 0) * Math.PI / 180);
+  assert.ok(km2 > 7000 && km2 < 8200, "the bed is about 7,500 square kilometres: " + km2);
+  const middle = at(137.35, -28.02);
+  assert.ok(L.onBed(base, middle)); assert.match(L.describe(base, middle), /the bed of Kati Thanda/);
+  const s = B.newGame(base, never, "warratyi");
+  let edge = middle; while (L.onBed(base, edge)) edge -= 1;
+  s.x = edge % L.W; s.y = (edge / L.W) | 0;
+  const f = B.reach(s, base);
+  for (const i of f.cost.keys()) assert.ok(!L.onBed(base, i), "no way onto the bed");
+  assert.ok(f.cost.size > 200);
+  B.camp(s, base, middle, f, never); assert.equal(s.y * L.W + s.x, edge, "and no camp on it");
+  s.x = middle % L.W; s.y = (middle / L.W) | 0;
+  assert.match(B.ashore(s, base), /keeps every camp off the bed/); assert.ok(!L.closed(base, s.y * L.W + s.x));
+  // Every pan, flooded in turn: only its own cells change, no band is under it or moved.
+  for (const i of L.floors(now48).keys()) assert.ok(Math.hypot(i % L.W - L.xOf(139.8), ((i / L.W) | 0) - L.yOf(-30.7)) > 12, "no flood beside the standing lake");
+  const floors = L.floors(base), bands = O.others(base);
+  assert.ok(floors.size > 40);
+  for (const [floor, size] of floors) {
+    const wet = L.flood(base, floor, 1, B.FULL);
+    assert.ok(wet.flood.cells.length <= size && wet.flood.cells.length <= 400 && wet.flood.cells.includes(floor));
+    for (const i of wet.flood.cells) assert.ok(base.kind[i] === L.PAN && wet.kind[i] === L.LAKE && wet.water[i] === 15);
+    for (const o of bands) assert.ok(!L.inFlood(wet, o.y * L.W + o.x));
+  }
+  const floor = [...floors.keys()].find((i) => Math.hypot(i % L.W - L.xOf(138.83), ((i / L.W) | 0) - L.yOf(-30.63)) <= 26), wet = L.flood(base, floor, 1, B.FULL);
+  let changed = 0; for (let i = 0; i < base.kind.length; i++) if (base.kind[i] !== wet.kind[i] || base.water[i] !== wet.water[i]) changed++;
+  assert.ok(changed <= wet.flood.cells.length); assert.equal(base.flood, undefined);
+  // Its course: word, two seasons to wait, then rising, full and falling, two seasons each.
+  const g = B.newGame(base, never, "warratyi"), home = g.y * L.W + g.x;
+  const turn = (luck) => { const now = B.flooded(g, base); return B.camp(g, now, home, B.reach(g, now), luck).join(" "); };
+  for (let k = 0; k < 16; k++) assert.doesNotMatch(turn(never), /running inland/);
+  // Luck enough for a flood and not for a long dry: the flood is asked first.
+  g.people = g.folk.length / 2;
+  const word = turn(() => 0.02);
+  assert.match(word, /Water is running inland/); assert.equal(g.flood[1], g.turns + 3); assert.equal(g.dry, null, "never both at once");
+  assert.equal(g.did.flood, 1);
+  const first = g.flood[1], stages = []; for (let t = first - 2; t < first + 8; t++) stages.push(B.floodAt(g, t));
+  assert.deepEqual(stages, [0, 0, 1, 1, 2, 2, 3, 3, 0, 0]);
+  const said = []; for (let k = 0; k < 10; k++) said.push(turn(() => 0.03));
+  assert.match(said[1], /Water is spreading/); assert.match(said[3], /stands full/); assert.match(said[5], /is falling\. It will last two seasons more/);
+  assert.match(said[6], /one season more/); assert.match(said[7], /has gone, and the pan is dry/);
+  assert.ok(g.dry === null || g.dry[2] > first + 5, "no long dry until it is over");
+  // And none begins in a long dry.
+  const d = B.newGame(base, never, "warratyi"); d.turns = 40; d.dry = [d.x, d.y, 42, 47];
+  B.camp(d, base, home, B.reach(d, base), () => 0); assert.equal(d.flood, null);
+  // Food beside it: two more while it is full, one less as it falls.
+  const c = wet.flood.cells[0];
+  let shore = -1; for (const i of wet.flood.cells) for (const j of [i - 1, i + 1, i - L.W, i + L.W]) if (shore < 0 && !L.closed(wet, j) && ![0, 1, 2, 3].some((q) => B.hasWater(base, j % L.W, (j / L.W) | 0, q))) shore = j;
+  const eat = (stage) => B.foodAt(L.flood(base, floor, 1, stage), shore % L.W, (shore / L.W) | 0, 0);
+  assert.equal(eat(B.FULL).total, eat(B.RISING).total + 2); assert.equal(eat(B.FALLING).total, eat(B.RISING).total - 1);
+  assert.ok(eat(B.FULL).list.some((e) => e[0] === "birds") && !eat(B.FALLING).list.some((e) => e[0] === "birds"));
+  // What is known of it: walked, it is known at once; in song, that and no more; never seen, nothing.
+  const k = B.newGame(base, never, "warratyi"), see = (i) => B.knownWater(k, B.flooded(k, base), shore % L.W, (shore / L.W) | 0, B.nextSeason(k));
+  k.flood = [floor, k.turns - 1];
+  k.known.fill(0); assert.equal(B.knowsPan(k, base, floor), 0); assert.notEqual(see(), "water");
+  for (const i of wet.flood.cells) { k.known[i] = 16; k.walked[B.blockOf(i)] = k.turns; }
+  k.known[shore] = 16; k.walked[B.blockOf(shore)] = k.turns;
+  assert.equal(B.knowsPan(k, base, floor), 2); assert.equal(see(), "water"); assert.ok(B.byFlood(k, B.flooded(k, base), shore % L.W, (shore / L.W) | 0));
+  for (const i of wet.flood.cells) { k.known[i] = 31; k.walked[B.blockOf(i)] = -1e6 + 1; }
+  assert.equal(B.knowsPan(k, base, floor), 1); assert.notEqual(see(), "water");
+  // The band is told two seasons before the water goes, and lasting water is within two seasons' walk.
+  for (const p of [...floors.keys()].filter((i) => Math.hypot(i % L.W - L.xOf(138.83), ((i / L.W) | 0) - L.yOf(-30.63)) <= 52)) {
+    const low = L.flood(base, p, 0.5, B.FALLING), e = { x: 0, y: 0 };
+    let by = -1; for (const i of low.flood.cells) for (const j of [i - 1, i + 1, i - L.W, i + L.W]) if (by < 0 && !L.closed(low, j)) by = j;
+    e.x = by % L.W; e.y = (by / L.W) | 0;
+    assert.ok([...B.reach(e, low, 52).cost.keys()].some((i) => [0, 1, 2, 3].every((q) => B.hasWater(base, i % L.W, (i / L.W) | 0, q))), "a way out of the pan at " + L.lonOf(p % L.W) + " " + L.latOf((p / L.W) | 0));
+  }
+  // Deep time: a line, two people more, and no flood left standing.
+  const e1 = B.newGame(base, never, "warratyi"); e1.flood = [floor, 2];
+  const near = [...floors.keys()].some((p) => Math.hypot(p % L.W - e1.x, ((p / L.W) | 0) - e1.y) <= 26), told = B.generation(e1, base, () => 0.3).told.join(" ");
+  assert.equal(/Flood water came to a pan/.test(told), near); assert.equal(near, true); assert.equal(e1.flood, null);
+  // Saved and read again; bad values are dropped.
+  const box = new Map(); globalThis.localStorage = { getItem: (q) => box.get(q) ?? null, setItem: (q, v) => box.set(q, v), removeItem: (q) => box.delete(q) };
+  k.flood = [floor, 12]; B.save(k); assert.deepEqual(B.load().flood, [floor, 12]);
+  const key = [...box.keys()][0], raw1 = JSON.parse(box.get(key));
+  for (const bad of [undefined, [1], [-1, 4], "x"]) { const q = Object.assign({}, raw1, { flood: bad }); box.set(key, JSON.stringify(q)); assert.equal(B.load().flood, null); }
+  delete globalThis.localStorage;
+  const card = K.CARDS.find((q) => q.id === "flood");
+  assert.ok(card.when({ did: { flood: 1 } }) && !card.when({ did: {} })); assert.match(card.text, /Nothing read for the game shows people of these years/); assert.match(card.src, /game’s own/);
+  assert.ok(B.grave("The water by the camp is flood water, and it is falling. It will last")); assert.ok(B.grave("The water by the camp was flood water, and it has gone. The band")); assert.ok(!B.grave("The flood water to the north is falling. "));
+  assert.ok(c >= 0);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   try { await run(); console.log("ok   " + name); }

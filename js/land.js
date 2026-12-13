@@ -67,6 +67,94 @@ export function greatLake(heights) {
   return cells;
 }
 
+// The bed of Kati Thanda, the lake also called Lake Eyre: the ground at or
+// below 10 metres under today's sea that joins its lowest point. No band of
+// the game camps on it or crosses it, wet or dry, and the walk on foot stops
+// at its edge. SOURCES.md, "Flood years", says why.
+export const BED = { name: "Kati Thanda, the lake also called Lake Eyre", west: 136.4, east: 138.3, north: -27.6, south: -29.6, level: -10 };
+const BEDS = new WeakMap();
+export function bedOf(heights) {
+  const made = BEDS.get(heights);
+  if (made) return made;
+  const mask = new Uint8Array(W * H);
+  let seed = -1;
+  for (let y = yOf(BED.north); y < yOf(BED.south); y++) for (let x = xOf(BED.west); x < xOf(BED.east); x++) {
+    const i = y * W + x;
+    if (seed < 0 || heights[i] < heights[seed]) seed = i;
+  }
+  const cells = [seed]; mask[seed] = 1;
+  for (let n = 0; n < cells.length; n++) {
+    const x = cells[n] % W, y = (cells[n] / W) | 0;
+    for (let k = 0; k < 8; k += 2) {
+      const j = (y + DY[k]) * W + x + DX[k];
+      if (!mask[j] && heights[j] <= BED.level) { mask[j] = 1; cells.push(j); }
+    }
+  }
+  BEDS.set(heights, mask);
+  return mask;
+}
+export const onBed = (land, i) => !!land.bed && land.bed[i] === 1;
+// Ground no band can camp on or cross: water, and that bed.
+export const closed = (land, i) => !!land.ocean[i] || land.kind[i] === LAKE || onBed(land, i);
+
+// The floors of the dry pans, which a flood can fill: the lowest cell of
+// each pan, and of each 150 kilometres or so of a pan that is larger. A pan
+// of less than FLOOR_LEAST cells is too small to be worth a walk, and a pan
+// beside a lake that stands all year is only that lake's shore.
+const FLOOR_LEAST = 6 * GRAIN * GRAIN, FLOOR_TILE = 16 * GRAIN, FLOOD_MOST = 400;
+const lakeNear = (land, i) => {
+  const x = i % W, y = (i / W) | 0, r = 6 * GRAIN;
+  for (let ny = Math.max(0, y - r); ny <= Math.min(H - 1, y + r); ny++) for (let nx = Math.max(0, x - r); nx <= Math.min(W - 1, x + r); nx++) if (land.kind[ny * W + nx] === LAKE) return true;
+  return false;
+};
+const FLOORS = new WeakMap();
+export function floors(land) {
+  let out = FLOORS.get(land);
+  if (out) return out;
+  out = new Map();
+  const seen = new Uint8Array(W * H);
+  for (let s = 0; s < seen.length; s++) {
+    if (seen[s] || land.kind[s] !== PAN) continue;
+    const cells = [s], low = new Map(); seen[s] = 1;
+    for (let n = 0; n < cells.length; n++) {
+      const i = cells[n], x = i % W, y = (i / W) | 0, t = Math.floor(y / FLOOR_TILE) * 64 + Math.floor(x / FLOOR_TILE);
+      if (!low.has(t) || land.heights[i] < land.heights[low.get(t)]) low.set(t, i);
+      for (let k = 0; k < 8; k += 2) {
+        const nx = x + DX[k], ny = y + DY[k], j = ny * W + nx;
+        if (nx >= 0 && ny >= 0 && nx < W && ny < H && !seen[j] && land.kind[j] === PAN) { seen[j] = 1; cells.push(j); }
+      }
+    }
+    if (cells.length >= FLOOR_LEAST) for (const i of low.values()) if (!lakeNear(land, i)) out.set(i, Math.min(FLOOD_MOST, Math.ceil(cells.length / 3)));
+  }
+  FLOORS.set(land, out);
+  return out;
+}
+
+// The land with one floor under water: `part` is 1 for all the water that
+// comes and less while it rises or falls. Only the cells of the pan that it
+// covers change, so the land is not worked out again. The lowest ground goes
+// under first. `keep` holds cells that stay dry. `flood` marks the cells, and
+// `flood.stage` is the caller's word for how the water stands.
+export function flood(land, floor, part, stage, keep) {
+  const size = floors(land).get(floor);
+  if (!size) return land;
+  const want = Math.max(1, Math.round(size * part)), mask = new Uint8Array(W * H), edge = [floor], met = new Set(edge), cells = [];
+  while (edge.length && cells.length < want) {
+    let low = 0;
+    for (let n = 1; n < edge.length; n++) if (land.heights[edge[n]] < land.heights[edge[low]]) low = n;
+    const i = edge.splice(low, 1)[0], x = i % W, y = (i / W) | 0;
+    cells.push(i);
+    for (let k = 0; k < 8; k += 2) {
+      const nx = x + DX[k], ny = y + DY[k], j = ny * W + nx;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && !met.has(j) && land.kind[j] === PAN && !(keep && keep.has(j))) { met.add(j); edge.push(j); }
+    }
+  }
+  const kind = land.kind.slice(), water = land.water.slice();
+  for (const i of cells) { kind[i] = LAKE; water[i] = 15; mask[i] = 1; }
+  return Object.assign({}, land, { kind, water, flood: { mask, cells, stage } });
+}
+export const inFlood = (land, i) => !!land.flood && land.flood.mask[i] === 1;
+
 // Heights from the picture: (R * 256 + G) - 32768 metres.
 export async function loadHeights(url) {
   let picture;
@@ -427,7 +515,7 @@ export function build(heights, sea, opts) {
     if (hole[i]) water[i] = 15;
   }
 
-  return { sea, heights, kind, ocean, today, coastKm, rain, level, down, flow, stream, water, hole };
+  return { sea, heights, bed: bedOf(heights), kind, ocean, today, coastKm, rain, level, down, flow, stream, water, hole };
 }
 
 // What the heights alone settle about the sea, for every cell at once:
@@ -502,6 +590,8 @@ export function fate(tide, i, reach) {
 export function describe(land, i) {
   const h = land.heights[i], r = land.rain[i];
   if (land.ocean[i]) return "the sea";
+  if (onBed(land, i)) return "the bed of " + BED.name + (land.kind[i] === LAKE ? ", under water" : "");
+  if (inFlood(land, i)) return "flood water, standing on the floor of a pan";
   if (land.kind[i] === LAKE) return h < 0 ? "a lake on the low plain" : "a lake";
   if (land.hole && land.hole[i] === ROCKHOLE) return "rocky country, with a rock hole that holds water";
   if (land.hole && land.hole[i] === WATERHOLE) return "a creek bed, with a deep waterhole that lasts";
@@ -510,7 +600,7 @@ export function describe(land, i) {
     const x = i % W, y = (i / W) | 0;
     for (let k = 0; k < 8; k++) {
       const nx = x + DX[k] * GRAIN, ny = y + DY[k] * GRAIN;
-      if (nx >= 0 && ny >= 0 && nx < W && ny < H && land.kind[ny * W + nx] === LAKE) return "the flat shore of a lake";
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && land.kind[ny * W + nx] === LAKE) return inFlood(land, ny * W + nx) ? "a pan, at the edge of flood water" : "the flat shore of a lake";
     }
     return "a pan, dry most of the year";
   }
