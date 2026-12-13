@@ -21,6 +21,7 @@ import { airAt } from "./weather.js";
 import { burntOut, coverAt, firedOpen, foodAt } from "./band.js";
 import { age as ageOf } from "./life.js";
 import { noteId } from "./book.js";
+import * as Children from "./children.js";
 import { placeNear, artNote, extraNote, todayOf, made as artMade } from "./dreaming.js";
 import { weatherAt, moonAt } from "./weather.js";
 import * as Sky from "./sky.js";
@@ -325,6 +326,7 @@ function read(land, state, site, record, extra, away) {
     spot.living.beasts = spot.living.beasts.filter((k) => k !== "dingo");
   }
   spot.bare = !!(spot.now || spot.away);          // no camp is drawn
+  spot.children = spot.bare ? [] : Children.ages(state);      // the children of the band who go about near the camp
   return spot;
 }
 
@@ -332,7 +334,7 @@ function read(land, state, site, record, extra, away) {
 const GAME = { kangaroo: "a kangaroo", emu: "an emu", fish: "a fish" };
 const TOO_BIG = new Set(["diprotodon", "zygomaturus", "genyornis", "procoptodon", "thylacoleo"]);
 // Notes that belong to the camp and the band, left out when the ground is shown as it is today.
-const CAMP_NOTES = new Set(["fire", "people", "teller", "spears", "hands", "ochre", "shells", "fishing", "etracks", "ktracks", "othersmoke", "burnt", "grassfire", "dingo", "cold"]);
+const CAMP_NOTES = new Set(["fire", "people", "teller", "spears", "hands", "ochre", "shells", "fishing", "etracks", "ktracks", "othersmoke", "burnt", "grassfire", "dingo", "cold", "children"]);
 const THROW = 19;                 // metres a second: the game's guess, see SOURCES.md
 const THROWER = 1.4;              // and how much faster from a spear-thrower: a guess again
 
@@ -775,6 +777,17 @@ export function createWalk(canvas, hud, sound, on, heights) {
       lit.push([s.material, 4 / (1 + d * d / 10)]);
     }
 
+    // Children of the band, off by themselves (js/children.js). They have a
+    // chance of their own, so that nothing else here is laid out differently.
+    const children = Children.gather(spot.children, rng((spot.seed ^ 0x5bd1) >>> 0), (x, z) => ground(x, z) > 0.5 && !onRock(x, z, 4), 0.68);
+    for (const [k, c] of children.kids.entries()) {
+      const paint = paints[(k + 1 + spot.seed % 3) % paints.length], high = Children.tall(c.age);
+      c.cards = {};
+      for (const pose of ["stand", "step", "sit"]) c.cards[pose] = card("person" + pose + (k + 20) + paint, () => Art.person(pose, k + 20, paint));
+      c.sprite = new THREE.Sprite(c.cards.stand); c.sprite.center.set(0.5, 0); c.high = high;
+      sc.add(c.sprite); shadowOf(c.sprite); lit.push([c.cards.sit, 2.5]);
+    }
+
     // Animals. The nearest water to the camp is where they go to drink.
     const beasts = [];
     let edge = null;
@@ -1192,6 +1205,10 @@ export function createWalk(canvas, hud, sound, on, heights) {
       else if (note.at === "othersmoke") { if (!spot.other) continue; made.where = () => [spot.other.toward[0] * 60, spot.other.toward[1] * 60, 45]; }
       else if (note.at === "burnt") { if (!spot.burnt) continue; made.where = () => [22, 16, 16]; }
       else if (note.at === "cold") { if (!spot.cool) continue; made.near = (x, z) => Math.hypot(x, z) > 30; }
+      else if (note.at === "children") {
+        if (!children.kids.length) continue;
+        made.where = () => { const c = children.kids.reduce((a, b) => (Math.hypot(b.x - me.x, b.z - me.z) < Math.hypot(a.x - me.x, a.z - me.z) ? b : a)); return [c.x, c.z, 6]; };
+      }
       else if (note.at === "dingo") { const b = beasts.find((c) => c.kind === "campdingo"); if (!b) continue; made.where = () => [b.x, b.z, 12]; }
       else if (note.at === "sky") made.near = () => eye.up;
       else if (note.at === "shore") made.near = (x, z) => { const h = ground(x, z); return h < 0.25 && Math.hypot(x, z) < 200; };
@@ -1206,7 +1223,7 @@ export function createWalk(canvas, hud, sound, on, heights) {
 
     // The sky and what is in it are drawn first, on their own, when a landform is in sight.
     sc.traverse((o) => { if (o.renderOrder < 0 || o === disc) o.layers.set(1); });
-    return { scene: sc, spot, ground, base, settle, around, forms, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, notes,
+    return { scene: sc, spot, ground, base, settle, around, forms, water, wash, sun, air, disc, stars, milky, bright, heavens, horizon, pole, eye, eagle, tinted, fire, flames, glow, puffs, beasts, children, notes,
       weather, dome, clouds, rain, moon, lit, casters, column, flocks, drink, dry, wings, shark, blaze, farSmoke, trails, fish,
       frostMat: spot.frost ? earthMesh.material : null,
       hunt: { spears: 3, shots: [], taken: [], said: "", until: 0 },
@@ -1316,6 +1333,7 @@ export function createWalk(canvas, hud, sound, on, heights) {
     const yaw = Math.atan2(ld.x, ld.z);
     for (const c of w.casters) {
       c.mesh.position.copy(c.sprite.position); c.mesh.rotation.y = yaw; c.mesh.visible = c.sprite.visible;
+      c.mesh.scale.set(c.sprite.scale.x, c.sprite.scale.y, 1);
       if (c.mesh.material.map !== c.sprite.material.map) c.mesh.material.map = c.sprite.material.map;
     }
   }
@@ -1423,6 +1441,19 @@ export function createWalk(canvas, hud, sound, on, heights) {
       b.sprite.material = b.mats[side][frame];
       const lift = b.hop && b.speed ? Math.abs(Math.sin(b.f * 1.57)) * b.hop * (b.speed >= b.run ? 1.6 : 0.6) : 0;
       b.sprite.position.set(b.x, Math.max(w.ground(b.x, b.z), -b.sink) + lift, b.z);
+    }
+  }
+
+  // The children, where js/children.js has them.
+  function childrenPlay(w, dt) {
+    if (!w.children.kids.length) return;
+    if (!w.prints) w.prints = w.trails.flatMap((t) => t.prints.map((p) => [p[0], p[1]]));
+    Children.play(w.children, dt, w.time, w.prints);
+    for (const c of w.children.kids) {
+      const sit = c.pose === "sit", high = sit ? c.high * 0.58 : c.high;
+      c.sprite.material = c.cards[c.pose];
+      c.sprite.scale.set(high * (sit ? 0.9 : 0.35), high, 1);
+      c.sprite.position.set(c.x, w.ground(c.x, c.z), c.z);
     }
   }
 
@@ -1804,6 +1835,7 @@ export function createWalk(canvas, hud, sound, on, heights) {
       at.needsUpdate = true;
     }
     animals(w, dt);
+    childrenPlay(w, dt);
     fishSwim(w, dt);
     spearsFly(w, dt);
     birds(w, dt);

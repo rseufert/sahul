@@ -14,6 +14,7 @@ import { siteAt, SITES, GENERAL, LANDMARKS, wells, genyornisAt, beastsAt, plants
 import * as K from "../js/book.js";
 import * as O from "../js/others.js";
 import * as Life from "../js/life.js";
+import * as Children from "../js/children.js";
 import { PLACES, cellOf, drowned, placeNear, todayOf } from "../js/dreaming.js";
 import { weatherAt, wetness, moonAt, airAt } from "../js/weather.js";
 import * as T from "../js/time.js";
@@ -1898,6 +1899,50 @@ test("country and fire: burning opens it, neglect closes it, a great fire takes 
   for (const bad of [undefined, [1], [key, 4, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0], [key, 1, 0, 0, 0, 2], "x"]) { box.set(name, JSON.stringify({ ...data, cover: bad })); assert.deepEqual(B.load().cover, {}); }
   delete globalThis.localStorage;
   const card = K.catalogue().find((p) => p.id === "card/cover"); assert.ok(card && /game\u2019s own/.test(card.text) && /Mariani/.test(card.src));
+});
+
+test("children near the camp: by themselves by day, never far and never in the water, at the fire by dark, and no rule is changed", () => {
+  // Who they are: children of the band from five to twelve, three at most, and never the one who is followed.
+  const s = B.newGame(land, () => 0.5, "mungo"), of = (ages) => Object.assign(s, { turns: 100, folk: ages.flatMap((a) => [100 - a * 4, 400]), me: null });
+  assert.deepEqual(Children.ages(of([60, 30, 12, 9, 7, 5, 4])), [5, 7, 9]); assert.deepEqual(Children.ages(of([60, 30, 13, 4])), []);
+  of([60, 9, 8, 6]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [6, 8]); of([60, 9, 8]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [], "one alone stays by the fire");
+  of([60, 9, 9, 7]); s.me = [100 - 36, 400]; assert.deepEqual(Children.ages(s), [7, 9], "one of two born in the same season is still there");
+  assert.ok(Children.tall(5) >= 1 && Children.tall(12) < 1.55 && Children.tall(5) < Children.tall(12));
+  // Their places at the fire are clear of the grown people's, by the sum js/walk.js uses for those.
+  const adults = /const a = ([\d.]+) \+ p \* ([\d.]+) \+ rand\(\) \* ([\d.]+), d = ([\d.]+) \+ rand\(\) \* ([\d.]+), sit = /.exec(fs.readFileSync(new URL("js/walk.js", here), "utf8"));
+  assert.ok(adults, "the sum for the grown people's places has changed: look at SEATS in js/children.js");
+  const [a0, gap, loose, d0, deep] = adults.slice(1).map(Number);
+  for (const [x, z] of Children.SEATS) for (let p = 0; p < 6; p++) for (let u = 0; u <= 20; u++) for (let v = 0; v <= 20; v++) {
+    const a = a0 + p * gap + u / 20 * loose, d = d0 + v / 20 * deep;
+    assert.ok(Math.hypot(Math.cos(a) * d - x, Math.sin(a) * d - z) >= 0.9, "a child's place is on a grown person's");
+  }
+  assert.equal(Children.SEATS.length, 3);
+  // How they go about, over water on one side and not, for many camps and whole days.
+  for (let seed = 1; seed <= 40; seed++) {
+    let n = seed * 7919; const luck = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
+    const side = seed % 4, clear = (x, z) => side === 0 || Math.hypot(x, z) < 6 || (side === 1 ? x < 9 : side === 2 ? z > -7 : Math.hypot(x - 22, z - 6) > 13);
+    const band = Children.gather([5, 8, 11], luck, clear, 0.68), tracks = [[20, -5], [-18, 22], [200, 0]];
+    assert.ok(band.kids.some((c) => Math.hypot(c.x, c.z) > 8), "out already when the walk begins");
+    let time = 0.68, far = 0, moved = 0, stood = 0;
+    for (let k = 0; k < 20 * 960; k++) {
+      const was = band.kids.map((c) => [c.x, c.z]), before = time; time = (time + 0.05 / 480) % 1;
+      Children.play(band, 0.05, time, tracks);
+      band.kids.forEach((c, q) => {
+        const d = Math.hypot(c.x, c.z), step = Math.hypot(c.x - was[q][0], c.z - was[q][1]);
+        assert.ok(Number.isFinite(c.x + c.z) && d <= Children.FAR + 0.01, "never far: " + d); assert.ok(clear(c.x, c.z), "never in the water");
+        if (time > 0.83 || time < 0.28) assert.ok(Math.hypot(c.x - c.home[0], c.z - c.home[1]) < 0.06 && c.pose === "sit", "at the fire in the dark");
+        else assert.ok(step < 0.2 || before > 0.81, "no leap in the light: " + step);
+        assert.ok(["stand", "step", "sit"].includes(c.pose)); if (time > 0.35 && time < 0.7) { far = Math.max(far, d); if (step) moved++; else stood++; }
+      });
+    }
+    assert.ok(far > 12 && moved > 500 && stood > 500, seed + ": they go out, they move and they stop: " + [far, moved, stood]);
+  }
+  // On the walk: none on the ground as it is today, or away from the camp; and the rules know nothing of them.
+  const read = (f) => fs.readFileSync(new URL(f, here), "utf8");
+  assert.match(read("js/walk.js"), /spot\.children = spot\.bare \? \[\] : Children\.ages\(state\)/); assert.match(read("js/walk.js"), /CAMP_NOTES = new Set\(\[.*"children"/);
+  for (const f of ["js/band.js", "js/life.js", "js/others.js"]) assert.doesNotMatch(read(f), /children\.js/);
+  const note = GENERAL.find((q) => q.at === "children"); assert.ok(/one people, and our own time/.test(note.text) && /is not known/.test(note.text) && /game\u2019s own/.test(note.text) && /abstract/.test(note.src));
+  assert.ok(K.catalogue().some((p) => p.id === "children" && p.hint));
 });
 
 let failed = 0;

@@ -341,6 +341,13 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     When the years are left to run it changes only from 6,000 years ago. One
     card. The rule is the game's own, and `SOURCES.md` says why.
 
+50. **Children near the camp.** On foot by day, two or three children of the
+    band are off by themselves within 45 metres of the fire: they stop at
+    tracks, crouch and run on, and they are back at the fire by dark
+    (`js/children.js`). They are there when the band has at least two of
+    five to twelve years. They do not follow the walker and change no rule.
+    One note says what it leans on.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,
@@ -430,6 +437,7 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 | `js/sound.js` | Every sound, made in code |
 | `js/weather.js` | The weather and the moon for one stay |
 | `js/sites.js` | Places with something sourced to say |
+| `js/children.js` | The children near the camp, on foot |
 | `js/dreaming.js` | The Dreaming: marked places, who said what, and the source |
 | `js/main.js` | Ties them together |
 | `data/elevation.png` | The heights: metres = R x 256 + G - 32768 |
