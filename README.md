@@ -427,6 +427,15 @@ cropped to 1200 by 630, for the card a link to the game shows when it is
 shared. `sitemap.xml` names the page for search engines, and the site's
 `robots.txt` points to it.
 
+The page is counted the way the rest of the site is, by GoatCounter
+(`js/counter.js`): no cookie, nothing stored in the browser for it, the
+path alone and the referrer without its query, and nothing at all from a
+browser that asks not to be tracked. The game also counts four things by
+name, every time they happen: `sahul-band`, a band begun;
+`sahul-ships`, a band that lasted to the end of the game; `sahul-gone`, a
+band that went to its kin; and `sahul-explore`, the country explored.
+None of them carries a place, a year or a number.
+
 It is a static page. To run it yourself, serve the folder and open it:
 
     python3 -m http.server 8000
@@ -454,6 +463,7 @@ the map. On a phone: the left thumb walks, the right thumb looks.
 | `js/children.js` | The children near the camp, on foot |
 | `js/dreaming.js` | The Dreaming: marked places, who said what, and the source |
 | `js/main.js` | Ties them together |
+| `js/counter.js` | The site's visit counter, and the four things the game counts |
 | `data/elevation.png` | The heights: metres = R x 256 + G - 32768 |
 | `SOURCES.md` | Where every stated fact comes from |
 
