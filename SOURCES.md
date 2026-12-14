@@ -7,8 +7,17 @@ and should be replaced by the primary work when someone has read it.
 ## The land
 
 - **Heights and depths.** Terrarium terrain tiles from the AWS Open Data
-  registry (`elevation-tiles-prod`), made by Mapzen from ETOPO1, GEBCO, SRTM
-  and other open data. `tools/heightmap.py` turns 110 tiles at zoom 6 into
+  registry (`elevation-tiles-prod`), made by Mapzen from open data. By
+  Mapzen's own table of sources, tiles at zoom 6 take the sea floor from
+  ETOPO1 and the land from GMTED2010; the landmark tiles at zooms 11 to 13
+  take the land from SRTM, with Geoscience Australia's finer model on some
+  coasts (Tilezen, Joerd, "Data sources", read 14 December 2026). Until that
+  day this entry also named GEBCO, which that table does not list. The
+  makers ask for this credit (Tilezen, Joerd, "Attribution"): Mapzen;
+  Australia terrain data © Commonwealth of Australia (Geoscience Australia)
+  2017; global ETOPO1 terrain data U.S. National Oceanic and Atmospheric
+  Administration; global GMTED2010 and SRTM terrain data courtesy of the
+  U.S. Geological Survey. `tools/heightmap.py` turns 110 tiles at zoom 6 into
   `data/elevation.png`, one cell to two and a half minutes of arc, about
   4.6 kilometres. Until 10 December 2026 the cells were twice that size,
   from 36 tiles at zoom 5. The rules of play are still counted in the old
