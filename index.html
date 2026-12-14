@@ -263,8 +263,12 @@
     <p id="book-sum"></p>
     <p class="key" id="book-open-key" hidden>This is the reference view, so the whole book is open. In the band&rsquo;s game a page is kept only once the band has come to it.</p>
     <p class="key" id="book-key">Everything the game has told you is kept here with its source. Notes come from looking closer on foot. Landmarks come from camping near a ring on the map. Cards come after a season, when one fits what the band has just done.</p>
+    <nav id="book-toc" aria-labelledby="book-toc-head">
+      <h3 id="book-toc-head" tabindex="-1">Contents</h3>
+      <div id="book-parts"></div>
+    </nav>
     <div id="book-pages" class="told"></div>
-    <form method="dialog"><button type="submit" class="main">Close</button></form>
+    <form method="dialog"><button type="submit" class="main">Close</button> <button id="book-top" type="button">Contents</button></form>
   </dialog>
 
   <dialog id="dreaming">

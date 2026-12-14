@@ -542,10 +542,14 @@ function deepChart(c) {
     + "The sea\u2019s line runs through the few figures the sources give, and between them it is the game\u2019s own.";
 }
 
-// The field book: every page found so far, by group, and what is left.
+// The field book: every page found so far, by group, and what is left. Its
+// contents come first: each part opens to the titles in it, and a title goes
+// to its page. The contents are made from the same pages as the book, so the
+// two cannot differ.
+function turnTo(e) { e.focus({ preventScroll: true }); e.scrollIntoView({ block: "start" }); }
 function book() {
-  const box = $("book-pages");
-  box.textContent = "";
+  const box = $("book-pages"), parts = $("book-parts");
+  box.textContent = ""; parts.textContent = "";
   let have = 0, all = 0;
   const add = (parent, tag, text, cls) => {
     const e = document.createElement(tag);
@@ -557,16 +561,24 @@ function book() {
     have += n; all += of;
     const head = add(box, "h3", group.name);
     add(head, "span", n + " of " + of);
+    const part = add(parts, "details", ""), sum = add(part, "summary", group.name + " ");
+    add(sum, "span", n + " of " + of);
+    const titles = add(part, "ul", "");
+    const link = (text, to, cls) => {
+      to.tabIndex = -1;
+      add(add(titles, "li", ""), "button", text, cls).addEventListener("click", () => turnTo(to));
+    };
     for (const p of group.found) {
       const item = add(box, "article", "");
-      add(item, "h4", p.title);
+      link(p.title, add(item, "h4", p.title));
       add(item, "p", p.text);
       add(item, "p", "Source: " + p.src + ".", "src");
     }
     if (group.missing.length) {
       const hints = new Map();
       for (const p of group.missing) hints.set(p.hint, (hints.get(p.hint) || 0) + 1);
-      add(box, "p", n ? "Still to find:" : "Nothing found yet. To find:", "missing");
+      const left = add(box, "p", n ? "Still to find:" : "Nothing found yet. To find:", "missing");
+      link("Still to find: " + group.missing.length, n ? left : head, "missing");
       const list = add(box, "ul", "");
       for (const [hint, k] of hints) add(list, "li", (k > 1 ? k + " pages. " : "") + hint);
     }
@@ -1277,6 +1289,7 @@ async function start() {
     if (h) { Life.follow(state, h.k); save(); refresh(); }
   });
   $("book-open").addEventListener("click", book);
+  $("book-top").addEventListener("click", () => turnTo($("book-toc-head")));
   $("card-shut").addEventListener("click", () => { $("card").hidden = true; });
   $("said").addEventListener("click", () => openDreaming($("said").dataset.key));
   $("again").addEventListener("click", () => { $("about").close(); begin(true); });
