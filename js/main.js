@@ -914,6 +914,7 @@ function openDoor(which) {
   $("again").hidden = which !== "band";
   $("book-open-key").hidden = which !== "explore"; $("book-key").hidden = which === "explore";
   if (which === "band") { tourOut(); begin(false); return; }
+  tally("sahul-explore", "sahul: the country explored");
   freeRefresh();
   map.goTo(state.x, state.y, 5);
   $("view").textContent = "All of Sahul";
@@ -926,8 +927,20 @@ function wake() {
   soundWords();
 }
 
+// What the game tells the site's counter (js/counter.js): a name for what
+// happened and nothing about the band, the place or the year. Quiet when the
+// counter is not there, or the browser asked not to be counted.
+function tally(name, title) { try { if (window.siteTally) window.siteTally(name, title); } catch (e) { /* uncounted */ } }
+// A band that has just come to its end: to the ships, or gone to its kin.
+function tallyEnd(was) {
+  if (was || !state.over) return;
+  if (state.ended) tally("sahul-ships", "sahul: a band lasted to the ships");
+  else tally("sahul-gone", "sahul: a band went to its kin");
+}
+
 function begin(fresh, from) {
   if (fresh) {
+    tally("sahul-band", "sahul: a band begun");
     const at = Band.startOf(from || state.from).key;      // begin again where this band began
     state.flood = null;
     setWorld(Band.BEGINS);
@@ -960,7 +973,7 @@ function go(grind) {
   if (state.over) { begin(true); return; }
   const here = state.y * Land.W + state.x;
   const target = map.picked >= 0 ? map.picked : here;
-  const from = state.year;
+  const from = state.year, was = state.over;
   const told = Band.camp(state, land, target, found, Math.random, grind === true);
   const events = Time.passed(from, state.year);
   if (setWorld(state.year)) told.push("The country is not quite as it was: the sea stands " + seaWords() + ".", ...Band.resettle(state, land));
@@ -973,6 +986,7 @@ function go(grind) {
   for (const e of events.slice(1)) Book.keep(state, "time/" + e.id);
   flag(told, tellCard(events[0]));
   save();
+  tallyEnd(was);
   refresh();
   keepInView();
   if (Life.waiting(state)) life();
@@ -1051,6 +1065,7 @@ async function pass(gens) {
   lived = Band.stays(state);
   tellCard(event);
   save();
+  tallyEnd(false);
   busy = false;
   refresh();
   keepInView();
