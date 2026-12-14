@@ -79,6 +79,7 @@
       <p id="card-src"></p>
       <button id="card-shut" type="button" class="small">Kept in the field book. Close</button>
     </article>
+    <p id="plan" class="led" hidden></p>
     <p id="place"></p>
     <p id="whose" hidden></p>
     <p id="tide" hidden></p>
@@ -97,6 +98,7 @@
     <div class="acts small">
       <button id="view" type="button">All of Sahul</button>
       <button id="coast" type="button" aria-pressed="false">Today&rsquo;s coast</button>
+      <button id="plan-open" type="button" class="led">Plans</button>
       <button id="life-open" type="button" class="led">The life</button>
       <button id="record-open" type="button" class="led">The record</button>
       <button id="book-open" type="button">Field book</button>
@@ -149,6 +151,7 @@
     <p>&ldquo;This ground today&rdquo; shows the camp&rsquo;s ground as the game&rsquo;s model has it now: today&rsquo;s sea and water, the animals that are left, no camp and no people. What the band left lies on the ground as the kind of thing a dig finds, and at a place with a record of its own, what was found there is set out to read. Where the ground is under the sea today, the game says how deep and how far out.</p>
     <p>The people are drawn as plain figures in the flat colours of paint: charcoal, red ochre, yellow ochre and white clay. The colours are not skin, and they are not body paint. They are pigments this land’s people have painted with for as long as there is a record: red and yellow ochre lay in the lowest layers of two of the oldest shelters known. The game makes up no faces and no designs. It shows more of the colours when good seasons follow one another, and that link is the game’s own. By day two or three children of the band may be off by themselves near the camp, after a study of Martu children in recent times, who hunt without adults to direct them. How children spent their days in the years of the game is not known, and what these ones do is the game’s own.</p>
     <p>The land is not empty. A wisp of smoke on the map is another band, put by the game at lasting water. The bands have no names, because no one knows who camped where in these years and the nations of today cannot be read back 48,000 years. Camp near one and the two bands meet. When there is enough to eat they become kin by marriage, and kin take the band in when it is caught without water. Shell from the sea passes inland and red ochre passes to the coast, from band to band. The rules are the game&rsquo;s own. They lean on records of recent times, and on shell beads about 30,000 years old found 500 kilometres from the sea.</p>
+    <p>The band can make a plan, if you want something to aim for: to meet another band by a certain season, to take a gift that is owed, to walk far country while the eldest still lives, and a few more. None has to be made, and one that fails costs nothing. Two bands that have agreed to meet stay together a while even when there is little to eat, and the band a plan is about is met though another keeps nearer. The plans, their times and those rules are the game&rsquo;s own. People in the south-east in the 1800s sent messengers who named the place of a meeting and counted off the days to it. Whether bands did so in the years of the game is not known.</p>
     <p>Everyone in the band has an age. A person carries the country they have walked since they were ten, and the oldest carry far water that no one else has seen. While someone lives who walked a country, the band knows it exactly. When the last of them dies it is kept in song: the band knows that there is water there, and in which seasons, but not where, until it walks that country again. This rule is the game&rsquo;s own. It leans on what is told of songlines, which are passed down in families and whose words tell where the landmarks and waterholes are. No song survives from this time. The game makes up no song and gives none any words.</p>
     <p>A band can begin at one of four places, chosen on the opening screen: the lake now called Lake Mungo, the rock shelter now called Madjedbebe in Arnhem Land, the cave now called Devil&rsquo;s Lair in the far south-west, and the springs below the rock shelter now called Warratyi in the Flinders Ranges. Each has a dated record of people at or before the game&rsquo;s first year, though at Devil&rsquo;s Lair that rests on one dating of two, which a review of 2004 reads as later than the game&rsquo;s first year, and the oldest date at Madjedbebe is questioned. That a band of the game camps at any of them in that year is the game&rsquo;s own. So is what the opening screen says of water and food at each, and whether it marks the start easier or harder, which come from the game&rsquo;s land and its rules and not from any source. At Warratyi the people who dug the shelter say it was used in visits, as a refuge and a passing camp, and that a great lake stood on the plain to the east when people first came. The game puts that lake there, full until 45,000 years ago, and a band that begins at the springs must go out to it to eat. After the lake falls a band there has only the spring and the rock holes of the ranges. The paper on the shelter calls the ranges a refuge when the plains were too dry.</p>
     <p>Away from its rivers and lakes the game&rsquo;s land also has small waters that last: rock holes in hill country and deep waterholes in creek beds. Heights and rain cannot show them, so the game scatters them by a rule and counts the result against a study of 2016, which found about a ninth of the mainland more than 50 kilometres from lasting water. Before, almost half of the game&rsquo;s mainland was. Where each small water lies is the game&rsquo;s own, and so is the choice to keep the rock holes the same in every year.</p>
@@ -221,6 +224,21 @@
       <tbody id="record-places"></tbody>
     </table>
     <p class="key">Each of these places has a red hand on the map, and a faint dotted line joins one camp to the next. On foot, the band&rsquo;s hands are on a rock by the camp: one hand for each person. The record and the hands are the game&rsquo;s own. No count of people survives from this time.</p>
+    <form method="dialog"><button type="submit" class="main">Close</button></form>
+  </dialog>
+
+  <dialog id="plans">
+    <h2>Plans</h2>
+    <p>A plan is something to aim for, if you want it. The band can have one at a time. Nothing is lost if it fails or you give it up. The walk itself can cost: a plan takes no account of water or food on the way, and in hard country those come first.</p>
+    <div id="plan-now" hidden>
+      <h3>What the band means to do</h3>
+      <p id="plan-words"></p>
+      <div class="acts small"><button id="plan-show" type="button">Show on the map</button> <button id="plan-drop" type="button">Give it up</button></div>
+    </div>
+    <h3 id="plan-head"></h3>
+    <div id="plan-offers" class="heirs"></div>
+    <p class="key" id="plan-count"></p>
+    <p class="key">The plans, and the time given for each, are the game&rsquo;s own.</p>
     <form method="dialog"><button type="submit" class="main">Close</button></form>
   </dialog>
 

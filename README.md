@@ -350,6 +350,18 @@ first person: waterholes, camps, rock shelters, the animals of the time.
     five to twelve years. They do not follow the walker and change no rule.
     One note says what it leans on.
 
+51. **Plans.** Something to aim for, for a player who wants it
+    (`js/plans.js`): meet a band by a certain season, find out whose smoke
+    it is, take a gift that is owed, walk country only the eldest has
+    walked, camp by flood water, come to a landmark. Each is offered only
+    where the band could walk there in time, with two seasons to spare. One
+    at a time, and nothing is lost if it fails. A meeting that was agreed
+    ties two bands even in a lean season, and the band a plan is about is
+    met though another stands nearer. A broken ring marks it on the
+    map, and its line stays in sight when the panel is folded. They are
+    not called missions: in Australia missions were among the
+    places used to keep Aboriginal people apart. One card.
+
 38. **The map's panel folds away.** A Hide button folds the panel down to
     two lines and its main buttons, so the map can be seen on a phone; Show,
     or a tap on the words, opens it again. The choice is remembered. Folded,

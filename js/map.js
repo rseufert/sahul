@@ -86,6 +86,7 @@ export function createMap(canvas, land, state, onPick) {
   let marks = [];                            // marked places, as cells
   let hands = [];                            // where the band has lived, as cells
   let others = [];                           // other bands the band knows of, as cells: { x, y, kin }
+  let plan = null;                           // where the band's plan leads: { x, y }
   let dry = null;                            // a long dry: { x, y, r, on }
   let cover = null;                          // open country and closed: a function from a cell to 0, open, to 3, closed
   let flood = null;                          // a pan that floods or will: { x, y, r }
@@ -329,6 +330,14 @@ export function createMap(canvas, land, state, onPick) {
       g.strokeStyle = "#f3e9d6"; g.stroke();
     }
 
+    // Where the band's plan leads: a broken ring, wider than any mark it may stand round.
+    if (plan) {
+      g.beginPath(); g.arc(sx(plan.x + 0.5), sy(plan.y + 0.5), Math.max(19 * u, Math.min(34 * u, view.scale * 3 * GRAIN)), 0, Math.PI * 2);
+      g.strokeStyle = "rgba(20, 12, 8, 0.8)"; g.lineWidth = 6 * u; g.stroke();
+      g.strokeStyle = "#ffb347"; g.lineWidth = 3 * u; g.setLineDash([8 * u, 5 * u]); g.stroke();
+      g.setLineDash([]);
+    }
+
     // The band: a fire, and a ring so it can be found from far off.
     const bx = sx(state.x + 0.5), by = sy(state.y + 0.5);
     const ring = (10 + 5 * Math.sin(pulse * 2.4)) * u;
@@ -478,6 +487,7 @@ export function createMap(canvas, land, state, onPick) {
     },
     set others(list) { others = list; },
     set burnt(list) { burnt = list; },
+    set plan(p) { plan = p; },
     set dry(d) { dry = d; },
     set cover(f) { cover = f; },
     set flood(d) { flood = d; },
