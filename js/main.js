@@ -9,6 +9,7 @@ import * as Art from "./art.js";
 import { createSound } from "./sound.js";
 import { PLACES, placeNear, drowned, todayOf, whenOf } from "./dreaming.js";
 import * as Others from "./others.js";
+import * as Plans from "./plans.js";
 import * as Time from "./time.js";
 import * as Life from "./life.js";
 import { whereFrom } from "./far.js";
@@ -83,6 +84,8 @@ function refresh() {
   map.hands = [...lived.keys()].map((i) => ({ x: i % Land.W, y: (i / Land.W) | 0, sea: !!land.ocean[i] }));
   map.tracks = Band.tracks(state).map(([a, b]) => [a % Land.W, (a / Land.W) | 0, b % Land.W, (b / Land.W) | 0]);
   map.others = Others.knownOthers(state, land).map((k) => ({ x: k.o.x, y: k.o.y, kin: k.kin, ours: k.o.left !== undefined }));
+  map.plan = state.plan && !state.over ? Plans.aim(state, land, state.plan) : null;
+  $("plan").textContent = Plans.words(state, land); $("plan").hidden = !$("plan").textContent;
   map.burnt = Object.keys(state.burnt || {}).map((k) => ({ x: k % Land.W, y: (k / Land.W) | 0, age: state.turns - state.burnt[k] })).filter((p) => p.age <= 4);
   map.dry = state.dry && state.turns <= state.dry[3] ? { x: state.dry[0], y: state.dry[1], r: Band.DRY, on: state.turns + 1 >= state.dry[2] } : null;
   const pan = Band.floodAt(state) || (state.flood && state.turns + 1 < state.flood[1]) ? state.flood[0] : -1;
@@ -177,6 +180,33 @@ function letGo(e) {
   save();
   refresh();
   if (going) keepInView();
+}
+
+// Plans: the one the band has, and what it could aim for. None has to be made.
+function plans() {
+  if (busy || exploring || state.over) return;
+  const now = Plans.words(state, land), box = $("plan-offers");
+  const [made, kept] = state.planned || [0, 0];
+  $("plan-now").hidden = !now; $("plan-words").textContent = now;
+  $("plan-count").textContent = made ? "The band has made " + (made === 1 ? "one plan" : made.toLocaleString("en") + " plans") + " and kept " + (kept === made && made > 1 ? "all of them" : kept.toLocaleString("en")) + "." : "";
+  box.textContent = "";
+  const same = (o) => state.plan && o.kind === state.plan.kind && o.to === state.plan.to;
+  const list = Plans.offers(state, land).filter((o) => !same(o));
+  $("plan-head").textContent = !list.length ? "There is nothing " + (now ? "else " : "") + "to plan for within three seasons\u2019 walk just now." : now ? "Or instead" : "What the band could do";
+  for (const o of list) {
+    const b = document.createElement("button"), what = Plans.deed(state, land, o), why = document.createElement("span");
+    b.type = "button";
+    b.textContent = what.charAt(0).toUpperCase() + what.slice(1) + ", " + Plans.byWhen(state, o) + ".";
+    why.textContent = "The walk takes " + (o.need === 1 ? "a season. " : "about " + o.need + " seasons. ") + Plans.WHY[o.kind];
+    b.appendChild(why);
+    b.addEventListener("click", () => {
+      $("plans").close();
+      if (busy) return;
+      Plans.make(state, o); save(); refresh();
+    });
+    box.appendChild(b);
+  }
+  openPage($("plans"));
 }
 
 function place(hover) {
@@ -748,7 +778,7 @@ function worldWords() {
 }
 
 function freeRefresh() {
-  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.burnt = []; map.dry = null; map.flood = null; map.cover = null; map.worn = [];
+  map.found = NOWHERE; map.hands = []; map.tracks = []; map.others = []; map.plan = null; map.burnt = []; map.dry = null; map.flood = null; map.cover = null; map.worn = [];
   map.sites = LANDMARKS.map((site) => ({ x: Land.xOf(site.lon), y: Land.yOf(site.lat), found: true }));
   map.picked = -1;
   map.compose();
@@ -963,6 +993,7 @@ async function pass(gens) {
   if (target !== here) { told.push(...Band.camp(state, land, target, found)); setWorld(state.year); }
   // A flood is over long before a generation is.
   if (state.flood) { state.flood = null; setWorld(state.year, true); }
+  if (Plans.drop(state)) told.push("What the band had planned is left undone as the years go by.");
   const cover0 = Band.coverAt(state, land, state.y * Land.W + state.x), camp0 = state.y * Land.W + state.x;
   const year0 = state.year, sea0 = land.sea, coast0 = land.coastKm[state.y * Land.W + state.x];
   let born = 0, died = 0, left = 0, parted = 0, done = 0, event = null, lastTold = [], shown = performance.now();
@@ -1282,6 +1313,13 @@ async function start() {
   $("dreaming-open").addEventListener("click", () => openDreaming(""));
   $("record-open").addEventListener("click", record);
   $("life-open").addEventListener("click", life);
+  $("plan-open").addEventListener("click", plans);
+  $("plan-drop").addEventListener("click", () => { Plans.drop(state); save(); refresh(); $("plans").close(); });
+  $("plan-show").addEventListener("click", () => {
+    const to = state.plan && Plans.aim(state, land, state.plan);
+    $("plans").close();
+    if (to) { map.goTo(to.x, to.y, 5); $("view").textContent = backWords(); }
+  });
   // Closed without a choice: the first of the children offered is followed.
   $("life").addEventListener("close", () => {
     if (!Life.waiting(state)) return;
@@ -1304,7 +1342,7 @@ async function start() {
     get world() { return world; },
     get busy() { return busy; },
     get walk() { return walk; },
-    go, walkIn, walkOut, walkNow, nowWords, openDreaming, record, book, life, Life, Book, PLACES, sound, place,
+    go, walkIn, walkOut, walkNow, nowWords, openDreaming, record, book, life, plans, Plans, Life, Book, PLACES, sound, place,
     // The band's game from anywhere, for tests written before there were two doors.
     begin(fresh) { if (door !== "band") { if (game.dataset.mode !== "title") showTitle(); openDoor("band"); } begin(fresh); },
     showTitle, openDoor, lead, setTourYear, setTourSeason, standAt, tour,

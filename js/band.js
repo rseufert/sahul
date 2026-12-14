@@ -22,10 +22,11 @@ import { share, airAt } from "./weather.js";
 import { LANDMARKS } from "./sites.js";
 import { notice, refuge, meet, gather, thinning, others, children, isKin, GRID, NEAR, TIE, YOUNG } from "./others.js";
 import * as Life from "./life.js";
+import * as Plans from "./plans.js";
 import { ENDS, BEGINS, coolAt } from "./time.js";
 
 export const SEEN = 16;          // in `known`: bits 0 to 3 are the seasons
-const REACH = 13 * GRAIN;        // how far a band walks in a season, in cells: about 120 kilometres
+export const REACH = 13 * GRAIN;        // how far a band walks in a season, in cells: about 120 kilometres
 const SIGHT = 4 * GRAIN;         // how far it sees from the path, in cells
 const HOME = 9 * GRAIN;          // how much country it knows at the start
 const KEY = "sahul.save.1";
@@ -88,7 +89,7 @@ export function newGame(land, random = Math.random, from) {
   const state = { x, y, from: START.key, people: 24, year: BEGINS, season: 0, turns: 0, over: false,
     known: new Uint8Array(W * H), log: [y * W + x, 24, 1], meat: 0, well: 0, book: {},
     folk: [], walked: new Int32Array(BW * BH).fill(NEVER), born: 0, died: 0,
-    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], cover: {}, dry: null, flood: null, sign: null, round: [], read: null, young: [], stems: [],
+    kin: {}, shell: -1, ochre: 1, did: {}, old: {}, deep: [], ways: [], wear: [], cover: {}, dry: null, flood: null, sign: null, round: [], read: null, young: [], stems: [], plan: null, planned: [0, 0],
     past: { seasons: 0, good: 0, dry: 0, lean: 0, most: 24, least: 24 } };
   notice(state, land);          // the smoke of other bands within sight
   for (const age of AGES) state.folk.push(-age * 4, lifeEnds(-age * 4, 0, random));
@@ -751,6 +752,7 @@ export function camp(state, land, target, found, random = Math.random, grind = f
   const said = told.length;
   for (const line of meet(state, land, good && total >= 4, !!guest)) told.push(line);
   for (const line of gather(state, land, good && total >= 6 && !guest)) told.push(line);
+  for (const line of Plans.check(state, land)) told.push(line);
   const withKin = told.length > said;
   for (const line of thinning(state, land)) told.push(line);
   // Far country that rests on the eldest alone: said once for each stretch.
@@ -802,7 +804,8 @@ const GRAVE = [
 ];
 export const grave = (line) => GRAVE.some((r) => r.test(line));
 // News worth a look that is not grave: the folded panel does not open for it, but its button is marked.
-export const notable = (line) => /It is a lean season\.$/.test(line) || /^Two bands are on one water/.test(line);
+export const notable = (line) => /It is a lean season\.$/.test(line) || /^Two bands are on one water/.test(line)
+  || /^The plan is kept: |^The plan cannot be kept\.|^The time for the plan has gone by\.|^One season is left for the plan: /.test(line);
 // A warning that is told again every season the band stays: news the first time only.
 export const standing = (line) => /^The band has camped in this country too long/.test(line);
 
@@ -912,7 +915,7 @@ export function generation(state, land, random = Math.random, was, alone = false
   for (const key of Object.keys(state.cover || {})) { const c = state.cover[key]; if (c[2] >= 0 && state.turns - c[2] <= 16) c[4] = 1; else if (led) c[4] = 0; }
   fold(state);
   state.turns += GEN; state.year -= GEN / 4; state.meat = 0; state.burnt = {};
-  state.wear = []; state.dry = null; state.flood = null; state.sign = null; state.read = null;
+  state.wear = []; state.dry = null; state.flood = null; state.sign = null; state.read = null; state.plan = null;
   let x = state.x, y = state.y;
   const from = y * W + x, dry = (i) => !closed(land, i);
   const km = (i) => Math.round(Math.hypot(i % W - x, ((i / W) | 0) - y) * CELL_KM / 10) * 10;
@@ -1340,11 +1343,13 @@ export function leave(state, land, who, cell) {
   state.kin[YOUNG + state.young.length / 4 - 1] = [state.turns, state.turns, 0, 1];
   state.did.split = 1; state.did.left = 1;
   state.round = []; state.meat = 0; state.sign = null; state.read = null;
+  const planned = Plans.drop(state);
   if (state.ways && state.ways.length < 1200) state.ways.push(from, cell);
   if (state.life) state.life.km += km;
   state.x = x; state.y = y;
   told.push("The band had grown big for one camp. The one you follow goes with " + (state.people - 1) + " others, about " + km + " kilometres to the " + way
     + ", to keep a water of their own. " + stay + " people stay, and they are kin. The band you lead is " + state.people + " people now.");
+  if (planned) told.push("What the band had planned is left to those who stay.");
   gone(state, land, told, "No one who goes has");
   // What they cross on the way, and where they camp, is walked country again.
   for (const i of path) look(state, land, i % W, (i / W) | 0, SIGHT);
@@ -1453,7 +1458,7 @@ export function save(state) {
     old: Object.keys(state.old || {}).flatMap((k) => [Number(k), ...state.old[k]]), deep: state.deep || [], ways: state.ways || [],
     past: state.past, ended: state.ended ? 1 : 0, wear: state.wear || [], dry: state.dry || null, flood: state.flood || null, sign: state.sign || null,
     round: state.round || [], read: state.read || null, me: state.me || null, life: state.life || null, lives: state.lives || [], warned: Number.isInteger(state.warned) ? state.warned : null,
-    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], stems: state.stems || [], cover: Object.keys(state.cover || {}).flatMap((k) => [Number(k), ...state.cover[k]]), from: startOf(state.from).key,
+    gathered: Number.isInteger(state.gathered) ? state.gathered : null, young: state.young || [], stems: state.stems || [], plan: state.plan || null, planned: state.planned || [0, 0], cover: Object.keys(state.cover || {}).flatMap((k) => [Number(k), ...state.cover[k]]), from: startOf(state.from).key,
     burnt: Object.keys(state.burnt || {}).filter((k) => state.turns - state.burnt[k] <= 8).flatMap((k) => [Number(k), state.burnt[k]]) })); }
   catch (e) { /* no room, or no storage: the game goes on unsaved */ }
 }
@@ -1532,7 +1537,7 @@ export function load() {
       }
     }
     state.did = {};
-    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood", "left", "cover"]) if (d.did[k] === 1) state.did[k] = 1;
+    if (d.did && typeof d.did === "object") for (const k of ["met", "kin", "guest", "shell", "ochre", "sea", "failed", "burnt", "dry", "gathered", "read", "raft", "sky", "split", "flood", "left", "cover", "plan", "signs"]) if (d.did[k] === 1) state.did[k] = 1;
     // The long record: places lived, walks between them, the count by generation, the tallies.
     state.old = {}; state.deep = []; state.ways = [];
     const cellOk = (v) => whole(v, 0, W * H - 1);
@@ -1562,6 +1567,8 @@ export function load() {
     state.young = Array.isArray(d.young) && d.young.length % 4 === 0 && d.young.length <= MOST * 4
       && d.young.every((v, k) => (k % 4 === 0 ? cellOk(v) : k % 4 === 2 ? whole(v, 1, 99) : whole(v, k % 4 === 3 ? -1 : 0, 2e7))) ? d.young : [];
     state.stems = Array.isArray(d.stems) && d.stems.length <= MOST && d.stems.every((v, k) => whole(v, k ? d.stems[k - 1] + 1 : 0, state.young.length / 4 - 1)) ? d.stems : [];
+    state.plan = Plans.read(d.plan, whole);
+    state.planned = Array.isArray(d.planned) && d.planned.length === 2 && d.planned.every((v) => whole(v, 0, 1e6)) && d.planned[1] <= d.planned[0] ? d.planned : [0, 0];
     if (turnOk(d.warned)) state.warned = d.warned;
     if (turnOk(d.gathered)) state.gathered = d.gathered;
     Life.load(state, d, whole, cellOk);
