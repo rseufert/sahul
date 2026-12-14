@@ -6,7 +6,7 @@ around Sahul, one cell to two and a half minutes of arc (about 4.6 kilometres).
 
 TILE_DIR is an empty folder to keep the downloaded tiles in. The tiles are
 the Terrarium terrain tiles from the AWS Open Data registry (Mapzen's
-blend of ETOPO1, GEBCO, SRTM and others; see SOURCES.md). A hundred and
+blend of ETOPO1, GMTED2010, SRTM and others; see SOURCES.md). A hundred and
 ten of them at zoom 6 cover the map.
 
 A cell's height in metres is (R * 256 + G) - 32768 in the PNG.

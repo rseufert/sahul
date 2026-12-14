@@ -481,3 +481,26 @@ This is the rule for everything the game says about people, law and story.
   nation's own name wherever one applies.
 - The tone is plain and respectful. No jokes at the expense of the people
   the game is about.
+
+## Licence
+
+Sahul is two things, and they are not licensed alike.
+
+- **The program is under the MIT licence** (`LICENSE`). That is the code
+  that makes the land, the sea, the map, the walk, the weather, the sound
+  and the rules of play. Use it as the licence says.
+- **The writing and the pictures are not.** They are © 2026 Rick Seufert,
+  all rights reserved, whichever file they sit in. That is every note,
+  card and page of text the game shows (most of it in `js/sites.js`,
+  `js/dreaming.js`, `js/book.js` and `index.html`), `SOURCES.md` and this
+  file, the drawings of people, animals, plants, places and ancient art
+  (the drawing code in `js/art.js` and what it draws), and `share.png` and
+  `tile.png`. Ask before you reuse any of it. The likenesses of ancient art
+  are shown here beside their sources and under the rules in "Where the
+  content comes from", and they should not be lifted out of that.
+- **Other people's work keeps its own terms.** three.js is under the MIT
+  licence of its authors (`vendor/three/LICENSE`). `data/elevation.png` and
+  `data/forms.png` are made from Mapzen's terrain tiles, whose makers ask
+  to be credited: the credit is in `SOURCES.md` under "The land". The books,
+  papers and pages named in `SOURCES.md` belong to their authors; the game
+  retells what they found in its own words.
