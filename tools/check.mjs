@@ -1336,6 +1336,33 @@ test("every page opens at its top: one way to open a dialog, and each dialog goe
   for (const id of ids) assert.ok(main.includes('openPage($("' + id + '")'), id);
 });
 
+test("the field book's contents: made with the book, a link to every page and to what is left, and a way back that does not close it", () => {
+  const page = fs.readFileSync(new URL("index.html", here), "utf8"), main = fs.readFileSync(new URL("js/main.js", here), "utf8");
+  const dialog = page.split('<dialog id="book">')[1].split("</dialog>")[0];
+  assert.ok(dialog.indexOf('id="book-parts"') > 0 && dialog.indexOf('id="book-parts"') < dialog.indexOf('id="book-pages"'), "the contents come before the pages");
+  assert.match(dialog, /<button id="book-top" type="button">/);      // type="button", or it would close the book
+  // Run the book's own code on a page that only remembers what was put in it.
+  const make = (tag) => ({ tag, kids: [], text: "", set textContent(t) { this.text = t; this.kids = []; }, get textContent() { return this.text; },
+    appendChild(e) { this.kids.push(e); }, addEventListener(_, f) { this.click = f; } });
+  const src = "function book() {" + main.split("\nfunction book() {")[1].split("\n}\n")[0] + "\n}";
+  const run = (state, exploring) => {
+    const at = {}; let went = null;
+    const $ = (id) => at[id] || (at[id] = make(id));
+    new Function("$", "document", "Book", "state", "exploring", "turnTo", "openPage", src + "; book();")($, { createElement: make }, K, state, exploring, (e) => { went = e; }, () => {});
+    const parts = at["book-parts"].kids, groups = K.pages(state, exploring);
+    assert.deepEqual(parts.map((p) => p.kids[0].text.trim()), groups.map((g) => g.name));
+    parts.forEach((part, k) => {
+      const links = part.kids[1].kids.map((li) => li.kids[0]), g = groups[k];
+      assert.equal(links.length, g.found.length + (g.missing.length ? 1 : 0), g.name);
+      g.found.forEach((p, i) => { links[i].click(); assert.equal(links[i].text, p.title); assert.ok(went.tag === "h4" && went.text === p.title && went.tabIndex === -1, p.title); });
+      if (g.missing.length) { links.at(-1).click(); assert.ok(g.found.length ? went.text === "Still to find:" : went.tag === "h3" && went.text === g.name, g.name); }
+    });
+  };
+  run({ book: {} }, true);
+  run({ book: {} }, false);
+  run({ book: { "card/eels": 1, "card/fish": 1, teller: 1 } }, false);
+});
+
 test("great landforms on foot: nine with their true shape from every side, the walk stopped at the foot, and held back where that is asked", async () => {
   const Wk = await import("../js/walk.js"), Fm = await import("../js/forms.js");
   // The shapes, read as the game reads them: (R * 256 + G) tenths of a metre.

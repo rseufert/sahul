@@ -107,7 +107,9 @@ first person: waterholes, camps, rock shelters, the animals of the time.
 15. **Cards.** After a season the game tells one sourced thing that fits
     what the band has just done, 24 in all.
 16. **The field book.** Every note, landmark and card found so far, kept
-    with its source, with a count of what is left in each group.
+    with its source, with a count of what is left in each group. Its
+    contents come first: each group opens to the titles in it, a title goes
+    to its page, and a button beside Close comes back.
 
 17. **Knowledge held by people, and kept in song.** Everyone in the band
     has an age, and a person carries the country they have walked since
