@@ -276,7 +276,7 @@ a { color: var(--fire); }
 #fold { float: right; margin: 0 0 0.3rem 0.7rem; font-size: 0.85rem; padding: 0.3rem 0.7rem; }
 #panel.min { padding: 0.55rem 0.7rem; }
 #panel.min > *:not(#fold):not(#tell):not(#place):not(#acts-main) { display: none; }
-#game:not([data-door="explore"]) #panel.min > #plan:not([hidden]) { display: block !important; }      /* a plan is kept in sight */
+#game:not([data-door="explore"]) #panel.min > #plan:not([hidden]) { display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }      /* a plan is kept in sight, on one line */
 #panel.min #tell, #panel.min #place { max-height: 2.9em; overflow: hidden; margin-bottom: 0.4rem; min-height: 0; }
 #panel.min #tell, #panel.min #place { cursor: pointer; }
 #game[data-door="explore"] #panel.min #tell { display: none; }

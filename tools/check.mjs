@@ -1348,7 +1348,7 @@ test("plans: offered only where the band can get there in time, kept or let go a
       const to = Plans.aim(s, land, o); assert.ok(to && Plans.deed(s, land, o).length > 10);
       if (to.o) assert.ok(Math.ceil((far.get(to.y * L.W + to.x) ?? 1e9) / B.REACH) <= o.need + 1);
       // Making one, and giving it up, changes nothing else.
-      const was = bare(s); Plans.make(s, o); assert.match(Plans.words(s, land), /^The plan: to .*(by the|in the coming) (summer|autumn|winter|spring)/); Plans.drop(s); assert.equal(bare(s), was); assert.equal(Plans.words(s, land), "");
+      const was = bare(s); Plans.make(s, o); assert.match(Plans.words(s, land), /^The plan, (by the|in the coming) (summer|autumn|winter|spring) \(.*\): ./); Plans.drop(s); assert.equal(bare(s), was); assert.equal(Plans.words(s, land), "");
     }
   }
   // A meeting. First by chance and in a lean season: met, and no tie. Then agreed, and the tie is made.
@@ -1356,8 +1356,13 @@ test("plans: offered only where the band can get there in time, kept or let go a
   const lean = { total: 2, good: true };
   let [s, o] = game(); s.last = { ...lean }; O.meet(s, land, false, false); assert.ok(!O.isKin(s, o)); assert.deepEqual(Plans.check(s, land), []);
   [s, o] = game(); s.last = { ...lean }; s.plan = { kind: "meet", to: o.id, by: 10, at: 7 }; s.planned = [1, 0];
-  let said = Plans.check(s, land); assert.match(said[0], /^The plan is kept: .*little to share.*A marriage is made/); assert.ok(O.isKin(s, o) && s.plan === null && s.planned[1] === 1); assert.ok(B.notable(said[0]) && !B.grave(said[0]));
+  let said = Plans.check(s, land); assert.match(said[0], /^The plan is kept: .*little to share.*A marriage is made/); assert.ok(O.isKin(s, o) && s.plan === null && s.planned[1] === 1); assert.ok(!s.did.kin, "a lean meeting does not bring the card on seasons with enough"); assert.ok(B.notable(said[0]) && !B.grave(said[0]));
   s.plan = { kind: "meet", to: o.id, by: 14, at: 10 }; s.turns = 12; assert.match(Plans.check(s, land)[0], /The tie between them is made new/); assert.equal(s.kin[o.id][1], 12);
+  // Two bands near one camp: the season meets the nearer, and the plan its own.
+  [s, o] = game(); s.last = { total: 5, good: true }; s.young = [(o.y + 8) * L.W + o.x, 0, 12, -1]; s.kin[O.YOUNG] = [0, -1, 0, 0];
+  const two = { kind: "find", to: O.YOUNG, by: 10, at: 7 }; O.meet(s, land, true, false); assert.ok(O.isKin(s, o) && s.kin[O.YOUNG][3] === 0);
+  s.plan = two; assert.match(Plans.check(s, land)[0], /a second band\u2019s, near here too/); assert.equal(s.kin[O.YOUNG][3], 1); assert.ok(!s.did.plan);
+  s.plan = { ...two, kind: "meet" }; s.kin[O.YOUNG][1] = -1; assert.match(Plans.check(s, land)[0], /keeps near here too, and the two have met in time\. A marriage/); assert.ok(s.kin[O.YOUNG][1] === s.turns && s.did.kin);
   // Too late: said once, and no one is the worse for it. A season before, it is said that one is left.
   [s, o] = game(); s.x = B.STARTS[0] && L.xOf(138.959); s.y = L.yOf(-30.592); s.plan = { kind: "meet", to: o.id, by: 11, at: 7 };
   said = Plans.check(s, land); assert.match(said[0], /^One season is left for the plan: to meet /); assert.ok(s.plan && B.notable(said[0]));
@@ -1368,7 +1373,7 @@ test("plans: offered only where the band can get there in time, kept or let go a
   s = B.newGame(land, never, "devilslair"); o = O.others(land).find((b) => b.id === find(s, "find").to); s.kin[o.id] = [0, 0, 1, 1];
   s.ochre = 0; s.shell = -1; assert.ok(!find(s, "gift"));
   s.ochre = 1; s.shell = 5; const gift = find(s, "gift"); assert.ok(gift && gift.to === o.id && !Plans.offers(s, land).some((p) => p.kind === "meet" && p.to === o.id));
-  Plans.make(s, gift); s.x = o.x; s.y = o.y; assert.deepEqual(Plans.check(s, land), [], "there, and still owed"); O.meet(s, land, false, false); assert.match(Plans.check(s, land)[0], /the gift that was owed has been given/);
+  Plans.make(s, gift); assert.ok(!s.did.plan, "the card is for a meeting agreed"); s.x = o.x; s.y = o.y; assert.deepEqual(Plans.check(s, land), [], "there, and still owed"); O.meet(s, land, false, false); assert.match(Plans.check(s, land)[0], /the gift that was owed has been given/);
   // The eldest's country: kept when someone has walked it, in a real season.
   s = B.newGame(land, never, "devilslair"); const old = find(s, "country"); assert.ok(old); Plans.make(s, old);
   assert.deepEqual(Plans.check(s, land), []); s.turns += 1; const to = Plans.aim(s, land, s.plan); B.look(s, land, to.x, to.y, 4);
@@ -1399,7 +1404,7 @@ test("plans: offered only where the band can get there in time, kept or let go a
   const card = K.CARDS.find((c) => c.id === "word"); assert.ok(card.when({ did: { plan: 1 } }) && !card.when({ did: {} })); assert.match(card.text, /accounts of recent times/); assert.match(card.src, /read in part.*game\u2019s own/);
   // The word itself is for other things in Australia, and the game does not use it.
   const page = fs.readFileSync(new URL("index.html", here), "utf8");
-  assert.ok(!/\bmission\b/i.test(page + fs.readFileSync(new URL("js/plans.js", here), "utf8")));
+  assert.ok(!/\bmissions?\b/i.test(page + fs.readFileSync(new URL("js/plans.js", here), "utf8")));
   for (const id of ["plan", "plan-open", "plan-now", "plan-words", "plan-show", "plan-drop", "plan-head", "plan-offers", "plan-count"]) assert.ok(page.includes('id="' + id + '"'), id);
 });
 

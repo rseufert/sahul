@@ -5314,8 +5314,7 @@ map on foot.
 ## Plans
 
 Built 13 December 2026, on Rick's word. The plans, the season each is to be
-done by, and the rule that an agreed meeting holds in a season with little to
-eat are **the game's own**. So is the idea that a band sends word to another
+done by, and what a kept plan can gain (below) are **the game's own**. So is the idea that a band sends word to another
 a season or more ahead. The plans rest on rules that have their own sections:
 "Other bands, kin, shell and ochre", "Knowledge held by people, and kept in
 song", "Flood years" and the landmarks.
@@ -5341,9 +5340,18 @@ song", "Flood years" and the landmarks.
   read**.
 - **Nothing read is from the years of the game.** All of this is one
   outsider's record of the south-east in the 1800s. The card says so.
-- **The word "mission" is not used.** In Australia it is the name of places
-  where many Aboriginal people were made to live. This was not looked up for
-  the game: it is the reason for a choice of word, and no page states it.
+- **The word "mission" is not used.** Aboriginal reserves, "along with
+  missions and other institutions", were used from the 19th century to the
+  1960s "to keep Aboriginal people separate from the white Australian
+  population". **Secondary:** "Aboriginal reserve", Wikipedia, read 13
+  December 2026. AIATSIS has a page on missions, stations and reserves that
+  could not be read (a bot check).
+  <https://en.wikipedia.org/wiki/Aboriginal_reserve>
+- **What a plan can gain.** Two things, both the game's own. An agreed
+  meeting makes or renews a tie in a season with little to eat. And in any
+  season, where two bands keep near one camp, the band of the plan is met,
+  or the tie with it made or renewed, though the other stands nearer: without
+  a plan the band meets only the nearest.
 - **Trial.** Sixteen bands from each start, 80 seasons, on the land of 48,000
   years ago. Two players always took a plan, at random from those offered, and
   went straight for it from water to water, whatever there was to eat. The

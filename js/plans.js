@@ -6,16 +6,18 @@
 // camp by flood water, to come to a landmark. Each rests on a rule the game
 // has already, and is offered only where the band could walk there in time.
 // One is made at a time. A plan that fails, or is given up, costs nothing.
-// A plan that is kept is counted, and a meeting that was agreed holds even
-// in a season with little to eat, when bands that met by chance would not
-// stay together long enough to make a tie or renew one.
+// A plan that is kept is counted. A plan can gain the band a tie in two
+// ways. A meeting that was agreed holds even in a season with little to eat,
+// when bands that met by chance would not stay together long enough to make a
+// tie or renew one. And the plan's band is met though another stands nearer,
+// where a season by itself brings only the nearest.
 //
 // `state.plan` is { kind, to, by, at }: what it is, what it is about, the
 // last turn that counts and the turn it was made. `to` is another band's
 // number, a square of country, a pan's cell, or a landmark's key.
 // `state.planned` is how many plans have been made, and how many kept.
 //
-// The plans, their times and that one gain are the game's own. What is read
+// The plans, their times and those two gains are the game's own. What is read
 // of people agreeing on a time to meet is from recent times: SOURCES.md, "Plans".
 
 import { W, H, CELL_KM, GRAIN, SEASONS, inFlood, xOf, yOf } from "./land.js";
@@ -73,6 +75,11 @@ export function deed(state, land, plan) {
   if (plan.kind === "flood") return "camp by the flood water " + off;
   return "come to " + to.site.name + ", " + off;
 }
+// The same in front of the plan, where a folded panel may cut the rest short.
+const inTime = (state, plan) => {
+  const n = plan.by - state.turns, season = SEASONS[(state.season + n) % 4];
+  return n <= 1 ? "in the coming " + season + " (the last season)" : "by the " + season + " (" + n + " seasons)";
+};
 // By when: "by the winter, 3 seasons from now".
 export function byWhen(state, plan) {
   const n = plan.by - state.turns, season = SEASONS[(state.season + n) % 4];
@@ -83,7 +90,7 @@ export function words(state, land) {
   const p = state.plan, what = p && !state.over ? deed(state, land, p) : "";
   if (!what) return "";
   const to = aim(state, land, p);
-  return "The plan: to " + what + ", " + byWhen(state, p) + "." + (p.kind === "gift" && !carries(state, to.o) ? " The band has no " + giftOf(to.o) + " to give now." : "");
+  return "The plan, " + inTime(state, p) + ": " + what + "." + (p.kind === "gift" && !carries(state, to.o) ? " The band has no " + giftOf(to.o) + " to give now." : "");
 }
 
 // What there is in it, for the page where a plan is made.
@@ -155,7 +162,7 @@ export function make(state, offer) {
   state.plan = { kind: offer.kind, to: offer.to, by: offer.by, at: state.turns };
   const n = state.planned || (state.planned = [0, 0]);
   n[0] += 1;
-  if (offer.kind === "meet" || offer.kind === "gift") state.did.plan = 1;
+  if (offer.kind === "meet") state.did.plan = 1;
 }
 
 // The band gives up its plan, or the years take it. Nothing is lost by it.
@@ -172,18 +179,22 @@ export function check(state, land) {
     return ["The plan cannot be kept. " + (p.kind === "flood" ? "The flood water has gone." : "The other band no longer keeps to that water.") + " Nothing is lost by it."];
   }
   if (there(state, land, p, to)) {
+    // The season's own meeting (js/others.js) is with the nearest band. The plan's may stand a little farther off.
+    const second = !!to.o && bands(state, land).some((b) => b.id !== p.to && apart(state, b) < apart(state, to));
     const told = [], n = state.planned || (state.planned = [1, 0]);
     state.plan = null; n[1] += 1;
     if (p.kind === "country") told.push("The plan is kept: the band has walked again the country it meant to, and more than the eldest know it now.");
     else if (p.kind === "flood") told.push("The plan is kept: the band is camped by the flood water.");
     else if (p.kind === "place") told.push("The plan is kept: the band has come to " + to.site.name + ".");
     else if (p.kind === "gift") told.push("The plan is kept: the gift that was owed has been given.");
-    else if (p.kind === "find") { state.kin[p.to][3] = 1; state.did.met = 1; told.push("The plan is kept: the band has found whose smoke it was."); }
+    else if (p.kind === "find") { state.kin[p.to][3] = 1; state.did.met = 1;
+      told.push(second ? "The plan is kept: the smoke the band set out for is a second band\u2019s, near here too, and the two have met." : "The plan is kept: the band has found whose smoke it was."); }
     else {
       const t = state.kin[p.to], kin = isKin(state, to.o), poor = !state.last || !state.last.good || state.last.total < 4;
-      t[1] = state.turns; state.did.kin = 1;
+      t[1] = state.turns;
+      if (!poor) state.did.kin = 1;      // what it tells is of seasons with enough
       if (!kin && state.last) state.last.kin = 1;
-      told.push("The plan is kept: the two bands have met in the time they agreed." + (poor ? " There is little to share, but they had meant to meet, and they stay together a while." : "")
+      told.push((second ? "The plan is kept: the band that was to be met keeps near here too, and the two have met in time." : "The plan is kept: the two bands have met in the time they agreed.") + (poor ? " There is little to share, but they had meant to meet, and they stay together a while." : "")
         + (kin ? poor ? " The tie between them is made new." : "" : " A marriage is made between them, and they are kin now."));
     }
     return told;
